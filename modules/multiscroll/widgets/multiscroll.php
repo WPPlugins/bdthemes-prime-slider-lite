@@ -8,6 +8,7 @@ use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
+use Elementor\Repeater;
 use Elementor\Utils;
 
 use PrimeSlider\Prime_Slider_Loader;
@@ -62,223 +63,213 @@ class Multiscroll extends Widget_Base {
 			]
 		);
 
+		$repeater = new Repeater();
+
+		$repeater->add_control(
+			'sub_title',
+			[
+				'label'       => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Subtitle Goes Here' , 'bdthemes-prime-slider' ),
+				'label_block' => true,
+				'dynamic'     => [ 'active' => true ],
+			]
+		);
+
+		$repeater->add_control(
+			'title',
+			[
+				'label'       => esc_html__( 'Title', 'bdthemes-prime-slider' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'Slide Title Here' , 'bdthemes-prime-slider' ),
+				'label_block' => true,
+				'dynamic'     => [ 'active' => true ],
+			]
+		);
+
+		$repeater->add_control(
+			'title_link',
+			[
+				'label'         => esc_html__( 'Title Link', 'bdthemes-prime-slider' ),
+				'type'          => Controls_Manager::URL,
+				'default'       => ['url' => ''],
+				'show_external' => false,
+				'dynamic'       => [ 'active' => true ],
+				'condition'     => [
+					'title!' => ''
+				]
+			]
+		);
+
+		$repeater->add_control(
+			'description',
+			[
+				'label'       => esc_html__( 'Description', 'bdthemes-prime-slider' ),
+				'type'        => Controls_Manager::TEXTAREA,
+				'default'     => esc_html__( 'Lorem ipsum dolor sit amet.' , 'bdthemes-prime-slider' ),
+				'label_block' => true,
+				'dynamic'     => [ 'active' => true ],
+			]
+		);
+
+		$repeater->add_control(
+			'slide_button',
+			[
+				'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__( 'View Details' , 'bdthemes-prime-slider' ),
+				'label_block' => true,
+				'dynamic'     => [ 'active' => true ],
+			]
+		);
+
+		$repeater->add_control(
+			'button_link',
+			[
+				'label'         => esc_html__( 'Button Link', 'bdthemes-prime-slider' ),
+				'type'          => Controls_Manager::URL,
+				'default'       => ['url' => '#'],
+				'show_external' => false,
+				'dynamic'       => [ 'active' => true ],
+				'condition'     => [
+					'slide_button!' => ''
+				]
+			]
+		);
+
+		$repeater->add_control(
+			'slide_image',
+			[
+				'label'   => esc_html__( 'Image', 'bdthemes-prime-slider' ),
+				'type'    => Controls_Manager::MEDIA,
+				'dynamic' => [ 'active' => true ],
+				'default' => [
+					'url' => BDTPS_ASSETS_URL . 'images/gems-'.rand(1,3).'.png',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'left_background',
+			[
+				'label'   => esc_html__( 'Left Background', 'bdthemes-element-pack' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'default' => 'color',
+				'options' => [
+					'color' => [
+						'title' => esc_html__( 'Color', 'bdthemes-element-pack' ),
+						'icon'  => 'fas fa-paint-brush',
+					],
+					'image' => [
+						'title' => esc_html__( 'Image', 'bdthemes-element-pack' ),
+						'icon'  => 'fas fa-image',
+					],
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'left_background_color',
+			[
+				'label'     => esc_html__( 'Color', 'bdthemes-element-pack' ),
+				'type'      => Controls_Manager::COLOR,
+				'condition' => [
+					'left_background' => 'color'
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-mltiscroll-slider {{CURRENT_ITEM}}.bdt-ms-section-left' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'left_background_image',
+			[
+				'label'   => esc_html__( 'Image', 'bdthemes-element-pack' ),
+				'type'    => Controls_Manager::MEDIA,
+				'dynamic' => [ 'active' => true ],
+				'default' => [
+					'url' => Utils::get_placeholder_image_src(),
+				],
+				'condition' => [
+					'left_background' => 'image'
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'right_background',
+			[
+				'label'   => esc_html__( 'Right Background', 'bdthemes-element-pack' ),
+				'type'    => Controls_Manager::CHOOSE,
+				'default' => 'color',
+				'options' => [
+					'color' => [
+						'title' => esc_html__( 'Color', 'bdthemes-element-pack' ),
+						'icon'  => 'fas fa-paint-brush',
+					],
+					'image' => [
+						'title' => esc_html__( 'Image', 'bdthemes-element-pack' ),
+						'icon'  => 'fas fa-image',
+					],
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'right_background_color',
+			[
+				'label'     => esc_html__( 'Color', 'bdthemes-element-pack' ),
+				'type'      => Controls_Manager::COLOR,
+				'condition' => [
+					'right_background' => 'color'
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-mltiscroll-slider {{CURRENT_ITEM}}.bdt-ms-section-right' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'right_background_image',
+			[
+				'label'   => esc_html__( 'Image', 'bdthemes-element-pack' ),
+				'type'    => Controls_Manager::MEDIA,
+				'dynamic' => [ 'active' => true ],
+				'default' => [
+					'url' => Utils::get_placeholder_image_src(),
+				],
+				'condition' => [
+					'right_background' => 'image'
+				],
+			]
+		);
+
 		$this->add_control(
 			'slides',
 			[
-				'label' => esc_html__( 'Item', 'bdthemes-prime-slider' ),
-				'type' => Controls_Manager::REPEATER,
+				'label'   => esc_html__( 'Item', 'bdthemes-prime-slider' ),
+				'type'    => Controls_Manager::REPEATER,
+				'fields'  => $repeater->get_controls(),
 				'default' => [
 					[
-						'title' => esc_html__( 'MultiScroll', 'bdthemes-prime-slider' ),
-						'slide_image' => ['url' => BDTPS_ASSETS_URL . 'images/gems-1.png'],
-						'left_background_color' => '#ad218d',
+						'title'                  => esc_html__( 'MultiScroll', 'bdthemes-prime-slider' ),
+						'slide_image'            => ['url' => BDTPS_ASSETS_URL . 'images/gems-1.png'],
+						'left_background_color'  => '#ad218d',
 						'right_background_color' => '#bb1f98',
 					],
 					[
-						'title' => esc_html__( 'MultiScroll', 'bdthemes-prime-slider' ),
-						'slide_image' => ['url' => BDTPS_ASSETS_URL . 'images/gems-2.png'],
-						'left_background_color' => '#4287ec',
+						'title'                  => esc_html__( 'MultiScroll', 'bdthemes-prime-slider' ),
+						'slide_image'            => ['url' => BDTPS_ASSETS_URL . 'images/gems-2.png'],
+						'left_background_color'  => '#4287ec',
 						'right_background_color' => '#498cef',
 					],
 					[
-						'title' => esc_html__( 'MultiScroll', 'bdthemes-prime-slider' ),
-						'slide_image' => ['url' => BDTPS_ASSETS_URL . 'images/gems-3.png'],
-						'left_background_color' => '#82007d',
+						'title'                  => esc_html__( 'MultiScroll', 'bdthemes-prime-slider' ),
+						'slide_image'            => ['url' => BDTPS_ASSETS_URL . 'images/gems-3.png'],
+						'left_background_color'  => '#82007d',
 						'right_background_color' => '#8a0c85',
 					],
-				],
-				'fields' => [
-					
-					[
-						'name'        => 'sub_title',
-						'label'       => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
-						'type'        => Controls_Manager::TEXT,
-						'default'     => esc_html__( 'Subtitle Goes Here' , 'bdthemes-prime-slider' ),
-						'label_block' => true,
-						'dynamic'     => [ 'active' => true ],
-					],
-
-					[
-						'name'        => 'title',
-						'label'       => esc_html__( 'Title', 'bdthemes-prime-slider' ),
-						'type'        => Controls_Manager::TEXT,
-						'default'     => esc_html__( 'Slide Title Here' , 'bdthemes-prime-slider' ),
-						'label_block' => true,
-						'dynamic'     => [ 'active' => true ],
-					],
-					
-					[
-						'name'          => 'title_link',
-						'label'         => esc_html__( 'Title Link', 'bdthemes-prime-slider' ),
-						'type'          => Controls_Manager::URL,
-						'default'       => ['url' => ''],
-						'show_external' => false,
-						'dynamic'       => [ 'active' => true ],
-						'condition'     => [
-							'title!' => ''
-						]
-					],
-
-					[
-						'name'        => 'description',
-						'label'       => esc_html__( 'Description', 'bdthemes-prime-slider' ),
-						'type'        => Controls_Manager::TEXTAREA,
-						'default'     => esc_html__( 'Lorem ipsum dolor sit amet.' , 'bdthemes-prime-slider' ),
-						'label_block' => true,
-						'dynamic'     => [ 'active' => true ],
-					],
-
-					[
-						'name'        => 'slide_button',
-						'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ),
-						'type'        => Controls_Manager::TEXT,
-						'default'     => esc_html__( 'View Details' , 'bdthemes-prime-slider' ),
-						'label_block' => true,
-						'dynamic'     => [ 'active' => true ],
-					],
-					
-					[
-						'name'          => 'button_link',
-						'label'         => esc_html__( 'Button Link', 'bdthemes-prime-slider' ),
-						'type'          => Controls_Manager::URL,
-						'default'       => ['url' => '#'],
-						'show_external' => false,
-						'dynamic'       => [ 'active' => true ],
-						'condition'     => [
-							'slide_button!' => ''
-						]
-					],
-
-					[
-						'name'    => 'slide_image',
-						'label'   => esc_html__( 'Image', 'bdthemes-prime-slider' ),
-						'type'    => Controls_Manager::MEDIA,
-						'dynamic' => [ 'active' => true ],
-						'default' => [
-							'url' => BDTPS_ASSETS_URL . 'images/gems-'.rand(1,3).'.png',
-						],
-					],
-					
-					
-
-					
-
-
-					// [
-					// 	'name'          => 'left_background_color',
-					// 	'label' => __( 'Left Background', 'bdthemes-prime-slider' ),
-					// 	'type' => Controls_Manager::COLOR,
-					// 	'selectors' => [
-					// 		'{{WRAPPER}} .bdt-mltiscroll-slider {{CURRENT_ITEM}}.bdt-ms-section-left' => 'background: {{VALUE}};',
-					// 	],
-					// ],
-
-
-					[
-						'name'    => 'left_background',
-						'label'   => esc_html__( 'Left Background', 'bdthemes-element-pack' ),
-						'type'    => Controls_Manager::CHOOSE,
-						'default' => 'color',
-						'options' => [
-							'color' => [
-								'title' => esc_html__( 'Color', 'bdthemes-element-pack' ),
-								'icon'  => 'fas fa-paint-brush',
-							],
-							'image' => [
-								'title' => esc_html__( 'Image', 'bdthemes-element-pack' ),
-								'icon'  => 'fas fa-image',
-							],
-						],
-					],
-					[
-						'name'      => 'left_background_color',
-						'label'     => esc_html__( 'Color', 'bdthemes-element-pack' ),
-						'type'      => Controls_Manager::COLOR,
-						'condition' => [
-							'left_background' => 'color'
-						],
-						'selectors' => [
-							'{{WRAPPER}} .bdt-mltiscroll-slider {{CURRENT_ITEM}}.bdt-ms-section-left' => 'background-color: {{VALUE}};',
-						],
-					],
-					[
-						'name'    => 'left_background_image',
-						'label'   => esc_html__( 'Image', 'bdthemes-element-pack' ),
-						'type'    => Controls_Manager::MEDIA,
-						'dynamic' => [ 'active' => true ],
-						'default' => [
-							'url' => Utils::get_placeholder_image_src(),
-						],
-						'condition' => [
-							'left_background' => 'image'
-						],
-					],
-
-
-
-					// [
-					// 	'name'          => 'right_background_color',
-					// 	'label' => __( 'Right Background', 'bdthemes-prime-slider' ),
-					// 	'type' => Controls_Manager::COLOR,
-					// 	'selectors' => [
-					// 		'{{WRAPPER}} .bdt-mltiscroll-slider {{CURRENT_ITEM}}.bdt-ms-section-right' => 'background: {{VALUE}};',
-					// 	],
-					// ],
-
-
-
-					[
-						'name'    => 'right_background',
-						'label'   => esc_html__( 'Right Background', 'bdthemes-element-pack' ),
-						'type'    => Controls_Manager::CHOOSE,
-						'default' => 'color',
-						'options' => [
-							'color' => [
-								'title' => esc_html__( 'Color', 'bdthemes-element-pack' ),
-								'icon'  => 'fas fa-paint-brush',
-							],
-							'image' => [
-								'title' => esc_html__( 'Image', 'bdthemes-element-pack' ),
-								'icon'  => 'fas fa-image',
-							],
-						],
-					],
-					[
-						'name'      => 'right_background_color',
-						'label'     => esc_html__( 'Color', 'bdthemes-element-pack' ),
-						'type'      => Controls_Manager::COLOR,
-						'condition' => [
-							'right_background' => 'color'
-						],
-						'selectors' => [
-							'{{WRAPPER}} .bdt-mltiscroll-slider {{CURRENT_ITEM}}.bdt-ms-section-right' => 'background-color: {{VALUE}};',
-						],
-					],
-					[
-						'name'    => 'right_background_image',
-						'label'   => esc_html__( 'Image', 'bdthemes-element-pack' ),
-						'type'    => Controls_Manager::MEDIA,
-						'dynamic' => [ 'active' => true ],
-						'default' => [
-							'url' => Utils::get_placeholder_image_src(),
-						],
-						'condition' => [
-							'right_background' => 'image'
-						],
-					],
-
-
-
-
-
-
-
-
-
-
-
-
-
 				],
 				'title_field' => '{{{ title }}}',
 			]
@@ -400,6 +391,22 @@ class Multiscroll extends Widget_Base {
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 			]
+		);
+
+		$this->add_control(
+            'button_position',
+            [
+                'label'   => __( 'Button Position', 'bdthemes-prime-slider' ),
+                'type' 	  => Controls_Manager::SELECT,
+				'default' => 'right',
+                'options' => [
+                    'right'      => __( 'Right', 'bdthemes-prime-slider' ),
+                    'left'       => __( 'Left', 'bdthemes-prime-slider' ),
+				],
+				'condition' => [
+					'show_button' => 'yes'
+				]
+            ]
 		);
 
 		$this->add_control(
@@ -1186,6 +1193,7 @@ class Multiscroll extends Widget_Base {
 	protected function render_content_center() {
 		$settings = $this->get_settings_for_display();
 
+		$this->add_render_attribute('button-position', 'class', 'bdt-mltiscroll-slider-button bdt-btn-position-' . $settings['button_position']);
 
 		?>
 		<div class="bdt-content-center">
@@ -1215,6 +1223,19 @@ class Multiscroll extends Widget_Base {
 						<?php $this->rendar_item_image($slide); ?>
 					<?php endif; ?>
 					</div>
+					<?php if ( $settings['button_position'] == 'left' ) : ?>
+						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
+							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
+								<?php endif; ?>
+									<?php echo wp_kses_post($slide['slide_button']); ?>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									</a>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
+					<?php endif; ?>
 				</div>
 
 			<?php endforeach;
@@ -1249,16 +1270,18 @@ class Multiscroll extends Widget_Base {
 					<?php endif; ?>
 					</div>
 
-					<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
-						<div class="bdt-mltiscroll-slider-button">
-							<?php if ( '' !== $slide['button_link']['url'] ) : ?>
-								<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
-							<?php endif; ?>
-								<?php echo wp_kses_post($slide['slide_button']); ?>
-							<?php if ( '' !== $slide['button_link']['url'] ) : ?>
-								</a>
-							<?php endif; ?>
-						</div>
+					<?php if ( $settings['button_position'] == 'right' ) : ?>
+						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
+							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
+								<?php endif; ?>
+									<?php echo wp_kses_post($slide['slide_button']); ?>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									</a>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
 					<?php endif; ?>
 
 				</div>
@@ -1266,6 +1289,8 @@ class Multiscroll extends Widget_Base {
 			<?php endforeach;
 			?>
 			</div>
+			
+
 		</div>
 
 		<?php
@@ -1273,6 +1298,8 @@ class Multiscroll extends Widget_Base {
 
 	protected function render_content_text_left() {
 		$settings = $this->get_settings_for_display();
+
+		$this->add_render_attribute('button-position', 'class', 'bdt-mltiscroll-slider-button bdt-btn-position-' . $settings['button_position']);
 
 		?>
 		<div class="bdt-content-text-left">
@@ -1299,6 +1326,19 @@ class Multiscroll extends Widget_Base {
 					<div class="intro">
 						<?php $this->rendar_item_content($slide); ?>
 					</div>
+					<?php if ( $settings['button_position'] == 'left' ) : ?>
+						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
+							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
+								<?php endif; ?>
+									<?php echo wp_kses_post($slide['slide_button']); ?>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									</a>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
+					<?php endif; ?>
 				</div>
 
 			<?php endforeach;
@@ -1329,17 +1369,18 @@ class Multiscroll extends Widget_Base {
 					<?php if ($slide['slide_image']['url']) : ?>
 						<?php $this->rendar_item_image($slide); ?>
 					<?php endif; ?>
-
-					<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
-						<div class="bdt-mltiscroll-slider-button">
-							<?php if ( '' !== $slide['button_link']['url'] ) : ?>
-								<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
-							<?php endif; ?>
-								<?php echo wp_kses_post($slide['slide_button']); ?>
-							<?php if ( '' !== $slide['button_link']['url'] ) : ?>
-								</a>
-							<?php endif; ?>
-						</div>
+					<?php if ( $settings['button_position'] == 'right' ) : ?>
+						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
+							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
+								<?php endif; ?>
+									<?php echo wp_kses_post($slide['slide_button']); ?>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									</a>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
 					<?php endif; ?>
 				</div>
 
@@ -1352,6 +1393,8 @@ class Multiscroll extends Widget_Base {
 
 	protected function render_content_text_right() {
 		$settings = $this->get_settings_for_display();
+
+		$this->add_render_attribute('button-position', 'class', 'bdt-mltiscroll-slider-button bdt-btn-position-' . $settings['button_position']);
 
 		?>
 		<div class="bdt-content-text-right">
@@ -1376,6 +1419,19 @@ class Multiscroll extends Widget_Base {
 				<div <?php echo $this->get_render_attribute_string('ms_section_left'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($left_bg); ?>">
 					<?php if ($slide['slide_image']['url']) : ?>
 						<?php $this->rendar_item_image($slide); ?>
+					<?php endif; ?>
+					<?php if ( $settings['button_position'] == 'left' ) : ?>
+						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
+							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
+								<?php endif; ?>
+									<?php echo wp_kses_post($slide['slide_button']); ?>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									</a>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
 					<?php endif; ?>
 				</div>
 
@@ -1406,16 +1462,18 @@ class Multiscroll extends Widget_Base {
 					<div class="intro">
 					<?php $this->rendar_item_content($slide); ?>
 					</div>
-					<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
-						<div class="bdt-mltiscroll-slider-button">
-							<?php if ( '' !== $slide['button_link']['url'] ) : ?>
-								<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
-							<?php endif; ?>
-								<?php echo wp_kses_post($slide['slide_button']); ?>
-							<?php if ( '' !== $slide['button_link']['url'] ) : ?>
-								</a>
-							<?php endif; ?>
-						</div>
+					<?php if ( $settings['button_position'] == 'right' ) : ?>
+						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
+							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
+								<?php endif; ?>
+									<?php echo wp_kses_post($slide['slide_button']); ?>
+								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
+									</a>
+								<?php endif; ?>
+							</div>
+						<?php endif; ?>
 					<?php endif; ?>
 				</div>
 

@@ -666,11 +666,37 @@ class Blog extends Widget_Base {
             ]
         );
 
+        $repeater = new Repeater();
+
+        $repeater->add_control(
+            'menu_title',
+            [
+                'label'       => __('Title & Content', 'bdthemes-prime-slider'),
+                'type'        => Controls_Manager::TEXT,
+                'dynamic'     => ['active' => true],
+                'label_block' => true,
+            ]
+        );
+
+        $repeater->add_control(
+            'menu_link',
+            [
+                'label'       => __('Link', 'bdthemes-prime-slider'),
+                'type'        => Controls_Manager::URL,
+                'dynamic'     => ['active' => true],
+                'default'     => [
+                    'url' => '#',
+                ],
+                'label_block' => true,
+            ]
+        );
+
         $this->add_control(
             'menus',
             [
                 'label'       => __('Menu Items', 'bdthemes-prime-slider'),
                 'type'        => Controls_Manager::REPEATER,
+                'fields'      => $repeater->get_controls(),
                 'default'     => [
                     [
                         'menu_title' => __('About', 'bdthemes-prime-slider'),
@@ -690,35 +716,11 @@ class Blog extends Widget_Base {
                     ],
                 ],
                 'condition'   => ['dynamic_menu' => ''],
-                'fields'      => [
-                    [
-                        'name'        => 'menu_title',
-                        'label'       => __('Title & Content', 'bdthemes-prime-slider'),
-                        'type'        => Controls_Manager::TEXT,
-                        'dynamic'     => ['active' => true],
-                        'default'     => __('Menu Title', 'bdthemes-prime-slider'),
-                        'label_block' => true,
-                    ],
-                    [
-                        'name'        => 'menu_link',
-                        'label'       => __('Link', 'bdthemes-prime-slider'),
-                        'type'        => Controls_Manager::URL,
-                        'dynamic'     => ['active' => true],
-                        'default'     => [
-                            'url' => '#',
-                        ],
-                        'label_block' => true,
-                    ],
-
-
-                ],
                 'title_field' => '{{{ menu_title }}}',
             ]
         );
 
-
         $this->end_controls_tab();
-
 
         $this->start_controls_tab(
             'tab_offcanvas_layout',
@@ -1239,7 +1241,6 @@ class Blog extends Widget_Base {
             [
                 'label'   => __('Title', 'bdthemes-prime-slider'),
                 'type'    => Controls_Manager::TEXT,
-                'default' => 'Facebook',
             ]
         );
 
@@ -1248,7 +1249,6 @@ class Blog extends Widget_Base {
             [
                 'label'   => __('Link', 'bdthemes-prime-slider'),
                 'type'    => Controls_Manager::TEXT,
-                'default' => __('http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider'),
             ]
         );
 
@@ -1264,7 +1264,7 @@ class Blog extends Widget_Base {
             'social_link_list',
             [
                 'type'        => Controls_Manager::REPEATER,
-                'fields'      => array_values($repeater->get_controls()),
+                'fields'      => $repeater->get_controls(),
                 'default'     => [
                     [
                         'social_link'       => __('http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider'),

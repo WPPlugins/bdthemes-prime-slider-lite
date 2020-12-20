@@ -119,28 +119,25 @@ function prime_slider_dashboard_link( $suffix = '#welcome' ) {
     return add_query_arg( [ 'page' => 'prime_slider_options' . $suffix ], admin_url( 'admin.php' ) );
 }
 
-function prime_slider_get_category($terms, $cached = true) {
+function prime_slider_get_category( $taxonomy = 'category' ) {
 
-    $data = get_transient( 'ps_get_category_' . $terms );
+    $post_options = [];
 
-    if ( false === $data ) {
-        $post_categories = get_terms( $terms );
+    $post_categories = get_terms([
+        'taxonomy'   => $taxonomy,
+        'hide_empty' => false,
+    ]);
 
-        $post_options = [];
-        foreach ( $post_categories as $category ) {
-            $post_options[ $category->slug ] = $category->name;
-        }
-
-        if ( true == $cached ) {
-            set_transient( 'ps_get_category_' . $terms, $post_options, MINUTE_IN_SECONDS );
-            $data = get_transient( 'ps_get_category_' . $terms );
-        } else {
-            $data = $post_options;
-        }
-
+    if ( is_wp_error($post_categories) ) {
+        return $post_options;
     }
 
-    return $data;
+    if ( false !== $post_categories and is_array($post_categories) ) {
+        foreach ( $post_categories as $category ) {
+            $post_options[$category->slug] = $category->name;
+        }
+    }
+    return $post_options;
 }
 
 function prime_slider_first_word( $string ) {

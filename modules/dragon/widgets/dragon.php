@@ -161,11 +161,95 @@ class dragon extends Widget_Base {
 			]
 		);
 
+		$repeater = new Repeater();
+
+		$repeater->add_control(
+			'sub_title',
+			[
+				'label'       => esc_html__('Sub Title', 'bdthemes-prime-slider'),
+				'type'        => Controls_Manager::TEXT,
+				'label_block' => true,
+				'dynamic'     => ['active' => true],
+			]
+		);
+
+		$repeater->add_control(
+			'title',
+			[
+				'label'       => esc_html__('Title', 'bdthemes-prime-slider'),
+				'type'        => Controls_Manager::TEXT,
+				'label_block' => true,
+				'dynamic'     => ['active' => true],
+			]
+		);
+
+		$repeater->add_control(
+			'title_link',
+			[
+				'label'         => esc_html__('Title Link', 'bdthemes-prime-slider'),
+				'type'          => Controls_Manager::URL,
+				'default'       => ['url' => ''],
+				'show_external' => false,
+				'dynamic'       => ['active' => true],
+				'condition'     => [
+					'title!' => ''
+				]
+			]
+		);
+
+		$repeater->add_control(
+			'slide_button_text',
+			[
+				'label'       => esc_html__('Button Text', 'bdthemes-prime-slider'),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__('Details', 'bdthemes-prime-slider'),
+				'label_block' => true,
+				'dynamic'     => ['active' => true],
+			]
+		);
+
+		$repeater->add_control(
+			'button_link',
+			[
+				'label'         => esc_html__('Button Link', 'bdthemes-prime-slider'),
+				'type'          => Controls_Manager::URL,
+				'default'       => ['url' => ''],
+				'dynamic'       => ['active' => true],
+				'condition'     => [
+					'title!' => '',
+				]
+			]
+		);
+
+		$repeater->add_control(
+			'excerpt',
+			[
+				'label'       => esc_html__('Excerpt', 'bdthemes-prime-slider'),
+				'type'        => Controls_Manager::WYSIWYG,
+				'default'     => esc_html__('Sed ut perspiciatis unde omnis iste natus error sit voluptatem, totam rem aperiam, eaque ipsa quae ab illo inventore et quasi architecto beatae vitae dicta sunt explicabo.', 'bdthemes-prime-slider'),
+				'label_block' => true,
+				'dynamic'     => ['active' => true],
+			]
+		);
+
+		$repeater->add_control(
+			'image',
+			[
+				'label'     => esc_html__('Image', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::MEDIA,
+				'default' => [
+					'url' => Utils::get_placeholder_image_src(),
+				],
+				'dynamic'     => ['active' => true],
+			]
+		);
+
 		$this->add_control(
 			'slides',
 			[
 				'label'   => esc_html__('Slider Items', 'bdthemes-prime-slider'),
 				'type'    => Controls_Manager::REPEATER,
+				'fields'  => $repeater->get_controls(),
 				'default' => [
 					[
 						'sub_title' => esc_html__('Addons For Elementor', 'bdthemes-prime-slider'),
@@ -182,77 +266,6 @@ class dragon extends Widget_Base {
 						'title' => esc_html__('On Elementor', 'bdthemes-prime-slider'),
 						'image' => ['url' => BDTPS_ASSETS_URL . 'images/slider3.jpg']
 					],
-				],
-				'fields' => [
-
-					[
-						'name'        => 'sub_title',
-						'label'       => esc_html__('Sub Title', 'bdthemes-prime-slider'),
-						'type'        => Controls_Manager::TEXT,
-						'label_block' => true,
-						'dynamic'     => ['active' => true],
-					],
-
-					[
-						'name'        => 'title',
-						'label'       => esc_html__('Title', 'bdthemes-prime-slider'),
-						'type'        => Controls_Manager::TEXT,
-						'default'     => esc_html__('Slide Title', 'bdthemes-prime-slider'),
-						'label_block' => true,
-						'dynamic'     => ['active' => true],
-					],
-
-					[
-						'name'          => 'title_link',
-						'label'         => esc_html__('Title Link', 'bdthemes-prime-slider'),
-						'type'          => Controls_Manager::URL,
-						'default'       => ['url' => ''],
-						'show_external' => false,
-						'dynamic'       => ['active' => true],
-						'condition'     => [
-							'title!' => ''
-						]
-					],
-
-					[
-						'name'        => 'slide_button_text',
-						'label'       => esc_html__('Button Text', 'bdthemes-prime-slider'),
-						'type'        => Controls_Manager::TEXT,
-						'default'     => esc_html__('Details', 'bdthemes-prime-slider'),
-						'label_block' => true,
-						'dynamic'     => ['active' => true],
-					],
-
-					[
-						'name'          => 'button_link',
-						'label'         => esc_html__('Button Link', 'bdthemes-prime-slider'),
-						'type'          => Controls_Manager::URL,
-						'default'       => ['url' => ''],
-						'dynamic'       => ['active' => true],
-						'condition'     => [
-							'title!' => '',
-						]
-					],
-
-					[
-						'name'        => 'excerpt',
-						'label'       => esc_html__('Excerpt', 'bdthemes-prime-slider'),
-						'type'        => Controls_Manager::WYSIWYG,
-						'default'     => esc_html__('Sed ut perspiciatis unde omnis iste natus error sit voluptatem, totam rem aperiam, eaque ipsa quae ab illo inventore et quasi architecto beatae vitae dicta sunt explicabo.', 'bdthemes-prime-slider'),
-						'label_block' => true,
-						'dynamic'     => ['active' => true],
-					],
-
-					[
-						'name'      => 'image',
-						'label'     => esc_html__('Image', 'bdthemes-prime-slider'),
-						'type'      => Controls_Manager::MEDIA,
-						'default' => [
-							'url' => Utils::get_placeholder_image_src(),
-						],
-						'dynamic'     => ['active' => true],
-					],
-
 				],
 				'title_field' => '{{{ title }}}',
 			]
@@ -288,7 +301,6 @@ class dragon extends Widget_Base {
 			[
 				'label'   => __('Title', 'bdthemes-prime-slider'),
 				'type'    => Controls_Manager::TEXT,
-				'default' => 'Facebook',
 			]
 		);
 
@@ -297,7 +309,6 @@ class dragon extends Widget_Base {
 			[
 				'label'   => __('Link', 'bdthemes-prime-slider'),
 				'type'    => Controls_Manager::TEXT,
-				'default' => __('http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider'),
 			]
 		);
 
@@ -305,7 +316,7 @@ class dragon extends Widget_Base {
 			'social_link_list',
 			[
 				'type'    => Controls_Manager::REPEATER,
-				'fields'  => array_values($repeater->get_controls()),
+				'fields'  => $repeater->get_controls(),
 				'default' => [
 					[
 						'social_link'       => __('http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider'),

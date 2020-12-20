@@ -388,7 +388,7 @@ class Woocommerce extends Widget_Base {
 			'social_link_list',
 			[
 				'type'    => Controls_Manager::REPEATER,
-				'fields'  => array_values($repeater->get_controls()),
+				'fields'  => $repeater->get_controls(),
 				'default' => [
 					[
 						'social_link'       => __('http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider'),
@@ -570,7 +570,7 @@ class Woocommerce extends Widget_Base {
 					'overlay' => ['background', 'blend']
 				],
 				'selectors' => [
-					'(mobile){{WRAPPER}} .bdt-slideshow .bdt-overlay-default' => 'background-color: {{VALUE}};'
+					'{{WRAPPER}} .bdt-prime-slider-skin-woocommerce .bdt-overlay-default' => 'background-color: {{VALUE}};'
 				]
 			]
 		);
@@ -1738,7 +1738,7 @@ class Woocommerce extends Widget_Base {
         ?>
 		<ul class="bdt-ps-dotnav bdt-position-bottom-right">
 			<?php $slide_index = 1; $wp_query = $this->render_query();
-			while ( $wp_query->have_posts() ) : $wp_query->the_post(); global $product;
+			while ( $wp_query->have_posts() ) : $wp_query->the_post();
 			?>
 
 			<li bdt-slideshow-item="<?php echo ($slide_index - 1); ?>" data-label="<?php echo str_pad( $slide_index, 2, '0', STR_PAD_LEFT); ?>" ><a href="#"><?php echo str_pad( $slide_index, 2, '0', STR_PAD_LEFT); ?></a>
@@ -1803,7 +1803,7 @@ class Woocommerce extends Widget_Base {
 		<?php
 	}
 
-	public function render_scroll_button_text($settings) {
+	public function render_scroll_button_text() {
 		$settings = $this->get_settings_for_display();
 
 		$this->add_render_attribute('content-wrapper', 'class', 'bdt-scroll-down-content-wrapper');
@@ -1813,7 +1813,7 @@ class Woocommerce extends Widget_Base {
 			<span bdt-scrollspy="cls: bdt-animation-slide-right; repeat: true" <?php echo $this->get_render_attribute_string('content-wrapper'); ?>>
 				<span class="bdt-scroll-icon">
 
-					<svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
+					<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
 						<g><g><polygon points="31,0 31,60.586 23.707,53.293 22.293,54.854 31.293,64 32.707,64 41.707,54.854 40.293,53.366 33,60.586 33,0 " /></g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g>
 					</svg>
 
@@ -1852,14 +1852,14 @@ class Woocommerce extends Widget_Base {
 		?>
 			<div <?php echo $this->get_render_attribute_string('bdt-scroll-wrapper'); ?>>
 				<button <?php echo $this->get_render_attribute_string('bdt-scroll-down'); ?>>
-					<?php $this->render_scroll_button_text($settings); ?>
+					<?php $this->render_scroll_button_text(); ?>
 				</button>
 			</div>
 
 		<?php
 	}
 
-	public function render_item_content($product) {
+	public function render_item_content() {
         $settings = $this->get_settings_for_display();
 
 		?>
@@ -1922,7 +1922,7 @@ class Woocommerce extends Widget_Base {
 
 				<div class="bdt-ps-item-inner bdt-flex bdt-flex-middle" bdt-grid>
 					<div class="bdt-width-expand bdt-content-position-center">
-						<?php $this->render_item_content($product); ?>
+						<?php $this->render_item_content(); ?>
 					</div>
 
 					<div class="bdt-ps-wc-product-img" style="background-image: url('<?php echo esc_url($image_src); ?>')">

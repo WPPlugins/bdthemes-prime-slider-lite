@@ -69,6 +69,8 @@ final class Manager
             'general',
             'isolate',
             'multiscroll',
+            'pagepiling',
+            'sequester',
             'woocommerce'
         ];
         // Fetch all modules data

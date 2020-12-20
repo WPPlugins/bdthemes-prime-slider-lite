@@ -155,6 +155,7 @@ class Prime_Slider_Loader {
 		//TODO more attractive animation
 		//Thirdparty widgets
 		wp_register_script( 'jquery-multiscroll', BDTPS_ASSETS_URL . 'vendor/js/jquery.multiscroll' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
+		wp_register_script( 'jquery-pagepiling', BDTPS_ASSETS_URL . 'vendor/js/jquery.pagepiling' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
 		wp_register_script( 'easings', BDTPS_ASSETS_URL . 'vendor/js/jquery.easings' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
 		wp_register_script( 'mThumbnailScroller', BDTPS_ASSETS_URL . 'vendor/js/jquery.mThumbnailScroller' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
 

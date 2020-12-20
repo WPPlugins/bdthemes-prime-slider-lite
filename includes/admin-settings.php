@@ -147,6 +147,26 @@ class PrimeSlider_Admin_Settings
             'video_url'    => 'https://youtu.be/8wlCWhSMQno',
         ];
         $settings_fields['prime_slider_active_modules'][] = [
+            'name'         => 'isolate_skin_locate',
+            'label'        => esc_html__( 'Isolate - Skin Locate', 'bdthemes-prime-slider' ),
+            'type'         => 'checkbox',
+            'default'      => "on",
+            'widget_type'  => 'free',
+            'content_type' => 'static',
+            'demo_url'     => 'https://primeslider.pro/elements-demo/isolate-skin-locate/',
+            'video_url'    => 'https://youtu.be/-HijcVJvTIs',
+        ];
+        $settings_fields['prime_slider_active_modules'][] = [
+            'name'         => 'isolate_skin_slice',
+            'label'        => esc_html__( 'Isolate - Skin Slice', 'bdthemes-prime-slider' ),
+            'type'         => 'checkbox',
+            'default'      => "on",
+            'widget_type'  => 'free',
+            'content_type' => 'static',
+            'demo_url'     => 'https://primeslider.pro/elements-demo/isolate-skin-slice/',
+            'video_url'    => 'https://youtu.be/t0rxBfKY5UQ',
+        ];
+        $settings_fields['prime_slider_active_modules'][] = [
             'name'         => 'blog',
             'label'        => esc_html__( 'Blog Base', 'bdthemes-prime-slider' ),
             'type'         => 'checkbox',
@@ -204,6 +224,26 @@ class PrimeSlider_Admin_Settings
             'widget_type'  => 'free',
             'content_type' => 'static',
             'demo_url'     => 'https://primeslider.pro/elements-demo/multiscroll/',
+            'video_url'    => '',
+        ];
+        $settings_fields['prime_slider_active_modules'][] = [
+            'name'         => 'pagepiling',
+            'label'        => esc_html__( 'Pagepiling Base', 'bdthemes-prime-slider' ),
+            'type'         => 'checkbox',
+            'default'      => "off",
+            'widget_type'  => 'free',
+            'content_type' => 'static',
+            'demo_url'     => 'https://primeslider.pro/elements-demo/pagepiling/',
+            'video_url'    => '',
+        ];
+        $settings_fields['prime_slider_active_modules'][] = [
+            'name'         => 'sequester',
+            'label'        => esc_html__( 'Sequester Base', 'bdthemes-prime-slider' ),
+            'type'         => 'checkbox',
+            'default'      => "off",
+            'widget_type'  => 'free',
+            'content_type' => 'static new',
+            'demo_url'     => 'https://primeslider.pro/elements-demo/sequester/',
             'video_url'    => '',
         ];
         return $settings_fields;
@@ -575,7 +615,7 @@ class PrimeSlider_Admin_Settings
                 });
 
                 jQuery("#prime_slider_active_modules_page a.ps-active-all-widget").click(function () {
-                    jQuery('#prime_slider_active_modules_page .checkbox').attr('checked', 'checked');
+                    jQuery('#prime_slider_active_modules_page .checkbox').attr('checked', 'checked').prop("checked", true);
                     jQuery(this).addClass('bdt-active');
                     jQuery("a.ps-deactive-all-widget").removeClass('bdt-active');
                 });
@@ -587,7 +627,7 @@ class PrimeSlider_Admin_Settings
                 });
 
                 jQuery("#prime_slider_third_party_widget_page a.ps-active-all-widget").click(function () {
-                    jQuery('#prime_slider_third_party_widget_page .checkbox').attr('checked', 'checked');
+                    jQuery('#prime_slider_third_party_widget_page .checkbox').attr('checked', 'checked').prop("checked", true);
                     jQuery(this).addClass('bdt-active');
                     jQuery("a.ps-deactive-all-widget").removeClass('bdt-active');
                 });

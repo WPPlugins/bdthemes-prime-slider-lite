@@ -266,7 +266,7 @@ class General extends Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content *' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content *' => 'text-align: {{VALUE}} !important;',
                 ],
             ]
         );
@@ -582,13 +582,39 @@ class General extends Widget_Base {
                 ],
                 'condition' => ['dynamic_menu' => 'yes'],
             ]
-        );
+		);
+		
+		$repeater = new Repeater();
+
+		$repeater->add_control(
+			'menu_title',
+			[
+				'label'       => __('Title & Content', 'bdthemes-prime-slider'),
+				'type'        => Controls_Manager::TEXT,
+				'dynamic'     => ['active' => true],
+				'label_block' => true,
+			]
+		);
+
+		$repeater->add_control(
+			'menu_link',
+			[
+				'label'       => __('Link', 'bdthemes-prime-slider'),
+				'type'        => Controls_Manager::URL,
+				'dynamic'     => ['active' => true],
+				'default' => [
+					'url' => '#',
+				],
+				'label_block' => true,
+			]
+		);
 
 		$this->add_control(
 			'menus',
 			[
 				'label'   => __('Menu Items', 'bdthemes-prime-slider'),
 				'type'    => Controls_Manager::REPEATER,
+				'fields'  => $repeater->get_controls(),
 				'default' => [
 					[
 						'menu_title'   => __('About', 'bdthemes-prime-slider'),
@@ -608,28 +634,6 @@ class General extends Widget_Base {
 					],
 				],
 				'condition' => ['dynamic_menu' => ''],
-				'fields' => [
-					[
-						'name'        => 'menu_title',
-						'label'       => __('Title & Content', 'bdthemes-prime-slider'),
-						'type'        => Controls_Manager::TEXT,
-						'dynamic'     => ['active' => true],
-						'default'     => __('Menu Title', 'bdthemes-prime-slider'),
-						'label_block' => true,
-					],
-					[
-						'name'        => 'menu_link',
-						'label'       => __('Link', 'bdthemes-prime-slider'),
-						'type'        => Controls_Manager::URL,
-						'dynamic'     => ['active' => true],
-						'default' => [
-							'url' => '#',
-						],
-						'label_block' => true,
-					],
-
-
-				],
 				'title_field' => '{{{ menu_title }}}',
 			]
 		);
@@ -691,7 +695,7 @@ class General extends Widget_Base {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .bdt-offcanvas-button' => 'transform: translateX({{SIZE}}{{UNIT}});',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button' => 'transform: translateX({{SIZE}}{{UNIT}});',
 				],
 			]
 		);
@@ -741,8 +745,8 @@ class General extends Widget_Base {
 					'button_icon!' => '',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .bdt-offcanvas-button .bdt-offcanvas-button-icon.elementor-align-icon-right' => 'margin-left: {{SIZE}}{{UNIT}};',
-					'{{WRAPPER}} .bdt-offcanvas-button .bdt-offcanvas-button-icon.elementor-align-icon-left'  => 'margin-right: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button .bdt-offcanvas-button-icon.elementor-align-icon-right' => 'margin-left: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button .bdt-offcanvas-button-icon.elementor-align-icon-left'  => 'margin-right: {{SIZE}}{{UNIT}};',
 				],
 			]
 		);
@@ -1083,13 +1087,165 @@ class General extends Widget_Base {
 
 		$this->end_controls_section();
 
-
-
-
 		$this->start_controls_section(
 			'section_content_sliders',
 			[
 				'label' => esc_html__('Sliders', 'bdthemes-prime-slider'),
+			]
+		);
+
+		$repeater = new Repeater();
+
+		$repeater->add_control(
+			'sub_title',
+			[
+				'label'       => esc_html__('Sub Title', 'bdthemes-prime-slider'),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__('Sub title goes here', 'bdthemes-prime-slider'),
+				'label_block' => true,
+				'dynamic'     => ['active' => true],
+			]
+		);
+
+		$repeater->add_control(
+			'title',
+			[
+				'label'       => esc_html__('Title', 'bdthemes-prime-slider'),
+				'type'        => Controls_Manager::TEXT,
+				'label_block' => true,
+				'dynamic'     => ['active' => true],
+			]
+		);
+
+		$repeater->add_control(
+			'title_link',
+			[
+				'label'         => esc_html__('Title Link', 'bdthemes-prime-slider'),
+				'type'          => Controls_Manager::URL,
+				'default'       => ['url' => ''],
+				'show_external' => false,
+				'dynamic'       => ['active' => true],
+				'condition'     => [
+					'title!' => ''
+				]
+			]
+		);
+
+		$repeater->add_control(
+			'slide_button_text',
+			[
+				'label'       => esc_html__('Button Text', 'bdthemes-prime-slider'),
+				'type'        => Controls_Manager::TEXT,
+				'default'     => esc_html__('Details', 'bdthemes-prime-slider'),
+				'label_block' => true,
+				'dynamic'     => ['active' => true],
+			]
+		);
+
+		$repeater->add_control(
+			'button_link',
+			[
+				'label'         => esc_html__('Button Link', 'bdthemes-prime-slider'),
+				'type'          => Controls_Manager::URL,
+				'dynamic'       => ['active' => true],
+				'condition'     => [
+					'title!' => '',
+				]
+			]
+		);
+
+		$repeater->add_control(
+			'excerpt',
+			[
+				'label'       => esc_html__('Excerpt', 'bdthemes-prime-slider'),
+				'type'        => Controls_Manager::WYSIWYG,
+				'default'     => esc_html__('Sed ut perspiciatis unde omnis iste natus error sit voluptatem, totam rem aperiam, eaque ipsa quae ab illo inventore et quasi architecto beatae vitae dicta sunt explicabo.', 'bdthemes-prime-slider'),
+				'label_block' => true,
+				'dynamic'     => ['active' => true],
+			]
+		);
+
+		$repeater->add_control(
+			'background',
+			[
+				'label'   => esc_html__('Background', 'bdthemes-prime-slider'),
+				'type'    => Controls_Manager::CHOOSE,
+				'default' => 'color',
+				'toggle'  => false,
+				'options' => [
+					'color' => [
+						'title' => esc_html__('Color', 'bdthemes-prime-slider'),
+						'icon'  => 'fa fa-paint-brush',
+					],
+					'image' => [
+						'title' => esc_html__('Image', 'bdthemes-prime-slider'),
+						'icon'  => 'fa fa-picture-o',
+					],
+					'video' => [
+						'title' => esc_html__('Video', 'bdthemes-prime-slider'),
+						'icon'  => 'fa fa-play-circle',
+					],
+					'youtube' => [
+						'title' => esc_html__('Youtube', 'bdthemes-prime-slider'),
+						'icon'  => 'fa fa-youtube',
+					],
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'color',
+			[
+				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::COLOR,
+				'default'   => '#193d4c',
+				'condition' => [
+					'background' => 'color'
+				],
+				'selectors' => [
+					'{{WRAPPER}} {{CURRENT_ITEM}}' => 'background-color: {{VALUE}}',
+				],
+			]
+		);
+
+		$repeater->add_control(
+			'image',
+			[
+				'label'     => esc_html__('Image', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::MEDIA,
+				'default' => [
+					'url' => Utils::get_placeholder_image_src(),
+				],
+				'condition' => [
+					'background' => 'image'
+				],
+				'dynamic'     => ['active' => true],
+			]
+		);
+
+		$repeater->add_control(
+			'video_link',
+			[
+				'label'     => esc_html__('Video Link', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::TEXT,
+				'condition' => [
+					'background' => 'video'
+				],
+				'default' => '//clips.vorwaerts-gmbh.de/big_buck_bunny.mp4',
+				'dynamic'     => ['active' => true],
+			]
+		);
+
+		$repeater->add_control(
+			'youtube_link',
+			[
+				'label'     => esc_html__('Youtube Link', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::TEXT,
+				'condition' => [
+					'background' => 'youtube'
+				],
+				'default' => 'https://youtu.be/YE7VzlLtp-4',
+				'dynamic'     => ['active' => true],
 			]
 		);
 
@@ -1098,6 +1254,7 @@ class General extends Widget_Base {
 			[
 				'label'   => esc_html__('Slider Items', 'bdthemes-prime-slider'),
 				'type'    => Controls_Manager::REPEATER,
+				'fields'  => $repeater->get_controls(),
 				'default' => [
 					[
 						'title' => esc_html__('Slide Item 1', 'bdthemes-prime-slider'),
@@ -1108,138 +1265,6 @@ class General extends Widget_Base {
 					[
 						'title' => esc_html__('Slide Item 3', 'bdthemes-prime-slider'),
 					],
-				],
-				'fields' => [
-
-					[
-						'name'        => 'sub_title',
-						'label'       => esc_html__('Sub Title', 'bdthemes-prime-slider'),
-						'type'        => Controls_Manager::TEXT,
-						'default'     => esc_html__('Sub title goes here', 'bdthemes-prime-slider'),
-						'label_block' => true,
-						'dynamic'     => ['active' => true],
-					],
-
-					[
-						'name'        => 'title',
-						'label'       => esc_html__('Title', 'bdthemes-prime-slider'),
-						'type'        => Controls_Manager::TEXT,
-						'default'     => esc_html__('Slide Title', 'bdthemes-prime-slider'),
-						'label_block' => true,
-						'dynamic'     => ['active' => true],
-					],
-
-					[
-						'name'          => 'title_link',
-						'label'         => esc_html__('Title Link', 'bdthemes-prime-slider'),
-						'type'          => Controls_Manager::URL,
-						'default'       => ['url' => ''],
-						'show_external' => false,
-						'dynamic'       => ['active' => true],
-						'condition'     => [
-							'title!' => ''
-						]
-					],
-
-					[
-						'name'        => 'slide_button_text',
-						'label'       => esc_html__('Button Text', 'bdthemes-prime-slider'),
-						'type'        => Controls_Manager::TEXT,
-						'default'     => esc_html__('Details', 'bdthemes-prime-slider'),
-						'label_block' => true,
-						'dynamic'     => ['active' => true],
-					],
-
-					[
-						'name'          => 'button_link',
-						'label'         => esc_html__('Button Link', 'bdthemes-prime-slider'),
-						'type'          => Controls_Manager::URL,
-						'dynamic'       => ['active' => true],
-						'condition'     => [
-							'title!' => '',
-						]
-					],
-
-					[
-						'name'        => 'excerpt',
-						'label'       => esc_html__('Excerpt', 'bdthemes-prime-slider'),
-						'type'        => Controls_Manager::WYSIWYG,
-						'default'     => esc_html__('Sed ut perspiciatis unde omnis iste natus error sit voluptatem, totam rem aperiam, eaque ipsa quae ab illo inventore et quasi architecto beatae vitae dicta sunt explicabo.', 'bdthemes-prime-slider'),
-						'label_block' => true,
-						'dynamic'     => ['active' => true],
-					],
-
-					[
-						'name'    => 'background',
-						'label'   => esc_html__('Background', 'bdthemes-prime-slider'),
-						'type'    => Controls_Manager::CHOOSE,
-						'default' => 'color',
-						'toggle'  => false,
-						'options' => [
-							'color' => [
-								'title' => esc_html__('Color', 'bdthemes-prime-slider'),
-								'icon'  => 'fa fa-paint-brush',
-							],
-							'image' => [
-								'title' => esc_html__('Image', 'bdthemes-prime-slider'),
-								'icon'  => 'fa fa-picture-o',
-							],
-							'video' => [
-								'title' => esc_html__('Video', 'bdthemes-prime-slider'),
-								'icon'  => 'fa fa-play-circle',
-							],
-							'youtube' => [
-								'title' => esc_html__('Youtube', 'bdthemes-prime-slider'),
-								'icon'  => 'fa fa-youtube',
-							],
-						],
-					],
-					[
-						'name'      => 'color',
-						'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
-						'type'      => Controls_Manager::COLOR,
-						'default'   => '#193d4c',
-						'condition' => [
-							'background' => 'color'
-						],
-						'selectors' => [
-							'{{WRAPPER}} {{CURRENT_ITEM}}' => 'background-color: {{VALUE}}',
-						],
-					],
-					[
-						'name'      => 'image',
-						'label'     => esc_html__('Image', 'bdthemes-prime-slider'),
-						'type'      => Controls_Manager::MEDIA,
-						'default' => [
-							'url' => Utils::get_placeholder_image_src(),
-						],
-						'condition' => [
-							'background' => 'image'
-						],
-						'dynamic'     => ['active' => true],
-					],
-
-					[
-						'name'      => 'video_link',
-						'label'     => esc_html__('Video Link', 'bdthemes-prime-slider'),
-						'type'      => Controls_Manager::TEXT,
-						'condition' => [
-							'background' => 'video'
-						],
-						'default' => '//clips.vorwaerts-gmbh.de/big_buck_bunny.mp4',
-						'dynamic'     => ['active' => true],
-					],
-					[
-						'name'      => 'youtube_link',
-						'label'     => esc_html__('Youtube Link', 'bdthemes-prime-slider'),
-						'type'      => Controls_Manager::TEXT,
-						'condition' => [
-							'background' => 'youtube'
-						],
-						'default' => 'https://youtu.be/YE7VzlLtp-4',
-						'dynamic'     => ['active' => true],
-					],
-
 				],
 				'title_field' => '{{{ title }}}',
 			]
@@ -1294,7 +1319,7 @@ class General extends Widget_Base {
 			'social_link_list',
 			[
 				'type'    => Controls_Manager::REPEATER,
-				'fields'  => array_values($repeater->get_controls()),
+				'fields'  => $repeater->get_controls(),
 				'default' => [
 					[
 						'social_link'       => __('http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider'),
@@ -2022,7 +2047,7 @@ class General extends Widget_Base {
 				'label'     => esc_html__('Background', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-offcanvas-button' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -2048,7 +2073,7 @@ class General extends Widget_Base {
 				'label'       => esc_html__('Border', 'bdthemes-prime-slider'),
 				'placeholder' => '1px',
 				'default'     => '1px',
-				'selector'    => '{{WRAPPER}} .bdt-offcanvas-button',
+				'selector'    => '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button',
 			]
 		);
 
@@ -2059,7 +2084,7 @@ class General extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', '%'],
 				'selectors'  => [
-					'{{WRAPPER}} .bdt-offcanvas-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -2071,7 +2096,7 @@ class General extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em', '%'],
 				'selectors'  => [
-					'{{WRAPPER}} .bdt-offcanvas-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -2080,7 +2105,7 @@ class General extends Widget_Base {
 			Group_Control_Box_Shadow::get_type(),
 			[
 				'name'      => 'offcanvas_button_shadow',
-				'selector'  => '{{WRAPPER}} .bdt-offcanvas-button',
+				'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button',
 			]
 		);
 
@@ -2089,7 +2114,7 @@ class General extends Widget_Base {
 			[
 				'name'      => 'offcanvas_button_typography',
 				'label'     => esc_html__('Typography', 'bdthemes-prime-slider'),
-				'selector'  => '{{WRAPPER}} .bdt-offcanvas-button',
+				'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button',
 			]
 		);
 
@@ -2119,7 +2144,7 @@ class General extends Widget_Base {
 				'label'     => esc_html__('Background', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-offcanvas-button:hover' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button:hover' => 'background-color: {{VALUE}};',
 				],
 			]
 		);
@@ -2133,7 +2158,7 @@ class General extends Widget_Base {
 					'offcanvas_button_border_border!' => '',
 				],
 				'selectors' => [
-					'{{WRAPPER}} .bdt-offcanvas-button:hover' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button:hover' => 'border-color: {{VALUE}};',
 				],
 			]
 		);
