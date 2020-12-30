@@ -23,7 +23,7 @@ class dragon extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'bdt-widget-icon ps-wi-dragon bdt-new';
+		return 'bdt-widget-icon ps-wi-dragon';
 	}
 
 	public function get_categories() {
@@ -254,17 +254,17 @@ class dragon extends Widget_Base {
 					[
 						'sub_title' => esc_html__('Addons For Elementor', 'bdthemes-prime-slider'),
 						'title' => esc_html__('Prime Slider', 'bdthemes-prime-slider'),
-						'image' => ['url' => BDTPS_ASSETS_URL . 'images/slider1.jpg']
+						'image' => ['url' => BDTPS_ASSETS_URL . 'images/gallery/img-1.svg']
 					],
 					[
 						'sub_title' => esc_html__('Addons For Elementor', 'bdthemes-prime-slider'),
 						'title' => esc_html__('Element Pack', 'bdthemes-prime-slider'),
-						'image' => ['url' => BDTPS_ASSETS_URL . 'images/slider2.jpg']
+						'image' => ['url' => BDTPS_ASSETS_URL . 'images/gallery/img-2.svg']
 					],
 					[
 						'sub_title' => esc_html__('Discover your Talents', 'bdthemes-prime-slider'),
 						'title' => esc_html__('On Elementor', 'bdthemes-prime-slider'),
-						'image' => ['url' => BDTPS_ASSETS_URL . 'images/slider3.jpg']
+						'image' => ['url' => BDTPS_ASSETS_URL . 'images/gallery/img-3.svg']
 					],
 				],
 				'title_field' => '{{{ title }}}',
@@ -434,6 +434,18 @@ class dragon extends Widget_Base {
 				'name' => 'css_filters',
 				'selector' => '{{WRAPPER}} .bdt-prime-slider-dragon .bdt-ps-dragon-bg img',
 				'separator' => 'before'
+			]
+		);
+
+		$this->add_responsive_control(
+			'button_padding',
+			[
+				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', 'em', '%' ],
+				'selectors'  => [
+					'{{WRAPPER}} .bdt-prime-slider-dragon .bdt-prime-slider-wrapper .bdt-prime-slider-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
 			]
 		);
 

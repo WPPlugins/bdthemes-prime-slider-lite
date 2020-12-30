@@ -1,3 +1,15 @@
+## 1.12.0 [19th December 2020]
+
+### Added
+
+- Flexure Widget Added
+- Mount Widget Added
+- Monster Widget Added
+
+### Fixed
+
+- Some minor issue fixed in all Widgets
+
 ## 1.11.0 [29th October 2020]
 
 ### Added

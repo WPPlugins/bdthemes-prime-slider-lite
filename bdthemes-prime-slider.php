@@ -4,16 +4,17 @@
  * Plugin Name: Prime Slider
  * Plugin URI: https://primeslider.pro/
  * Description: Prime Slider is a packed of elementor widget that gives you some awesome header and slider combination for your website.
- * Version: 1.11.0
+ * Version: 1.12.0
  * Author: BdThemes
  * Author URI: https://bdthemes.com/
  * Text Domain: bdthemes-prime-slider-lite
  * Domain Path: /languages
  * License: GPL3
- * Elementor requires at least: 2.9.0
- * Elementor tested up to: 3.0.12
+ * Elementor requires at least: 3.0.0
+ * Elementor tested up to: 3.0.14
  *
  */
+use  PrimeSlider\Notices ;
 
 if ( function_exists( 'bdt_ps' ) ) {
     bdt_ps()->set_basename( false, __FILE__ );
@@ -57,7 +58,7 @@ if ( function_exists( 'bdt_ps' ) ) {
     }
     
     // Some pre define value for easy use
-    define( 'BDTPS_VER', '1.11.0' );
+    define( 'BDTPS_VER', '1.12.0' );
     define( 'BDTPS__FILE__', __FILE__ );
     define( 'BDTPS_PNAME', basename( dirname( BDTPS__FILE__ ) ) );
     define( 'BDTPS_PBNAME', plugin_basename( BDTPS__FILE__ ) );
@@ -96,6 +97,8 @@ if ( function_exists( 'bdt_ps' ) ) {
         require BDTPS_PATH . 'includes/admin-settings.php';
         // Prime Slider widget and assets loader
         require BDTPS_PATH . 'loader.php';
+        // Notice class
+        require BDTPS_PATH . 'includes/admin-notice.php';
     }
     
     add_action( 'plugins_loaded', 'prime_slider_load_plugin' );
@@ -129,6 +132,18 @@ if ( function_exists( 'bdt_ps' ) ) {
         echo  '<div class="error">' . $admin_message . '</div>' ;
     }
     
+    function rate_the_prime_slider()
+    {
+        Notices::add_notice( [
+            'id'               => 'rate-the-element-pack',
+            'type'             => 'success',
+            'dismissible'      => true,
+            'dismissible-time' => 604800,
+            'message'          => __( '<b>Win Prime Slider Pro License</b> by give us an honest review. Please go to <a href="https://wordpress.org/plugins/bdthemes-prime-slider-lite/">Prime Slider</a> WordPress repository and submit your review. We will select one random user from review page every month.', 'bdthemes-element-pack' ),
+        ] );
+    }
+    
+    add_action( 'admin_notices', 'rate_the_prime_slider' );
     /**
      * Check the elementor installed or not
      */

@@ -277,6 +277,26 @@ class General extends Widget_Base {
 			'section_content_header',
 			[
 				'label' => esc_html__('Header', 'bdthemes-prime-slider'),
+				'conditions' => [
+					'relation' => 'or',
+					'terms' => [
+						[
+							'name' => 'show_logo',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => 'show_menu',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => 'show_offcanvas',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+					]
+				]
 			]
 		);
 
@@ -287,6 +307,9 @@ class General extends Widget_Base {
 			'tab_logo_layout',
 			[
 				'label' => __('Logo', 'bdthemes-prime-slider'),
+				'condition' => [
+					'show_logo' => 'yes',
+				],
 			]
 		);
 
@@ -418,6 +441,9 @@ class General extends Widget_Base {
 			'tab_menu_layout',
 			[
 				'label' => __('Menu', 'bdthemes-prime-slider'),
+				'condition' => [
+					'show_menu' => 'yes',
+				],
 			]
 		);
 
@@ -646,6 +672,9 @@ class General extends Widget_Base {
 			'tab_offcanvas_layout',
 			[
 				'label' => __('Offcanvas', 'bdthemes-prime-slider'),
+				'condition' => [
+					'show_offcanvas' => 'yes',
+				],
 			]
 		);
 
@@ -1525,6 +1554,9 @@ class General extends Widget_Base {
 				'type'      => Controls_Manager::SWITCHER,
 				'default'	=> 'yes',
 				'separator' => 'before',
+				'condition' => [
+					'show_logo' => 'yes',
+				],
 			]
 		);
 
@@ -1534,6 +1566,9 @@ class General extends Widget_Base {
 				'label'     => esc_html__('Show Menu Animation', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::SWITCHER,
 				'default'	=> 'yes',
+				'condition' => [
+					'show_menu' => 'yes',
+				],
 			]
 		);
 
@@ -1543,18 +1578,40 @@ class General extends Widget_Base {
 				'label'     => esc_html__('Show Offcanvas Animation', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::SWITCHER,
 				'default'	=> 'yes',
+				'condition' => [
+					'show_offcanvas' => 'yes',
+				],
 			]
 		);
 
 		$this->end_controls_section();
 
 		//Style Start
-
 		$this->start_controls_section(
 			'section_header_style',
 			[
 				'label' 	=> __('Header', 'bdthemes-prime-slider'),
 				'tab'       => Controls_Manager::TAB_STYLE,
+				'conditions' => [
+					'relation' => 'or',
+					'terms' => [
+						[
+							'name' => 'show_logo',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => 'show_menu',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => 'show_offcanvas',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+					]
+				]
 			]
 		);
 
@@ -1879,6 +1936,9 @@ class General extends Widget_Base {
 			'section_style_offcanvas_content',
 			[
 				'label' => esc_html__('Offcanvas', 'bdthemes-prime-slider'),
+				'condition'	=> [
+					'show_offcanvas' => 'yes'
+				],
 			]
 		);
 
@@ -3163,6 +3223,21 @@ class General extends Widget_Base {
 			[
 				'label'     => __('Navigation', 'bdthemes-prime-slider'),
 				'tab'       => Controls_Manager::TAB_STYLE,
+				'conditions' => [
+					'relation' => 'or',
+					'terms' => [
+						[
+							'name' => 'show_navigation_arrows',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => 'show_navigation_dots',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+					]
+				]
 			]
 		);
 
@@ -3212,6 +3287,7 @@ class General extends Widget_Base {
 				'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous',
 				'separator' => 'before',
 				'condition' => [
+					'show_navigation_arrows' => ['yes'],
 					'_skin!'	=> ['meteor'],
 				],
 			]
@@ -3227,6 +3303,7 @@ class General extends Widget_Base {
 					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 				'condition' => [
+					'show_navigation_arrows' => ['yes'],
 					'_skin!'	=> ['meteor'],
 				],
 			]
@@ -3278,7 +3355,7 @@ class General extends Widget_Base {
 				],
 				'condition' => [
 					'show_navigation_dots' => ['yes'],
-					'_skin!'	=> ['meteor', 'default'],
+					'_skin'	=> ['slide'],
 				],
 			]
 		);
@@ -3330,6 +3407,7 @@ class General extends Widget_Base {
 				'type' 		=> Controls_Manager::COLOR,
 				'condition' => [
 					'arrows_border_border!' => '',
+					'show_navigation_arrows' => ['yes'],
 				],
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:hover, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:hover' => 'border-color: {{VALUE}};',

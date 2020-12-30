@@ -168,32 +168,22 @@ function prime_slider_option( $option, $section, $default = '' ) {
 
 // Elementor Saved Template 
 function prime_slider_et_options() {
-    
-    $data = get_transient( 'ps_elementor_template' );
 
-    if ( false === $data ) {
+    $templates = Prime_Slider_Loader::elementor()->templates_manager->get_source('local')->get_items();
+    $types     = [];
 
-        $templates = Prime_Slider_Loader::elementor()->templates_manager->get_source( 'local' )->get_items();
-        $types     = [];
+    if ( empty($templates) ) {
+        $template_options = ['0' => __('Template Not Found!', 'bdthemes-prime-slider')];
+    } else {
+        $template_options = ['0' => __('Select Template', 'bdthemes-prime-slider')];
 
-        if ( empty( $templates ) ) {
-            $template_options = [ '0' => __( 'You Haven’t Saved Templates Yet.', 'bdthemes-prime-slider' ) ];
-        } else {
-            $template_options = [ '0' => __( 'Select Template', 'bdthemes-prime-slider' ) ];
-            
-            foreach ( $templates as $template ) {
-                $template_options[ $template['template_id'] ] = $template['title'] . ' (' . $template['type'] . ')';
-                $types[ $template['template_id'] ] = $template['type'];
-            }
+        foreach ( $templates as $template ) {
+            $template_options[$template['template_id']] = $template['title'] . ' (' . $template['type'] . ')';
+            $types[$template['template_id']]            = $template['type'];
         }
-
-        set_transient( 'ps_elementor_template', $template_options, 120 );
-
-        return get_transient( 'ps_elementor_template' );
-
     }
 
-    return $data;
+    return $template_options;
 }
 
 function prime_slider_template_edit_link( $template_id ) {
@@ -201,7 +191,7 @@ function prime_slider_template_edit_link( $template_id ) {
         
         $final_url = add_query_arg( [ 'elementor' => '' ], get_permalink( $template_id ) );
 
-        $output = sprintf( '<a class="bdt-elementor-template-edit-link" href="%s" title="%s" target="_blank"><i class="eicon-edit"></i></a>', esc_url( $final_url ), esc_html__( 'Edit Template', 'bdthemes-element-pack' ) );
+        $output = sprintf( '<a class="bdt-elementor-template-edit-link" href="%s" title="%s" target="_blank"><i class="eicon-edit"></i></a>', esc_url( $final_url ), esc_html__( 'Edit Template', 'bdthemes-prime-slider' ) );
 
         return $output;
     }

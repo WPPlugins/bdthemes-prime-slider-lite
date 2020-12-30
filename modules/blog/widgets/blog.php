@@ -355,6 +355,26 @@ class Blog extends Widget_Base {
             'section_content_header',
             [
                 'label' => esc_html__('Header', 'bdthemes-prime-slider'),
+                'conditions' => [
+					'relation' => 'or',
+					'terms' => [
+						[
+							'name' => 'show_logo',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => 'show_menu',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => 'show_offcanvas',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+					]
+				]
             ]
         );
 
@@ -365,6 +385,9 @@ class Blog extends Widget_Base {
             'tab_logo_layout',
             [
                 'label' => __('Logo', 'bdthemes-prime-slider'),
+                'condition' => [
+                    'show_logo' => 'yes',
+                ],
             ]
         );
 
@@ -1450,6 +1473,9 @@ class Blog extends Widget_Base {
                 'type'      => Controls_Manager::SWITCHER,
                 'default'   => 'yes',
                 'separator' => 'before',
+                'condition' => [
+                    'show_logo' => 'yes',
+                ],
             ]
         );
 
@@ -1459,6 +1485,9 @@ class Blog extends Widget_Base {
                 'label'   => esc_html__('Show Menu Animation', 'bdthemes-prime-slider'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
+                'condition' => [
+                    'show_menu' => 'yes',
+                ],
             ]
         );
 
@@ -1468,6 +1497,9 @@ class Blog extends Widget_Base {
                 'label'   => esc_html__('Show Offcanvas Animation', 'bdthemes-prime-slider'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
+                'condition' => [
+                    'show_offcanvas' => 'yes',
+                ],
             ]
         );
 
@@ -1513,6 +1545,26 @@ class Blog extends Widget_Base {
             [
                 'label' => __('Header', 'bdthemes-prime-slider'),
                 'tab'   => Controls_Manager::TAB_STYLE,
+                'conditions' => [
+					'relation' => 'or',
+					'terms' => [
+						[
+							'name' => 'show_logo',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => 'show_menu',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => 'show_offcanvas',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+					]
+				]
             ]
         );
 
@@ -1824,6 +1876,9 @@ class Blog extends Widget_Base {
             'section_style_offcanvas_content',
             [
                 'label' => esc_html__('Offcanvas', 'bdthemes-prime-slider'),
+                'condition' => [
+					'show_offcanvas' => 'yes',
+				],
             ]
         );
 
@@ -3075,14 +3130,11 @@ class Blog extends Widget_Base {
             ]
         );
 
-        $this->add_control(
-            'featured_post_background_color',
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
             [
-                'label'     => __('Background Color', 'bdthemes-prime-slider'),
-                'type'      => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider-skin-zinest .bdt-ps-blog-featured' => 'background-color: {{VALUE}}',
-                ],
+                'name'     => 'featured_post_background_color',
+                'selector' => '{{WRAPPER}} .bdt-prime-slider-skin-zinest .bdt-ps-blog-featured',
             ]
         );
 
@@ -3118,9 +3170,26 @@ class Blog extends Widget_Base {
             [
                 'label'     => __('Navigation', 'bdthemes-prime-slider'),
                 'tab'       => Controls_Manager::TAB_STYLE,
-                'condition' => [
-                    '_skin!' => ['folio'],
-                ],
+                'conditions' => [
+					'relation' => 'or',
+					'terms' => [
+						[
+							'name' => 'show_navigation_arrows',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => 'show_navigation_dots',
+							'operator' => '==',
+							'value' => 'yes'
+						],
+						[
+							'name' => '_skin',
+							'operator' => '!==',
+							'value' => ['folio'],
+						],
+					]
+				]
             ]
         );
 
@@ -3167,6 +3236,9 @@ class Blog extends Widget_Base {
                 'name'      => 'arrows_border',
                 'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous',
                 'separator' => 'before',
+                'condition' => [
+                    'show_navigation_arrows' => ['yes'],
+                ],
             ]
         );
 
@@ -3178,6 +3250,9 @@ class Blog extends Widget_Base {
                 'size_units' => ['px', '%'],
                 'selectors'  => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+                'condition' => [
+                    'show_navigation_arrows' => ['yes'],
                 ],
             ]
         );
@@ -3274,6 +3349,7 @@ class Blog extends Widget_Base {
                 'type'      => Controls_Manager::COLOR,
                 'condition' => [
                     'arrows_border_border!' => '',
+                    'show_navigation_arrows' => ['yes'],
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:hover, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:hover' => 'border-color: {{VALUE}};',
