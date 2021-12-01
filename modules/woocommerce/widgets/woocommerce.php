@@ -5,17 +5,21 @@ namespace PrimeSlider\Modules\Woocommerce\Widgets;
 use Elementor\Widget_Base;
 use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
-use Elementor\Scheme_Typography;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Box_Shadow;
-use Elementor\Utils;
+use Elementor\Group_Control_Image_Size;
+use PrimeSlider\Utils;
 use Elementor\Repeater;
-use Elementor\Icons_Manager;
+use PrimeSlider\Traits\Global_Widget_Controls;
+use PrimeSlider\Traits\QueryControls\GroupQuery\Group_Control_Query;
+use WP_Query;
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 class Woocommerce extends Widget_Base {
+	use Group_Control_Query;
+	use Global_Widget_Controls;
 
 	public function get_name() {
 		return 'prime-slider-woocommerce';
@@ -34,7 +38,7 @@ class Woocommerce extends Widget_Base {
 	}
 
 	public function get_keywords() {
-		return [ 'prime slider', 'slider', 'woocommerce', 'prime', 'wc slider' ];
+		return ['prime slider', 'slider', 'woocommerce', 'prime', 'wc slider'];
 	}
 
 	public function get_style_depends() {
@@ -63,7 +67,7 @@ class Woocommerce extends Widget_Base {
 			[
 				'label'       => esc_html__('Size Ratio', 'bdthemes-prime-slider'),
 				'type'        => Controls_Manager::IMAGE_DIMENSIONS,
-				'description' => 'Slider ratio to widht and height, such as 16:9',
+				'description' => 'Slider ratio to width and height, such as 16:9',
 				'separator'	  => 'before',
 			]
 		);
@@ -99,6 +103,126 @@ class Woocommerce extends Widget_Base {
 			]
 		);
 
+		$this->add_group_control(
+			Group_Control_Image_Size::get_type(),
+			[
+				'name'         => 'thumbnail_size',
+				'label'        => esc_html__('Image Size', 'bdthemes-prime-slider') . BDTPS_NC,
+				'exclude'      => ['custom'],
+				'default'      => 'full',
+				'prefix_class' => 'bdt-prime-slider-thumbnail-size-',
+			]
+		);
+
+		$this->add_control(
+			'background_image_toggle',
+			[
+				'label' => __('Image Settings', 'bdthemes-element-pack') . BDTPS_NC,
+				'type' => Controls_Manager::POPOVER_TOGGLE,
+				'label_off' => __('None', 'bdthemes-element-pack'),
+				'label_on' => __('Custom', 'bdthemes-element-pack'),
+				'return_value' => 'yes',
+			]
+		);
+
+		$this->start_popover();
+
+		$this->add_responsive_control(
+			'background_image_position',
+			[
+				'label'   => _x('Position', 'bdthemes-prime-slider'),
+				'type'    => Controls_Manager::SELECT,
+				'default' => '',
+				'options' => [
+					''              => _x('Default', 'bdthemes-prime-slider'),
+					'center center' => _x('Center Center', 'bdthemes-prime-slider'),
+					'center left'   => _x('Center Left', 'bdthemes-prime-slider'),
+					'center right'  => _x('Center Right', 'bdthemes-prime-slider'),
+					'top center'    => _x('Top Center', 'bdthemes-prime-slider'),
+					'top left'      => _x('Top Left', 'bdthemes-prime-slider'),
+					'top right'     => _x('Top Right', 'bdthemes-prime-slider'),
+					'bottom center' => _x('Bottom Center', 'bdthemes-prime-slider'),
+					'bottom left'   => _x('Bottom Left', 'bdthemes-prime-slider'),
+					'bottom right'  => _x('Bottom Right', 'bdthemes-prime-slider'),
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-skin-woocommerce .bdt-ps-wc-product-img' => 'background-position: {{VALUE}};',
+				],
+				'condition' => [
+					'background_image_toggle' => 'yes'
+				],
+				'render_type' => 'ui',
+			]
+		);
+
+		$this->add_responsive_control(
+			'background_image_attachment',
+			[
+				'label'   => _x('Attachment', 'bdthemes-prime-slider'),
+				'type'    => Controls_Manager::SELECT,
+				'default' => '',
+				'options' => [
+					''       => _x('Default', 'bdthemes-prime-slider'),
+					'scroll' => _x('Scroll', 'bdthemes-prime-slider'),
+					'fixed'  => _x('Fixed', 'bdthemes-prime-slider'),
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-skin-woocommerce .bdt-ps-wc-product-img' => 'background-attachment: {{VALUE}};',
+				],
+				'condition' => [
+					'background_image_toggle' => 'yes'
+				],
+				'render_type' => 'ui',
+			]
+		);
+
+		$this->add_responsive_control(
+			'background_image_repeat',
+			[
+				'label'      => _x('Repeat', 'bdthemes-prime-slider'),
+				'type'       => Controls_Manager::SELECT,
+				'default'    => '',
+				'options'    => [
+					''          => _x('Default', 'bdthemes-prime-slider'),
+					'no-repeat' => _x('No-repeat', 'bdthemes-prime-slider'),
+					'repeat'    => _x('Repeat', 'bdthemes-prime-slider'),
+					'repeat-x'  => _x('Repeat-x', 'bdthemes-prime-slider'),
+					'repeat-y'  => _x('Repeat-y', 'bdthemes-prime-slider'),
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-skin-woocommerce .bdt-ps-wc-product-img' => 'background-repeat: {{VALUE}};',
+				],
+				'condition' => [
+					'background_image_toggle' => 'yes'
+				],
+				'render_type' => 'ui',
+			]
+		);
+
+		$this->add_responsive_control(
+			'background_image_size',
+			[
+				'label'      => _x('Size', 'bdthemes-prime-slider'),
+				'type'       => Controls_Manager::SELECT,
+				'default'    => '',
+				'options'    => [
+					''        => _x('Default', 'bdthemes-prime-slider'),
+					'auto'    => _x('Auto', 'bdthemes-prime-slider'),
+					'cover'   => _x('Cover', 'bdthemes-prime-slider'),
+					'contain' => _x('Contain', 'bdthemes-prime-slider'),
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-skin-woocommerce .bdt-ps-wc-product-img' => 'background-size: {{VALUE}};',
+				],
+				'condition' => [
+					'background_image_toggle' => 'yes'
+				],
+				'render_type' => 'ui',
+			]
+		);
+
+		$this->end_popover();
+
 		$this->add_control(
 			'show_title',
 			[
@@ -130,7 +254,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'show_price',
 			[
-				'label'   => __( 'Price', 'bdthemes-element-pack' ),
+				'label'   => __('Price', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 			]
@@ -139,7 +263,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'show_cart',
 			[
-				'label'   => __( 'Add to Cart', 'bdthemes-element-pack' ),
+				'label'   => __('Add to Cart', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 			]
@@ -184,20 +308,10 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'title_html_tag',
 			[
-				'label'   => __( 'Title HTML Tag', 'bdthemes-element-pack' ),
+				'label'   => __('Title HTML Tag', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h1',
-				'options' => [
-					'h1'   => 'H1',
-					'h2'   => 'H2',
-					'h3'   => 'H3',
-					'h4'   => 'H4',
-					'h5'   => 'H5',
-					'h6'   => 'H6',
-					'div'  => 'div',
-					'span' => 'span',
-					'p'    => 'p',
-				],
+				'options' => prime_slider_title_tags(),
 				'condition' => [
 					'show_title' => 'yes'
 				]
@@ -205,64 +319,107 @@ class Woocommerce extends Widget_Base {
 		);
 
 		$this->add_responsive_control(
-            'content_alignment',
-            [
-                'label'   => esc_html__( 'Alignment', 'bdthemes-prime-slider' ),
-                'type'    => Controls_Manager::CHOOSE,
-                'options' => [
-                    'left' => [
-                        'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
-                        'icon'  => 'fas fa-align-left',
-                    ],
-                    'center' => [
-                        'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
-                        'icon'  => 'fas fa-align-center',
-                    ],
-                    'right' => [
-                        'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
-                        'icon'  => 'fas fa-align-right',
-                    ],
-                ],
-                'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper' => 'text-align: {{VALUE}};',
-                ],
-            ]
-        );
+			'content_alignment',
+			[
+				'label'   => esc_html__('Alignment', 'bdthemes-prime-slider'),
+				'type'    => Controls_Manager::CHOOSE,
+				'options' => [
+					'left' => [
+						'title' => esc_html__('Left', 'bdthemes-prime-slider'),
+						'icon'  => 'eicon-text-align-left',
+					],
+					'center' => [
+						'title' => esc_html__('Center', 'bdthemes-prime-slider'),
+						'icon'  => 'eicon-text-align-center',
+					],
+					'right' => [
+						'title' => esc_html__('Right', 'bdthemes-prime-slider'),
+						'icon'  => 'eicon-text-align-right',
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper' => 'text-align: {{VALUE}};',
+				],
+			]
+		);
 
 		$this->end_controls_section();
 
-        $this->start_controls_section(
+		//New Query Builder Settings
+		$this->start_controls_section(
+			'section_post_query_builder',
+			[
+				'label' => esc_html__('Query', 'bdthemes-prime-slider') . BDTPS_NC,
+				'tab' => Controls_Manager::TAB_CONTENT,
+			]
+		);
+
+		$this->register_query_builder_controls();
+
+		$this->update_control(
+			'posts_source',
+			[
+				'type'      => Controls_Manager::SELECT,
+				'default'   => 'product',
+				'options' => [
+					'product' 			 => esc_html__('Product', 'bdthemes-prime-slider'),
+					'manual_selection'   => esc_html__('Manual Selection', 'bdthemes-prime-slider'),
+					'current_query'      => esc_html__('Current Query', 'bdthemes-prime-slider'),
+					'_related_post_type' => esc_html__('Related', 'bdthemes-prime-slider'),
+				],
+				'condition' => [
+					'is_replaced_deprecated_query' => 'yes',
+				]
+			]
+		);
+		$this->update_control(
+			'posts_limit',
+			[
+				'label'     => esc_html__('Limit', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 3,
+				'condition' => [
+					'is_replaced_deprecated_query' => 'yes',
+				]
+			]
+		);
+		$this->end_controls_section();
+
+		$this->start_controls_section(
 			'section_content_query',
 			[
-				'label' => __( 'Query', 'bdthemes-element-pack' ),
+				'label' => __('Query (Deprecated)', 'bdthemes-prime-slider'),
+				'condition' => [
+					'is_replaced_deprecated_query!' => 'yes'
+				]
 			]
 		);
 
 		$this->add_control(
 			'source',
 			[
-				'label'   => _x( 'Source', 'Posts Query Control', 'bdthemes-element-pack' ),
+				'label'   => _x('Source', 'Posts Query Control', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SELECT,
 				'options' => [
-					''        => __( 'Show All', 'bdthemes-element-pack' ),
-					'by_name' => __( 'Manual Selection', 'bdthemes-element-pack' ),
+					''        => __('Show All', 'bdthemes-element-pack'),
+					'by_name' => __('Manual Selection', 'bdthemes-element-pack'),
 				],
 				'label_block' => true,
 			]
 		);
 
 
-		$product_categories = get_terms( 'product_cat' );
+		$product_categories = get_terms('product_cat');
 
 		$options = [];
-		foreach ( $product_categories as $category ) {
-			$options[ $category->slug ] = $category->name;
+		foreach ($product_categories as $category) {
+			$options[$category->slug] = $category->name;
 		}
 
 		$this->add_control(
 			'product_categories',
 			[
-				'label'       => __( 'Categories', 'bdthemes-element-pack' ),
+				'label'       => __('Categories', 'bdthemes-element-pack'),
 				'type'        => Controls_Manager::SELECT2,
 				'options'     => $options,
 				'default'     => [],
@@ -277,18 +434,18 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'exclude_products',
 			[
-				'label'       => esc_html__( 'Exclude Product(s)', 'bdthemes-element-pack' ),
+				'label'       => esc_html__('Exclude Product(s)', 'bdthemes-element-pack'),
 				'type'        => Controls_Manager::TEXT,
 				'placeholder'     => 'product_id',
 				'label_block' => true,
-				'description' => __( 'Write product id here, if you want to exclude multiple products so use comma as separator. Such as 1 , 2', '' ),
+				'description' => __('Write product id here, if you want to exclude multiple products so use comma as separator. Such as 1 , 2', ''),
 			]
 		);
 
 		$this->add_control(
 			'posts',
 			[
-				'label'   => __( 'Product Limit', 'bdthemes-element-pack' ),
+				'label'   => __('Product Limit', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::NUMBER,
 				'default' => 3,
 			]
@@ -297,13 +454,13 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'show_product_type',
 			[
-				'label'   => esc_html__( 'Show Product', 'bdthemes-element-pack' ),
+				'label'   => esc_html__('Show Product', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'all',
 				'options' => [
-					'all'      => esc_html__( 'All Products', 'bdthemes-element-pack' ),
-					'onsale'   => esc_html__( 'On Sale', 'bdthemes-element-pack' ),
-					'featured' => esc_html__( 'Featured', 'bdthemes-element-pack' ),
+					'all'      => esc_html__('All Products', 'bdthemes-element-pack'),
+					'onsale'   => esc_html__('On Sale', 'bdthemes-element-pack'),
+					'featured' => esc_html__('Featured', 'bdthemes-element-pack'),
 				],
 			]
 		);
@@ -311,7 +468,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'hide_free',
 			[
-				'label'   => esc_html__( 'Hide Free', 'bdthemes-element-pack' ),
+				'label'   => esc_html__('Hide Free', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SWITCHER,
 			]
 		);
@@ -319,7 +476,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'hide_out_stock',
 			[
-				'label'   => esc_html__( 'Hide Out of Stock', 'bdthemes-element-pack' ),
+				'label'   => esc_html__('Hide Out of Stock', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SWITCHER,
 			]
 		);
@@ -327,14 +484,14 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'orderby',
 			[
-				'label'   => esc_html__( 'Order by', 'bdthemes-element-pack' ),
+				'label'   => esc_html__('Order by', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'date',
 				'options' => [
-					'date'  => esc_html__( 'Date', 'bdthemes-element-pack' ),
-					'price' => esc_html__( 'Price', 'bdthemes-element-pack' ),
-					'sales' => esc_html__( 'Sales', 'bdthemes-element-pack' ),
-					'rand'  => esc_html__( 'Random', 'bdthemes-element-pack' ),
+					'date'  => esc_html__('Date', 'bdthemes-element-pack'),
+					'price' => esc_html__('Price', 'bdthemes-element-pack'),
+					'sales' => esc_html__('Sales', 'bdthemes-element-pack'),
+					'rand'  => esc_html__('Random', 'bdthemes-element-pack'),
 				],
 			]
 		);
@@ -342,12 +499,12 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'order',
 			[
-				'label'   => esc_html__( 'Order', 'bdthemes-element-pack' ),
+				'label'   => esc_html__('Order', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'DESC',
 				'options' => [
-					'DESC' => esc_html__( 'Descending', 'bdthemes-element-pack' ),
-					'ASC'  => esc_html__( 'Ascending', 'bdthemes-element-pack' ),
+					'DESC' => esc_html__('Descending', 'bdthemes-element-pack'),
+					'ASC'  => esc_html__('Ascending', 'bdthemes-element-pack'),
 				],
 			]
 		);
@@ -503,7 +660,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'autoplay_interval',
 			[
-				'label'     => esc_html__('Autoplay Interval', 'bdthemes-prime-slider'),
+				'label'     => esc_html__('Autoplay Interval (ms)', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 7000,
 				'condition' => [
@@ -523,7 +680,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'velocity',
 			[
-				'label'   => __( 'Animation Speed', 'bdthemes-element-pack' ),
+				'label'   => __('Animation Speed', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
@@ -588,6 +745,18 @@ class Woocommerce extends Widget_Base {
 			]
 		);
 
+		$this->add_responsive_control(
+			'content_padding',
+			[
+				'label'      => esc_html__('Content Padding', 'bdthemes-prime-slider') . BDTPS_NC,
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors'  => [
+					'{{WRAPPER}} .bdt-prime-slider-skin-woocommerce .bdt-ps-slideshow-content-wrapper' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
 		$this->start_controls_tabs('slider_item_style');
 
 		$this->start_controls_tab(
@@ -621,12 +790,24 @@ class Woocommerce extends Widget_Base {
 		);
 
 		$this->add_control(
+			'show_text_stroke',
+			[
+				'label'   => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_NC,
+				'type'    => Controls_Manager::SWITCHER,
+				'prefix_class' => 'bdt-text-stroke--',
+				'condition' => [
+					'show_title' => ['yes'],
+				],
+			]
+		);
+
+		$this->add_control(
 			'title_color',
 			[
 				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-title a' => 'color: {{VALUE}}; -webkit-text-stroke-color: {{VALUE}};',
 				],
 				'condition' => [
 					'show_title' => ['yes'],
@@ -681,7 +862,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'category_heading_normal',
 			[
-				'label' => __( 'Normal', 'bdthemes-element-pack' ),
+				'label' => __('Normal', 'bdthemes-element-pack'),
 				'type'  => Controls_Manager::HEADING,
 			]
 		);
@@ -703,7 +884,7 @@ class Woocommerce extends Widget_Base {
 				'label'     => esc_html__('Background', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-category a' => 'background: {{VALUE}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-category a:before' => 'background: {{VALUE}};',
 				],
 			]
 		);
@@ -712,8 +893,32 @@ class Woocommerce extends Widget_Base {
 			Group_Control_Border::get_type(),
 			[
 				'name'        => 'category_border',
-				'label'       => __( 'Border', 'bdthemes-element-pack' ),
+				'label'       => __('Border', 'bdthemes-element-pack'),
 				'selector'    => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-category a',
+			]
+		);
+
+		$this->add_responsive_control(
+			'category_border_radius',
+			[
+				'label'      => esc_html__('Border Radius', 'bdthemes-prime-slider'),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%'],
+				'selectors'  => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-category a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'category_padding',
+			[
+				'label'      => esc_html__('Padding', 'bdthemes-prime-slider'),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors'  => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-category a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
 			]
 		);
 
@@ -721,7 +926,6 @@ class Woocommerce extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'category_typography',
-				'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
 				'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-category a',
 			]
 		);
@@ -749,7 +953,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'category_heading_hover',
 			[
-				'label' => __( 'Hover', 'bdthemes-element-pack' ),
+				'label' => __('Hover', 'bdthemes-element-pack'),
 				'type'  => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -766,21 +970,21 @@ class Woocommerce extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'category_hover_background_color',
-			[
-				'label'     => esc_html__('Background', 'bdthemes-prime-slider'),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-category a:hover' => 'background: {{VALUE}};',
-				],
-			]
-		);
+		// $this->add_control(
+		// 	'category_hover_background_color',
+		// 	[
+		// 		'label'     => esc_html__('Background', 'bdthemes-prime-slider'),
+		// 		'type'      => Controls_Manager::COLOR,
+		// 		'selectors' => [
+		// 			'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-category a:hover' => 'background: {{VALUE}};',
+		// 		],
+		// 	]
+		// );
 
 		$this->add_control(
 			'category_hover_border_color',
 			[
-				'label'     => __( 'Border Color', 'bdthemes-element-pack' ),
+				'label'     => __('Border Color', 'bdthemes-element-pack'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-category a:hover' => 'border-color: {{VALUE}};',
@@ -872,7 +1076,7 @@ class Woocommerce extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_style_price',
 			[
-				'label'     => __( 'Price', 'bdthemes-element-pack' ),
+				'label'     => __('Price', 'bdthemes-element-pack'),
 				'condition' => [
 					'show_price' => 'yes',
 				],
@@ -882,7 +1086,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'old_price_heading',
 			[
-				'label' => __( 'Old Price', 'bdthemes-element-pack' ),
+				'label' => __('Old Price', 'bdthemes-element-pack'),
 				'type'  => Controls_Manager::HEADING,
 			]
 		);
@@ -890,7 +1094,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'old_price_color',
 			[
-				'label'     => __( 'Color', 'bdthemes-element-pack' ),
+				'label'     => __('Color', 'bdthemes-element-pack'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-price del, {{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-price .price > span' => 'color: {{VALUE}};',
@@ -901,9 +1105,9 @@ class Woocommerce extends Widget_Base {
 		$this->add_responsive_control(
 			'old_price_margin',
 			[
-				'label'      => __( 'Margin', 'bdthemes-element-pack' ),
+				'label'      => __('Margin', 'bdthemes-element-pack'),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
+				'size_units' => ['px', '%'],
 				'selectors'  => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-price del, {{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-price .price > span' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
@@ -914,7 +1118,7 @@ class Woocommerce extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'old_price_typography',
-				'label'    => __( 'Typography', 'bdthemes-element-pack' ),
+				'label'    => __('Typography', 'bdthemes-element-pack'),
 				'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-price del, {{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-price .price > span',
 			]
 		);
@@ -922,7 +1126,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'sale_price_heading',
 			[
-				'label'     => __( 'Sale Price', 'bdthemes-element-pack' ),
+				'label'     => __('Sale Price', 'bdthemes-element-pack'),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -931,7 +1135,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'sale_price_color',
 			[
-				'label'     => __( 'Color', 'bdthemes-element-pack' ),
+				'label'     => __('Color', 'bdthemes-element-pack'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-price ins' => 'color: {{VALUE}};',
@@ -942,9 +1146,9 @@ class Woocommerce extends Widget_Base {
 		$this->add_responsive_control(
 			'sale_price_margin',
 			[
-				'label'      => __( 'Margin', 'bdthemes-element-pack' ),
+				'label'      => __('Margin', 'bdthemes-element-pack'),
 				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
+				'size_units' => ['px', '%'],
 				'selectors'  => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-price ins' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
@@ -955,18 +1159,18 @@ class Woocommerce extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'sale_price_typography',
-				'label'    => __( 'Typography', 'bdthemes-element-pack' ),
+				'label'    => __('Typography', 'bdthemes-element-pack'),
 				'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-price ins',
 			]
 		);
 
-		
+
 		$this->add_responsive_control(
 			'sale_price_spacing',
 			[
-				'label'      => __( 'Spacing', 'bdthemes-element-pack' ),
+				'label'      => __('Spacing', 'bdthemes-element-pack'),
 				'type'       => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', '%' ],
+				'size_units' => ['px', '%'],
 				'selectors'  => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-price' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
@@ -982,7 +1186,7 @@ class Woocommerce extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_button',
 			[
-				'label'     => __( 'Add to Cart Button', 'bdthemes-element-pack' ),
+				'label'     => __('Add to Cart Button', 'bdthemes-element-pack'),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'show_cart' => 'yes',
@@ -990,19 +1194,19 @@ class Woocommerce extends Widget_Base {
 			]
 		);
 
-		$this->start_controls_tabs( 'tabs_button_style' );
+		$this->start_controls_tabs('tabs_button_style');
 
 		$this->start_controls_tab(
 			'tab_button_normal',
 			[
-				'label' => __( 'Normal', 'bdthemes-element-pack' ),
+				'label' => __('Normal', 'bdthemes-element-pack'),
 			]
 		);
 
 		$this->add_control(
 			'button_color',
 			[
-				'label'     => __( 'Color', 'bdthemes-element-pack' ),
+				'label'     => __('Color', 'bdthemes-element-pack'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button' => 'color: {{VALUE}};',
@@ -1013,10 +1217,45 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'button_background',
 			[
-				'label'     => __( 'Background', 'bdthemes-element-pack' ),
+				'label'     => __('Background', 'bdthemes-element-pack'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button' => 'background-color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button:before' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name'        => 'button_border',
+				'label'       => __('Border', 'bdthemes-element-pack'),
+				'placeholder' => '1px',
+				'default'     => '1px',
+				'selector'    => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button',
+			]
+		);
+
+		$this->add_responsive_control(
+			'button_radius',
+			[
+				'label'      => __('Border Radius', 'bdthemes-element-pack'),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%'],
+				'selectors'  => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'button_padding',
+			[
+				'label'      => __('Padding', 'bdthemes-element-pack'),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors'  => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1030,46 +1269,9 @@ class Woocommerce extends Widget_Base {
 		);
 
 		$this->add_group_control(
-			Group_Control_Border::get_type(),
-			[
-				'name'        => 'button_border',
-				'label'       => __( 'Border', 'bdthemes-element-pack' ),
-				'placeholder' => '1px',
-				'default'     => '1px',
-				'selector'    => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button',
-				'separator'   => 'before',
-			]
-		);
-
-		$this->add_control(
-			'button_radius',
-			[
-				'label'      => __( 'Radius', 'bdthemes-element-pack' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
-				'selectors'  => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			'button_padding',
-			[
-				'label'      => __( 'Padding', 'bdthemes-element-pack' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', 'em', '%' ],
-				'selectors'  => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'button_typography',
-				'label'    => __( 'Typography', 'bdthemes-element-pack' ),
 				'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button',
 			]
 		);
@@ -1079,25 +1281,25 @@ class Woocommerce extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_button_hover',
 			[
-				'label' => __( 'Hover', 'bdthemes-element-pack' ),
+				'label' => __('Hover', 'bdthemes-element-pack'),
 			]
 		);
 
-		$this->add_control(
-			'button_hover_background',
-			[
-				'label' => __( 'Background', 'bdthemes-element-pack' ),
-				'type' => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button:hover' => 'background-color: {{VALUE}};',
-				],
-			]
-		);
+		// $this->add_control(
+		// 	'button_hover_background',
+		// 	[
+		// 		'label' => __( 'Background', 'bdthemes-element-pack' ),
+		// 		'type' => Controls_Manager::COLOR,
+		// 		'selectors' => [
+		// 			'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button:hover' => 'background-color: {{VALUE}};',
+		// 		],
+		// 	]
+		// );
 
 		$this->add_control(
 			'button_hover_color',
 			[
-				'label'     => __( 'Color', 'bdthemes-element-pack' ),
+				'label'     => __('Color', 'bdthemes-element-pack'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button:hover' => 'color: {{VALUE}};',
@@ -1108,7 +1310,7 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'button_hover_border_color',
 			[
-				'label'     => __( 'Border Color', 'bdthemes-element-pack' ),
+				'label'     => __('Border Color', 'bdthemes-element-pack'),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => [
 					'button_border_border!' => '',
@@ -1124,14 +1326,14 @@ class Woocommerce extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_button_quantity',
 			[
-				'label' => __( 'Quantity', 'bdthemes-element-pack' ),
+				'label' => __('Quantity', 'bdthemes-element-pack'),
 			]
 		);
 
 		$this->add_control(
 			'quantity_button_color',
 			[
-				'label'     => __( 'Color', 'bdthemes-element-pack' ),
+				'label'     => __('Color', 'bdthemes-element-pack'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .input-text' => 'color: {{VALUE}};',
@@ -1142,10 +1344,44 @@ class Woocommerce extends Widget_Base {
 		$this->add_control(
 			'quantity_button_background',
 			[
-				'label'     => __( 'Background', 'bdthemes-element-pack' ),
+				'label'     => __('Background', 'bdthemes-element-pack'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .input-text' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Border::get_type(),
+			[
+				'name'        => 'quantity_button_border',
+				'placeholder' => '1px',
+				'default'     => '1px',
+				'selector'    => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .input-text',
+			]
+		);
+
+		$this->add_responsive_control(
+			'quantity_button_radius',
+			[
+				'label'      => __('Border Radius', 'bdthemes-element-pack'),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', '%'],
+				'selectors'  => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .input-text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'quantity_button_padding',
+			[
+				'label'      => __('Padding', 'bdthemes-element-pack'),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors'  => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .input-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1159,46 +1395,9 @@ class Woocommerce extends Widget_Base {
 		);
 
 		$this->add_group_control(
-			Group_Control_Border::get_type(),
-			[
-				'name'        => 'quantity_button_border',
-				'label'       => __( 'Border', 'bdthemes-element-pack' ),
-				'placeholder' => '1px',
-				'default'     => '1px',
-				'selector'    => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .input-text',
-				'separator'   => 'before',
-			]
-		);
-
-		$this->add_control(
-			'quantity_button_radius',
-			[
-				'label'      => __( 'Radius', 'bdthemes-element-pack' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', '%' ],
-				'selectors'  => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .input-text' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_control(
-			'quantity_button_padding',
-			[
-				'label'      => __( 'Padding', 'bdthemes-element-pack' ),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => [ 'px', 'em', '%' ],
-				'selectors'  => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .input-text' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'quantity_button_typography',
-				'label'    => __( 'Typography', 'bdthemes-element-pack' ),
 				'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .input-text',
 			]
 		);
@@ -1244,9 +1443,7 @@ class Woocommerce extends Widget_Base {
 			Group_Control_Background::get_type(),
 			[
 				'name'      => 'social_icon_background',
-				'types'     => ['classic', 'gradient'],
-				'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a',
-				'separator' => 'after',
+				'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a:before',
 			]
 		);
 
@@ -1260,19 +1457,7 @@ class Woocommerce extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'social_icon_padding',
-			[
-				'label'      => esc_html__('Padding', 'bdthemes-prime-slider'),
-				'type'       => Controls_Manager::DIMENSIONS,
-				'size_units' => ['px', 'em', '%'],
-				'selectors'  => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-				],
-			]
-		);
-
-		$this->add_control(
+		$this->add_responsive_control(
 			'social_icon_radius',
 			[
 				'label'      => esc_html__('Border Radius', 'bdthemes-prime-slider'),
@@ -1284,11 +1469,15 @@ class Woocommerce extends Widget_Base {
 			]
 		);
 
-		$this->add_group_control(
-			Group_Control_Box_Shadow::get_type(),
+		$this->add_responsive_control(
+			'social_icon_padding',
 			[
-				'name'     => 'social_icon_shadow',
-				'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a',
+				'label'      => esc_html__('Padding', 'bdthemes-prime-slider'),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => ['px', 'em', '%'],
+				'selectors'  => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
 			]
 		);
 
@@ -1305,6 +1494,14 @@ class Woocommerce extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a'    => 'margin-right: {{SIZE}}{{UNIT}};',
 				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'social_icon_shadow',
+				'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a',
 			]
 		);
 
@@ -1336,15 +1533,15 @@ class Woocommerce extends Widget_Base {
 			]
 		);
 
-		$this->add_group_control(
-			Group_Control_Background::get_type(),
-			[
-				'name'      => 'social_icon_hover_background',
-				'types'     => ['classic', 'gradient'],
-				'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a:hover',
-				'separator' => 'after',
-			]
-		);
+		// $this->add_group_control(
+		// 	Group_Control_Background::get_type(),
+		// 	[
+		// 		'name'      => 'social_icon_hover_background',
+		// 		'types'     => ['classic', 'gradient'],
+		// 		'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a:hover',
+		// 		'separator' => 'after',
+		// 	]
+		// );
 
 		$this->add_control(
 			'icon_hover_border_color',
@@ -1433,7 +1630,7 @@ class Woocommerce extends Widget_Base {
 		$this->end_controls_tabs();
 
 		$this->end_controls_section();
-		
+
 		$this->start_controls_section(
 			'section_style_navigation',
 			[
@@ -1465,7 +1662,7 @@ class Woocommerce extends Widget_Base {
 				],
 			]
 		);
-		
+
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			[
@@ -1591,7 +1788,7 @@ class Woocommerce extends Widget_Base {
 	//WC-Slider
 	public function render_query() {
 		$settings = $this->get_settings_for_display();
-
+		$default = $this->getGroupControlQueryArgs();
 		$exclude_products = ($settings['exclude_products']) ? explode(',', $settings['exclude_products']) : [];
 
 		$query_args = array(
@@ -1601,14 +1798,14 @@ class Woocommerce extends Widget_Base {
 			'posts_per_page'      => $settings['posts'],
 			'no_found_rows'       => true,
 			'meta_query'          => [],
-			'tax_query'           => [ 'relation' => 'AND' ],
+			'tax_query'           => ['relation' => 'AND'],
 			'order'               => $settings['order'],
 			'post__not_in'        => $exclude_products,
 		);
 
 		$product_visibility_term_ids = wc_get_product_visibility_term_ids();
 
-		if ( 'by_name' === $settings['source'] and !empty($settings['product_categories']) ) {			  
+		if ('by_name' === $settings['source'] and !empty($settings['product_categories'])) {
 			$query_args['tax_query'][] = array(
 				'taxonomy' => 'product_cat',
 				'field'    => 'slug',
@@ -1617,7 +1814,7 @@ class Woocommerce extends Widget_Base {
 			);
 		}
 
-		if ( 'yes' == $settings['hide_free'] ) {
+		if ('yes' == $settings['hide_free']) {
 			$query_args['meta_query'][] = array(
 				'key'     => '_price',
 				'value'   => 0,
@@ -1626,7 +1823,7 @@ class Woocommerce extends Widget_Base {
 			);
 		}
 
-		if ( 'yes' == $settings['hide_out_stock'] ) {
+		if ('yes' == $settings['hide_out_stock']) {
 			$query_args['tax_query'][] = array(
 				array(
 					'taxonomy' => 'product_visibility',
@@ -1637,7 +1834,7 @@ class Woocommerce extends Widget_Base {
 			); // WPCS: slow query ok.
 		}
 
-		switch ( $settings['show_product_type'] ) {
+		switch ($settings['show_product_type']) {
 			case 'featured':
 				$query_args['tax_query'][] = array(
 					'taxonomy' => 'product_visibility',
@@ -1652,7 +1849,7 @@ class Woocommerce extends Widget_Base {
 				break;
 		}
 
-		switch ( $settings['orderby'] ) {
+		switch ($settings['orderby']) {
 			case 'price':
 				$query_args['meta_key'] = '_price'; // WPCS: slow query ok.
 				$query_args['orderby']  = 'meta_value_num';
@@ -1668,7 +1865,15 @@ class Woocommerce extends Widget_Base {
 				$query_args['orderby'] = 'date';
 		}
 
-		$wp_query = new \WP_Query($query_args);
+		if (
+			isset($settings['is_replaced_deprecated_query']) &&
+			$settings['is_replaced_deprecated_query'] == 'yes'
+		) {
+			$wp_query = new WP_Query($default);
+		} else {
+
+			$wp_query = new WP_Query($query_args);
+		}
 
 		return $wp_query;
 	}
@@ -1700,93 +1905,95 @@ class Woocommerce extends Widget_Base {
 			]
 		);
 
-		?>
-			<div class="bdt-prime-slider">
+?>
+		<div class="bdt-prime-slider">
 
-				<div <?php echo $this->get_render_attribute_string('slider'); ?>>
+			<div <?php $this->print_render_attribute_string('slider'); ?>>
 
-				<div class="bdt-position-relative bdt-visible-toggle" <?php echo $this->get_render_attribute_string('slideshow'); ?>>
+				<div class="bdt-position-relative bdt-visible-toggle" <?php $this->print_render_attribute_string('slideshow'); ?>>
 
 					<ul class="bdt-slideshow-items">
-		<?php
-	}
+					<?php
+				}
 
-	public function render_navigation_arrows() {
-		$settings = $this->get_settings_for_display();
+				public function render_navigation_arrows() {
+					$settings = $this->get_settings_for_display();
 
-		?>
+					?>
 
-            <?php if ($settings['show_navigation_arrows']) : ?>
-            <div class="bdt-navigation-arrows">
-				<a class="bdt-prime-slider-previous bdt-position-center-left" href="#" bdt-slidenav-previous bdt-slideshow-item="previous"></a>
-				<a class="bdt-prime-slider-next bdt-position-center-right" href="#" bdt-slidenav-next bdt-slideshow-item="next"></a>
-            </div>
+						<?php if ($settings['show_navigation_arrows']) : ?>
+							<div class="bdt-navigation-arrows">
+								<a class="bdt-prime-slider-previous bdt-position-center-left" href="#" bdt-slidenav-previous bdt-slideshow-item="previous"></a>
+								<a class="bdt-prime-slider-next bdt-position-center-right" href="#" bdt-slidenav-next bdt-slideshow-item="next"></a>
+							</div>
 
-        
-			<?php endif; ?>
 
-		<?php
-	}
+						<?php endif; ?>
 
-	public function render_navigation_dots() {
-		$settings  = $this->get_active_settings();
+					<?php
+				}
 
-		if ('' == $settings['show_navigation_dots']) {
-			return;
-		}
+				public function render_navigation_dots() {
+					$settings  = $this->get_active_settings();
 
-        ?>
-		<ul class="bdt-ps-dotnav bdt-position-bottom-right">
-			<?php $slide_index = 1; $wp_query = $this->render_query();
-			while ( $wp_query->have_posts() ) : $wp_query->the_post();
-			?>
+					if ('' == $settings['show_navigation_dots']) {
+						return;
+					}
 
-			<li bdt-slideshow-item="<?php echo ($slide_index - 1); ?>" data-label="<?php echo str_pad( $slide_index, 2, '0', STR_PAD_LEFT); ?>" ><a href="#"><?php echo str_pad( $slide_index, 2, '0', STR_PAD_LEFT); ?></a>
-			<?php $slide_index++; ?>
-			</li>
-			
-			<?php
-			endwhile; wp_reset_postdata();
-			?>
-			<span><?php echo str_pad( $slide_index - 1, 2, '0', STR_PAD_LEFT); ?></span>
-		</ul>
-        <?php
-    }
+					?>
+						<ul class="bdt-ps-dotnav bdt-position-bottom-right">
+							<?php $slide_index = 1;
+							$wp_query = $this->render_query();
+							while ($wp_query->have_posts()) : $wp_query->the_post();
+							?>
 
-    public function render_footer() {
-        ?>
+								<li bdt-slideshow-item="<?php echo ($slide_index - 1); ?>" data-label="<?php echo str_pad($slide_index, 2, '0', STR_PAD_LEFT); ?>"><a href="#"><?php echo str_pad($slide_index, 2, '0', STR_PAD_LEFT); ?></a>
+									<?php $slide_index++; ?>
+								</li>
 
-                </ul>
+							<?php
+							endwhile;
+							wp_reset_postdata();
+							?>
+							<span><?php echo str_pad($slide_index - 1, 2, '0', STR_PAD_LEFT); ?></span>
+						</ul>
+					<?php
+				}
 
-				<div class="bdt-grid">
-					<div class="bdt-width-expand bdt-position-relative">
-						<?php $this->render_navigation_dots(); ?>
+				public function render_footer() {
+					?>
+
+					</ul>
+
+					<div class="bdt-grid">
+						<div class="bdt-width-expand bdt-position-relative">
+							<?php $this->render_navigation_dots(); ?>
+						</div>
+						<div class="bdt-ps-dotnav-width"></div>
 					</div>
-					<div class="bdt-ps-dotnav-width"></div>
+					<?php $this->render_navigation_arrows(); ?>
+
 				</div>
-				<?php $this->render_navigation_arrows(); ?>
-				
+				<?php $this->render_scroll_button(); ?>
+				<?php $this->render_social_link(); ?>
+
 			</div>
-			<?php $this->render_scroll_button(); ?>
-			<?php $this->render_social_link(); ?>
+		<?php
+				}
 
-		</div>
-        <?php
-	}
+				public function render_social_link($class = []) {
+					$settings  = $this->get_active_settings();
 
-	public function render_social_link($class = []) {
-		$settings  = $this->get_active_settings();
+					if ('' == $settings['show_social_icon']) {
+						return;
+					}
 
-		if ('' == $settings['show_social_icon']) {
-			return;
-		}
-
-		$this->add_render_attribute('social-icon', 'class', 'bdt-prime-slider-social-icon');
-		$this->add_render_attribute('social-icon', 'class', $class);
+					$this->add_render_attribute('social-icon', 'class', 'bdt-prime-slider-social-icon');
+					$this->add_render_attribute('social-icon', 'class', $class);
 
 		?>
 
-			<div <?php echo $this->get_render_attribute_string('social-icon'); ?>>
+			<div <?php $this->print_render_attribute_string('social-icon'); ?>>
 
 				<?php foreach ($settings['social_link_list'] as $link) : ?>
 
@@ -1795,159 +2002,185 @@ class Woocommerce extends Widget_Base {
 							<?php echo esc_html($link['social_link_title']); ?>
 						</span>
 					</a>
-					
+
 				<?php endforeach; ?>
 
 			</div>
 
 		<?php
-	}
+				}
 
-	public function render_scroll_button_text() {
-		$settings = $this->get_settings_for_display();
+				public function render_scroll_button_text() {
+					$settings = $this->get_settings_for_display();
 
-		$this->add_render_attribute('content-wrapper', 'class', 'bdt-scroll-down-content-wrapper');
-		$this->add_render_attribute('text', 'class', 'bdt-scroll-down-text');
+					$this->add_render_attribute('content-wrapper', 'class', 'bdt-scroll-down-content-wrapper');
+					$this->add_render_attribute('text', 'class', 'bdt-scroll-down-text');
 
 		?>
-			<span bdt-scrollspy="cls: bdt-animation-slide-right; repeat: true" <?php echo $this->get_render_attribute_string('content-wrapper'); ?>>
+			<span bdt-scrollspy="cls: bdt-animation-slide-right; repeat: true" <?php $this->print_render_attribute_string('content-wrapper'); ?>>
 				<span class="bdt-scroll-icon">
 
 					<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
-						<g><g><polygon points="31,0 31,60.586 23.707,53.293 22.293,54.854 31.293,64 32.707,64 41.707,54.854 40.293,53.366 33,60.586 33,0 " /></g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g><g></g>
+						<g>
+							<g>
+								<polygon points="31,0 31,60.586 23.707,53.293 22.293,54.854 31.293,64 32.707,64 41.707,54.854 40.293,53.366 33,60.586 33,0 " />
+							</g>
+						</g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
 					</svg>
 
 				</span>
-				<span <?php echo $this->get_render_attribute_string('text'); ?>><?php echo wp_kses($settings['scroll_button_text'], prime_slider_allow_tags('title')); ?></span>
+				<span <?php $this->print_render_attribute_string('text'); ?>><?php echo wp_kses($settings['scroll_button_text'], prime_slider_allow_tags('title')); ?></span>
 			</span>
 		<?php
-	}
+				}
 
-	public function render_scroll_button() {
-		$settings = $this->get_settings_for_display();
+				public function render_scroll_button() {
+					$settings = $this->get_settings_for_display();
 
-		$this->add_render_attribute('bdt-scroll-down', 'class', ['bdt-scroll-down']);
+					$this->add_render_attribute('bdt-scroll-down', 'class', ['bdt-scroll-down']);
 
-		if ('' == $settings['show_scroll_button']) {
-			return;
-		}
+					if ('' == $settings['show_scroll_button']) {
+						return;
+					}
 
-		$this->add_render_attribute(
-			[
-				'bdt-scroll-down' => [
-					'data-settings' => [
-						wp_json_encode(array_filter([
-							'duration' => ('' != $settings['duration']['size']) ? $settings['duration']['size'] : '',
-							'offset' => ('' != $settings['offset']['size']) ? $settings['offset']['size'] : '',
-						]))
-					]
-				]
-			]
-		);
+					$this->add_render_attribute(
+						[
+							'bdt-scroll-down' => [
+								'data-settings' => [
+									wp_json_encode(array_filter([
+										'duration' => ('' != $settings['duration']['size']) ? $settings['duration']['size'] : '',
+										'offset' => ('' != $settings['offset']['size']) ? $settings['offset']['size'] : '',
+									]))
+								]
+							]
+						]
+					);
 
-		$this->add_render_attribute('bdt-scroll-down', 'data-selector', '#' . esc_attr($settings['section_id']));
+					$this->add_render_attribute('bdt-scroll-down', 'data-selector', '#' . esc_attr($settings['section_id']));
 
-		$this->add_render_attribute('bdt-scroll-wrapper', 'class', 'bdt-scroll-down-wrapper');
+					$this->add_render_attribute('bdt-scroll-wrapper', 'class', 'bdt-scroll-down-wrapper');
 
 		?>
-			<div <?php echo $this->get_render_attribute_string('bdt-scroll-wrapper'); ?>>
-				<button <?php echo $this->get_render_attribute_string('bdt-scroll-down'); ?>>
+			<div <?php $this->print_render_attribute_string('bdt-scroll-wrapper'); ?>>
+				<button <?php $this->print_render_attribute_string('bdt-scroll-down'); ?>>
 					<?php $this->render_scroll_button_text(); ?>
 				</button>
 			</div>
 
 		<?php
-	}
+				}
 
-	public function render_item_content() {
-        $settings = $this->get_settings_for_display();
+				public function render_item_content() {
+					$settings = $this->get_settings_for_display();
 
 		?>
-		<div class="bdt-ps-slideshow-content-wrapper">
+			<div class="bdt-ps-slideshow-content-wrapper">
 
-			<?php if ( $settings['show_category'] ) : ?>
-				<div class="bdt-ps-category" bdt-slideshow-parallax="y: 50,0,-110; opacity: 1,1,0">
-					<?php echo wc_get_product_category_list(get_the_ID(), ' '); ?>
-				</div>
-			<?php endif; ?>
-
-			<?php if ( $settings['show_title'] ) : ?>
-				<<?php echo esc_html($settings['title_html_tag']); ?> class="bdt-ps-title" bdt-slideshow-parallax="y: 70,0,-100; opacity: 1,1,0"><?php the_title(); ?></<?php echo esc_html($settings['title_html_tag']); ?>>
-			<?php endif; ?>
-
-			<?php if ( $settings['show_excerpt'] ): ?>
-				<div class="bdt-ps-text" bdt-slideshow-parallax="y: 90,0,-90; opacity: 1,1,0"><?php the_excerpt(); ?></div>
-			<?php endif; ?>
-
-			<?php if ($settings['show_price']) : ?>
-				<div class="bdt-ps-price" bdt-slideshow-parallax="y: 100,0,-70; opacity: 1,1,0">
-					<span class="wae-product-price"><?php woocommerce_template_single_price(); ?></span>
-				</div>
-			<?php endif; ?>
-
-			<?php if ($settings['show_cart']) : ?>
-				<div class="bdt-ps-add-to-cart-btn" bdt-slideshow-parallax="y: 110,0,-50; opacity: 1,1,0">
-					<?php if ($settings['show_cart']) : ?>
-						<div class="bdt-ps-add-to-cart">
-							<?php woocommerce_template_single_add_to_cart();?>
-						</div>
-					<?php endif; ?>
-
-				</div>
-			<?php endif; ?>
-
-			</div>
-        <?php
-    }
-
-    public function render_slides_loop() {
-		$settings = $this->get_settings_for_display();
-
-        $wp_query = $this->render_query();
-
-		while ( $wp_query->have_posts() ) : $wp_query->the_post(); global $product;
-
-		$placeholder_image_src = Utils::get_placeholder_image_src();
-		$image_src = wp_get_attachment_image_src( get_post_thumbnail_id(), 'full' );
-
-		if ( $image_src[0] ) {
-			$image_src = $image_src[0];
-		} else {
-			$image_src = $placeholder_image_src;
-		}
-		
-		?>
-
-			<li class="bdt-slideshow-item elementor-repeater-item-<?php echo get_the_ID(); ?>">
-
-				<div class="bdt-ps-item-inner bdt-flex bdt-flex-middle" bdt-grid>
-					<div class="bdt-width-expand bdt-content-position-center">
-						<?php $this->render_item_content(); ?>
+				<?php if ($settings['show_category']) : ?>
+					<div class="bdt-ps-category" bdt-slideshow-parallax="y: 50,0,-110; opacity: 1,1,0">
+						<?php echo wc_get_product_category_list(get_the_ID(), ' '); ?>
 					</div>
-
-					<div class="bdt-ps-wc-product-img" style="background-image: url('<?php echo esc_url($image_src); ?>')">
-						
-					</div>
-				</div>
-				<?php if ('none' !== $settings['overlay']) :
-					$blend_type = ('blend' == $settings['overlay']) ? ' bdt-blend-' . $settings['blend_type'] : ''; ?>
-					<div class="bdt-overlay-default bdt-position-cover<?php echo esc_attr($blend_type); ?>"></div>
 				<?php endif; ?>
 
-            </li>
+				<?php if ($settings['show_title']) : ?>
+					<<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?> class="bdt-ps-title" bdt-slideshow-parallax="y: 70,0,-100; opacity: 1,1,0">
+						<a href="<?php the_permalink(); ?>">
+							<?php the_title(); ?>
+						</a>
+					</<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?>>
+				<?php endif; ?>
 
-		<?php
+				<?php if ($settings['show_excerpt']) : ?>
+					<div class="bdt-ps-text" bdt-slideshow-parallax="y: 90,0,-90; opacity: 1,1,0"><?php the_excerpt(); ?></div>
+				<?php endif; ?>
 
-		endwhile; wp_reset_postdata();
+				<?php if ($settings['show_price']) : ?>
+					<div class="bdt-ps-price" bdt-slideshow-parallax="y: 100,0,-70; opacity: 1,1,0">
+						<span class="wae-product-price"><?php woocommerce_template_single_price(); ?></span>
+					</div>
+				<?php endif; ?>
 
-    }
+				<?php if ($settings['show_cart']) : ?>
+					<div class="bdt-ps-add-to-cart-btn" bdt-slideshow-parallax="y: 110,0,-50; opacity: 1,1,0">
+						<?php if ($settings['show_cart']) : ?>
+							<div class="bdt-ps-add-to-cart">
+								<?php woocommerce_template_single_add_to_cart(); ?>
+							</div>
+						<?php endif; ?>
 
-    public function render() {
+					</div>
+				<?php endif; ?>
 
-        $this->render_header();
+			</div>
+			<?php
+				}
 
-        $this->render_slides_loop();
+				public function render_slides_loop() {
+					$settings = $this->get_settings_for_display();
 
-        $this->render_footer();
-    }
-}
+					$wp_query = $this->render_query();
+
+					while ($wp_query->have_posts()) : $wp_query->the_post();
+						global $product;
+
+						$placeholder_image_src = Utils::get_placeholder_image_src();
+						$image_src = Group_Control_Image_Size::get_attachment_image_src(get_post_thumbnail_id(), 'thumbnail_size', $settings);
+
+						if ($image_src) {
+							$image_final_src = $image_src;
+						} elseif ($placeholder_image_src) {
+							$image_final_src = $placeholder_image_src;
+						} else {
+							return;
+						}
+
+			?>
+
+				<li class="bdt-slideshow-item elementor-repeater-item-<?php echo get_the_ID(); ?>">
+
+					<div class="bdt-ps-item-inner bdt-flex bdt-flex-middle" bdt-grid>
+						<div class="bdt-width-expand bdt-content-position-center">
+							<?php $this->render_item_content(); ?>
+						</div>
+
+						<div class="bdt-ps-wc-product-img" style="background-image: url('<?php echo esc_url($image_final_src); ?>')">
+
+						</div>
+					</div>
+					<?php if ('none' !== $settings['overlay']) :
+							$blend_type = ('blend' == $settings['overlay']) ? ' bdt-blend-' . $settings['blend_type'] : ''; ?>
+						<div class="bdt-overlay-default bdt-position-cover<?php echo esc_attr($blend_type); ?>"></div>
+					<?php endif; ?>
+
+				</li>
+
+	<?php
+
+					endwhile;
+					wp_reset_postdata();
+				}
+
+				public function render() {
+
+					$this->render_header();
+
+					$this->render_slides_loop();
+
+					$this->render_footer();
+				}
+			}

@@ -1,5 +1,19 @@
 <?php
-use PrimeSlider\Prime_Slider_Loader;
+    
+    use PrimeSlider\Notices;
+    use PrimeSlider\Prime_Slider_Loader;
+    
+    define('BDTPS', ''); //Add prefix for all widgets
+    define('BDTPS_CP', '<span class="bdt-ps-widget-badge"></span>'); // if you have any custom style
+    define('BDTPS_SLUG', 'prime-slider'); // set your own alias
+    define('BDTPS_TITLE', 'Prime Slider'); // Set your own name for plugin
+    if ( !defined('BDTPS_NC') ) {
+        define('BDTPS_NC', '<span class="bdt-ps-new-control"></span>');
+    } // if you have any custom style
+    if ( !defined('BDTPS_PC') ) {
+        define('BDTPS_PC', '<span class="bdt-ps-pro-control"></span>');
+    } // if you have any custom style
+
 
 
 /**
@@ -401,6 +415,36 @@ function prime_slider_title_tags() {
     return $title_tags;
 }
 
+function prime_slider_time_diff($from, $to = '') {
+	$diff    = human_time_diff($from, $to);
+	$replace = array(
+		' hour'    => 'h',
+		' hours'   => 'h',
+		' day'     => 'd',
+		' days'    => 'd',
+		' minute'  => 'm',
+		' minutes' => 'm',
+		' second'  => 's',
+		' seconds' => 's',
+	);
+
+	return strtr($diff, $replace);
+}
+
+function prime_slider_post_time_diff($format = '') {
+	$displayAgo = esc_html__('ago', 'bdthemes-element-pack');
+
+	if ($format == 'short') {
+		$output = prime_slider_time_diff(strtotime(get_the_date()), current_time('timestamp'));
+	} else {
+		$output = human_time_diff(strtotime(get_the_date()), current_time('timestamp'));
+	}
+
+	$output = $output . ' ' . $displayAgo;
+
+	return $output;
+}
+
 /**
  * String to ID maker for any title to relavent id
  * @param  [type] $string any title or string
@@ -419,12 +463,21 @@ function prime_slider_string_id($string) {
     return $string;
 }
 
-function prime_slider_custom_excerpt($limit=50, $trail = '...') {
+function prime_slider_custom_excerpt($limit = 25, $strip_shortcode = false, $trail = '') {
 
-    $output = strip_shortcodes( wp_trim_words( get_the_content(), $limit, $trail ) );
+    $output = get_the_content();
 
-    return $output;
+    if ($limit) {
+        $output = wp_trim_words($output, $limit, $trail);
+    }
+
+    if ( $strip_shortcode ) {
+        $output = strip_shortcodes($output);
+    }
+
+    return wpautop($output);
 }
+
 
 class ps_menu_walker extends Walker_Nav_Menu {
     var $has_child = false;
@@ -539,7 +592,7 @@ class ps_menu_walker extends Walker_Nav_Menu {
         $output .= '</li>';
     }
 
-    function display_element ($element, &$children_elements, $max_depth, $depth = 0, $args, &$output) {
+    function display_element ($element, &$children_elements, $max_depth, $depth = 0, $args=[], &$output=null) {
         // attach to element so that it's available in start_el()
         $element->hasChildren = isset($children_elements[$element->ID]) && !empty($children_elements[$element->ID]);
         return parent::display_element($element, $children_elements, $max_depth, $depth, $args, $output);

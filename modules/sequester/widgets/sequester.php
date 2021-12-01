@@ -8,7 +8,7 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
-use Elementor\Utils;
+use PrimeSlider\Utils;
 use Elementor\Repeater;
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
@@ -24,7 +24,7 @@ class Sequester extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'bdt-widget-icon ps-wi-sequester bdt-new';
+		return 'bdt-widget-icon ps-wi-sequester';
 	}
 
 	public function get_categories() {
@@ -39,9 +39,9 @@ class Sequester extends Widget_Base {
 		return ['ps-sequester'];
 	}
 
-	// public function get_custom_help_url() {
-	// 	return 'https://youtu.be/8wlCWhSMQno';
-	// }
+	public function get_custom_help_url() {
+		return 'https://youtu.be/pk5kCstNHBY';
+	}
 
 	protected function _register_controls() {
 		$this->register_query_section_controls();
@@ -61,7 +61,7 @@ class Sequester extends Widget_Base {
 			[
 				'label'       => esc_html__('Size Ratio', 'bdthemes-prime-slider'),
 				'type'        => Controls_Manager::IMAGE_DIMENSIONS,
-				'description' => 'Slider ratio to widht and height, such as 16:9',
+				'description' => 'Slider ratio to width and height, such as 16:9',
 				'separator'	  => 'before',
 			]
 		);
@@ -149,17 +149,7 @@ class Sequester extends Widget_Base {
 				'label'   => __( 'Title HTML Tag', 'bdthemes-element-pack' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h1',
-				'options' => [
-					'h1'   => 'H1',
-					'h2'   => 'H2',
-					'h3'   => 'H3',
-					'h4'   => 'H4',
-					'h5'   => 'H5',
-					'h6'   => 'H6',
-					'div'  => 'div',
-					'span' => 'span',
-					'p'    => 'p',
-				],
+				'options' => prime_slider_title_tags(),
 				'condition' => [
 					'show_title' => 'yes'
 				]
@@ -174,15 +164,15 @@ class Sequester extends Widget_Base {
                 'options' => [
                     'left' => [
                         'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
-                        'icon'  => 'fas fa-align-left',
+                        'icon'  => 'eicon-text-align-left',
                     ],
                     'center' => [
                         'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
-                        'icon'  => 'fas fa-align-center',
+                        'icon'  => 'eicon-text-align-center',
                     ],
                     'right' => [
                         'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
-                        'icon'  => 'fas fa-align-right',
+                        'icon'  => 'eicon-text-align-right',
                     ],
                 ],
                 'selectors' => [
@@ -320,6 +310,16 @@ class Sequester extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'show_image_match_height',
+			[
+				'label'   => esc_html__('Image Match Height', 'bdthemes-prime-slider') . BDTPS_NC,
+				'type'    => Controls_Manager::SWITCHER,
+				'default' => 'yes',
+				'prefix_class' => 'bdt-ps-image-match-height--',
+			]
+		);
+
 		$this->end_controls_section();
 
 		
@@ -449,6 +449,49 @@ class Sequester extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'custom_overlay_color',
+			[
+				'label'   => esc_html__('Custom Overlay', 'bdthemes-prime-slider'),
+				'type'    => Controls_Manager::SWITCHER,
+			]
+		);
+
+		$this->add_control(
+			'overlay_color',
+			[
+				'label'     => esc_html__('Overlay Color', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-sequester .bdt-slideshow-item .bdt-slide-image:before' => 'background: {{VALUE}};'
+				],
+				'condition' => [
+					'custom_overlay_color' => 'yes'
+				]
+			]
+		);
+
+		$this->add_control(
+			'overlay_opacity',
+			[
+				'label' => esc_html__('Opacity', 'bdthemes-prime-slider'),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min' => 0,
+						'step' => 0.1,
+						'max' => 1,
+					],
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-sequester .bdt-slideshow-item .bdt-slide-image:before' => 'opacity: {{SIZE}};'
+				],
+				'condition' => [
+					'custom_overlay_color' => 'yes'
+				]
+			]
+		);
+
 		$this->start_controls_tabs('slider_item_style');
 
 		$this->start_controls_tab(
@@ -482,18 +525,44 @@ class Sequester extends Widget_Base {
 		);
 
 		$this->add_control(
+			'show_text_stroke',
+			[
+				'label'   => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_NC,
+				'type'    => Controls_Manager::SWITCHER,
+				'prefix_class' => 'bdt-text-stroke--',
+				'condition' => [
+					'show_title' => ['yes'],
+				],
+			]
+		);
+
+		$this->add_control(
 			'title_color',
 			[
 				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag a' => 'color: {{VALUE}}; -webkit-text-stroke-color: {{VALUE}};',
 				],
 				'condition' => [
 					'show_title' => ['yes'],
 				],
 			]
 		);
+
+		$this->add_control(
+            'first_word_title_color',
+            [
+                'label'     => esc_html__('First Word Color', 'bdthemes-prime-slider') . BDTPS_NC,
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag .frist-word' => 'color: {{VALUE}}; -webkit-text-stroke-color: {{VALUE}};',
+                ],
+                'condition' => [
+					'show_title' => ['yes'],
+				],
+            ]
+        );
 
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
@@ -753,6 +822,36 @@ class Sequester extends Widget_Base {
 		);
 
 		$this->add_control(
+			'slider_button_icon_heading',
+			[
+				'label' 	=> esc_html__('Icon', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::HEADING,
+			]
+		);
+
+		$this->add_control(
+			'slide_button_icon_color',
+			[
+				'label' 	=> __('Color', 'bdthemes-prime-slider') . BDTPS_NC,
+				'type' 		=> Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-slide-btn svg *' => 'stroke: {{VALUE}} !important;',
+				],
+			]
+		);
+
+		$this->add_control(
+			'slide_button_icon_background_color',
+			[
+				'label' 	=> __('Background', 'bdthemes-prime-slider') . BDTPS_NC,
+				'type' 		=> Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-sequester .bdt-slide-btn .bdt-slide-btn-icon' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
+		$this->add_control(
 			'slider_button_style_hover',
 			[
 				'label' 	=> esc_html__('Hover', 'bdthemes-prime-slider'),
@@ -799,59 +898,39 @@ class Sequester extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'slider_button_icon_hover_heading',
+			[
+				'label' 	=> esc_html__('Icon', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::HEADING,
+			]
+		);
+
+		$this->add_control(
+			'slide_button_icon_hover_color',
+			[
+				'label' 	=> __('Color', 'bdthemes-prime-slider') . BDTPS_NC,
+				'type' 		=> Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-slide-btn:hover svg *' => 'stroke: {{VALUE}} !important;',
+				],
+			]
+		);
+
+		$this->add_control(
+			'slide_button_icon_hover_bg_color',
+			[
+				'label' 	=> __('Background', 'bdthemes-prime-slider') . BDTPS_NC,
+				'type' 		=> Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-sequester .bdt-slide-btn:hover .bdt-slide-btn-icon' => 'background-color: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->end_controls_tab();
 
 		$this->end_controls_tabs();
-
-		$this->add_control(
-			'overlay_hr',
-			[
-				'type' => Controls_Manager::DIVIDER,
-			]
-		);
-
-		$this->add_control(
-			'custom_overlay_color',
-			[
-				'label'   => esc_html__('Custom Overlay', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-			]
-		);
-
-		$this->add_control(
-			'overlay_color',
-			[
-				'label'     => esc_html__('Overlay Color', 'bdthemes-prime-slider'),
-				'type'      => Controls_Manager::COLOR,
-				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider-sequester .bdt-slideshow-item .bdt-slide-image:before' => 'background: {{VALUE}};'
-				],
-				'condition' => [
-					'custom_overlay_color' => 'yes'
-				]
-			]
-		);
-
-		$this->add_control(
-			'overlay_opacity',
-			[
-				'label' => esc_html__('Opacity', 'bdthemes-prime-slider'),
-				'type'  => Controls_Manager::SLIDER,
-				'range' => [
-					'px' => [
-						'min' => 0,
-						'step' => 0.1,
-						'max' => 1,
-					],
-				],
-				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider-sequester .bdt-slideshow-item .bdt-slide-image:before' => 'opacity: {{SIZE}};'
-				],
-				'condition' => [
-					'custom_overlay_color' => 'yes'
-				]
-			]
-		);
 
 		$this->end_controls_section();
 
@@ -886,11 +965,21 @@ class Sequester extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'social_icon_style_color',
+			[
+				'label'     => esc_html__('Line Color', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-sequester .bdt-prime-slider-social-icon a .bdt-social-share-title:before' => 'background: {{VALUE}};',
+				],
+			]
+		);
+
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			[
 				'name'      => 'social_icon_background',
-				'types'     => ['classic', 'gradient'],
 				'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a',
 			]
 		);
@@ -1069,6 +1158,18 @@ class Sequester extends Widget_Base {
 		);
 
 		$this->add_control(
+			'navi_dot_heading',
+			[
+				'label'     => __('D O T S', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::HEADING,
+				'condition' => [
+					'show_navigation_dots' => ['yes'],
+				],
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
 			'navi_dot_color',
 			[
 				'label'     => __('Dot Color', 'bdthemes-prime-slider'),
@@ -1079,7 +1180,6 @@ class Sequester extends Widget_Base {
 				'condition' => [
 					'show_navigation_dots' => ['yes'],
 				],
-				'separator' => 'before',
 			]
 		);
 
@@ -1092,6 +1192,36 @@ class Sequester extends Widget_Base {
 					'{{WRAPPER}} .bdt-slideshow-nav li a:before' => 'border-color: {{VALUE}}',
 					'{{WRAPPER}} .bdt-prime-slider-skin-slide .bdt-dotnav li a' => 'background: {{VALUE}}',
 					'{{WRAPPER}} .bdt-prime-slider .bdt-dotnav li:hover a, {{WRAPPER}} .bdt-dotnav li.bdt-active a' => 'background: {{VALUE}}',
+				],
+				'condition' => [
+					'show_navigation_dots' => ['yes'],
+				],
+			]
+		);
+
+		$this->add_control(
+			'dots_border_color',
+			[
+				'label'     => __('Border Color', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li::before' => 'border: 1px solid {{VALUE}}',
+					'{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li.bdt-active::after' => 'border-top-color: {{VALUE}}',
+				],
+				'condition' => [
+					'show_navigation_dots' => ['yes'],
+				],
+			]
+		);
+
+		$this->add_control(
+			'active_dots_border_color',
+			[
+				'label'     => __('Active Border Color', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::COLOR,
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li.bdt-active::before' => 'border-top-color: {{VALUE}}; border-right-color: {{VALUE}}; border-bottom-color: {{VALUE}}',
+					'{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li.bdt-active::after' => 'border-top-color: {{VALUE}}',
 				],
 				'condition' => [
 					'show_navigation_dots' => ['yes'],
@@ -1186,9 +1316,9 @@ class Sequester extends Widget_Base {
 
 		?>
 			<div class="bdt-prime-slider">
-				<div <?php echo $this->get_render_attribute_string('slider'); ?> >
+				<div <?php $this->print_render_attribute_string('slider'); ?> >
 
-				<div class="bdt-position-relative bdt-visible-toggle" <?php echo $this->get_render_attribute_string('slideshow'); ?>>
+				<div class="bdt-position-relative bdt-visible-toggle" <?php $this->print_render_attribute_string('slideshow'); ?>>
 
 					<ul class="bdt-slideshow-items">
 		<?php
@@ -1233,7 +1363,7 @@ class Sequester extends Widget_Base {
 
 		?>
 
-			<div <?php echo $this->get_render_attribute_string('social-icon'); ?>>
+			<div <?php $this->print_render_attribute_string('social-icon'); ?>>
 
 				<?php foreach ($settings['social_link_list'] as $link) : ?>
 
@@ -1268,8 +1398,6 @@ class Sequester extends Widget_Base {
 	public function rendar_item_image($item, $alt = '') {
 		$settings = $this->get_settings_for_display();
 
-		
-		
 		$image_src = Group_Control_Image_Size::get_attachment_image_src($item['image']['id'], 'thumbnail_size', $settings);
 
 		if ( $image_src ) {
@@ -1309,7 +1437,7 @@ class Sequester extends Widget_Base {
 
 		<?php if ($content['slide_button_text'] && ('yes' == $settings['show_button_text'])) : ?>
 
-			<a <?php echo $this->get_render_attribute_string('slider-button'); ?>>
+			<a <?php $this->print_render_attribute_string('slider-button'); ?>>
 
 				<?php
 
@@ -1323,9 +1451,9 @@ class Sequester extends Widget_Base {
 							], '', '', true);
 
 							?>
-				<span <?php echo $this->get_render_attribute_string('content-wrapper'); ?>>
+				<span <?php $this->print_render_attribute_string('content-wrapper'); ?>>
 
-					<span <?php echo $this->get_render_attribute_string('text'); ?>><?php echo wp_kses($content['slide_button_text'], prime_slider_allow_tags('title')); ?><span class="bdt-slide-btn-icon"><svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="arrow-right"><polyline fill="none" stroke="#000" points="10 5 15 9.5 10 14"></polyline><line fill="none" stroke="#000" x1="4" y1="9.5" x2="15" y2="9.5"></line></svg></span></span>
+					<span <?php $this->print_render_attribute_string('text'); ?>><?php echo wp_kses($content['slide_button_text'], prime_slider_allow_tags('title')); ?><span class="bdt-slide-btn-icon"><svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="arrow-right"><polyline fill="none" stroke="#000" points="10 5 15 9.5 10 14"></polyline><line fill="none" stroke="#000" x1="4" y1="9.5" x2="15" y2="9.5"></line></svg></span></span>
 
 				</span>
 
@@ -1352,7 +1480,7 @@ class Sequester extends Widget_Base {
 
 				<?php if ($slide_content['title'] && ('yes' == $settings['show_title'])) : ?>
 					<div class="bdt-main-title">
-						<<?php echo esc_html($settings['title_html_tag']); ?> class="bdt-title-tag" bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0">
+						<<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?> class="bdt-title-tag" bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0">
 							<?php if ('' !== $slide_content['title_link']['url']) : ?>
 								<a href="<?php echo esc_url($slide_content['title_link']['url']); ?>">
 								<?php endif; ?>
@@ -1360,7 +1488,7 @@ class Sequester extends Widget_Base {
 								<?php if ('' !== $slide_content['title_link']['url']) : ?>
 								</a>
 							<?php endif; ?>
-						</<?php echo esc_html($settings['title_html_tag']); ?>>
+						</<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?>>
 					</div>
 				<?php endif; ?>
 

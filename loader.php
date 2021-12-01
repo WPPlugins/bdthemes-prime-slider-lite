@@ -92,16 +92,29 @@ class Prime_Slider_Loader {
 	 * @return [type] [description]
 	 */
 	private function _includes() {
+		
+		// Dynamic Select control
+		require BDTPS_PATH . 'traits/query-controls/select-input/dynamic-select-input-module.php';
+		require BDTPS_PATH . 'traits/query-controls/select-input/dynamic-select.php';
+		// Global Controls
+		require_once BDTPS_PATH . 'traits/global-widget-controls.php';
+		//require_once BDTPS_PATH . 'traits/global-swiper-controls.php';
+		//require_once BDTPS_PATH . 'traits/global-mask-controls.php';
+		
 		require BDTPS_PATH . 'includes/modules-manager.php';
-		if ( is_admin() ) {
-			if(!defined('BDTPS_CH')) {
-				require BDTPS_PATH . 'includes/admin.php';
-
-				// Load admin class for admin related content process
-				new Admin();
-			}
+		
+		if ( ps_is_dashboard_enabled() ) {
+		    if ( is_admin() ) {
+                // Admin settings controller
+                require( BDTPS_PATH . 'includes/class-settings-api.php' );
+                // Prime Slider admin settings here
+                require( BDTPS_PATH . 'includes/admin-settings.php' );
+            
+                // Load admin class for admin related content process
+                require BDTPS_PATH . 'includes/admin.php';
+                new Admin();
+            }
 		}
-
 	}
 
 	/**
@@ -158,13 +171,20 @@ class Prime_Slider_Loader {
 		wp_register_script( 'jquery-pagepiling', BDTPS_ASSETS_URL . 'vendor/js/jquery.pagepiling' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
 		wp_register_script( 'easings', BDTPS_ASSETS_URL . 'vendor/js/jquery.easings' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
 		wp_register_script( 'mThumbnailScroller', BDTPS_ASSETS_URL . 'vendor/js/jquery.mThumbnailScroller' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
+		wp_register_script( 'goodshare', BDTPS_ASSETS_URL . 'vendor/js/goodshare' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
+		wp_register_script( 'anime', BDTPS_ASSETS_URL . 'vendor/js/anime' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
+		wp_register_script( 'charming', BDTPS_ASSETS_URL . 'vendor/js/charming' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
+
+		wp_register_script( 'gsap', BDTPS_ASSETS_URL . 'vendor/js/gsap' . $suffix . '.js', [], '3.3.0', true );
+        wp_register_script( 'split-text', BDTPS_ASSETS_URL . 'vendor/js/SplitText' . $suffix . '.js', ['gsap'], '3.3.0', true );
 
 	}
 
 	public function register_site_styles() {
 		$direction_suffix = is_rtl() ? '.rtl' : '';
 
-		// wp_register_style( 'bdt-prime-slider-general', BDTPS_ASSETS_URL . 'css/ps-general' . $direction_suffix . '.css', [], BDTPS_VER );
+		wp_register_script( 'bdt-uikit-icons', BDTPS_ASSETS_URL . 'js/bdt-uikit-icons' . $direction_suffix . '.js', ['jquery', 'bdt-uikit'], '3.5.5', true );
+		wp_register_style('prime-slider-font', BDTPS_ASSETS_URL . 'css/prime-slider-font' . $direction_suffix . '.css', [], BDTPS_VER);
 
 	}
 
@@ -199,21 +219,6 @@ class Prime_Slider_Loader {
 		$suffix = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min';
 
 		wp_enqueue_script( 'prime-slider', BDTPS_ASSETS_URL . 'js/prime-slider-editor' . $suffix . '.js', ['backbone-marionette', 'elementor-common-modules', 'elementor-editor-modules',], BDTPS_VER, true );
-
-		// $locale_settings = [
-		// 	'i18n' => [],
-		// 	'urls' => [
-		// 		'modules' => BDTPS_MODULES_URL,
-		// 	],
-		// ];
-
-		// $locale_settings = apply_filters( 'element_pack/editor/localize_settings', $locale_settings );
-
-		// wp_localize_script(
-		// 	'prime-slider',
-		// 	'ElementPackConfig',
-		// 	$locale_settings
-		// );
 	}
 
 	/**

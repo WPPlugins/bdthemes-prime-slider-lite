@@ -62,18 +62,52 @@ final class Manager
     
     public function __construct()
     {
-        $modules = [
-            'blog',
-            'dragon',
-            'flogia',
-            'general',
-            'isolate',
-            'mount',
-            'multiscroll',
-            'pagepiling',
-            'sequester',
-            'woocommerce'
-        ];
+        $modules = [];
+        if ( ps_is_blog_enabled() ) {
+            $modules[] = 'blog';
+        }
+        if ( ps_is_dragon_enabled() ) {
+            $modules[] = 'dragon';
+        }
+        if ( ps_is_fiestar_enabled() ) {
+            $modules[] = 'fiestar';
+        }
+        if ( ps_is_flogia_enabled() ) {
+            $modules[] = 'flogia';
+        }
+        if ( ps_is_general_enabled() ) {
+            $modules[] = 'general';
+        }
+        if ( ps_is_isolate_enabled() ) {
+            $modules[] = 'isolate';
+        }
+        if ( ps_is_mercury_enabled() ) {
+            $modules[] = 'mercury';
+        }
+        if ( ps_is_mount_enabled() ) {
+            $modules[] = 'mount';
+        }
+        if ( ps_is_multiscroll_enabled() ) {
+            $modules[] = 'multiscroll';
+        }
+        if ( ps_is_pagepiling_enabled() ) {
+            $modules[] = 'pagepiling';
+        }
+        if ( ps_is_sequester_enabled() ) {
+            $modules[] = 'sequester';
+        }
+        if ( ps_is_storker_enabled() ) {
+            $modules[] = 'storker';
+        }
+        if ( ps_is_vertex_enabled() ) {
+            $modules[] = 'vertex';
+        }
+        if ( is_plugin_active( 'woocommerce/woocommerce.php' ) and ps_is_woocommerce_enabled() ) {
+            $modules[] = 'woocommerce';
+        }
+        if ( is_plugin_active( 'woocommerce/woocommerce.php' ) and ps_is_woolamp_enabled() ) {
+            $modules[] = 'woolamp';
+        }
         // Fetch all modules data
         foreach ( $modules as $module ) {
             $this->_modules[$module] = (require BDTPS_MODULES_PATH . $module . '/module.info.php');

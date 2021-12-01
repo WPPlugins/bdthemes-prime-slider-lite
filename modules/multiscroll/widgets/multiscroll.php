@@ -6,10 +6,11 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Repeater;
-use Elementor\Utils;
+use PrimeSlider\Utils;
 
 use PrimeSlider\Prime_Slider_Loader;
 
@@ -46,7 +47,7 @@ class Multiscroll extends Widget_Base {
 	}
 
 	public function get_custom_help_url() {
-		return 'https://youtu.be/UGBnjbp90eA';
+		return 'https://youtu.be/uzBHDw_mdRE';
 	}
 
 	protected function _register_controls() {
@@ -158,11 +159,11 @@ class Multiscroll extends Widget_Base {
 				'options' => [
 					'color' => [
 						'title' => esc_html__( 'Color', 'bdthemes-element-pack' ),
-						'icon'  => 'fas fa-paint-brush',
+						'icon'  => 'eicon-paint-brush',
 					],
 					'image' => [
 						'title' => esc_html__( 'Image', 'bdthemes-element-pack' ),
-						'icon'  => 'fas fa-image',
+						'icon'  => 'eicon-image',
 					],
 				],
 			]
@@ -206,11 +207,11 @@ class Multiscroll extends Widget_Base {
 				'options' => [
 					'color' => [
 						'title' => esc_html__( 'Color', 'bdthemes-element-pack' ),
-						'icon'  => 'fas fa-paint-brush',
+						'icon'  => 'eicon-paint-brush',
 					],
 					'image' => [
 						'title' => esc_html__( 'Image', 'bdthemes-element-pack' ),
-						'icon'  => 'fas fa-image',
+						'icon'  => 'eicon-image',
 					],
 				],
 			]
@@ -244,6 +245,53 @@ class Multiscroll extends Widget_Base {
 				],
 			]
 		);
+
+		$repeater->add_control(
+            'custom_style_popover',
+            [
+                'label'        => esc_html__('Custom Style', 'bdthemes-element-pack') . BDTPS_NC,
+                'type'         => Controls_Manager::POPOVER_TOGGLE,
+                'render_type'  => 'ui',
+                'return_value' => 'yes',
+            ]
+        );
+
+		$repeater->start_popover();
+
+		$repeater->add_control(
+            'repeater_title_color', 
+             [
+                'label'     => __('Title Color', 'bdthemes-element-pack'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-mltiscroll-slider {{CURRENT_ITEM}}.ms-section .bdt-mltiscroll-slider-content .bdt-mltiscroll-slider-title' => 'color: {{VALUE}}; -webkit-text-stroke-color: {{VALUE}};',
+                ],
+            ]
+        );
+
+		$repeater->add_control(
+            'repeater_sub_title_color', 
+             [
+                'label'     => __('Sub Title Color', 'bdthemes-element-pack'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-mltiscroll-slider {{CURRENT_ITEM}}.ms-section .bdt-mltiscroll-slider-content .bdt-mltiscroll-slider-subtitle' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+
+		$repeater->add_control(
+            'repeater_description_color', 
+             [
+                'label'     => __('Text Color', 'bdthemes-element-pack'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-mltiscroll-slider {{CURRENT_ITEM}}.ms-section .bdt-mltiscroll-slider-content .bdt-mltiscroll-slider-description' => 'color: {{VALUE}};',
+                ],
+            ]
+        );
+		
+		$repeater->end_popover();
 
 		$this->add_control(
 			'slides',
@@ -290,15 +338,23 @@ class Multiscroll extends Widget_Base {
             'content_position',
             [
                 'label'   => __( 'Content Position', 'bdthemes-prime-slider' ),
-                'type' 	  => Controls_Manager::SELECT,
+				'type'    => Controls_Manager::CHOOSE,
 				'default' => 'center',
-                'options' => [
-                    'center'     => __( 'Center', 'bdthemes-prime-slider' ),
-                    'text-left'  => __( 'Left', 'bdthemes-prime-slider' ),
-                    'text-right' => __( 'Right', 'bdthemes-prime-slider' ),
-                    // 'right'      => __( 'Right', 'bdthemes-prime-slider' ),
-                    // 'left'       => __( 'Left', 'bdthemes-prime-slider' ),
-                ],
+				'options'   => [
+					'text-left'   => [
+						'title' => esc_html__( 'Text Left and Image Right', 'bdthemes-prime-slider' ),
+						'icon'  => 'eicon-h-align-left',
+					],
+					'center' => [
+						'title' => esc_html__( 'All Content Center', 'bdthemes-prime-slider' ),
+						'icon'  => 'eicon-h-align-center',
+					],
+					'text-right'  => [
+						'title' => esc_html__( 'Image Left and Text Right', 'bdthemes-prime-slider' ),
+						'icon'  => 'eicon-h-align-right',
+					],
+				],
+				'toggle' => false
             ]
 		);
 		
@@ -328,19 +384,19 @@ class Multiscroll extends Widget_Base {
 				'options' => [
 					'left' => [
 						'title' => __( 'Left', 'bdthemes-prime-slider' ),
-						'icon'  => 'fas fa-align-left',
+						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [
 						'title' => __( 'Center', 'bdthemes-prime-slider' ),
-						'icon'  => 'fas fa-align-center',
+						'icon'  => 'eicon-text-align-center',
 					],
 					'right' => [
 						'title' => __( 'Right', 'bdthemes-prime-slider' ),
-						'icon'  => 'fas fa-align-right',
+						'icon'  => 'eicon-text-align-right',
 					],
 					'justify' => [
 						'title' => __( 'Justified', 'bdthemes-prime-slider' ),
-						'icon'  => 'fas fa-align-justify',
+						'icon'  => 'eicon-text-align-justify',
 					],
 				],
 				'selectors' => [
@@ -424,17 +480,7 @@ class Multiscroll extends Widget_Base {
 				'label'   => __( 'Title HTML Tag', 'bdthemes-prime-slider' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h1',
-				'options' => [
-					'h1'   => 'H1',
-					'h2'   => 'H2',
-					'h3'   => 'H3',
-					'h4'   => 'H4',
-					'h5'   => 'H5',
-					'h6'   => 'H6',
-					'div'  => 'div',
-					'span' => 'span',
-					'p'    => 'p',
-				],
+				'options' => prime_slider_title_tags(),
 				'condition' => [
 					'show_title' => 'yes'
 				]
@@ -558,12 +604,11 @@ class Multiscroll extends Widget_Base {
 			Group_Control_Border::get_type(),
 			[
 				'name'        => 'item_border',
-				'label'       => esc_html__( 'Border', 'bdthemes-prime-slider' ),
 				'selector'    => '{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-content',
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'item_border_radius',
 			[
 				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
@@ -575,7 +620,7 @@ class Multiscroll extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'item_content_padding',
 			[
 				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
@@ -601,17 +646,26 @@ class Multiscroll extends Widget_Base {
 		);
 
 		$this->add_control(
+			'show_text_stroke',
+			[
+				'label'   => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_NC,
+				'type'    => Controls_Manager::SWITCHER,
+				'prefix_class' => 'bdt-text-stroke--',
+			]
+		);
+
+		$this->add_control(
 			'title_color',
 			[
 				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-content .bdt-mltiscroll-slider-title' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-content .bdt-mltiscroll-slider-title' => 'color: {{VALUE}}; -webkit-text-stroke-color: {{VALUE}};',
 				],
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'title_spacing',
 			[
 				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
@@ -621,12 +675,20 @@ class Multiscroll extends Widget_Base {
 				],
 			]
 		);
+
+		$this->add_group_control(
+			Group_Control_Text_Shadow::get_type(),
+			[
+				'name' => 'text_shadow',
+				'label' => __( 'Text Shadow', 'plugin-domain' ) . BDTPS_NC,
+				'selector' => '{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-content .bdt-mltiscroll-slider-title',
+			]
+		);
 		
 		$this->add_group_control(
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-content .bdt-mltiscroll-slider-title',
 			]
 		);
@@ -655,7 +717,7 @@ class Multiscroll extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'sub_title_spacing',
 			[
 				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
@@ -670,7 +732,6 @@ class Multiscroll extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'sub_title_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-content .bdt-mltiscroll-slider-subtitle',
 			]
 		);
@@ -699,7 +760,7 @@ class Multiscroll extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'description_spacing',
 			[
 				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
@@ -714,7 +775,6 @@ class Multiscroll extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'description_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-content .bdt-mltiscroll-slider-description',
 			]
 		);
@@ -756,15 +816,6 @@ class Multiscroll extends Widget_Base {
 			Group_Control_Background::get_type(),
 			[
 				'name'     => 'button_background',
-				'types'    => [ 'gradient' ],
-				'selector' => '{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-button a',
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Box_Shadow::get_type(),
-			[
-				'name'     => 'button_box_shadow',
 				'selector' => '{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-button a',
 			]
 		);
@@ -775,11 +826,10 @@ class Multiscroll extends Widget_Base {
 				'name'        => 'button_border',
 				'label'       => esc_html__( 'Border', 'bdthemes-prime-slider' ),
 				'selector'    => '{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-button a',
-				'separator'   => 'before',
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'button_border_radius',
 			[
 				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
@@ -802,14 +852,13 @@ class Multiscroll extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'border_radius_advanced',
 			[
 				'label'       => esc_html__('Radius', 'bdthemes-prime-slider'),
         'description' => sprintf(__('For example: %1s or Go %2s this link %3s and copy and paste the radius value.', 'bdthemes-prime-slider'), '<b>30% 70% 82% 18% / 46% 62% 38% 54%</b>', '<a href="https://9elements.github.io/fancy-border-radius/" target="_blank">', '</a>'),
 				'type'        => Controls_Manager::TEXT,
 				'size_units'  => [ 'px', '%' ],
-				'separator'   => 'after',
 				'default'     => '30% 70% 82% 18% / 46% 62% 38% 54%',
 				'selectors'   => [
 					'{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-button a'     => 'border-radius: {{VALUE}}; overflow: hidden;',
@@ -820,7 +869,7 @@ class Multiscroll extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'button_padding',
 			[
 				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
@@ -829,7 +878,14 @@ class Multiscroll extends Widget_Base {
 				'selectors'  => [
 					'{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-button a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
-				'separator' => 'before',
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'button_box_shadow',
+				'selector' => '{{WRAPPER}} .bdt-mltiscroll-slider .bdt-mltiscroll-slider-button a',
 			]
 		);
 
@@ -961,7 +1017,7 @@ class Multiscroll extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
+		$this->add_responsive_control(
 			'navigation_border_radius',
 			[
 				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
@@ -1167,7 +1223,7 @@ class Multiscroll extends Widget_Base {
 					<?php endif; ?>
 		
 					<?php if ($content['title'] && ( 'yes' == $settings['show_title'] )) : ?>
-						<<?php echo esc_html($settings['title_html_tag']); ?> class="bdt-mltiscroll-slider-title">
+						<<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?> class="bdt-mltiscroll-slider-title">
 							<?php if ( '' !== $content['title_link']['url'] ) : ?>
 								<a href="<?php echo esc_url( $content['title_link']['url'] ); ?>">
 							<?php endif; ?>
@@ -1175,7 +1231,7 @@ class Multiscroll extends Widget_Base {
 							<?php if ( '' !== $content['title_link']['url'] ) : ?>
 								</a>
 							<?php endif; ?>
-						</<?php echo esc_html($settings['title_html_tag']); ?>>
+						</<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?>>
 					<?php endif; ?>
 		
 					<?php if ($content['description'] && ( 'yes' == $settings['show_description'] )) : ?>
@@ -1216,7 +1272,7 @@ class Multiscroll extends Widget_Base {
 
 				?>
 
-				<div <?php echo $this->get_render_attribute_string('ms_section_left'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($left_bg); ?>">
+				<div <?php $this->print_render_attribute_string('ms_section_left'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($left_bg); ?>">
 					<div class="intro">
 					<?php $this->rendar_item_content($slide); ?>
 					<?php if ($slide['slide_image']['url']) : ?>
@@ -1225,7 +1281,7 @@ class Multiscroll extends Widget_Base {
 					</div>
 					<?php if ( $settings['button_position'] == 'left' ) : ?>
 						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
-							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+							<div <?php $this->print_render_attribute_string('button-position'); ?>>
 								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
 									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
 								<?php endif; ?>
@@ -1262,7 +1318,7 @@ class Multiscroll extends Widget_Base {
 
 				?>
 
-				<div <?php echo $this->get_render_attribute_string('ms_section_right'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($right_bg); ?>">
+				<div <?php $this->print_render_attribute_string('ms_section_right'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($right_bg); ?>">
 					<div class="intro">
 					<?php $this->rendar_item_content($slide); ?>
 					<?php if ($slide['slide_image']['url']) : ?>
@@ -1272,7 +1328,7 @@ class Multiscroll extends Widget_Base {
 
 					<?php if ( $settings['button_position'] == 'right' ) : ?>
 						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
-							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+							<div <?php $this->print_render_attribute_string('button-position'); ?>>
 								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
 									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
 								<?php endif; ?>
@@ -1322,13 +1378,13 @@ class Multiscroll extends Widget_Base {
 				}
 				?>
 
-				<div <?php echo $this->get_render_attribute_string('ms_section_left'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($left_bg); ?>">
+				<div <?php $this->print_render_attribute_string('ms_section_left'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($left_bg); ?>">
 					<div class="intro">
 						<?php $this->rendar_item_content($slide); ?>
 					</div>
 					<?php if ( $settings['button_position'] == 'left' ) : ?>
 						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
-							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+							<div <?php $this->print_render_attribute_string('button-position'); ?>>
 								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
 									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
 								<?php endif; ?>
@@ -1364,14 +1420,14 @@ class Multiscroll extends Widget_Base {
 				}
 				?>
 
-				<div <?php echo $this->get_render_attribute_string('ms_section_right'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($right_bg); ?>">
+				<div <?php $this->print_render_attribute_string('ms_section_right'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($right_bg); ?>">
 					
 					<?php if ($slide['slide_image']['url']) : ?>
 						<?php $this->rendar_item_image($slide); ?>
 					<?php endif; ?>
 					<?php if ( $settings['button_position'] == 'right' ) : ?>
 						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
-							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+							<div <?php $this->print_render_attribute_string('button-position'); ?>>
 								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
 									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
 								<?php endif; ?>
@@ -1416,13 +1472,13 @@ class Multiscroll extends Widget_Base {
 				}
 				?>
 
-				<div <?php echo $this->get_render_attribute_string('ms_section_left'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($left_bg); ?>">
+				<div <?php $this->print_render_attribute_string('ms_section_left'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($left_bg); ?>">
 					<?php if ($slide['slide_image']['url']) : ?>
 						<?php $this->rendar_item_image($slide); ?>
 					<?php endif; ?>
 					<?php if ( $settings['button_position'] == 'left' ) : ?>
 						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
-							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+							<div <?php $this->print_render_attribute_string('button-position'); ?>>
 								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
 									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
 								<?php endif; ?>
@@ -1458,13 +1514,13 @@ class Multiscroll extends Widget_Base {
 				}
 				?>
 
-				<div <?php echo $this->get_render_attribute_string('ms_section_right'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($right_bg); ?>">
+				<div <?php $this->print_render_attribute_string('ms_section_right'); ?> data-label="<?php echo $slide['title']; ?>" style="<?php echo esc_attr($right_bg); ?>">
 					<div class="intro">
 					<?php $this->rendar_item_content($slide); ?>
 					</div>
 					<?php if ( $settings['button_position'] == 'right' ) : ?>
 						<?php if ($slide['slide_button'] && ( 'yes' == $settings['show_button'] )) : ?>
-							<div <?php echo $this->get_render_attribute_string('button-position'); ?>>
+							<div <?php $this->print_render_attribute_string('button-position'); ?>>
 								<?php if ( '' !== $slide['button_link']['url'] ) : ?>
 									<a href="<?php echo esc_url( $slide['button_link']['url'] ); ?>">
 								<?php endif; ?>
@@ -1507,7 +1563,7 @@ class Multiscroll extends Widget_Base {
 		);
 
 		?>
-		<div <?php echo $this->get_render_attribute_string('multiscroll_slider'); ?> id="<?php echo esc_attr($id); ?>">
+		<div <?php $this->print_render_attribute_string('multiscroll_slider'); ?> id="<?php echo esc_attr($id); ?>">
 
 			<?php
 			if ( 'text-right' == $settings['content_position'] ) {

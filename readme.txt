@@ -1,22 +1,21 @@
 === Prime Slider - Addons For Elementor ===
-Contributors: bdthemes, selimmw, mohammaadfarid, freemius
+Contributors: bdthemes, selimmw, mohammaadfarid, sohanurrahman, rakibulpk, maudud, abutalib, shahidul0005, freemius
 Donate link: http://bdthemes.com/
-Tags: elementor, prime slider, prime, slider, addon, elementor addon, dynamic slider, woocommerce slider, multiscroll
+Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
-Tested up to: 5.6.0
+Tested up to: 5.8.2
 Requires PHP: 5.6.42
-Stable tag: 1.12.0
+Stable tag: 2.2.0
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.0.14
+Elementor tested up to: 3.4.8
 
-Best Addon for Elementor WordPress Plugin with 25+ Awesome slider design that you can use your modern website with elementor page builder.
-
+Best Addon for Elementor WordPress Plugin with 30+ Awesome slider design that you can use your modern website with elementor page builder.
 
 == Description ==
 
-An out of the box slider, [Prime slider](http://primeslider.pro/) comes with modern and trendy design feature and ready to go options. Based on [Elementor Page Builder](https://wordpress.org/plugins/elementor/), this is a drag and drop slider with lots of variation. Prime Slider for Elementor has been developed with world’s best practice code standard and meets proper validation using the latest CSS, HTML5 and PHP 7.x technologies to bring you a professional level slider for Elementor Page Builder Plugin that is WordPress 5.2x ready.
+An out of the box slider, [Prime slider](http://primeslider.pro/) comes with modern and trendy design feature and ready to go options. Based on [Elementor Page Builder](https://wordpress.org/plugins/elementor/), this is a drag and drop slider with lots of variation. Prime Slider for Elementor has been developed with world’s best practice code standard and meets proper validation using the latest CSS, HTML5 and PHP 8.x technologies to bring you a professional level slider for Elementor Page Builder Plugin that is WordPress 5.8x ready.
 
 Fully responsive unique hero come slider & all type of device responsive ready each slide.
 
@@ -28,7 +27,8 @@ It’s also multilingual ready.
 
 = Widget Demos =
 
-= Free For Lifetime =
+= Full Featured Free Widgets For Lifetime =
+
 1. [General - Base](https://primeslider.pro/demo/general/) - General slider comes with some uniue features. We focused on visitors need. Make them comfortable with the more organized content.
 2. [Meteor - Skin](https://primeslider.pro/demo/general-skin-meteor/) - Same like general slider, meteor  slider also consist of unique features. The layout is different and also the navigation placement is different.
 3. [Crelly - Skin](https://primeslider.pro/demo/general-skin-crelly/) - Simplicity gives crelly slider a aweso0me looks.
@@ -37,25 +37,36 @@ social share buttons, slider number and navigation with heading and sub heading 
 5. [Isolate - Base](https://primeslider.pro/demo/isolate/) - Feature your product or services – Isolate slider is the perfect choice. Add your related media files with heading and call to  action button can increase  you conversion rate.
 6. [Locate - Skin](https://primeslider.pro/demo/isolate-skin-locate/) - Another clean slider with trendy design style. With a background box to highlight the media files to focus more.
 7. [Slice - Skin](https://primeslider.pro/demo/isolate-skin-slice/) - Very very unique design with new ideas to feature your service or product or tag line.Three different part background color gives this slider a more dynamic way to design hero section with Prime slider.
-8. [Blog - Base](https://primeslider.pro/demo/blog-page/) - Sometimes you need your blog post to show on hero section to increase your visitors make more engage.
-9. [Coral - Skin](https://primeslider.pro/demo/blog-skin-coral/) - Show your blog post more the any other websites on the internet.
-10. [Folio - Skin](https://primeslider.pro/demo/blog-skin-folio/) - Simple slider with post title, and the author photo. This is way minimal design with simple effect.
+8. [Blog - Base](https://primeslider.pro/demo/blog-page/) - Blog slider is a specially developed slider widget for blogging websites, by Prime Slider plugin. The slider acts as a single page blog guide with a stunning graphic and a modern content layout. See the demo
+9. [Coral - Skin](https://primeslider.pro/demo/blog-skin-coral/) - Blog Skin Coral has a mind-blowing hypnotic layout design with a serene image content arrangement on your home page. The slider looks mystic and charming while it's fully customizable. See the demo
+10. [Folio - Skin](https://primeslider.pro/demo/blog-skin-folio/) - Blog Skin Folio is a compact hero section layout package with a dynamic background animation (Kenburns animation) with the author bio layout at the bottom. This is a auto span slider with a self changing post background. See the demo
 11. [Zinest - Skin](https://primeslider.pro/demo/blog-skin-zinest/) - Blog post slider with post thumbnail, post title and excerpt options with navigation and other basic prime slider – we named it zinest slider.
-12. [Flogia Slider - Widget](https://primeslider.pro/demo/flogia/) - You can make brand new blogging slider with this widget. it's support post query so you can show your post by query.
-13. [WooCommerce - Base](https://primeslider.pro/homepage/woocommerce/) - If you want a cool look WooCommerce based website homepage so you must use our prime slider WooCommerce widget.
-14. [Multiscroll - Widget](https://primeslider.pro/demo/multiscroll/) - Multiscroll slider comes with some uniue features. We focused on visitors need. Make them comfortable with the more organized content.
-15. [Dragon - Base](https://primeslider.pro/demo/dragon/) - Dragon slider comes with some uniue features. We focused on visitors need. Make them comfortable with the more organized content.
-16. [Pagepiling - Base](https://primeslider.pro/demo/pagepiling/) - Pagepiling slider comes with some uniue features. We focused on visitors need. Make them comfortable with the more organized content.
-17. [Sequester - Base](https://primeslider.pro/demo/sequester/) - Sequester slider comes with some uniue features. We focused on visitors need. Make them comfortable with the more organized content.
-18. [Mount - Base](https://primeslider.pro/demo/mount/) - Mount slider comes with some uniue features. We focused on visitors need. Make them comfortable with the more organized content.
+12. [Flogia](https://primeslider.pro/demo/flogia/) - Flogia slider is a blog-type post slider widget with a thumb gallery at the bottom. This slider was designed to present an overwhelming slider graphics on your hero page. See the demo
+13. [WooCommerce](https://primeslider.pro/demo/woocommerce/) - If you want a cool look WooCommerce based website homepage so you must use our prime slider WooCommerce widget.
+14. [Woolamp](https://primeslider.pro/demo/woolamp/) - Woolamp is a WooCommerce product slider widget having a blog-type layout. Developed by Prime Slider, this widget support all features of WooCommerce including social share. See the demo
+15. [Multiscroll](https://primeslider.pro/demo/multiscroll/) - The Multiscroll slider lets you design one page unique split-image slider with animated slider panels. It's a full-screen slider with no space for a second header or footer, just use the whole page. see the demo
+16. [Dragon](https://primeslider.pro/demo/dragon/) - Dragon slider is the most notorious slider widget with tempting graphics and appealing content layout. The slider gives off a modern and mysterious vide with a stunning background style. See the demo
+17. [Pagepiling](https://primeslider.pro/demo/pagepiling/) - Pagepiling slider is another one-page section slider with a lightbox & instant social share buttons. The slider has a minimalistic layout and is suitable for a single section web page. See the demo
+18. [Sequester](https://primeslider.pro/demo/sequester/) - Sequester slider has a modern content layout with navigation stacked on the right-hand position. The slider comes with a lot of text animations that makes it look sleek yet minimalistic. See the demo
+19. [Mount](https://primeslider.pro/demo/mount/) - Mount slider comes with some uniue features. We focused on visitors need. Make them comfortable with the more organized content.
+20. [Storker](https://primeslider.pro/demo/storker/) - Storker is a full-width slider widget developed by Prime Slider and team. The slider presents smooth transition between slider items with a blog type approach. The main layout consist of a post list and active detail of the post in broad view. See the demo
+21. [Mercury](https://primeslider.pro/demo/mercury/) - Mercury base slider is a minimalistic slider widget developed by the Prime Slider plugin. Display posts using a lot of white background to let users keep their focus on the content. See the demo
+22. [Fiestar](https://primeslider.pro/demo/fiestar/) - Flestar is a totally unique carousel type slider widget developed by the Prime Slider plugin. The slider displays post image in a thumb pin style with minimum detail (title & category by default). See the demo
+23. [Vertex](https://primeslider.pro/demo/vertex/) - Vertex base slider is a unique and tricky slider widget that presents your posts resembling a horizontal timeline. The whole slider can be customized to perfectly fit as a featured section on your site. See the demo
 
 = Pro Version =
-1. [Custom Slider - Widget](https://primeslider.pro/demo/custom/) - You can make any design by this slider. Create your template then select in the custom slider that's it.
-2. [WooStand - Base](https://primeslider.pro/demo/woostand/) - If you want a cool look WooCommerce based website homepage so you must use our prime slider WooStand widget.
-3. [Event Calendar - Widget](https://primeslider.pro/demo/event-calendar/) - Event Calendar slider comes with some uniue features with Event Calendar Countdown feature. We focused on visitors need. You must need this if you’re bulding a event based sites.
-4. [Fluent Slider - Widget](https://primeslider.pro/demo/fluent/) - You can make brand new blogging slider with this widget. it's support post query so you can show your post by query.
-5. [Flexure - Base](https://primeslider.pro/demo/flexure/) - If you want a cool look Carousel based website homepage so you must use our prime slider Flexure widget.
-6. [Monster - Base](https://primeslider.pro/demo/monster/) - If you want a cool look Carousel based website homepage so you must use our prime slider Monster widget.
+
+1. [Custom](https://primeslider.pro/demo/custom/) - You can make any design by this slider. Create your template then select in the custom slider that's it.
+2. [WooStand](https://primeslider.pro/demo/woostand/) - WooStand is an WooCommerce based slider that brings out the potential of your online shop. Best for selling products online with an eye-grabbing layout. see the demo
+3. [Event Calendar](https://primeslider.pro/demo/event-calendar/) - Event Calendar slider comes with some uniue features with Event Calendar Countdown feature. We focused on visitors need. You must need this if you’re bulding a event based sites.
+4. [Fluent](https://primeslider.pro/demo/fluent/) - You can make brand new blogging slider with this widget. it's support post query so you can show your post by query.
+5. [Flexure](https://primeslider.pro/demo/flexure/) - Flexure is a full-width slider widget with an eye-catchy background synchronization. It has a tab-like layout that changes the background images by simply hovering over the titles. See the demo
+6. [Monster](https://primeslider.pro/demo/monster/) - The Monster slider comes with a coverflow carousel layout by default. It has a minimalistic content delivery with a full-width section coverage. Best for featuring products or posts. See the demo
+7. [Wooexpand](https://primeslider.pro/demo/wooexpand/) - Wooexpand slider is made for WooCommerce websites. This is an accordion type website having a smooth background animation. It integrates fully with WooCommerce and all of its applications. See the demo
+8. [Knily](https://primeslider.pro/demo/knily/) - Knily slider is a full-width slider widget, packed with a wide base display and floating thumb tabs. This slider can occupy your hero section to show your most treasured post with style. See the demo
+9. [Marble](https://primeslider.pro/demo/marble/) - Marble base slider is a unique and tricky slider widget that presents your posts resembling a horizontal timeline. The whole slider can be customized to perfectly fit as a featured section on your site. See the demo
+10. [Astoria](https://primeslider.pro/demo/astoria/) - Astoria is a wonderful slider widget for decorating your hero page with the perfect and elegant looking slide. Equipped with social share buttons, the slider can easily catch your visitor's eyes, enough to boost the first impression to the maximum. See the demo
+11. [Crossroad](https://primeslider.pro/demo/crossroad/) - Looking for something fun? The Crossroad Slider widget is the craziest looking slider you will ever find owned by the Prime Slider plugin. Now you can display slider posts in a marveled way using a totally new concept of art. See the demo
 
 == Installation ==
  
@@ -67,6 +78,159 @@ e.g.
 2. Activate the plugin through the 'Plugins' menu in WordPress
  
 == Changelog ==
+
+= 2.2.0 =
+
+* Added: Astoria Widget Added
+* Added: Crossroad Widget Added
+* Added: New query system added in WooCommerce (WooCommerce, WooExpand, WooLamp and WooStand) widget
+* Fixed: Minor issue fixed in General Slider (Thanks to Jay)
+
+= 2.1.1 =
+
+* Added: Advanced Animation option added in Blog and Isolate Widgets
+* Added: Content Margin option added in Dragon Widgets
+* Added: Content Max Width option added in Flogia Widget
+* Updated: Prime Slider Dashboard Updated
+
+= 2.1.0 =
+
+* Added: Vertex Widget Added
+
+= 2.0.2 =
+
+* Fixed: Thumbs show hide option added in Knily Widget
+* Fixed: Design issue Fixed in Knily and marble Widgets
+
+= 2.0.1 =
+
+* Fixed: Script minor issue Fixed
+
+= 2.0.0 =
+
+* Added: Knily Widget Added
+* Added: Marble Widget Added
+* Added: Fiestar Widget Added
+* Added: Mercury Widget Added
+* Added: Search Widget option Added in Prime Slider Dashboard
+* Added: New Query Controls system added in all post type slider widget
+
+= 1.14.3 =
+
+* Added: Storker Widget Added
+* Added: Excerpt Top spacing option added in Crelly skin General Widget
+* Added: Otherview Text show/hide option added in Crelly skin General Widget
+
+= 1.14.2 =
+
+* Added: Lightbox show/hide option added in Monster Widget
+* Added: Published By show/hide option added in Flogia Widget
+* Fixed: Editor mode height issue fixed in Custom Slider Widget
+
+= 1.14.1 =
+
+* Added: Alter Button and Excerpt option added in General Widget
+* Added: Parallax Animation show/hide option added in General Widget
+* Added: Scrollspy Delay option added in Wooexpand Widget
+* Added: Author, Date, Comments show/hide option added in Blog Widget
+* Fixed: Control not showing issue fixed in General widget
+
+= 1.14.0 =
+
+* Added: Wooexpand Widget added
+* Fixed: Description color issue fixed in Flexure Widget
+
+= 1.13.1 =
+
+* Added: Single product title link added in WooCommerce, Woostand, Woolamp Widget
+* Fixed: Navigation number color not showing and space between issue fixed in General skin Crelly Widget (Thanks Stanly Stanly)
+
+= 1.13.0 =
+
+* Added: Woolamp Slider Widget Added
+
+= 1.12.11 =
+
+* Fixed: Security issue fixed for some special cases
+* Fixed: Video loading issue fixed in Custom Slider Widget
+
+= 1.12.10 =
+
+* Fixed: Animation Status error issue fixed in General Widget
+* Fixed: All widgets title tag size security issue fixed
+
+= 1.12.9 =
+
+* Added: Glassmorphism option added in Woostand and Blog skin Zinest, Folio Widget for some special cases
+* Added: Background option added in Woostand and Blog skin Folio Widget
+* Added: First Word Color option added in Dragon Base, Blog Base Widget
+* Added: Blur Effect show hide option added in Dragon Widget
+* Added: Content Padding option added in Woocommerce Widget
+* Fixed: First Reload thumbnav all active issue fixed in Flogia Widget
+* Fixed: Category background overflow show issue fixed in WooCommerce Widget
+* Fixed: Text Color issue fixed in Blog Widget
+* Fixed: Section height issue fixed in Custom Widget
+* Fixed: Center Alignment issue fixed in Multiscroll Widget
+
+= 1.12.8 =
+
+* Added: Image Size option added in Blog, General, Flogia, Fluent, WooCommerce, WooStand Widgets
+* Added: All widgets on/off control added by filter hook for developers. more control hooks are coming soon :)
+* Fixed: Kenburns Animation issue fixed in Blog skin Coral, Folio, Zinest Widget(Thanks Dave Riches)
+
+= 1.12.7 =
+
+* Added: Image/Background position, size, repeat, attachment options added in Blog base and skin coral, folio, zinest, Dragon, Event Calendar, Flexure, Flogia, Fluent, Mount, WooStand, Woocommerce, General base and skin Crelly, meteor, slide, Pagepiling Base Widgets
+* Added: Text/Excerpt option added in Flogia Widget
+* Removed: Show Image option removed in Event Calendar Widget
+
+= 1.12.6 =
+
+* Added: Missing Features and controls added in Blog Base and skin Coral, Zinest, Folio Widget
+* Updated: Design Updated in Blog Base and skin Coral, Zinest, Folio Widget
+* Fixed: Header z-index issue fixed in General, Isolate, Blog Widget (Thanks Charisar)
+
+= 1.12.5 =
+
+* Fixed: Minor error issue fixed in General Widget (Thanks Stewardjohn)
+
+= 1.12.4 =
+
+* Added: Repeater item Custom style option added in Multiscroll Widget
+* Added: Text Stroke control option added General base with all skin, Multiscroll, Blog Base with all skin, Dragon, Flogia, Isolate base with all skin, Mount, Pagepiling, Sequester, Fluent, Event Calendar, WooCommerce, Woostand Widgets
+* Added: Text/Excerpt option added in Blog base and skin Zinest, Fluent Widgets
+* Added: Icon control, Image match height on/off option added in Sequester Widget
+* Fixed: Item match height issue fixed in Custom Slider Widget
+* Fixed: Featured Post style issue fixed in Flogia Widget
+
+= 1.12.3 =
+
+* Added: Advanced Animation option added in General Widget all skin (Pro Version Only)
+* Added: Isolate skin slice Image size & title Left spacing option added
+* Added: Title Text Shadow option added in Multiscroll Widget
+* Added: Some style control option added and updated Multiscroll, Pagepiling, Blog Widgets
+* Added: Navigation Arrows Icon and some control options added in Flexure widget
+* Fixed: Image match height issue fixed in Isolate widget
+* Fixed: Some minor issue fixed Skin Coral Blog Widget
+* Fixed: Social icon hover background issue fixed in skin Coral Blog Widget
+* Fixed: Scroll down icon not showing issue fixed in isolate widget (Thanks Lorraine Mills)
+* Fixed: Content max width issue fixed in Multiscroll Widget
+
+= 1.12.2 =
+
+* Added: Advanced Animation option added in General Widget (Pro Version Only)
+* Added: Content Position option added in WooStand Widget
+* Updated: Blog Slider animation updated
+* Updated: WooStand Slider animation updated
+* Updated: Flogia Slider animation updated
+* Updated: Fluent Slider animation updated
+
+= 1.12.1 =
+
+* Added: Flexure Widget navigation arrows option added
+* Added: Some style control option added and updated General, Isolate, WooCommerce Widgets
+* Fixed: Fixed image Cropping issue in Isolate Widgets
+* Fixed: Button link issue fixed in Isolate skin slice Widget (Thanks Gal Levi)
 
 = 1.12.0 =
 

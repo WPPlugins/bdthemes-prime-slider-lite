@@ -10,7 +10,7 @@ use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Text_Shadow;
-use Elementor\Utils;
+use PrimeSlider\Utils;
 use Elementor\Repeater;
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
@@ -26,7 +26,7 @@ class Mount extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'bdt-widget-icon ps-wi-mount bdt-new';
+		return 'bdt-widget-icon ps-wi-mount';
 	}
 
 	public function get_categories() {
@@ -41,9 +41,9 @@ class Mount extends Widget_Base {
 		return ['ps-mount'];
 	}
 
-	// public function get_custom_help_url() {
-	// 	return 'https://youtu.be/VMBuGusjvtM';
-	// }
+	public function get_custom_help_url() {
+		return 'https://youtu.be/DGIlfM61T0E';
+	}
 
 	protected function _register_controls() {
 		$this->register_query_section_controls();
@@ -133,17 +133,7 @@ class Mount extends Widget_Base {
 				'label'   => __( 'Title HTML Tag', 'bdthemes-element-pack' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h1',
-				'options' => [
-					'h1'   => 'H1',
-					'h2'   => 'H2',
-					'h3'   => 'H3',
-					'h4'   => 'H4',
-					'h5'   => 'H5',
-					'h6'   => 'H6',
-					'div'  => 'div',
-					'span' => 'span',
-					'p'    => 'p',
-				],
+				'options' => prime_slider_title_tags(),
 				'condition' => [
 					'show_title' => 'yes'
 				]
@@ -158,15 +148,15 @@ class Mount extends Widget_Base {
                 'options' => [
                     'left' => [
                         'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
-                        'icon'  => 'fas fa-align-left',
+                        'icon'  => 'eicon-text-align-left',
                     ],
                     'center' => [
                         'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
-                        'icon'  => 'fas fa-align-center',
+                        'icon'  => 'eicon-text-align-center',
                     ],
                     'right' => [
                         'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
-                        'icon'  => 'fas fa-align-right',
+                        'icon'  => 'eicon-text-align-right',
                     ],
                 ],
                 'selectors' => [
@@ -270,6 +260,116 @@ class Mount extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'background_image_toggle',
+			[
+				'label' => __('Image Settings', 'bdthemes-element-pack') . BDTPS_NC,
+				'type' => Controls_Manager::POPOVER_TOGGLE,
+				'label_off' => __('None', 'bdthemes-element-pack'),
+				'label_on' => __('Custom', 'bdthemes-element-pack'),
+				'return_value' => 'yes',
+				'separator' => 'before'
+			]
+		);
+		
+		$this->start_popover();
+
+		$this->add_responsive_control(
+			'background_image_position',
+			[
+				'label'   => _x( 'Position', 'bdthemes-prime-slider' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => '',
+				'options' => [
+					''              => _x( 'Default', 'bdthemes-prime-slider' ),
+					'center center' => _x( 'Center Center', 'bdthemes-prime-slider' ),
+					'center left'   => _x( 'Center Left', 'bdthemes-prime-slider' ),
+					'center right'  => _x( 'Center Right', 'bdthemes-prime-slider' ),
+					'top center'    => _x( 'Top Center', 'bdthemes-prime-slider' ),
+					'top left'      => _x( 'Top Left', 'bdthemes-prime-slider' ),
+					'top right'     => _x( 'Top Right', 'bdthemes-prime-slider' ),
+					'bottom center' => _x( 'Bottom Center', 'bdthemes-prime-slider' ),
+					'bottom left'   => _x( 'Bottom Left', 'bdthemes-prime-slider' ),
+					'bottom right'  => _x( 'Bottom Right', 'bdthemes-prime-slider' ),
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' => 'background-position: {{VALUE}};',
+				],
+				'condition' => [
+					'background_image_toggle' => 'yes'
+				],
+				'render_type' => 'ui',
+			]
+		);
+
+		$this->add_responsive_control(
+			'background_image_attachment',
+			[
+				'label'   => _x( 'Attachment', 'bdthemes-prime-slider' ),
+				'type'    => Controls_Manager::SELECT,
+				'default' => '',
+				'options' => [
+					''       => _x( 'Default', 'bdthemes-prime-slider' ),
+					'scroll' => _x( 'Scroll', 'bdthemes-prime-slider' ),
+					'fixed'  => _x( 'Fixed', 'bdthemes-prime-slider' ),
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' => 'background-attachment: {{VALUE}};',
+				],
+				'condition' => [
+					'background_image_toggle' => 'yes'
+				],
+				'render_type' => 'ui',
+			]
+		);
+
+		$this->add_responsive_control(
+			'background_image_repeat',
+			[
+				'label'      => _x( 'Repeat', 'bdthemes-prime-slider' ),
+				'type'       => Controls_Manager::SELECT,
+				'default'    => '',
+				'options'    => [
+					''          => _x( 'Default', 'bdthemes-prime-slider' ),
+					'no-repeat' => _x( 'No-repeat', 'bdthemes-prime-slider' ),
+					'repeat'    => _x( 'Repeat', 'bdthemes-prime-slider' ),
+					'repeat-x'  => _x( 'Repeat-x', 'bdthemes-prime-slider' ),
+					'repeat-y'  => _x( 'Repeat-y', 'bdthemes-prime-slider' ),
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' => 'background-repeat: {{VALUE}};',
+				],
+				'condition' => [
+					'background_image_toggle' => 'yes'
+				],
+				'render_type' => 'ui',
+			]
+		);
+		
+		$this->add_responsive_control(
+			'background_image_size',
+			[
+				'label'      => _x( 'Size', 'bdthemes-prime-slider' ),
+				'type'       => Controls_Manager::SELECT,
+				'default'    => '',
+				'options'    => [
+					''        => _x( 'Default', 'bdthemes-prime-slider' ),
+					'auto'    => _x( 'Auto', 'bdthemes-prime-slider' ),
+					'cover'   => _x( 'Cover', 'bdthemes-prime-slider' ),
+					'contain' => _x( 'Contain', 'bdthemes-prime-slider' ),
+				],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' => 'background-size: {{VALUE}};',
+				],
+				'condition' => [
+					'background_image_toggle' => 'yes'
+				],
+				'render_type' => 'ui',
+			]
+		);
+
+		$this->end_popover();
+
 		$this->end_controls_section();
 
 		$this->start_controls_section(
@@ -353,7 +453,7 @@ class Mount extends Widget_Base {
 		$this->add_control(
 			'autoplay_interval',
 			[
-				'label'     => esc_html__('Autoplay Interval', 'bdthemes-prime-slider'),
+				'label'     => esc_html__('Autoplay Interval (ms)', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 7000,
 				'condition' => [
@@ -484,12 +584,24 @@ class Mount extends Widget_Base {
 		);
 
 		$this->add_control(
+			'show_text_stroke',
+			[
+				'label'   => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_NC,
+				'type'    => Controls_Manager::SWITCHER,
+				'prefix_class' => 'bdt-text-stroke--',
+				'condition' => [
+					'show_title' => ['yes'],
+				],
+			]
+		);
+
+		$this->add_control(
 			'title_color',
 			[
 				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-main-title .bdt-title-tag' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-main-title .bdt-title-tag' => 'color: {{VALUE}}; -webkit-text-stroke-color: {{VALUE}};',
 				],
 				'condition' => [
 					'show_title' => ['yes'],
@@ -536,6 +648,20 @@ class Mount extends Widget_Base {
 				'type'  => Controls_Manager::SWITCHER,
 			]
 		);
+
+		$this->add_control(
+            'first_word_title_color',
+            [
+                'label'     => esc_html__('First Word Color', 'bdthemes-prime-slider'),
+                'type'      => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-main-title .bdt-title-tag .frist-word' => 'color: {{VALUE}}; -webkit-text-stroke-color: {{VALUE}};',
+                ],
+                'condition' => [
+					'title_advanced_style' => 'yes'
+				]
+            ]
+        );
 
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
@@ -930,9 +1056,9 @@ class Mount extends Widget_Base {
 
 		?>
 		<div class="bdt-prime-slider">
-			<div <?php echo $this->get_render_attribute_string('slider'); ?>>
+			<div <?php $this->print_render_attribute_string('slider'); ?>>
 
-			<div <?php echo $this->get_render_attribute_string('slideshow'); ?>>
+			<div <?php $this->print_render_attribute_string('slideshow'); ?>>
 
 				<ul class="bdt-slideshow-items">
 		<?php
@@ -1000,7 +1126,7 @@ class Mount extends Widget_Base {
 
 		?>
 
-			<div <?php echo $this->get_render_attribute_string('social-icon'); ?>>
+			<div <?php $this->print_render_attribute_string('social-icon'); ?>>
 
 				<h3><?php echo esc_html('Follow Us', 'bdthemes-prime-slider') ?></h3>
 
@@ -1033,7 +1159,7 @@ class Mount extends Widget_Base {
 		}
 		?>
 
-		<img src="<?php echo esc_url($image_final_src); ?>" alt="<?php echo esc_html($alt); ?>" bdt-cover>
+		<div class="bdt-ps-slide-img" style="background-image: url('<?php echo esc_url($image_final_src); ?>')"></div>
 
 		<?php
 	}
@@ -1054,7 +1180,7 @@ class Mount extends Widget_Base {
 
 				<?php if ($slide_content['title'] && ('yes' == $settings['show_title'])) : ?>
 					<div class="bdt-main-title">
-						<<?php echo esc_html($settings['title_html_tag']); ?> class="bdt-title-tag">
+						<<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?> class="bdt-title-tag">
 							<?php if ('' !== $slide_content['title_link']['url']) : ?>
 								<a href="<?php echo esc_url($slide_content['title_link']['url']); ?>">
 								<?php endif; ?>
@@ -1062,7 +1188,7 @@ class Mount extends Widget_Base {
 								<?php if ('' !== $slide_content['title_link']['url']) : ?>
 								</a>
 							<?php endif; ?>
-						</<?php echo esc_html($settings['title_html_tag']); ?>>
+						</<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?>>
 					</div>
 				<?php endif; ?>
 

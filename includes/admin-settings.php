@@ -2,6 +2,10 @@
 
 use  PrimeSlider\Notices ;
 use  Elementor\Settings ;
+if ( !defined( 'ABSPATH' ) ) {
+    exit;
+}
+// Exit if accessed directly
 /**
  * Prime Slider Admin Settings Class
  */
@@ -76,186 +80,320 @@ class PrimeSlider_Admin_Settings
     
     protected function prime_slider_admin_settings()
     {
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'general',
-            'label'        => esc_html__( 'General Base', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'static',
-            'demo_url'     => 'https://primeslider.pro/demo/general/',
-            'video_url'    => 'https://youtu.be/VMBuGusjvtM',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'general_skin_slide',
-            'label'        => esc_html__( 'General - Skin Slide', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'static',
-            'demo_url'     => 'https://primeslider.pro/demo/general-skin-slide/',
-            'video_url'    => 'https://youtu.be/gOiyL6_9vtc',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'general_skin_crelly',
-            'label'        => esc_html__( 'General - Skin Crelly', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'static',
-            'demo_url'     => 'https://primeslider.pro/demo/general-skin-crelly/',
-            'video_url'    => 'https://youtu.be/AkuOeqRmIjM',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'general_skin_meteor',
-            'label'        => esc_html__( 'General - Skin Meteor', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'static',
-            'demo_url'     => 'https://primeslider.pro/demo/general-skin-meteor/',
-            'video_url'    => 'https://youtu.be/bnW6hw140Vg',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'flogia',
-            'label'        => esc_html__( 'Flogia Base', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'post',
-            'demo_url'     => 'https://primeslider.pro/demo/flogia/',
-            'video_url'    => 'https://youtu.be/4YaNEk5FbUc',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'dragon',
-            'label'        => esc_html__( 'Dragon Base', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'custom',
-            'demo_url'     => 'https://primeslider.pro/demo/dragon/',
-            'video_url'    => '',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'isolate',
-            'label'        => esc_html__( 'Isolate Base', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'static',
-            'demo_url'     => 'https://primeslider.pro/demo/isolate/',
-            'video_url'    => 'https://youtu.be/8wlCWhSMQno',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'isolate_skin_locate',
-            'label'        => esc_html__( 'Isolate - Skin Locate', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'static',
-            'demo_url'     => 'https://primeslider.pro/demo/isolate-skin-locate/',
-            'video_url'    => 'https://youtu.be/-HijcVJvTIs',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'isolate_skin_slice',
-            'label'        => esc_html__( 'Isolate - Skin Slice', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'static',
-            'demo_url'     => 'https://primeslider.pro/demo/isolate-skin-slice/',
-            'video_url'    => 'https://youtu.be/t0rxBfKY5UQ',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'blog',
-            'label'        => esc_html__( 'Blog Base', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'post',
-            'demo_url'     => 'https://primeslider.pro/demo/blog/',
-            'video_url'    => 'https://youtu.be/G32YlydUcHg',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'blog_skin_coral',
-            'label'        => esc_html__( 'Blog - Skin Coral', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'post',
-            'demo_url'     => 'https://primeslider.pro/demo/blog-skin-coral/',
-            'video_url'    => 'https://youtu.be/1ggdO2GNAJc',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'blog_skin_folio',
-            'label'        => esc_html__( 'Blog - Skin Folio', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'post',
-            'demo_url'     => 'https://primeslider.pro/demo/blog-skin-folio/',
-            'video_url'    => 'https://youtu.be/rqT95tMDK44',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'blog_skin_zinest',
-            'label'        => esc_html__( 'Blog - Skin Zinest', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'post',
-            'demo_url'     => 'https://primeslider.pro/demo/blog-skin-zinest/',
-            'video_url'    => 'https://youtu.be/cTAkZU-8CRQ',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'woocommerce',
-            'label'        => esc_html__( 'WooCommerce Base', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'ecommerce',
-            'demo_url'     => 'https://primeslider.pro/demo/woocommerce/',
-            'video_url'    => 'https://youtu.be/6Wkk2EMN2ps',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'multiscroll',
-            'label'        => esc_html__( 'Multiscroll Base', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "on",
-            'widget_type'  => 'free',
-            'content_type' => 'static',
-            'demo_url'     => 'https://primeslider.pro/demo/multiscroll/',
-            'video_url'    => '',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'pagepiling',
-            'label'        => esc_html__( 'Pagepiling Base', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "off",
-            'widget_type'  => 'free',
-            'content_type' => 'static',
-            'demo_url'     => 'https://primeslider.pro/demo/pagepiling/',
-            'video_url'    => '',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'sequester',
-            'label'        => esc_html__( 'Sequester Base', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "off",
-            'widget_type'  => 'free',
-            'content_type' => 'static new',
-            'demo_url'     => 'https://primeslider.pro/demo/sequester/',
-            'video_url'    => '',
-        ];
-        $settings_fields['prime_slider_active_modules'][] = [
-            'name'         => 'mount',
-            'label'        => esc_html__( 'Mount Base', 'bdthemes-prime-slider' ),
-            'type'         => 'checkbox',
-            'default'      => "off",
-            'widget_type'  => 'free',
-            'content_type' => 'static new',
-            'demo_url'     => 'https://primeslider.pro/demo/mount/',
-            'video_url'    => '',
-        ];
+        if ( ps_is_astoria_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'astoria',
+                'label'        => esc_html__( 'Astoria', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'pro',
+                'content_type' => 'static new',
+                'demo_url'     => 'https://primeslider.pro/demo/astoria/',
+                'video_url'    => '',
+            ];
+        }
+        if ( ps_is_blog_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'blog',
+                'label'        => esc_html__( 'Blog', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'free',
+                'content_type' => 'post',
+                'demo_url'     => 'https://primeslider.pro/demo/blog/',
+                'video_url'    => 'https://youtu.be/G32YlydUcHg',
+            ];
+        }
+        if ( ps_is_crossroad_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'crossroad',
+                'label'        => esc_html__( 'Crossroad', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'pro',
+                'content_type' => 'static new',
+                'demo_url'     => 'https://primeslider.pro/demo/crossroad/',
+                'video_url'    => '',
+            ];
+        }
+        if ( ps_is_custom_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'custom',
+                'label'        => esc_html__( 'Custom Slider', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'pro',
+                'content_type' => 'custom static',
+                'demo_url'     => 'https://primeslider.pro/demo/custom/',
+                'video_url'    => 'https://youtu.be/Ayo1oEALF_8',
+            ];
+        }
+        if ( ps_is_dragon_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'dragon',
+                'label'        => esc_html__( 'Dragon', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'free',
+                'content_type' => 'custom',
+                'demo_url'     => 'https://primeslider.pro/demo/dragon/',
+                'video_url'    => 'https://youtu.be/eL0a9f7VEtc',
+            ];
+        }
+        if ( ps_is_event_calendar_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'event-calendar',
+                'label'        => esc_html__( 'Event Calendar', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'plugin_name'  => 'the-events-calendar',
+                'plugin_path'  => 'the-events-calendar/the-events-calendar.php',
+                'widget_type'  => 'pro',
+                'content_type' => 'post',
+                'demo_url'     => 'https://primeslider.pro/demo/event-calendar/',
+                'video_url'    => 'https://youtu.be/M5GpxSdlt_8',
+            ];
+        }
+        if ( ps_is_fiestar_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'fiestar',
+                'label'        => esc_html__( 'Fiestar', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'post carousel',
+                'demo_url'     => 'https://primeslider.pro/demo/fiestar/',
+                'video_url'    => '',
+            ];
+        }
+        if ( ps_is_flexure_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'flexure',
+                'label'        => esc_html__( 'Flexure', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'pro',
+                'content_type' => 'static',
+                'demo_url'     => 'https://primeslider.pro/demo/flexure/',
+                'video_url'    => 'https://youtu.be/swPVYPWIZXI',
+            ];
+        }
+        if ( ps_is_flogia_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'flogia',
+                'label'        => esc_html__( 'Flogia', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'free',
+                'content_type' => 'post',
+                'demo_url'     => 'https://primeslider.pro/demo/flogia/',
+                'video_url'    => 'https://youtu.be/4YaNEk5FbUc',
+            ];
+        }
+        if ( ps_is_fluent_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'fluent',
+                'label'        => esc_html__( 'Fluent', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'pro',
+                'content_type' => 'post',
+                'demo_url'     => 'https://primeslider.pro/demo/fluent/',
+                'video_url'    => 'https://youtu.be/HxwdDoOsdMA',
+            ];
+        }
+        if ( ps_is_general_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'general',
+                'label'        => esc_html__( 'General', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'free',
+                'content_type' => 'static',
+                'demo_url'     => 'https://primeslider.pro/demo/general/',
+                'video_url'    => 'https://youtu.be/VMBuGusjvtM',
+            ];
+        }
+        if ( ps_is_isolate_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'isolate',
+                'label'        => esc_html__( 'Isolate', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'free',
+                'content_type' => 'static',
+                'demo_url'     => 'https://primeslider.pro/demo/isolate/',
+                'video_url'    => 'https://youtu.be/8wlCWhSMQno',
+            ];
+        }
+        if ( ps_is_knily_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'knily',
+                'label'        => esc_html__( 'Knily', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'pro',
+                'content_type' => 'post new',
+                'demo_url'     => 'https://primeslider.pro/demo/knily/',
+                'video_url'    => 'https://youtu.be/VYjEPeDZv5k',
+            ];
+        }
+        if ( ps_is_marble_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'marble',
+                'label'        => esc_html__( 'Marble', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'pro',
+                'content_type' => 'post carousel new',
+                'demo_url'     => 'https://primeslider.pro/demo/marble/',
+                'video_url'    => '',
+            ];
+        }
+        if ( ps_is_mercury_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'mercury',
+                'label'        => esc_html__( 'Mercury', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'post new',
+                'demo_url'     => 'https://primeslider.pro/demo/mercury/',
+                'video_url'    => '',
+            ];
+        }
+        if ( ps_is_monster_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'monster',
+                'label'        => esc_html__( 'Monster', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'pro',
+                'content_type' => 'static carousel',
+                'demo_url'     => 'https://primeslider.pro/demo/monster/',
+                'video_url'    => 'https://youtu.be/BH-0sfptHeQ',
+            ];
+        }
+        if ( ps_is_mount_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'mount',
+                'label'        => esc_html__( 'Mount', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'static',
+                'demo_url'     => 'https://primeslider.pro/demo/mount/',
+                'video_url'    => 'https://youtu.be/DGIlfM61T0E',
+            ];
+        }
+        if ( ps_is_multiscroll_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'multiscroll',
+                'label'        => esc_html__( 'Multiscroll', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'free',
+                'content_type' => 'static',
+                'demo_url'     => 'https://primeslider.pro/demo/multiscroll/',
+                'video_url'    => 'https://youtu.be/uzBHDw_mdRE',
+            ];
+        }
+        if ( ps_is_pagepiling_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'pagepiling',
+                'label'        => esc_html__( 'Pagepiling', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'static',
+                'demo_url'     => 'https://primeslider.pro/demo/pagepiling/',
+                'video_url'    => 'https://youtu.be/L7eWKJaZj5I',
+            ];
+        }
+        if ( ps_is_sequester_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'sequester',
+                'label'        => esc_html__( 'Sequester', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'static',
+                'demo_url'     => 'https://primeslider.pro/demo/sequester/',
+                'video_url'    => 'https://youtu.be/pk5kCstNHBY',
+            ];
+        }
+        if ( ps_is_storker_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'storker',
+                'label'        => esc_html__( 'Storker', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'post',
+                'demo_url'     => 'https://primeslider.pro/demo/storker/',
+                'video_url'    => 'https://youtu.be/Lsg15pGppb0',
+            ];
+        }
+        if ( ps_is_vertex_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'vertex',
+                'label'        => esc_html__( 'Vertex', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'post carousel new',
+                'demo_url'     => 'https://primeslider.pro/demo/vertex/',
+                'video_url'    => '',
+            ];
+        }
+        if ( ps_is_woocommerce_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'woocommerce',
+                'label'        => esc_html__( 'WooCommerce', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'free',
+                'content_type' => 'ecommerce',
+                'demo_url'     => 'https://primeslider.pro/demo/woocommerce/',
+                'video_url'    => 'https://youtu.be/6Wkk2EMN2ps',
+            ];
+        }
+        if ( ps_is_wooexpand_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'wooexpand',
+                'label'        => esc_html__( 'Wooexpand', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'pro',
+                'content_type' => 'ecommerce',
+                'demo_url'     => 'https://primeslider.pro/demo/wooexpand/',
+                'video_url'    => 'https://youtu.be/t5_ogz1XhJo',
+            ];
+        }
+        if ( ps_is_woolamp_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'woolamp',
+                'label'        => esc_html__( 'Woolamp', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'free',
+                'content_type' => 'ecommerce',
+                'demo_url'     => 'https://primeslider.pro/demo/woolamp/',
+                'video_url'    => 'https://youtu.be/cBhYGPhiye4',
+            ];
+        }
+        if ( ps_is_woostand_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'woostand',
+                'label'        => esc_html__( 'WooStand', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "on",
+                'widget_type'  => 'pro',
+                'content_type' => 'ecommerce',
+                'demo_url'     => 'https://primeslider.pro/demo/woostand/',
+                'video_url'    => 'https://youtu.be/_1ijLrNFwEo',
+            ];
+        }
         return $settings_fields;
     }
     
@@ -264,194 +402,203 @@ class PrimeSlider_Admin_Settings
         $current_user = wp_get_current_user();
         ?>
 
-        <div class="ps-dashboard-panel"
-             bdt-scrollspy="target: > div > div > .bdt-card; cls: bdt-animation-slide-bottom-small; delay: 300">
+            <div class="ps-dashboard-panel"
+                 bdt-scrollspy="target: > div > div > .bdt-card; cls: bdt-animation-slide-bottom-small; delay: 300">
 
-            <div class="bdt-grid" bdt-grid bdt-height-match="target: > div > .bdt-card">
-                <div class="bdt-width-1-2@m ps-welcome-banner">
-                    <div class="ps-welcome-content bdt-card bdt-card-body">
-                        <h1 class="ps-feature-title">
-                            Welcome <?php 
+                <div class="bdt-grid" bdt-grid bdt-height-match="target: > div > .bdt-card">
+                    <div class="bdt-width-1-2@m ps-welcome-banner">
+                        <div class="ps-welcome-content bdt-card bdt-card-body">
+                            <h1 class="ps-feature-title">
+                                Welcome <?php 
         echo  esc_html( $current_user->user_firstname ) ;
         ?> <?php 
         echo  esc_html( $current_user->user_lastname ) ;
         ?>
-                            !</h1>
-                        <p>Based on Elementor page builder – Prime slider is a dynamic ready to use slider that comes
-                            with next-generation designs. Everything is done by us, you have to just replace the media
-                            files and the content. Prime Slider for Elementor has been developed with world’s best
-                            practice code standard and meets proper validation using the latest CSS, HTML5 and PHP 7.x
-                            technologies to bring you a professional level slider for Elementor Page Builder Plugin that
-                            is WordPress 5.2x ready.</p>
+                                !</h1>
+                            <p>Based on Elementor page builder – Prime slider is a dynamic ready to use slider that
+                                comes
+                                with next-generation designs. Everything is done by us, you have to just replace the
+                                media
+                                files and the content. Prime Slider for Elementor has been developed with world’s best
+                                practice code standard and meets proper validation using the latest CSS, HTML5 and PHP
+                                7.x
+                                technologies to bring you a professional level slider for Elementor Page Builder Plugin
+                                that
+                                is WordPress 5.2x ready.</p>
+                        </div>
+                    </div>
+
+                    <div class="bdt-width-1-2@m">
+                        <div class="bdt-card bdt-card-body bdt-card-red ps-genarate-idea">
+
+                            <h1 class="ps-feature-title">Try Our New Addon - Ultimate Post Kit</h1>
+                            <p style="max-width: 690px;">
+                                <b>Ultimate Post Kit</b> addons for <b>Elementor</b> is the one stop solution for businesses that have blogs, bloggers and marketers. There are 30+ ready widgets for design website. You will happy to hear that more amazing widgets are comming soon...
+                            </p>
+                            <a class="bdt-button bdt-btn-red bdt-margin-small-top bdt-text-bold" target="_blank" rel="" href="https://downloads.wordpress.org/plugin/ultimate-post-kit.zip">Free Download</a>
+
+                        </div>
                     </div>
                 </div>
 
-                <div class="bdt-width-1-2@m">
-                    <div class="bdt-card bdt-card-body bdt-card-red ps-genarate-idea">
+                <div class="bdt-grid" bdt-grid bdt-height-match="target: > div > .bdt-card">
 
-                        <h1 class="ps-feature-title">Learn Prime Slider</h1>
-                        <p style="max-width: 690px;">Designing an element might be so tough, I might not able to do it!
-                            You often may think like that but it’s not true. We have made the best tutotials and walk
-                            throughs for each and every elements, widgets, blocks that anyone will be able to do it.
-                            Lets visit the documentation web portal and learn more about your desired elements to make
-                            the next coolest website on the internet.</p>
-                        <a class="bdt-button bdt-btn-red bdt-margin-small-top bdt-margin-small-right" target="_blank" rel=""
-                           href="https://primeslider.pro/knowledge-base/">Go knowledge page</a>
-                        <a class="bdt-button bdt-btn-red bdt-margin-small-top" target="_blank" rel=""
-                           href="https://www.facebook.com/primeslider/">Follow on Facebook</a>
+                    <div class="bdt-width-2-3@m">
+                        <div class="bdt-card bdt-card-red bdt-card-body">
+                            <h1 class="ps-feature-title">Frequently Asked Questions</h1>
 
-                    </div>
-                </div>
-            </div>
+                            <ul bdt-accordion="collapsible: false">
+                                <li>
+                                    <a class="bdt-accordion-title" href="#">Is Prime Slider compatible my theme?</a>
+                                    <div class="bdt-accordion-content">
+                                        <p>
+                                            Normally our plugin is compatible with most of theme and cross browser that
+                                            we
+                                            have tested. If happen very few change to your site looking, no problem our
+                                            strong support team is dedicated for fixing your minor problem.
+                                        </p>
+                                        <p>
+                                            Here some theme compatibility video example: <a
+                                                    href="https://youtu.be/5U6j7X5kA9A" target="_blank">Avada</a> ,<a
+                                                    href="https://youtu.be/HdZACDwrrdM" target="_blank">Astra</a>, <a
+                                                    href="https://youtu.be/kjqpQRsVyY0" target="_blank">OcecanWP</a>
+                                        </p>
 
-            <div class="bdt-grid" bdt-grid bdt-height-match="target: > div > .bdt-card">
-
-                <div class="bdt-width-2-3@m">
-                    <div class="bdt-card bdt-card-red bdt-card-body">
-                        <h1 class="ps-feature-title">Frequently Asked Questions</h1>
-
-                        <ul bdt-accordion="collapsible: false">
-                            <li>
-                                <a class="bdt-accordion-title" href="#">Is Prime Slider compatible my theme?</a>
-                                <div class="bdt-accordion-content">
-                                    <p>
-                                        Normally our plugin is compatible with most of theme and cross browser that we
-                                        have tested. If happen very few change to your site looking, no problem our
-                                        strong support team is dedicated for fixing your minor problem.
-                                    </p>
-                                    <p>
-                                        Here some theme compatibility video example: <a
-                                                href="https://youtu.be/5U6j7X5kA9A" target="_blank">Avada</a> ,<a
-                                                href="https://youtu.be/HdZACDwrrdM" target="_blank">Astra</a>, <a
-                                                href="https://youtu.be/kjqpQRsVyY0" target="_blank">OcecanWP</a>
-                                    </p>
-
-                                </div>
-                            </li>
-                            <li>
-                                <a class="bdt-accordion-title" href="#">How should I get updates?</a>
-                                <div class="bdt-accordion-content">
-                                    <p>
-                                        When we release an update version, then automatically you will get a
-                                        notification on WordPress plugin manager, so you can update from there.
-                                        Thereafter you want to update manually just knock us, we will send you update
-                                        version via mail.
-                                    </p>
-                                </div>
-                            </li>
-                            <li>
-                                <a class="bdt-accordion-title" href="#">What is 3rd Party Widgets?</a>
-                                <div class="bdt-accordion-content">
-                                    <p>
-                                        3rd Party widgets mean you should install that 3rd party plugin to use that
-                                        widget. For example, There have WC Carousel or WC Products. If you want to use
-                                        those widgets so you must install WooCommerce Plugin first. So you can access
-                                        those widgets.
-                                    </p>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="bdt-width-1-3@m">
-                    <div class="ps-video-tutorial bdt-card bdt-card-body bdt-card-green">
-                        <h1 class="ps-feature-title">Video Tutorial</h1>
-
-                        <ul class="bdt-list bdt-list-divider" bdt-lightbox>
-                            <!-- <li>
-                                <a href="https://youtu.be/yAh56apeYyQ">
-                                    <h4 class="ps-link-title">What's New in Version 1.0.1</h4>
-                                </a>
-                            </li> -->
-                            <li>
-                                <a href="https://youtu.be/VMBuGusjvtM">
-                                    <h4 class="ps-link-title">How to use General Widget</h4>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://youtu.be/8wlCWhSMQno">
-                                    <h4 class="ps-link-title">How to Use Isolate Widget</h4>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://youtu.be/G32YlydUcHg">
-                                    <h4 class="ps-link-title">How to Blog Widget</h4>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://youtu.be/1ggdO2GNAJc">
-                                    <h4 class="ps-link-title">How to Blog Widget Coral Skin</h4>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://youtu.be/t0rxBfKY5UQ">
-                                    <h4 class="ps-link-title">How to Use Isolate Widget Slice Skin</h4>
-                                </a>
-                            </li>
-                        </ul>
-
-                        <a class="bdt-video-btn" target="_blank"
-                           href="https://www.youtube.com/playlist?list=PLP0S85GEw7DP3-yJrkgwpIeDFoXy0PDlM">View more
-                            videos <span class="dashicons dashicons-arrow-right"></span></a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a class="bdt-accordion-title" href="#">How should I get updates?</a>
+                                    <div class="bdt-accordion-content">
+                                        <p>
+                                            When we release an update version, then automatically you will get a
+                                            notification on WordPress plugin manager, so you can update from there.
+                                            Thereafter you want to update manually just knock us, we will send you
+                                            update
+                                            version via mail.
+                                        </p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a class="bdt-accordion-title" href="#">What is 3rd Party Widgets?</a>
+                                    <div class="bdt-accordion-content">
+                                        <p>
+                                            3rd Party widgets mean you should install that 3rd party plugin to use that
+                                            widget. For example, There have WC Carousel or WC Products. If you want to
+                                            use
+                                            those widgets so you must install WooCommerce Plugin first. So you can
+                                            access
+                                            those widgets.
+                                        </p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
                     </div>
 
+                    <div class="bdt-width-1-3@m">
+                        <div class="ps-video-tutorial bdt-card bdt-card-body bdt-card-green">
+                            <h1 class="ps-feature-title">Video Tutorial</h1>
+
+                            <ul class="bdt-list bdt-list-divider" bdt-lightbox>
+                                <li>
+                                    <a href="https://youtu.be/v2nrvSarDA0">
+                                        <h4 class="ps-link-title">How to Create a Template for Offcanvas Menu by Prime Slider</h4>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://youtu.be/VMBuGusjvtM">
+                                        <h4 class="ps-link-title">How to use General Widget</h4>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://youtu.be/8wlCWhSMQno">
+                                        <h4 class="ps-link-title">How to Use Isolate Widget</h4>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://youtu.be/G32YlydUcHg">
+                                        <h4 class="ps-link-title">How to Blog Widget</h4>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://youtu.be/1ggdO2GNAJc">
+                                        <h4 class="ps-link-title">How to Blog Widget Coral Skin</h4>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://youtu.be/t0rxBfKY5UQ">
+                                        <h4 class="ps-link-title">How to Use Isolate Widget Slice Skin</h4>
+                                    </a>
+                                </li>
+                            </ul>
+
+                            <a class="bdt-video-btn" target="_blank"
+                               href="https://www.youtube.com/playlist?list=PLP0S85GEw7DP3-yJrkgwpIeDFoXy0PDlM">View more
+                                videos <span class="dashicons dashicons-arrow-right"></span></a>
+                        </div>
+
+
+                    </div>
 
                 </div>
 
-            </div>
 
-
-            <div class="bdt-grid" bdt-grid bdt-height-match="target: > div > .bdt-card">
-                <div class="bdt-width-1-3@m ps-support-section">
-                    <div class="ps-support-content bdt-card bdt-card-green bdt-card-body">
-                        <h1 class="ps-feature-title">Support And Feedback</h1>
-                        <p>Feeling like to consult with an expert? Take live Chat support immediately from <a
-                                    href="https://primeslider.pro/" target="_blank" rel="">PrimeSlider</a>. We are
-                            always ready to help you 24/7.</p>
-                        <p><strong>Or if you’re facing technical issues with our plugin, then please create a support
-                                ticket</strong></p>
-                        <a class="bdt-button bdt-btn-green bdt-margin-small-top" target="_blank"
-                           href="https://bdthemes.com/support/">Get Support</a>
+                <div class="bdt-grid" bdt-grid bdt-height-match="target: > div > .bdt-card">
+                    <div class="bdt-width-1-3@m ps-support-section">
+                        <div class="ps-support-content bdt-card bdt-card-green bdt-card-body">
+                            <h1 class="ps-feature-title">Support And Feedback</h1>
+                            <p>Feeling like to consult with an expert? Take live Chat support immediately from <a
+                                        href="https://primeslider.pro/" target="_blank" rel="">PrimeSlider</a>. We are
+                                always ready to help you 24/7.</p>
+                            <p><strong>Or if you’re facing technical issues with our plugin, then please create a
+                                    support
+                                    ticket</strong></p>
+                            <a class="bdt-button bdt-btn-green bdt-margin-small-top" target="_blank"
+                               href="https://bdthemes.com/support/">Get Support</a>
+                            <a class="bdt-button bdt-btn-red bdt-margin-small-top bdt-margin-small-left"
+                            target="_blank" rel=""
+                            href="https://bdthemes.com/knowledge-base">Go knowledge page</a>
+                        </div>
                     </div>
-                </div>
 
-                <div class="bdt-width-2-3@m">
-                    <div class="bdt-card bdt-card-body bdt-card-green ps-system-requirement">
-                        <h1 class="ps-feature-title bdt-margin-small-bottom">System Requirement</h1>
-                        <?php 
+                    <div class="bdt-width-2-3@m">
+                        <div class="bdt-card bdt-card-body bdt-card-green ps-system-requirement">
+                            <h1 class="ps-feature-title bdt-margin-small-bottom">System Requirement</h1>
+                            <?php 
         $this->prime_slider_system_requirement();
         ?>
+                        </div>
                     </div>
                 </div>
+
+                <div class="bdt-grid" bdt-grid bdt-height-match="target: > div > .bdt-card">
+                    <div class="bdt-width-2-3@m ps-support-section">
+                        <div class="bdt-card bdt-card-body bdt-card-red ps-support-feedback">
+                            <h1 class="ps-feature-title">Missing Any Feature?</h1>
+                            <p style="max-width: 800px;">Are you in need of a feature that’s not available in our
+                                plugin?
+                                Feel free to do a
+                                feature request from here,</p>
+                            <a class="bdt-button bdt-btn-red bdt-margin-small-top" target="_blank" rel=""
+                               href="https://primeslider.pro/make-a-suggestion/">Request Feature</a>
+                        </div>
+                    </div>
+
+                    <div class="bdt-width-1-3@m">
+                        <div class="ps-newsletter-content bdt-card bdt-card-green bdt-card-body">
+                            <h1 class="ps-feature-title">Newsletter Subscription</h1>
+                            <p>To get updated news, current offers, deals, and tips please subscribe to our
+                                Newsletters.</p>
+                            <a class="bdt-button bdt-btn-green bdt-margin-small-top" target="_blank" rel=""
+                               href="https://primeslider.pro/#footer-section">Subscribe Now</a>
+                        </div>
+                    </div>
+                </div>
+
             </div>
-
-            <div class="bdt-grid" bdt-grid bdt-height-match="target: > div > .bdt-card">
-                <div class="bdt-width-2-3@m ps-support-section">
-                    <div class="bdt-card bdt-card-body bdt-card-red ps-support-feedback">
-                        <h1 class="ps-feature-title">Missing Any Feature?</h1>
-                        <p style="max-width: 800px;">Are you in need of a feature that’s not available in our plugin?
-                            Feel free to do a
-                            feature request from here,</p>
-                        <a class="bdt-button bdt-btn-red bdt-margin-small-top" target="_blank" rel=""
-                           href="https://primeslider.pro/make-a-suggestion/">Request Feature</a>
-                    </div>
-                </div>
-
-                <div class="bdt-width-1-3@m">
-                    <div class="ps-newsletter-content bdt-card bdt-card-green bdt-card-body">
-                        <h1 class="ps-feature-title">Newsletter Subscription</h1>
-                        <p>To get updated news, current offers, deals, and tips please subscribe to our Newsletters.</p>
-                        <a class="bdt-button bdt-btn-green bdt-margin-small-top" target="_blank" rel=""
-                           href="https://primeslider.pro/#footer-section">Subscribe Now</a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-
-
-        <?php 
+            
+            
+            <?php 
     }
     
     function prime_slider_system_requirement()
@@ -470,11 +617,11 @@ class PrimeSlider_Admin_Settings
         // $extended = get_option( 'prime_slider_elementor_extend' );
         // $all_modules = count($core_moduels) + count($thirdparty_modules) + count($extended) ;
         ?>
-        <ul class="check-system-status">
-            <li>
-                <span class="label1">PHP Version: </span>
-
-                <?php 
+            <ul class="check-system-status">
+                <li>
+                    <span class="label1">PHP Version: </span>
+                    
+                    <?php 
         
         if ( version_compare( $php_version, '5.6.0', '<' ) ) {
             echo  $no_icon ;
@@ -485,11 +632,11 @@ class PrimeSlider_Admin_Settings
         }
         
         ?>
-            </li>
-            <li>
-                <span class="label1">Maximum execution time: </span>
-
-                <?php 
+                </li>
+                <li>
+                    <span class="label1">Maximum execution time: </span>
+                    
+                    <?php 
         
         if ( $max_execution_time < '90' ) {
             echo  $no_icon ;
@@ -500,11 +647,11 @@ class PrimeSlider_Admin_Settings
         }
         
         ?>
-            </li>
-            <li>
-                <span class="label1">Memory Limit: </span>
-
-                <?php 
+                </li>
+                <li>
+                    <span class="label1">Memory Limit: </span>
+                    
+                    <?php 
         
         if ( intval( $memory_limit ) < '128' ) {
             echo  $no_icon ;
@@ -515,12 +662,12 @@ class PrimeSlider_Admin_Settings
         }
         
         ?>
-            </li>
+                </li>
 
-            <li>
-                <span class="label1">Max Post Limit: </span>
-
-                <?php 
+                <li>
+                    <span class="label1">Max Post Limit: </span>
+                    
+                    <?php 
         
         if ( intval( $post_limit ) < '32' ) {
             echo  $no_icon ;
@@ -531,12 +678,12 @@ class PrimeSlider_Admin_Settings
         }
         
         ?>
-            </li>
+                </li>
 
-            <li>
-                <span class="label1">Uploads folder writable: </span>
-
-                <?php 
+                <li>
+                    <span class="label1">Uploads folder writable: </span>
+                    
+                    <?php 
         
         if ( !is_writable( $upload_path ) ) {
             echo  $no_icon ;
@@ -545,15 +692,16 @@ class PrimeSlider_Admin_Settings
         }
         
         ?>
-            </li>
+                </li>
 
-        </ul>
+            </ul>
 
-        <div class="bdt-admin-alert">
-            <strong>Note:</strong> If you have multiple addons like element pack so you need some more requirement some
-            cases so make sure you added more memory for others addon too.
-        </div>
-        <?php 
+            <div class="bdt-admin-alert">
+                <strong>Note:</strong> If you have multiple addons like element pack so you need some more requirement
+                some
+                cases so make sure you added more memory for others addon too.
+            </div>
+            <?php 
     }
     
     function plugin_page()
@@ -564,33 +712,33 @@ class PrimeSlider_Admin_Settings
         ?>
 
 
-        <div class="bdt-switcher">
-            <div id="prime_slider_welcome_page" class="ps-option-page group">
-                <?php 
+            <div class="bdt-switcher">
+                <div id="prime_slider_welcome_page" class="ps-option-page group">
+                    <?php 
         $this->prime_slider_welcome();
         ?>
-            </div>
-
-            <?php 
+                </div>
+                
+                <?php 
         $this->settings_api->show_forms();
         ?>
 
 
-        </div>
+            </div>
 
-        </div>
-
-        <?php 
+            </div>
+            
+            <?php 
         if ( !defined( 'BDTPS_WL' ) ) {
             $this->footer_info();
         }
         ?>
-
-        <?php 
+            
+            <?php 
         $this->script();
         ?>
-
-        <?php 
+            
+            <?php 
     }
     
     /**
@@ -601,101 +749,157 @@ class PrimeSlider_Admin_Settings
     function script()
     {
         ?>
-        <script>
-            jQuery(document).ready(function ($) {
-
-                var hash = location.hash.substr(1);
-
-                if (hash === 'widgets') {
-                    bdtUIkit.tab('.prime-slider-dashboard .bdt-tab').show(1);
+            <script>
+                function filterSearch(e) {
+                var parentID = '#' + jQuery(e).data('id');
+                var search = jQuery(parentID).find('.bdt-search-input').val().toLowerCase();
+                if (!search) {
+                    jQuery(parentID).find('.bdt-search-input').attr('bdt-filter-control', "");
+                    jQuery(parentID).find('.ps-widget-all').trigger('click');
+                } else {
+                    jQuery(parentID).find('.bdt-search-input').attr('bdt-filter-control', "filter: [data-widget-name*='" + search + "']");
+                    jQuery(parentID).find('.bdt-search-input').removeClass('bdt-active'); // Thanks to Bar-Rabbas
+                    jQuery(parentID).find('.bdt-search-input').trigger('click');
                 }
-                if (hash === 'license') {
-                    bdtUIkit.tab('.prime-slider-dashboard .bdt-tab').show(5);
-                }
+            }
 
-                jQuery("#adminmenu .toplevel_page_prime_slider_options .wp-submenu > li:nth-child(3) > a").click(function () {
-                    bdtUIkit.tab('.prime-slider-dashboard .bdt-tab').show(1);
-                    window.location.hash = "widgets"
-
+            jQuery('.ps-options-parent').each(function(e, item) {
+                var eachItem = '#' + jQuery(item).attr('id');
+                jQuery(eachItem).on("beforeFilter", function() {
+                    jQuery(eachItem).find('.ps-no-result').removeClass('bdt-animation-shake');
                 });
 
-                jQuery("#adminmenu .toplevel_page_prime_slider_options .wp-submenu > li:nth-child(4) > a").click(function () {
-                    bdtUIkit.tab('.prime-slider-dashboard .bdt-tab').show(5);
-                    window.location.hash = "license"
-                });
+                jQuery(eachItem).on("afterFilter", function() {
 
-                jQuery("#prime_slider_active_modules_page a.ps-active-all-widget").click(function () {
-                    jQuery('#prime_slider_active_modules_page .checkbox').attr('checked', 'checked').prop("checked", true);
-                    jQuery(this).addClass('bdt-active');
-                    jQuery("a.ps-deactive-all-widget").removeClass('bdt-active');
-                });
+                    var isElementVisible = false;
+                    var i = 0;
 
-                jQuery("#prime_slider_active_modules_page a.ps-deactive-all-widget").click(function () {
-                    jQuery('#prime_slider_active_modules_page .checkbox').removeAttr('checked');
-                    jQuery(this).addClass('bdt-active');
-                    jQuery("a.ps-active-all-widget").removeClass('bdt-active');
-                });
-
-                jQuery("#prime_slider_third_party_widget_page a.ps-active-all-widget").click(function () {
-                    jQuery('#prime_slider_third_party_widget_page .checkbox').attr('checked', 'checked').prop("checked", true);
-                    jQuery(this).addClass('bdt-active');
-                    jQuery("a.ps-deactive-all-widget").removeClass('bdt-active');
-                });
-
-                jQuery("#prime_slider_third_party_widget_page a.ps-deactive-all-widget").click(function () {
-                    jQuery('#prime_slider_third_party_widget_page .checkbox').removeAttr('checked');
-                    jQuery(this).addClass('bdt-active');
-                    jQuery("a.ps-active-all-widget").removeClass('bdt-active');
-                });
-
-
-                jQuery('form.settings-save').submit(function (event) {
-                    event.preventDefault();
-
-                    bdtUIkit.notification({
-                        message: '<div bdt-spinner></div> <?php 
-        esc_html_e( 'Please wait, Saving settings...', 'bdthemes-prime-slider' );
-        ?>',
-                        timeout: false
-                    });
-
-                    jQuery(this).ajaxSubmit({
-                        success: function () {
-                            bdtUIkit.notification.closeAll();
-                            bdtUIkit.notification({
-                                message: '<span class="dashicons dashicons-yes"></span> <?php 
-        esc_html_e( 'Settings Saved Successfully.', 'bdthemes-prime-slider' );
-        ?>',
-                                status: 'primary'
-                            });
-                        },
-                        error: function (data) {
-                            bdtUIkit.notification.closeAll();
-                            bdtUIkit.notification({
-                                message: '<span bdt-icon=\'icon: warning\'></span> <?php 
-        esc_html_e( 'Unknown error, make sure access is correct!', 'bdthemes-prime-slider' );
-        ?>',
-                                status: 'warning'
-                            });
+                    while (!isElementVisible && i < jQuery(eachItem).find(".ps-option-item").length) {
+                        if (jQuery(eachItem).find(".ps-option-item").eq(i).is(":visible")) {
+                            isElementVisible = true;
                         }
-                    });
+                        i++;
+                    }
 
-                    return false;
+                    if (isElementVisible === false) {
+                        jQuery(eachItem).find('.ps-no-result').addClass('bdt-animation-shake');
+                    }
                 });
+
 
             });
-        </script>
-        <?php 
+
+
+            jQuery('.ps-widget-filter-nav li a').on('click', function(e) {
+                jQuery(this).closest('.bdt-widget-filter-wrapper').find('.bdt-search-input').val('');
+                jQuery(this).closest('.bdt-widget-filter-wrapper').find('.bdt-search-input').val('').attr('bdt-filter-control', '');
+            });
+
+                jQuery(document).ready(function ($) {
+
+                    var hash = location.hash.substr(1);
+
+                    if (hash === 'widgets') {
+                        bdtUIkit.tab('.prime-slider-dashboard .bdt-tab').show(1);
+                    }
+                    if (hash === 'license') {
+                        bdtUIkit.tab('.prime-slider-dashboard .bdt-tab').show(5);
+                    }
+
+                    jQuery("#adminmenu .toplevel_page_prime_slider_options .wp-submenu > li:nth-child(3) > a").click(function () {
+                        bdtUIkit.tab('.prime-slider-dashboard .bdt-tab').show(1);
+                        window.location.hash = "widgets"
+
+                    });
+
+                    jQuery("#adminmenu .toplevel_page_prime_slider_options .wp-submenu > li:nth-child(4) > a").click(function () {
+                        bdtUIkit.tab('.prime-slider-dashboard .bdt-tab').show(5);
+                        window.location.hash = "license"
+                    });
+
+ 
+                    // jQuery("#prime_slider_third_party_widget_page a.ps-active-all-widget").click(function () {
+                    //     jQuery('#prime_slider_third_party_widget_page .checkbox').attr('checked', 'checked').prop("checked", true);
+                    //     jQuery(this).addClass('bdt-active');
+                    //     jQuery("a.ps-deactive-all-widget").removeClass('bdt-active');
+                    // });
+
+                    // jQuery("#prime_slider_third_party_widget_page a.ps-deactive-all-widget").click(function () {
+                    //     jQuery('#prime_slider_third_party_widget_page .checkbox').removeAttr('checked');
+                    //     jQuery(this).addClass('bdt-active');
+                    //     jQuery("a.ps-active-all-widget").removeClass('bdt-active');
+                    // });
+
+
+                    jQuery('form.settings-save').submit(function (event) {
+                        event.preventDefault();
+
+                        bdtUIkit.notification({
+                            message: '<div bdt-spinner></div> <?php 
+        esc_html_e( 'Please wait, Saving settings...', 'bdthemes-prime-slider' );
+        ?>',
+                            timeout: false
+                        });
+
+                        jQuery(this).ajaxSubmit({
+                            success: function () {
+                                bdtUIkit.notification.closeAll();
+                                bdtUIkit.notification({
+                                    message: '<span class="dashicons dashicons-yes"></span> <?php 
+        esc_html_e( 'Settings Saved Successfully.', 'bdthemes-prime-slider' );
+        ?>',
+                                    status : 'primary'
+                                });
+                            },
+                            error  : function (data) {
+                                bdtUIkit.notification.closeAll();
+                                bdtUIkit.notification({
+                                    message: '<span bdt-icon=\'icon: warning\'></span> <?php 
+        esc_html_e( 'Unknown error, make sure access is correct!', 'bdthemes-prime-slider' );
+        ?>',
+                                    status : 'warning'
+                                });
+                            }
+                        });
+
+                        return false;
+                    });
+
+                });
+            </script>
+            <?php 
+        ?>
+                <script>
+                    // for activate all free
+                    jQuery("#prime_slider_active_modules_page a.ps-active-all-widget").click(function () {
+                        jQuery('#prime_slider_active_modules_page .ps-widget-free .checkbox:visible').each(function() {
+						jQuery(this).attr('checked', 'checked').prop("checked", true);
+					});
+                        jQuery(this).addClass('bdt-active');
+                        jQuery("a.ps-deactive-all-widget").removeClass('bdt-active');
+                    });
+
+                    // for deactivate all free
+                    jQuery("#prime_slider_active_modules_page a.ps-deactive-all-widget").click(function () {
+                        jQuery('#prime_slider_active_modules_page .ps-widget-free .checkbox:visible').each(function() {
+                            jQuery(this).removeAttr('checked');
+                        });
+                        jQuery(this).addClass('bdt-active');
+                        jQuery("a.ps-active-all-widget").removeClass('bdt-active');
+                    });
+                </script>
+            <?php 
     }
     
     function footer_info()
     {
         ?>
-        <div class="prime-slider-footer-info">
-            <p>Prime Slider Addon made with love by <a target="_blank" href="https://bdthemes.com">BdThemes</a> Team.
-                <br>All rights reserved by BdThemes.</p>
-        </div>
-        <?php 
+            <div class="prime-slider-footer-info">
+                <p>Prime Slider Addon made with love by <a target="_blank" href="https://bdthemes.com">BdThemes</a>
+                    Team.
+                    <br>All rights reserved by BdThemes.</p>
+            </div>
+            <?php 
     }
     
     public function admin_notice()
