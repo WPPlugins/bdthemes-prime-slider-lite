@@ -5,13 +5,13 @@ Tags: elementor, prime slider, modern slider, slider addons, elementor addons, d
 Requires at least: 5.0.0
 Tested up to: 5.8.2
 Requires PHP: 5.6.42
-Stable tag: 2.2.0
+Stable tag: 2.3.2
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.4.8
+Elementor tested up to: 3.5.0
 
-Best Addon for Elementor WordPress Plugin with 30+ Awesome slider design that you can use your modern website with elementor page builder.
+Best Addon for Elementor WordPress Plugin with 35+ Awesome slider design that you can use your modern website with elementor page builder.
 
 == Description ==
 
@@ -53,6 +53,7 @@ social share buttons, slider number and navigation with heading and sub heading 
 21. [Mercury](https://primeslider.pro/demo/mercury/) - Mercury base slider is a minimalistic slider widget developed by the Prime Slider plugin. Display posts using a lot of white background to let users keep their focus on the content. See the demo
 22. [Fiestar](https://primeslider.pro/demo/fiestar/) - Flestar is a totally unique carousel type slider widget developed by the Prime Slider plugin. The slider displays post image in a thumb pin style with minimum detail (title & category by default). See the demo
 23. [Vertex](https://primeslider.pro/demo/vertex/) - Vertex base slider is a unique and tricky slider widget that presents your posts resembling a horizontal timeline. The whole slider can be customized to perfectly fit as a featured section on your site. See the demo
+24. [Rubix](https://primeslider.pro/demo/rubix/) - Rubix makes it a fun experience for your blog visitors by adding a box-puzzle type blog layout on your web page. This is a first-ever widget that is completely responsive and looks unique or modern. See the demo
 
 = Pro Version =
 
@@ -78,6 +79,20 @@ e.g.
 2. Activate the plugin through the 'Plugins' menu in WordPress
  
 == Changelog ==
+
+= 2.3.2 =
+
+* Added: Sub Title HTML Tag option added in Dragon Slider Widget
+* Fixed: Improved Asset Loading issue fixed in all Carousel and Slider Widgets
+
+= 2.3.1 =
+
+* Fixed: Video fullscreen issue fixed in General Widget (Thanks to Branka Parancin)
+
+= 2.3.0 =
+
+* Added: Rubix Widget Added
+* Added: Avatar Size, Avatar spacing, Social Media Column Width, Show Avatar, date format, content spacing option added in Fluent Widget
 
 = 2.2.0 =
 

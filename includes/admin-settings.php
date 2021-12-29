@@ -310,6 +310,18 @@ class PrimeSlider_Admin_Settings
                 'video_url'    => 'https://youtu.be/L7eWKJaZj5I',
             ];
         }
+        if ( ps_is_rubix_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'rubix',
+                'label'        => esc_html__( 'Rubix', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'post carousel new',
+                'demo_url'     => 'https://primeslider.pro/demo/rubix/',
+                'video_url'    => '',
+            ];
+        }
         if ( ps_is_sequester_enabled() ) {
             $settings_fields['prime_slider_active_modules'][] = [
                 'name'         => 'sequester',
@@ -750,6 +762,9 @@ class PrimeSlider_Admin_Settings
     {
         ?>
             <script>
+                 jQuery(document).ready(function(){
+                     jQuery('.ps-no-result').removeClass('bdt-animation-shake');
+            });
                 function filterSearch(e) {
                 var parentID = '#' + jQuery(e).data('id');
                 var search = jQuery(parentID).find('.bdt-search-input').val().toLowerCase();

@@ -10,7 +10,11 @@
     use Elementor\Group_Control_Typography;
     use Elementor\Group_Control_Text_Shadow;
     use Elementor\Widget_Base;
+
+    use PrimeSlider\Traits\Global_Widget_Controls;
+    use PrimeSlider\Traits\QueryControls\GroupQuery\Group_Control_Query;
     use PrimeSlider\Utils;
+    use WP_Query;
     
     if ( !defined( 'ABSPATH' ) ) {
         exit;
@@ -20,6 +24,9 @@
     
     class Vertex extends Widget_Base {
         
+        use Group_Control_Query;
+	    use Global_Widget_Controls;
+
         public function get_name() {
             return 'prime-slider-vertex';
         }
@@ -185,79 +192,26 @@
             
             $this->end_controls_section();
 
-            $this->start_controls_section(
-                'section_content_query',
-                [
-                    'label' => esc_html__( 'Query', 'bdthemes-prime-slider' ),
-                ]
-            );
+            //New Query Builder Settings
+	        $this->start_controls_section(
+		        'section_post_query_builder',
+		        [
+			        'label' => __( 'Query', 'bdthemes-prime-slider' ),
+			        'tab' => Controls_Manager::TAB_CONTENT,
+		        ]
+	        );
             
-            $this->add_control(
-                'post_source',
-                [
-                    'label'       => _x( 'Source', 'Posts Query Control', 'bdthemes-prime-slider' ),
-                    'type'        => Controls_Manager::SELECT,
-                    'options'     => [
-                        ''        => esc_html__( 'Show All', 'bdthemes-prime-slider' ),
-                        'by_name' => esc_html__( 'Manual Selection', 'bdthemes-prime-slider' ),
-                    ],
-                    'label_block' => true,
-                ]
-            );
-            
-            $this->add_control(
-                'post_categories',
-                [
-                    'label'       => esc_html__( 'Categories', 'bdthemes-prime-slider' ),
-                    'type'        => Controls_Manager::SELECT2,
-                    'options'     => prime_slider_get_category( 'category' ),
-                    'default'     => [],
-                    'label_block' => true,
-                    'multiple'    => true,
-                    'condition'   => [
-                        'post_source' => 'by_name',
-                    ],
-                ]
-            );
-            
-            $this->add_control(
-                'limit',
-                [
-                    'label'     => esc_html__( 'Limit', 'bdthemes-prime-slider' ),
-                    'type'      => Controls_Manager::NUMBER,
-                    'default'   => 3,
-                ]
-            );
-            
-            $this->add_control(
-                'orderby',
-                [
-                    'label'   => esc_html__( 'Order by', 'bdthemes-prime-slider' ),
-                    'type'    => Controls_Manager::SELECT,
-                    'default' => 'date',
-                    'options' => [
-                        'date'     => esc_html__( 'Date', 'bdthemes-prime-slider' ),
-                        'title'    => esc_html__( 'Title', 'bdthemes-prime-slider' ),
-                        'category' => esc_html__( 'Category', 'bdthemes-prime-slider' ),
-                        'rand'     => esc_html__( 'Random', 'bdthemes-prime-slider' ),
-                    ],
-                ]
-            );
-            
-            $this->add_control(
-                'order',
-                [
-                    'label'   => esc_html__( 'Order', 'bdthemes-prime-slider' ),
-                    'type'    => Controls_Manager::SELECT,
-                    'default' => 'DESC',
-                    'options' => [
-                        'DESC' => esc_html__( 'Descending', 'bdthemes-prime-slider' ),
-                        'ASC'  => esc_html__( 'Ascending', 'bdthemes-prime-slider' ),
-                    ],
-                ]
-            );
-            
-            $this->end_controls_section();
+	        $this->register_query_builder_controls();
+
+	        $this->update_control(
+		        'is_replaced_deprecated_query',
+		        [
+			        'type'      => Controls_Manager::HIDDEN,
+			        'default'   => 'yes',
+		        ]
+	        );
+            	
+	        $this->end_controls_section();
 
             $this->start_controls_section(
                 'section_slider_settings',
@@ -812,28 +766,22 @@
         }
         
         public function query_posts() {
-            $settings = $this->get_settings();
-            
-            $args = [
-                'post_type'      => 'post',
-                'posts_per_page' => $settings['limit'],
-                'orderby'        => $settings['orderby'],
-                'order'          => $settings['order'],
-                'post_status'    => 'publish',
-            ];
-            
-            if ( 'by_name' === $settings['post_source'] and !empty( $settings['post_categories'] ) ) {
-                $args['tax_query'][] = [
-                    'taxonomy' => 'category',
-                    'field'    => 'slug',
-                    'terms'    => $settings['post_categories'],
-                ];
+		    $settings = $this->get_settings();
+		
+            $args = [];
+    
+            if ( $settings['posts_limit'] ) {
+                $args['posts_per_page'] = $settings['posts_limit'];
+                $args['paged']          = max( 1, get_query_var( 'paged' ), get_query_var( 'page' ) );
             }
-            
-            $query = new \WP_Query( $args );
-            
+        
+            $default = $this->getGroupControlQueryArgs();
+            $args = array_merge( $default, $args );
+        
+            $query = new WP_Query( $args );
+        
             return $query;
-        }
+	    }
         
         public function render_image($image_id, $size) {
             $placeholder_image_src = Utils::get_placeholder_image_src();
@@ -982,9 +930,6 @@
             
             <?php
         }
-
-
-
 
         public function render() {
             $settings = $this->get_settings_for_display();

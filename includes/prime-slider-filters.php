@@ -225,3 +225,9 @@
             return apply_filters( 'primeslider/widgets/crossroad', true );
         }
     }
+
+    if ( !function_exists( 'ps_is_rubix_enabled' ) ) {
+        function ps_is_rubix_enabled() {
+            return apply_filters( 'primeslider/widgets/rubix', true );
+        }
+    }

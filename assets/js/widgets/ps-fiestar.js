@@ -10,14 +10,20 @@
         }
         var $fiestarContainer = $fiestar.find('.bdt-center-slider'),
             $settings = $fiestar.data('settings');
-        var swiper = new Swiper($fiestarContainer, $settings);
-        if ($settings.pauseOnHover) {
-            $($fiestarContainer).hover(function () {
-                (this).swiper.autoplay.stop();
-            }, function () {
-                (this).swiper.autoplay.start();
-            });
-        }
+
+        const Swiper = elementorFrontend.utils.swiper;
+        initSwiper();
+        async function initSwiper() {
+            var swiper = await new Swiper($fiestarContainer, $settings);
+
+            if ($settings.pauseOnHover) {
+                $($fiestarContainer).hover(function () {
+                    (this).swiper.autoplay.stop();
+                }, function () {
+                    (this).swiper.autoplay.start();
+                });
+            }
+        };
 
     };
 

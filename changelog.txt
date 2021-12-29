@@ -1,3 +1,26 @@
+## 2.3.2 [19th December 2021]
+
+### Added
+
+- Sub Title HTML Tag option added in Dragon Slider Widget
+
+### Fixed
+
+- Improved Asset Loading issue fixed in all Carousel and Slider Widgets
+
+## 2.3.1 [12th December 2021]
+
+### Fixed
+
+- Video fullscreen issue fixed in General Widget (Thanks to Branka Parancin)
+
+## 2.3.0 [1st December 2021]
+
+### Added
+
+- Rubix Widget Added
+- Avatar Size, Avatar spacing, Social Media Column Width, Show Avatar, date format, content spacing option added in Fluent Widget
+
 ## 2.2.0 [21th November 2021]
 
 ### Added

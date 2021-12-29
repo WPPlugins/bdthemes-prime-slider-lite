@@ -93,6 +93,9 @@ final class Manager
         if ( ps_is_pagepiling_enabled() ) {
             $modules[] = 'pagepiling';
         }
+        if ( ps_is_rubix_enabled() ) {
+            $modules[] = 'rubix';
+        }
         if ( ps_is_sequester_enabled() ) {
             $modules[] = 'sequester';
         }

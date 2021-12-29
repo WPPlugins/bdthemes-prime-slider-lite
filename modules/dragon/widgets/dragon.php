@@ -145,6 +145,18 @@ class dragon extends Widget_Base {
 				]
 			]
 		);
+		$this->add_control(
+			'sub_title_html_tag',
+			[
+				'label'   => __( 'Sub Title HTML Tag', 'bdthemes-element-pack' ) . BDTPS_NC,
+				'type'    => Controls_Manager::SELECT,
+				'default' => 'h4',
+				'options' => prime_slider_title_tags(),
+				'condition' => [
+					'show_sub_title' => 'yes'
+				]
+			]
+		);
 
 		$this->add_control(
 			'show_blur_effect',
@@ -693,7 +705,7 @@ class dragon extends Widget_Base {
 				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content h4' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-sub-title-inner' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -703,7 +715,7 @@ class dragon extends Widget_Base {
 			[
 				'name'     => 'sub_title_typography',
 				'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
-				'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content h4',
+				'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-sub-title-inner',
 			]
 		);
 
@@ -719,7 +731,7 @@ class dragon extends Widget_Base {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-sub-title h4' => 'padding-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-sub-title .bdt-sub-title-inner' => 'padding-bottom: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
 					'show_sub_title' => ['yes'],
@@ -1289,9 +1301,9 @@ class dragon extends Widget_Base {
 
 					<?php if ($slide_content['sub_title'] && ('yes' == $settings['show_sub_title'])) : ?>
 						<div class="bdt-sub-title">
-							<h4 bdt-slideshow-parallax="x: 100,-100; opacity: 1,1,0">
+							<<?php echo Utils::get_valid_html_tag($settings['sub_title_html_tag']); ?> class="bdt-sub-title-inner" bdt-slideshow-parallax="x: 100,-100; opacity: 1,1,0">
 								<?php echo wp_kses_post($slide_content['sub_title']); ?>
-							</h4>
+							</<?php echo Utils::get_valid_html_tag($settings['sub_title_html_tag']); ?>>
 						</div>
 					<?php endif; ?>
 

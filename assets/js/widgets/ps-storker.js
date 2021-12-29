@@ -10,32 +10,37 @@
         }
         var $storkerContainer = $storker.find('.swiper-container'),
             $settings = $storker.data('settings');
-        var swiper = new Swiper($storkerContainer, $settings);
-        if ($settings.pauseOnHover) {
-            $($storkerContainer).hover(function () {
-                (this).swiper.autoplay.stop();
-            }, function () {
-                (this).swiper.autoplay.start();
+
+        const Swiper = elementorFrontend.utils.swiper;
+        initSwiper();
+        async function initSwiper() {
+            var swiper = await new Swiper($storkerContainer, $settings);
+            if ($settings.pauseOnHover) {
+                $($storkerContainer).hover(function () {
+                    (this).swiper.autoplay.stop();
+                }, function () {
+                    (this).swiper.autoplay.start();
+                });
+            }
+
+            var $mainWrapper = $scope.find('.bdt-prime-slider'),
+                $thumbs = $mainWrapper.find('.bdt-storker-thumbs');
+
+            var sliderThumbs = await new Swiper($thumbs, {
+                direction: "vertical",
+                slidesPerView: 3,
+                centeredSlides: true,
+                loop: ($settings.loop) ? $settings.loop : false,
+                speed: ($settings.speed) ? $settings.speed : 500,
+                spaceBetween: 10,
+                touchRatio: 0.2,
+                slideToClickedSlide: true,
+                loopedSlides: 4,
             });
+
+            swiper.controller.control = sliderThumbs;
+            sliderThumbs.controller.control = swiper;
         }
-
-        var $mainWrapper = $scope.find('.bdt-prime-slider'),
-            $thumbs      = $mainWrapper.find('.bdt-storker-thumbs');
-
-        var sliderThumbs = new Swiper($thumbs, {
-            direction: "vertical",
-            slidesPerView: 3,
-            centeredSlides: true,
-            loop: ($settings.loop) ? $settings.loop : false,
-            speed: ($settings.speed) ? $settings.speed : 500,
-            spaceBetween: 10,
-            touchRatio: 0.2,
-            slideToClickedSlide: true,
-            loopedSlides: 4,
-        });
-
-        swiper.controller.control = sliderThumbs;
-        sliderThumbs.controller.control = swiper;
 
     };
 
