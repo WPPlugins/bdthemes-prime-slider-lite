@@ -105,6 +105,12 @@
             return apply_filters( 'primeslider/widgets/multiscroll', true );
         }
     }
+
+    if ( !function_exists( 'ps_is_pacific_enabled' ) ) {
+        function ps_is_pacific_enabled() {
+            return apply_filters( 'primeslider/widgets/pacific', true );
+        }
+    }
     
     if ( !function_exists( 'ps_is_pagepiling_enabled' ) ) {
         function ps_is_pagepiling_enabled() {

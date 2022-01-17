@@ -90,6 +90,9 @@ final class Manager
         if ( ps_is_multiscroll_enabled() ) {
             $modules[] = 'multiscroll';
         }
+        if ( ps_is_pacific_enabled() ) {
+            $modules[] = 'pacific';
+        }
         if ( ps_is_pagepiling_enabled() ) {
             $modules[] = 'pagepiling';
         }

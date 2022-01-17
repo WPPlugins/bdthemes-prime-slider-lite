@@ -849,8 +849,8 @@
                                 "loop"           => ($settings["loop"] == "yes") ? true : false,
                                 "speed"          => $settings["speed"]["size"],
                                 "pauseOnHover"   => ("yes" == $settings["pauseonhover"]) ? true : false,
-                                "slidesPerView"  => (int) $settings["columns_mobile"],
-                                "slidesPerGroup" => (int) $settings["slides_to_scroll_mobile"],
+                                "slidesPerView"  => isset($settings["columns_mobile"]) ? (int)$settings["columns_mobile"] : 1,
+							    "slidesPerGroup" => isset($settings["slides_to_scroll_mobile"]) ? (int)$settings["slides_to_scroll_mobile"] : 1,
                                 "spaceBetween"   => 0,
                                 "centeredSlides" => ($settings["centered_slides"] === "yes") ? true : false,
                                 "grabCursor"     => ($settings["grab_cursor"] === "yes") ? true : false,
@@ -861,12 +861,12 @@
                                 "observeParents" => ($settings["observer"]) ? true : false,
                                 "breakpoints"    => [
                                     (int) $viewport_md => [
-                                        "slidesPerView"  => (int) $settings["columns_tablet"],
-                                        "slidesPerGroup" => (int) $settings["slides_to_scroll_tablet"]
+                                        "slidesPerView"  => isset($settings["columns_tablet"]) ? (int)$settings["columns_tablet"] : 3,
+                                        "slidesPerGroup" => isset($settings["slides_to_scroll_tablet"]) ? (int)$settings["slides_to_scroll_tablet"] : 1,
                                     ],
                                     (int) $viewport_lg => [
-                                        "slidesPerView"  => (int) $settings["columns"],
-                                        "slidesPerGroup" => (int) $settings["slides_to_scroll"]
+                                        "slidesPerView"  => isset($settings["columns"]) ? (int)$settings["columns"] : 3,
+                                        "slidesPerGroup" => isset($settings["slides_to_scroll"]) ? (int)$settings["slides_to_scroll"] : 1,
                                     ]
                                 ],
                                 "navigation" => [
