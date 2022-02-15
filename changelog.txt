@@ -1,3 +1,16 @@
+## 2.5.1 [3rd February 2022]
+
+### Fixed
+
+- Column issue fixed in Fiestar Widget
+
+## 2.5.0 [17th January 2022]
+
+### Added
+
+- Paranoia Widget Added
+- Background Settings option added in Storker Widget (Thanks to Harris)
+
 ## 2.4.0 [23th December 2021]
 
 ### Added

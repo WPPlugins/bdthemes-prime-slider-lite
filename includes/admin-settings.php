@@ -322,6 +322,18 @@ class PrimeSlider_Admin_Settings
                 'video_url'    => 'https://youtu.be/L7eWKJaZj5I',
             ];
         }
+        if ( ps_is_paranoia_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'paranoia',
+                'label'        => esc_html__( 'Paranoia', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'static new',
+                'demo_url'     => 'https://primeslider.pro/demo/paranoia/',
+                'video_url'    => '',
+            ];
+        }
         if ( ps_is_rubix_enabled() ) {
             $settings_fields['prime_slider_active_modules'][] = [
                 'name'         => 'rubix',

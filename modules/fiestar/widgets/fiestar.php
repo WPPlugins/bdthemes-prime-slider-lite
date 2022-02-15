@@ -874,9 +874,9 @@
                                 "loop"           => ($settings["loop"] == "yes") ? true : false,
                                 "speed"          => $settings["speed"]["size"],
                                 "pauseOnHover"   => ("yes" == $settings["pauseonhover"]) ? true : false,
-                                "slidesPerView"  => (int) $settings["columns_mobile"],
-                                "slidesPerGroup" => (int) $settings["slides_to_scroll_mobile"],
-                                "spaceBetween"   => $settings["item_gap_mobile"]["size"],
+                                "slidesPerView"  => isset($settings["columns_mobile"]) ? (int) $settings["columns_mobile"] : 1,
+                                "slidesPerGroup" => isset($settings["slides_to_scroll_mobile"]) ? (int) $settings["slides_to_scroll_mobile"] : 1,
+                                "spaceBetween"   => !empty($settings["item_gap_mobile"]["size"]) ? (int) $settings["item_gap_mobile"]["size"] : 0,
                                 "centeredSlides" => ($settings["centered_slides"] === "yes") ? true : false,
                                 "grabCursor"     => ($settings["grab_cursor"] === "yes") ? true : false,
                                 "freeMode"       => ($settings["free_mode"] === "yes") ? true : false,
@@ -886,13 +886,13 @@
                                 "observeParents" => ($settings["observer"]) ? true : false,
                                 "breakpoints"    => [
                                     (int) $viewport_md => [
-                                        "slidesPerView"  => (int) $settings["columns_tablet"],
-                                        "spaceBetween"	 => $settings["item_gap_tablet"]["size"],
-                                        "slidesPerGroup" => (int) $settings["slides_to_scroll_tablet"]
+                                        "slidesPerView"  => isset($settings["columns_tablet"]) ? (int) $settings["columns_tablet"] : 3,
+                                        "spaceBetween"	 => !empty($settings["item_gap_tablet"]["size"]) ? (int) $settings["item_gap_tablet"]["size"] : 20,
+                                        "slidesPerGroup" => isset($settings["slides_to_scroll_tablet"]) ? (int) $settings["slides_to_scroll_tablet"] : 1
                                     ],
                                     (int) $viewport_lg => [
-                                        "slidesPerView"  => (int) $settings["columns"],
-                                        "spaceBetween"   => $settings["item_gap"]["size"],
+                                        "slidesPerView"  => isset($settings["columns"]) ? (int) $settings["columns"] : 3,
+                                        "spaceBetween"   => !empty($settings["item_gap"]["size"]) ? (int) $settings["item_gap"]["size"] : 20,
                                         "slidesPerGroup" => (int) $settings["slides_to_scroll"]
                                     ]
                                 ],

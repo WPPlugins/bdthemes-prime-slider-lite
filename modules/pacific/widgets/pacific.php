@@ -1303,6 +1303,24 @@ class Pacific extends Widget_Base
                 </' . esc_html($settings['title_tags']) . '>';
 	}
 
+	public function render_title_modal()
+	{
+		$settings = $this->get_settings_for_display();
+
+		if (!$this->get_settings('show_title')) {
+			return;
+		}
+
+		$this->add_render_attribute('slider-title-modal', 'class', 'bdt-title', true);
+		$titleClass = $this->get_render_attribute_string('slider-title-modal');
+		echo
+		'<' . esc_html($settings['title_tags']) . ' ' . $titleClass . ' >
+                    <a href="' . esc_url(get_permalink()) . '" title="' . esc_attr(get_the_title()) . '">
+                        ' . esc_html(get_the_title())  . '
+                    </a>
+                </' . esc_html($settings['title_tags']) . '>';
+	}
+
 	public function render_excerpt($excerpt_length)
 	{
 
@@ -1586,7 +1604,7 @@ class Pacific extends Widget_Base
 							<div class="bdt-grid-collapse bdt-child-width-1-2@s bdt-flex-middle" bdt-grid>
 								<?php $this->render_image_thumb(get_post_thumbnail_id($post_id), $image_size); ?>
 								<div class="bdt-padding-large">
-									<?php $this->render_title(); ?>
+									<?php $this->render_title_modal(); ?>
 									<?php $this->render_excerpt($excerpt_length); ?>
 								</div>
 							</div>

@@ -1,15 +1,15 @@
 === Prime Slider - Addons For Elementor ===
-Contributors: bdthemes, selimmw, mohammaadfarid, sohanurrahman, rakibulpk, maudud, abutalib, shahidul0005, freemius
+Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, sohanurrahman, rakibulpk, freemius
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
-Tested up to: 5.8.2
+Tested up to: 5.9
 Requires PHP: 5.6.42
-Stable tag: 2.4.0
+Stable tag: 2.5.1
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.5.1
+Elementor tested up to: 3.5.4
 
 Best Addon for Elementor WordPress Plugin with 35+ Awesome slider design that you can use your modern website with elementor page builder.
 
@@ -55,6 +55,7 @@ social share buttons, slider number and navigation with heading and sub heading 
 23. [Vertex](https://primeslider.pro/demo/vertex/) - Vertex base slider is a unique and tricky slider widget that presents your posts resembling a horizontal timeline. The whole slider can be customized to perfectly fit as a featured section on your site. See the demo
 24. [Rubix](https://primeslider.pro/demo/rubix/) - Rubix makes it a fun experience for your blog visitors by adding a box-puzzle type blog layout on your web page. This is a first-ever widget that is completely responsive and looks unique or modern. See the demo
 25. [Pacific](https://primeslider.pro/demo/pacific/) - Pacific Slider lets you add a responsive slider widget to your blog. It has several cool features. Not only does this make the slider look unique but it also makes it more eye-catching and dynamic than other sliders on the market. See the demo
+26. [Paranoia](https://primeslider.pro/demo/paranoia/) - Up for an eccentric post layout for your blogging website? The Paranoia slider widget is a totally unique concept for blogs with a fun and interesting post layout animation to boost your user experience. See the demo
 
 = Pro Version =
 
@@ -80,6 +81,15 @@ e.g.
 2. Activate the plugin through the 'Plugins' menu in WordPress
  
 == Changelog ==
+
+= 2.5.1 =
+
+* Fixed: Column issue fixed in Fiestar Widget
+
+= 2.5.0 =
+
+* Added: Paranoia Widget Added
+* Added: Background Settings option added in Storker Widget (Thanks to Harris)
 
 = 2.4.0 =
 

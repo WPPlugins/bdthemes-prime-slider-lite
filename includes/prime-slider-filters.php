@@ -111,10 +111,16 @@
             return apply_filters( 'primeslider/widgets/pacific', true );
         }
     }
-    
+
     if ( !function_exists( 'ps_is_pagepiling_enabled' ) ) {
         function ps_is_pagepiling_enabled() {
             return apply_filters( 'primeslider/widgets/pagepiling', true );
+        }
+    }
+
+    if ( !function_exists( 'ps_is_paranoia_enabled' ) ) {
+        function ps_is_paranoia_enabled() {
+            return apply_filters( 'primeslider/widgets/paranoia', true );
         }
     }
     

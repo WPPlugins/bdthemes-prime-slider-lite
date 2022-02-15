@@ -96,6 +96,9 @@ final class Manager
         if ( ps_is_pagepiling_enabled() ) {
             $modules[] = 'pagepiling';
         }
+        if ( ps_is_paranoia_enabled() ) {
+            $modules[] = 'paranoia';
+        }
         if ( ps_is_rubix_enabled() ) {
             $modules[] = 'rubix';
         }

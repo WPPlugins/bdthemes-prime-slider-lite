@@ -139,11 +139,122 @@
             $this->add_group_control(
                 Group_Control_Image_Size::get_type(),
                 [
-                    'name'      => 'primary_thumbnail',
-                    'exclude'   => ['custom'],
-                    'default'   => 'full',
+                    'name'         => 'primary_thumbnail',
+                    'label'        => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
+                    'exclude'      => [ 'custom' ],
+                    'default'      => 'full',
+                    'separator' => 'before'
                 ]
             );
+
+            $this->add_control(
+                'background_image_toggle',
+                [
+                    'label' => __('Background Settings', 'bdthemes-element-pack') . BDTPS_NC,
+                    'type' => Controls_Manager::POPOVER_TOGGLE,
+                    'label_off' => __('None', 'bdthemes-element-pack'),
+                    'label_on' => __('Custom', 'bdthemes-element-pack'),
+                    'return_value' => 'yes',
+                ]
+            );
+    
+            $this->start_popover();
+    
+            $this->add_responsive_control(
+                'background_image_position',
+                [
+                    'label'   => _x('Position', 'bdthemes-prime-slider'),
+                    'type'    => Controls_Manager::SELECT,
+                    'default' => '',
+                    'options' => [
+                        ''              => _x('Default', 'bdthemes-prime-slider'),
+                        'center center' => _x('Center Center', 'bdthemes-prime-slider'),
+                        'center left'   => _x('Center Left', 'bdthemes-prime-slider'),
+                        'center right'  => _x('Center Right', 'bdthemes-prime-slider'),
+                        'top center'    => _x('Top Center', 'bdthemes-prime-slider'),
+                        'top left'      => _x('Top Left', 'bdthemes-prime-slider'),
+                        'top right'     => _x('Top Right', 'bdthemes-prime-slider'),
+                        'bottom center' => _x('Bottom Center', 'bdthemes-prime-slider'),
+                        'bottom left'   => _x('Bottom Left', 'bdthemes-prime-slider'),
+                        'bottom right'  => _x('Bottom Right', 'bdthemes-prime-slider'),
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .bdt-prime-slider-storker .bdt-image-wrap .bdt-storker-img' => 'background-position: {{VALUE}};',
+                    ],
+                    'condition' => [
+                        'background_image_toggle' => 'yes'
+                    ],
+                    'render_type' => 'ui',
+                ]
+            );
+    
+            $this->add_responsive_control(
+                'background_image_attachment',
+                [
+                    'label'   => _x('Attachment', 'bdthemes-prime-slider'),
+                    'type'    => Controls_Manager::SELECT,
+                    'default' => '',
+                    'options' => [
+                        ''       => _x('Default', 'bdthemes-prime-slider'),
+                        'scroll' => _x('Scroll', 'bdthemes-prime-slider'),
+                        'fixed'  => _x('Fixed', 'bdthemes-prime-slider'),
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .bdt-prime-slider-storker .bdt-image-wrap .bdt-storker-img' => 'background-attachment: {{VALUE}};',
+                    ],
+                    'condition' => [
+                        'background_image_toggle' => 'yes'
+                    ],
+                    'render_type' => 'ui',
+                ]
+            );
+    
+            $this->add_responsive_control(
+                'background_image_repeat',
+                [
+                    'label'      => _x('Repeat', 'bdthemes-prime-slider'),
+                    'type'       => Controls_Manager::SELECT,
+                    'default'    => '',
+                    'options'    => [
+                        ''          => _x('Default', 'bdthemes-prime-slider'),
+                        'no-repeat' => _x('No-repeat', 'bdthemes-prime-slider'),
+                        'repeat'    => _x('Repeat', 'bdthemes-prime-slider'),
+                        'repeat-x'  => _x('Repeat-x', 'bdthemes-prime-slider'),
+                        'repeat-y'  => _x('Repeat-y', 'bdthemes-prime-slider'),
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .bdt-prime-slider-storker .bdt-image-wrap .bdt-storker-img' => 'background-repeat: {{VALUE}};',
+                    ],
+                    'condition' => [
+                        'background_image_toggle' => 'yes'
+                    ],
+                    'render_type' => 'ui',
+                ]
+            );
+    
+            $this->add_responsive_control(
+                'background_image_size',
+                [
+                    'label'      => _x('Size', 'bdthemes-prime-slider'),
+                    'type'       => Controls_Manager::SELECT,
+                    'default'    => '',
+                    'options'    => [
+                        ''        => _x('Default', 'bdthemes-prime-slider'),
+                        'auto'    => _x('Auto', 'bdthemes-prime-slider'),
+                        'cover'   => _x('Cover', 'bdthemes-prime-slider'),
+                        'contain' => _x('Contain', 'bdthemes-prime-slider'),
+                    ],
+                    'selectors' => [
+                        '{{WRAPPER}} .bdt-prime-slider-storker .bdt-image-wrap .bdt-storker-img' => 'background-size: {{VALUE}};',
+                    ],
+                    'condition' => [
+                        'background_image_toggle' => 'yes'
+                    ],
+                    'render_type' => 'ui',
+                ]
+            );
+    
+            $this->end_popover();
 
             $this->end_controls_section();
 
@@ -1746,19 +1857,22 @@
             return $query;
 	    }
         
-        public function render_image($image_id, $size) {
+        public function render_image() {
+            $settings = $this->get_settings_for_display();
+
             $placeholder_image_src = Utils::get_placeholder_image_src();
-
-            $image_src = wp_get_attachment_image_src($image_id, $size);
-
-            if (!$image_src) {
-                $image_src = $placeholder_image_src;
+            $image_src = Group_Control_Image_Size::get_attachment_image_src(get_post_thumbnail_id(), 'primary_thumbnail', $settings);
+            
+            if ( $image_src ) {
+                $image_final_src = $image_src;
+            } elseif ( $placeholder_image_src ) {
+                $image_final_src = $placeholder_image_src;
             } else {
-                $image_src = $image_src[0];
+                return;
             }
 
             ?>
-            <img class="bdt-storker-img swiper-lazy" src="<?php echo esc_url($image_src); ?>" alt="<?php echo esc_attr(get_the_title()); ?>">
+            <div class="bdt-storker-img" style="background-image: url('<?php echo esc_url($image_final_src); ?>')"></div>
             <?php
         }
 
@@ -1948,7 +2062,7 @@
             <?php
         }
 
-        public function render_slider_item($post_id, $image_size, $excerpt_length) {
+        public function render_slider_item($excerpt_length) {
             $settings = $this->get_settings_for_display();
 
             $this->add_render_attribute('slider-item', 'class', 'bdt-item swiper-slide', true);
@@ -1956,7 +2070,7 @@
             ?>
             <div <?php echo $this->get_render_attribute_string('slider-item'); ?>>
                 <div class="bdt-image-wrap">
-                    <?php $this->render_image(get_post_thumbnail_id($post_id), $image_size); ?>
+                    <?php $this->render_image(); ?>
                 </div>
                 <div class="bdt-storker-content">
                     <?php $this->render_category(); ?>
@@ -2002,9 +2116,8 @@
 
                 while ($wp_query->have_posts()) {
                     $wp_query->the_post();
-                    $thumbnail_size = $settings['primary_thumbnail_size'];
 
-                    $this->render_slider_item(get_the_ID(), $thumbnail_size, $settings['excerpt_length']);
+                    $this->render_slider_item($settings['excerpt_length']);
                 }
 
                 $this->render_footer();
