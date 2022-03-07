@@ -243,3 +243,9 @@
             return apply_filters( 'primeslider/widgets/rubix', true );
         }
     }
+
+    if ( !function_exists( 'ps_is_reveal_enabled' ) ) {
+        function ps_is_reveal_enabled() {
+            return apply_filters( 'primeslider/widgets/reveal', true );
+        }
+    }

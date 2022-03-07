@@ -36,7 +36,7 @@
         }
         
         public function get_icon() {
-            return 'bdt-widget-icon ps-wi-vertex bdt-new';
+            return 'bdt-widget-icon ps-wi-vertex';
         }
         
         public function get_categories() {
@@ -55,15 +55,11 @@
             return ['ps-vertex'];
         }
         
-        // public function get_custom_help_url() {
-        //     return 'https://youtu.be/G32YlydUcHg';
-        // }
-        
-        protected function _register_controls() {
-            $this->register_query_section_controls();
+        public function get_custom_help_url() {
+            return 'https://youtu.be/ktEB9YdU8A8';
         }
         
-        private function register_query_section_controls() {
+        protected function _register_controls() {
             
             $this->start_controls_section(
                 'section_content_layout',

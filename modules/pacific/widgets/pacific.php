@@ -41,7 +41,7 @@ class Pacific extends Widget_Base
 
 	public function get_icon()
 	{
-		return 'bdt-widget-icon ps-wi-pacific bdt-new';
+		return 'bdt-widget-icon ps-wi-pacific';
 	}
 
 	public function get_categories()

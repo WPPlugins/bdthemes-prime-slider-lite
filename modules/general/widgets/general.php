@@ -1190,7 +1190,7 @@ class General extends Widget_Base
         ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_style_animation', [
-            'label' => esc_html__( 'Animation', 'bdthemes-prime-slider' ),
+            'label' => esc_html__( 'Slider Settings', 'bdthemes-prime-slider' ),
         ] );
         $this->add_control( 'finite', [
             'label'   => esc_html__( 'Loop', 'bdthemes-prime-slider' ),
@@ -2679,6 +2679,23 @@ class General extends Widget_Base
             'condition' => [
             'show_navigation_arrows' => [ 'yes' ],
             '_skin'                  => [ 'crelly' ],
+        ],
+        ] );
+        $this->add_responsive_control( 'navigation_dots_spacing', [
+            'label'     => __( 'Dots Spacing', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SLIDER,
+            'range'     => [
+            'px' => [
+            'min' => 0,
+            'max' => 50,
+        ],
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider-skin-general .bdt-slideshow-nav li' => 'margin-right: {{SIZE}}px;',
+        ],
+            'condition' => [
+            'show_navigation_dots' => [ 'yes' ],
+            '_skin'                => '',
         ],
         ] );
         $this->end_controls_tab();

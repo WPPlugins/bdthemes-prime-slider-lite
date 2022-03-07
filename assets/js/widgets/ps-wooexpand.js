@@ -13,20 +13,28 @@
 
         // var accordionItem = document.querySelectorAll('#' + $settings.tabs_id + ' .bdt-wooexpand-item');
         var accordionItem = $($imageExpand).find('.bdt-wooexpand-item');
+        var totalItems = $imageExpand.children().length;
 
         $(accordionItem).on($settings.mouse_event, function() {
             $(this).siblings().removeClass('active');
             $(this).addClass('active');
             $(this).parent().addClass('active');
         });
+
+        if (($settings.activeItem == true) && ($settings.activeItemNumber <= totalItems)) {
+            $imageExpand.find('.bdt-wooexpand-item').removeClass('active');
+            $imageExpand.children().eq($settings.activeItemNumber - 1).addClass('active');
+        }
         
-        $("body").on($settings.mouse_event, function(e) {
-            if (e.target.$imageExpand == "bdt-wooexpand" || $(e.target).closest(".bdt-wooexpand").length) {
-            } else {
-              $('.bdt-wooexpand-item').removeClass('active');
-              $('.bdt-wooexpand-item').parent().removeClass('active');
-            }
-        });
+        if ($settings.activeItem != true) {
+            $("body").on($settings.mouse_event, function(e) {
+                if (e.target.$imageExpand == "bdt-wooexpand" || $(e.target).closest(".bdt-wooexpand").length) {
+                } else {
+                $('.bdt-wooexpand-item').removeClass('active');
+                $('.bdt-wooexpand-item').parent().removeClass('active');
+                }
+            });
+        }
 
     };
 

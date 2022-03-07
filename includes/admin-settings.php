@@ -87,9 +87,9 @@ class PrimeSlider_Admin_Settings
                 'type'         => 'checkbox',
                 'default'      => "off",
                 'widget_type'  => 'pro',
-                'content_type' => 'static new',
+                'content_type' => 'static',
                 'demo_url'     => 'https://primeslider.pro/demo/astoria/',
-                'video_url'    => '',
+                'video_url'    => 'https://youtu.be/Vpa_WPQ0mWw',
             ];
         }
         if ( ps_is_blog_enabled() ) {
@@ -111,7 +111,7 @@ class PrimeSlider_Admin_Settings
                 'type'         => 'checkbox',
                 'default'      => "off",
                 'widget_type'  => 'pro',
-                'content_type' => 'static new',
+                'content_type' => 'static',
                 'demo_url'     => 'https://primeslider.pro/demo/crossroad/',
                 'video_url'    => '',
             ];
@@ -233,7 +233,7 @@ class PrimeSlider_Admin_Settings
                 'type'         => 'checkbox',
                 'default'      => "off",
                 'widget_type'  => 'pro',
-                'content_type' => 'post new',
+                'content_type' => 'post',
                 'demo_url'     => 'https://primeslider.pro/demo/knily/',
                 'video_url'    => 'https://youtu.be/VYjEPeDZv5k',
             ];
@@ -245,7 +245,7 @@ class PrimeSlider_Admin_Settings
                 'type'         => 'checkbox',
                 'default'      => "off",
                 'widget_type'  => 'pro',
-                'content_type' => 'post carousel new',
+                'content_type' => 'post carousel',
                 'demo_url'     => 'https://primeslider.pro/demo/marble/',
                 'video_url'    => '',
             ];
@@ -257,7 +257,7 @@ class PrimeSlider_Admin_Settings
                 'type'         => 'checkbox',
                 'default'      => "off",
                 'widget_type'  => 'free',
-                'content_type' => 'post new',
+                'content_type' => 'post',
                 'demo_url'     => 'https://primeslider.pro/demo/mercury/',
                 'video_url'    => '',
             ];
@@ -305,7 +305,7 @@ class PrimeSlider_Admin_Settings
                 'type'         => 'checkbox',
                 'default'      => "off",
                 'widget_type'  => 'free',
-                'content_type' => 'post new',
+                'content_type' => 'post',
                 'demo_url'     => 'https://primeslider.pro/demo/pacific/',
                 'video_url'    => '',
             ];
@@ -334,6 +334,18 @@ class PrimeSlider_Admin_Settings
                 'video_url'    => '',
             ];
         }
+        if ( ps_is_reveal_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'reveal',
+                'label'        => esc_html__( 'Reveal', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'static new',
+                'demo_url'     => 'https://primeslider.pro/demo/reveal/',
+                'video_url'    => '',
+            ];
+        }
         if ( ps_is_rubix_enabled() ) {
             $settings_fields['prime_slider_active_modules'][] = [
                 'name'         => 'rubix',
@@ -341,7 +353,7 @@ class PrimeSlider_Admin_Settings
                 'type'         => 'checkbox',
                 'default'      => "off",
                 'widget_type'  => 'free',
-                'content_type' => 'post carousel new',
+                'content_type' => 'post carousel',
                 'demo_url'     => 'https://primeslider.pro/demo/rubix/',
                 'video_url'    => '',
             ];
@@ -377,9 +389,9 @@ class PrimeSlider_Admin_Settings
                 'type'         => 'checkbox',
                 'default'      => "off",
                 'widget_type'  => 'free',
-                'content_type' => 'post carousel new',
+                'content_type' => 'post carousel',
                 'demo_url'     => 'https://primeslider.pro/demo/vertex/',
-                'video_url'    => '',
+                'video_url'    => 'https://youtu.be/ktEB9YdU8A8',
             ];
         }
         if ( ps_is_woocommerce_enabled() ) {

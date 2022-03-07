@@ -35,7 +35,7 @@
         }
         
         public function get_icon() {
-            return 'bdt-widget-icon ps-wi-rubix bdt-new';
+            return 'bdt-widget-icon ps-wi-rubix';
         }
         
         public function get_categories() {

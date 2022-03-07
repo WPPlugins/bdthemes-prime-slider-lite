@@ -5,11 +5,11 @@ Tags: elementor, prime slider, modern slider, slider addons, elementor addons, d
 Requires at least: 5.0.0
 Tested up to: 5.9
 Requires PHP: 5.6.42
-Stable tag: 2.5.1
+Stable tag: 2.6.2
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.5.4
+Elementor tested up to: 3.5.5
 
 Best Addon for Elementor WordPress Plugin with 35+ Awesome slider design that you can use your modern website with elementor page builder.
 
@@ -56,6 +56,7 @@ social share buttons, slider number and navigation with heading and sub heading 
 24. [Rubix](https://primeslider.pro/demo/rubix/) - Rubix makes it a fun experience for your blog visitors by adding a box-puzzle type blog layout on your web page. This is a first-ever widget that is completely responsive and looks unique or modern. See the demo
 25. [Pacific](https://primeslider.pro/demo/pacific/) - Pacific Slider lets you add a responsive slider widget to your blog. It has several cool features. Not only does this make the slider look unique but it also makes it more eye-catching and dynamic than other sliders on the market. See the demo
 26. [Paranoia](https://primeslider.pro/demo/paranoia/) - Up for an eccentric post layout for your blogging website? The Paranoia slider widget is a totally unique concept for blogs with a fun and interesting post layout animation to boost your user experience. See the demo
+27. [Reveal](https://primeslider.pro/demo/reveal/) - Now make robust and dynamic hero page with morphed slider background using our Prime Slider reveal widget. See the demo
 
 = Pro Version =
 
@@ -71,6 +72,28 @@ social share buttons, slider number and navigation with heading and sub heading 
 10. [Astoria](https://primeslider.pro/demo/astoria/) - Astoria is a wonderful slider widget for decorating your hero page with the perfect and elegant looking slide. Equipped with social share buttons, the slider can easily catch your visitor's eyes, enough to boost the first impression to the maximum. See the demo
 11. [Crossroad](https://primeslider.pro/demo/crossroad/) - Looking for something fun? The Crossroad Slider widget is the craziest looking slider you will ever find owned by the Prime Slider plugin. Now you can display slider posts in a marveled way using a totally new concept of art. See the demo
 
+
+WPTuts:
+https://youtu.be/KwDq6wiS6go
+Paul Charlton, a renowned WordPress influencer, has featured Prime Slider in WPTuts. He found PS for creative, responsive, and dynamic slider solution plugins.
+
+Uriel Soto:
+https://youtu.be/3vR2zk_2LXc
+Uriel Soto, expert in WordPress & Elementor, makes helpful WordPress tutorials for everyone. Prime Slider, an add-on for Elementor, has been featured on Youtube Channel named Uriel Soto by this guy.
+
+themesCode:
+https://youtu.be/WNvdJBS08T8
+Thanks to Imran Emu, a professional  Web Designer and Developer, for featuring Prime Slider on the YouTube channel titled themesCode and finding it helpful for his viewers.
+
+Fran Salas - PluginsWeb:
+https://youtu.be/h6SvBsNfP7o
+Fran Salas is a WordPress passionate. He makes videos on plugin, template, and extension.Same as he makes Tutorial type video showing-off Prime Slier, an add-on for Elementor.   
+
+Brainstorm Force:
+https://youtu.be/ZeogOxqdKJI?t=435
+A mastermind of some outstanding WP products including theme Astra, has a Youtube Channel. Thankful to the energetic team who makes an awesome video spotlighting Prime Slider and shares on Brainstorm Force, a channel for WordPress Tutorials.
+
+
 == Installation ==
  
 This section describes how to install the plugin and get it working.
@@ -81,6 +104,20 @@ e.g.
 2. Activate the plugin through the 'Plugins' menu in WordPress
  
 == Changelog ==
+
+= 2.6.2 =
+
+* Added: Active Item option added in Wooexpand Widget
+
+= 2.6.1 =
+
+* Added: Overlay option added in Reveal Widget
+* Fixed: Responsive issue fixed in Reveal Widget
+
+= 2.6.0 =
+
+* Added: Reveal Widget Added
+* Added: Dots Spacing option added in General Slider
 
 = 2.5.1 =
 

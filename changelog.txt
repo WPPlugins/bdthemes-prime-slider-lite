@@ -1,3 +1,26 @@
+## 2.6.2 [20th February 2022]
+
+### Added
+
+- Active Item option added in Wooexpand Widget
+
+## 2.6.1 [16th February 2022]
+
+### Added
+
+- Overlay option added in Reveal Widget
+
+### Fixed
+
+- Responsive issue fixed in Reveal Widget
+
+## 2.6.0 [15th February 2022]
+
+### Added
+
+- Reveal Widget Added
+- Dots Spacing option added in General Slider
+
 ## 2.5.1 [3rd February 2022]
 
 ### Fixed
