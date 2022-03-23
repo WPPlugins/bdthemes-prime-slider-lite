@@ -355,7 +355,7 @@ class Pagepiling extends Widget_Base {
 		$this->add_control(
 			'show_social_icon',
 			[
-				'label'   => esc_html__('Show Social Share', 'bdthemes-prime-slider'),
+				'label'   => esc_html__('Show Social Icon', 'bdthemes-prime-slider'),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 			]
@@ -455,7 +455,7 @@ class Pagepiling extends Widget_Base {
 		$this->start_controls_section(
 			'section_content_social_link',
 			[
-				'label' 	=> __('Social Share', 'bdthemes-prime-slider'),
+				'label' 	=> __('Social Icon', 'bdthemes-prime-slider'),
 				'condition' => [
 					'show_social_icon' => 'yes',
 				],
@@ -969,7 +969,7 @@ class Pagepiling extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_social_icon',
 			[
-				'label'     => esc_html__('Social Share', 'bdthemes-prime-slider'),
+				'label'     => esc_html__('Social Icon', 'bdthemes-prime-slider'),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'show_social_icon' => 'yes',

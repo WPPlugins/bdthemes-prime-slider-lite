@@ -1037,7 +1037,7 @@ class Reveal extends Widget_Base {
 				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-reveal-slider .codrops-header__title' => 'color: {{VALUE}}',
+					'{{WRAPPER}} .bdt-reveal-slider .reveal-header__title' => 'color: {{VALUE}}',
 				],
 			]
 		);
@@ -1049,7 +1049,7 @@ class Reveal extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em', '%'],
 				'selectors'  => [
-					'{{WRAPPER}} .bdt-reveal-slider .codrops-header__title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .bdt-reveal-slider .reveal-header__title' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1058,7 +1058,7 @@ class Reveal extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'head_content_title_typography',
-				'selector' => '{{WRAPPER}} .bdt-reveal-slider .codrops-header__title',
+				'selector' => '{{WRAPPER}} .bdt-reveal-slider .reveal-header__title',
 			]
 		);
 
@@ -1067,7 +1067,7 @@ class Reveal extends Widget_Base {
 			[
 				'name' => 'head_content_title_text_shadow',
 				'label' => __( 'Text Shadow', 'bdthemes-prime-slider'),
-				'selector' => '{{WRAPPER}} .bdt-reveal-slider .codrops-header__title',
+				'selector' => '{{WRAPPER}} .bdt-reveal-slider .reveal-header__title',
 			]
 		);
 
@@ -1075,7 +1075,7 @@ class Reveal extends Widget_Base {
 			Group_Control_Text_Stroke::get_type(),
 			[
 				'name' => 'head_content_title_text_stroke',
-				'selector' => '{{WRAPPER}} .bdt-reveal-slider .codrops-header__title',
+				'selector' => '{{WRAPPER}} .bdt-reveal-slider .reveal-header__title',
 			]
 		);
 
@@ -1178,8 +1178,8 @@ class Reveal extends Widget_Base {
 			<div <?php $this->print_render_attribute_string( 'ps-reveal' ); ?>>
 			<?php if($settings['show_head_static_content']) : ?>
 			   <div class="content content--fixed">
-				   <header class="codrops-header">
-					   <h1 class="codrops-header__title">
+				   <header class="reveal-header">
+					   <h1 class="reveal-header__title">
 						   <?php echo esc_html($settings['head_static_content_title']); ?>
 						</h1>
 					   <span class="info"><?php echo wp_kses_post($settings['head_static_content_text']); ?></span>

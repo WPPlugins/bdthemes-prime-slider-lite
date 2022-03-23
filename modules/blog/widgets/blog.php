@@ -70,7 +70,7 @@ class Blog extends Widget_Base
         return 'https://youtu.be/G32YlydUcHg';
     }
     
-    public function _register_skins()
+    public function register_skins()
     {
         $this->add_skin( new Skins\Skin_Coral( $this ) );
         $this->add_skin( new Skins\Skin_Zinest( $this ) );

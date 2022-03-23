@@ -175,8 +175,16 @@ class Prime_Slider_Loader {
 		wp_register_script('easings', BDTPS_ASSETS_URL . 'vendor/js/jquery.easings' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true);
 		wp_register_script('mThumbnailScroller', BDTPS_ASSETS_URL . 'vendor/js/jquery.mThumbnailScroller' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true);
 		wp_register_script('goodshare', BDTPS_ASSETS_URL . 'vendor/js/goodshare' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true);
+
 		wp_register_script('anime', BDTPS_ASSETS_URL . 'vendor/js/anime' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true);
+
+		wp_register_script('tweenmax', BDTPS_ASSETS_URL . 'vendor/js/tweenmax' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true);
+
 		wp_register_script('charming', BDTPS_ASSETS_URL . 'vendor/js/charming' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true);
+
+		wp_register_script( 'classie', BDTPS_ASSETS_URL . 'vendor/js/classie' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
+		
+		wp_register_script( 'dynamics', BDTPS_ASSETS_URL . 'vendor/js/dynamics' . $suffix . '.js', ['jquery', 'elementor-frontend'], BDTPS_VER, true );
 
 		wp_register_script('gsap', BDTPS_ASSETS_URL . 'vendor/js/gsap' . $suffix . '.js', [], '3.3.0', true);
 		wp_register_script('split-text', BDTPS_ASSETS_URL . 'vendor/js/SplitText' . $suffix . '.js', ['gsap'], '3.3.0', true);

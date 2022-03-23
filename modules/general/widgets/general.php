@@ -71,7 +71,7 @@ class General extends Widget_Base
         $this->register_query_section_controls();
     }
     
-    public function _register_skins()
+    public function register_skins()
     {
         $this->add_skin( new Skins\Skin_Slide( $this ) );
         $this->add_skin( new Skins\Skin_Crelly( $this ) );

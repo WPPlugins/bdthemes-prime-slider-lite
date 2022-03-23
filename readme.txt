@@ -3,13 +3,13 @@ Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, soha
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
-Tested up to: 5.9
+Tested up to: 5.9.1
 Requires PHP: 5.6.42
-Stable tag: 2.6.2
+Stable tag: 2.7.1
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.5.5
+Elementor tested up to: 3.5.6
 
 Best Addon for Elementor WordPress Plugin with 35+ Awesome slider design that you can use your modern website with elementor page builder.
 
@@ -57,6 +57,7 @@ social share buttons, slider number and navigation with heading and sub heading 
 25. [Pacific](https://primeslider.pro/demo/pacific/) - Pacific Slider lets you add a responsive slider widget to your blog. It has several cool features. Not only does this make the slider look unique but it also makes it more eye-catching and dynamic than other sliders on the market. See the demo
 26. [Paranoia](https://primeslider.pro/demo/paranoia/) - Up for an eccentric post layout for your blogging website? The Paranoia slider widget is a totally unique concept for blogs with a fun and interesting post layout animation to boost your user experience. See the demo
 27. [Reveal](https://primeslider.pro/demo/reveal/) - Now make robust and dynamic hero page with morphed slider background using our Prime Slider reveal widget. See the demo
+28. [Woocircle](https://primeslider.pro/demo/woocircle/) - Do you want to display products in circles? Then Woocircle is the perfect widget to put you products on the price list and let customers enjoy a nice view.
 
 = Pro Version =
 
@@ -71,7 +72,6 @@ social share buttons, slider number and navigation with heading and sub heading 
 9. [Marble](https://primeslider.pro/demo/marble/) - Marble base slider is a unique and tricky slider widget that presents your posts resembling a horizontal timeline. The whole slider can be customized to perfectly fit as a featured section on your site. See the demo
 10. [Astoria](https://primeslider.pro/demo/astoria/) - Astoria is a wonderful slider widget for decorating your hero page with the perfect and elegant looking slide. Equipped with social share buttons, the slider can easily catch your visitor's eyes, enough to boost the first impression to the maximum. See the demo
 11. [Crossroad](https://primeslider.pro/demo/crossroad/) - Looking for something fun? The Crossroad Slider widget is the craziest looking slider you will ever find owned by the Prime Slider plugin. Now you can display slider posts in a marveled way using a totally new concept of art. See the demo
-
 
 WPTuts:
 https://youtu.be/KwDq6wiS6go
@@ -104,6 +104,16 @@ e.g.
 2. Activate the plugin through the 'Plugins' menu in WordPress
  
 == Changelog ==
+
+= 2.7.1 =
+
+* Fixed: Woocircle Widget not showing issue fixed
+
+= 2.7.0 =
+
+* Added: Woocircle Widget Added
+* Fixed: Deprecated issue fixed in Blog, General, Isolate Slider Widgets (Thanks to BeautyMed Co)
+* Security: Freemius ajax call security issue fixed.
 
 = 2.6.2 =
 

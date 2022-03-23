@@ -128,6 +128,18 @@ class PrimeSlider_Admin_Settings
                 'video_url'    => 'https://youtu.be/Ayo1oEALF_8',
             ];
         }
+        // if ( ps_is_diagonal_enabled() ) {
+        //     $settings_fields['prime_slider_active_modules'][] = [
+        //         'name'         => 'diagonal',
+        //         'label'        => esc_html__( 'Diagonal', 'bdthemes-prime-slider' ),
+        //         'type'         => 'checkbox',
+        //         'default'      => "off",
+        //         'widget_type'  => 'pro',
+        //         'content_type' => 'Custom carousel new',
+        //         'demo_url'     => 'https://primeslider.pro/demo/diagonal/',
+        //         'video_url'    => '',
+        //     ];
+        // }
         if ( ps_is_dragon_enabled() ) {
             $settings_fields['prime_slider_active_modules'][] = [
                 'name'         => 'dragon',
@@ -404,6 +416,18 @@ class PrimeSlider_Admin_Settings
                 'content_type' => 'ecommerce',
                 'demo_url'     => 'https://primeslider.pro/demo/woocommerce/',
                 'video_url'    => 'https://youtu.be/6Wkk2EMN2ps',
+            ];
+        }
+        if ( ps_is_woocircle_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'woocircle',
+                'label'        => esc_html__( 'Woocircle', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'ecommerce new',
+                'demo_url'     => 'https://primeslider.pro/demo/woocircle/',
+                'video_url'    => '',
             ];
         }
         if ( ps_is_wooexpand_enabled() ) {

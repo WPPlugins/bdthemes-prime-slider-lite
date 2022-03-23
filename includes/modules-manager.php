@@ -102,6 +102,9 @@ final class Manager
         if ( ps_is_reveal_enabled() ) {
             $modules[] = 'reveal';
         }
+        // if ( ps_is_diagonal_enabled() ) {
+        //     $modules[] = 'diagonal';
+        // }
         if ( ps_is_rubix_enabled() ) {
             $modules[] = 'rubix';
         }
@@ -116,6 +119,9 @@ final class Manager
         }
         if ( is_plugin_active( 'woocommerce/woocommerce.php' ) and ps_is_woocommerce_enabled() ) {
             $modules[] = 'woocommerce';
+        }
+        if ( is_plugin_active( 'woocommerce/woocommerce.php' ) and ps_is_woocircle_enabled() ) {
+            $modules[] = 'woocircle';
         }
         if ( is_plugin_active( 'woocommerce/woocommerce.php' ) and ps_is_woolamp_enabled() ) {
             $modules[] = 'woolamp';

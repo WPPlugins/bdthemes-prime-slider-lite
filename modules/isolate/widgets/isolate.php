@@ -65,7 +65,7 @@ class Isolate extends Widget_Base
         return 'https://youtu.be/8wlCWhSMQno';
     }
     
-    public function _register_skins()
+    public function register_skins()
     {
         $this->add_skin( new Skins\Skin_Locate( $this ) );
         $this->add_skin( new Skins\Skin_Slice( $this ) );

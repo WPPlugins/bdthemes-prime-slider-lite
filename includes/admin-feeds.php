@@ -20,7 +20,7 @@ class Prime_Slider_Admin_Feeds {
      */
 
     public function bdthemes_prime_slider_register_rss_feeds() {
-        wp_add_dashboard_widget('bdt-ps-dashboard-overview', esc_html__('Prime Slider News &amp; Updates', 'bdthemes-prime-slider'), [$this, 'bdthemes_prime_slider_rss_feeds_content_data']);
+        wp_add_dashboard_widget('bdt-ps-dashboard-overview', esc_html__('Prime Slider News &amp; Updates', 'bdthemes-prime-slider'), [$this, 'bdthemes_prime_slider_rss_feeds_content_data'], null, null, 'column4', 'core');
     }
 
     /**

@@ -183,6 +183,12 @@
             return apply_filters( 'primeslider/widgets/wooexpand', true );
         }
     }
+
+    if ( !function_exists( 'ps_is_woocircle_enabled' ) ) {
+        function ps_is_woocircle_enabled() {
+            return apply_filters( 'primeslider/widgets/woocircle', true );
+        }
+    }
     
     if ( !function_exists( 'ps_is_storker_enabled' ) ) {
         function ps_is_storker_enabled() {
@@ -249,3 +255,9 @@
             return apply_filters( 'primeslider/widgets/reveal', true );
         }
     }
+
+    // if ( !function_exists( 'ps_is_diagonal_enabled' ) ) {
+    //     function ps_is_diagonal_enabled() {
+    //         return apply_filters( 'primeslider/widgets/diagonal', true );
+    //     }
+    // }
