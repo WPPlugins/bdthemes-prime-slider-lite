@@ -14,9 +14,13 @@ use Elementor\Group_Control_Text_Stroke;
 use Elementor\Repeater;
 use PrimeSlider\Utils;
 
+use PrimeSlider\Traits\Global_Widget_Controls;
+
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 class Reveal extends Widget_Base {
+
+	use Global_Widget_Controls;
 
 	public function get_name() {
 		return 'prime-slider-reveal';
@@ -318,114 +322,8 @@ class Reveal extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'background_image_toggle',
-			[
-				'label' => __('Image Settings', 'bdthemes-element-pack'),
-				'type' => Controls_Manager::POPOVER_TOGGLE,
-				'label_off' => __('None', 'bdthemes-element-pack'),
-				'label_on' => __('Custom', 'bdthemes-element-pack'),
-				'return_value' => 'yes',
-			]
-		);
-
-		$this->start_popover();
-
-		$this->add_responsive_control(
-			'background_image_position',
-			[
-				'label'   => _x('Position', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SELECT,
-				'default' => '',
-				'options' => [
-					''              => _x('Default', 'bdthemes-prime-slider'),
-					'center center' => _x('Center Center', 'bdthemes-prime-slider'),
-					'center left'   => _x('Center Left', 'bdthemes-prime-slider'),
-					'center right'  => _x('Center Right', 'bdthemes-prime-slider'),
-					'top center'    => _x('Top Center', 'bdthemes-prime-slider'),
-					'top left'      => _x('Top Left', 'bdthemes-prime-slider'),
-					'top right'     => _x('Top Right', 'bdthemes-prime-slider'),
-					'bottom center' => _x('Bottom Center', 'bdthemes-prime-slider'),
-					'bottom left'   => _x('Bottom Left', 'bdthemes-prime-slider'),
-					'bottom right'  => _x('Bottom Right', 'bdthemes-prime-slider'),
-				],
-				'selectors' => [
-					'{{WRAPPER}} .bdt-reveal-slider .slide__img' => 'background-position: {{VALUE}};',
-				],
-				'condition' => [
-					'background_image_toggle' => 'yes'
-				],
-				'render_type' => 'ui',
-			]
-		);
-
-		$this->add_responsive_control(
-			'background_image_attachment',
-			[
-				'label'   => _x('Attachment', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SELECT,
-				'default' => '',
-				'options' => [
-					''       => _x('Default', 'bdthemes-prime-slider'),
-					'scroll' => _x('Scroll', 'bdthemes-prime-slider'),
-					'fixed'  => _x('Fixed', 'bdthemes-prime-slider'),
-				],
-				'selectors' => [
-					'{{WRAPPER}} .bdt-reveal-slider .slide__img' => 'background-attachment: {{VALUE}};',
-				],
-				'condition' => [
-					'background_image_toggle' => 'yes'
-				],
-				'render_type' => 'ui',
-			]
-		);
-
-		$this->add_responsive_control(
-			'background_image_repeat',
-			[
-				'label'      => _x('Repeat', 'bdthemes-prime-slider'),
-				'type'       => Controls_Manager::SELECT,
-				'default'    => '',
-				'options'    => [
-					''          => _x('Default', 'bdthemes-prime-slider'),
-					'no-repeat' => _x('No-repeat', 'bdthemes-prime-slider'),
-					'repeat'    => _x('Repeat', 'bdthemes-prime-slider'),
-					'repeat-x'  => _x('Repeat-x', 'bdthemes-prime-slider'),
-					'repeat-y'  => _x('Repeat-y', 'bdthemes-prime-slider'),
-				],
-				'selectors' => [
-					'{{WRAPPER}} .bdt-reveal-slider .slide__img' => 'background-repeat: {{VALUE}};',
-				],
-				'condition' => [
-					'background_image_toggle' => 'yes'
-				],
-				'render_type' => 'ui',
-			]
-		);
-
-		$this->add_responsive_control(
-			'background_image_size',
-			[
-				'label'      => _x('Size', 'bdthemes-prime-slider'),
-				'type'       => Controls_Manager::SELECT,
-				'default'    => '',
-				'options'    => [
-					''        => _x('Default', 'bdthemes-prime-slider'),
-					'auto'    => _x('Auto', 'bdthemes-prime-slider'),
-					'cover'   => _x('Cover', 'bdthemes-prime-slider'),
-					'contain' => _x('Contain', 'bdthemes-prime-slider'),
-				],
-				'selectors' => [
-					'{{WRAPPER}} .bdt-reveal-slider .slide__img' => 'background-size: {{VALUE}};',
-				],
-				'condition' => [
-					'background_image_toggle' => 'yes'
-				],
-				'render_type' => 'ui',
-			]
-		);
-
-		$this->end_popover();
+		//Global background settings Controls
+        $this->register_background_settings('.bdt-reveal-slider .slide__img');
 
 		$this->end_controls_section();
 

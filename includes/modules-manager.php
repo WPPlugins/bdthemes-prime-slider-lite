@@ -99,11 +99,17 @@ final class Manager
         if ( ps_is_paranoia_enabled() ) {
             $modules[] = 'paranoia';
         }
+        if ( ps_is_pieces_enabled() ) {
+            $modules[] = 'pieces';
+        }
         if ( ps_is_reveal_enabled() ) {
             $modules[] = 'reveal';
         }
         // if ( ps_is_diagonal_enabled() ) {
         //     $modules[] = 'diagonal';
+        // }
+        // if ( ps_is_rasher_enabled() ) {
+        // 	$modules[] = 'rasher';
         // }
         if ( ps_is_rubix_enabled() ) {
             $modules[] = 'rubix';

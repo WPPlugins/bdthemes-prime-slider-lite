@@ -243,12 +243,22 @@ class Pacific extends Widget_Base
 		);
 
 		$this->add_control(
-			'show_excerpt',
+			'modal_show_title',
 			[
-				'label'     => __('Show Text', 'bdthemes-prime-slider'),
+				'label'     => __('Modal Show Title', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::SWITCHER,
 				'default'   => 'yes',
 				'separator' => 'before'
+			]
+		);
+
+		$this->add_control(
+			'show_excerpt',
+			[
+				'label'     => __('Modal Show Text', 'bdthemes-prime-slider'),
+				'type'      => Controls_Manager::SWITCHER,
+				'default'   => 'yes',
+				'separator' => 'after'
 			]
 		);
 
@@ -1307,7 +1317,7 @@ class Pacific extends Widget_Base
 	{
 		$settings = $this->get_settings_for_display();
 
-		if (!$this->get_settings('show_title')) {
+		if (!$this->get_settings('modal_show_title')) {
 			return;
 		}
 

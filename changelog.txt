@@ -1,3 +1,12 @@
+## 2.8.0 [23th March 2022]
+
+### Added
+
+- Pieces Widget Added
+- Arrows padding, margin option added in Isolate Widget
+- Pagination typography option added in Flexure Widget
+- Background Image Custom Size Option added in Astoria, Blog, Dragon, Event Calendar, Flexure, Flogia, Fluent, General, Mount, Pagepiling, Paranoia, Reveal, Storker, Woocommerce, Woostand, Wooexpand Widgets
+
 ## 2.7.1 [8th March 2022]
 
 ### Fixed

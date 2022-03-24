@@ -1509,7 +1509,7 @@ class Multiscroll extends Widget_Base {
 					$this->add_render_attribute('ms_section_right', 'class', ['ms-section', 'bdt-ms-section', 'bdt-ms-section-right', 'elementor-repeater-item-' . esc_attr($slide['_id'])], true);
 					$this->add_render_attribute('ms_section_right', 'id', 'bdt-ms-section-right', true);
 				}
-				if ( $slide['right_background_image']['id'] ) {
+				if ( isset($slide['right_background_image']['id']) ) {
 					$right_bg = $this->rendar_background_image($slide['right_background_image']['id']);
 				}
 				?>

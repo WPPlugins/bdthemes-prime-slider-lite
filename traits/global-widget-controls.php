@@ -271,4 +271,153 @@
             );
 			
 		}
+		protected function register_background_settings($class_name) {
+
+			$this->add_control(
+				'background_image_toggle',
+				[
+					'label' => __('Background Image Settings', 'bdthemes-element-pack') . BDTPS_NC,
+					'type' => Controls_Manager::POPOVER_TOGGLE,
+					'label_off' => __('None', 'bdthemes-element-pack'),
+					'label_on' => __('Custom', 'bdthemes-element-pack'),
+					'return_value' => 'yes',
+				]
+			);
+			
+			$this->start_popover();
+	
+			$this->add_responsive_control(
+				'background_image_position',
+				[
+					'label'   => _x( 'Position', 'bdthemes-prime-slider' ),
+					'type'    => Controls_Manager::SELECT,
+					'default' => '',
+					'options' => [
+						''              => _x( 'Default', 'bdthemes-prime-slider' ),
+						'center center' => _x( 'Center Center', 'bdthemes-prime-slider' ),
+						'center left'   => _x( 'Center Left', 'bdthemes-prime-slider' ),
+						'center right'  => _x( 'Center Right', 'bdthemes-prime-slider' ),
+						'top center'    => _x( 'Top Center', 'bdthemes-prime-slider' ),
+						'top left'      => _x( 'Top Left', 'bdthemes-prime-slider' ),
+						'top right'     => _x( 'Top Right', 'bdthemes-prime-slider' ),
+						'bottom center' => _x( 'Bottom Center', 'bdthemes-prime-slider' ),
+						'bottom left'   => _x( 'Bottom Left', 'bdthemes-prime-slider' ),
+						'bottom right'  => _x( 'Bottom Right', 'bdthemes-prime-slider' ),
+					],
+					'selectors' => [
+						'{{WRAPPER}} '.$class_name.'' => 'background-position: {{VALUE}};',
+					],
+					'condition' => [
+						'background_image_toggle' => 'yes'
+					],
+					'render_type' => 'ui',
+				]
+			);
+	
+			$this->add_responsive_control(
+				'background_image_attachment',
+				[
+					'label'   => _x( 'Attachment', 'bdthemes-prime-slider' ),
+					'type'    => Controls_Manager::SELECT,
+					'default' => '',
+					'options' => [
+						''       => _x( 'Default', 'bdthemes-prime-slider' ),
+						'scroll' => _x( 'Scroll', 'bdthemes-prime-slider' ),
+						'fixed'  => _x( 'Fixed', 'bdthemes-prime-slider' ),
+					],
+					'selectors' => [
+						'{{WRAPPER}} '.$class_name.'' => 'background-attachment: {{VALUE}};',
+					],
+					'condition' => [
+						'background_image_toggle' => 'yes'
+					],
+					'render_type' => 'ui',
+				]
+			);
+	
+			$this->add_responsive_control(
+				'background_image_repeat',
+				[
+					'label'      => _x( 'Repeat', 'bdthemes-prime-slider' ),
+					'type'       => Controls_Manager::SELECT,
+					'default'    => '',
+					'options'    => [
+						''          => _x( 'Default', 'bdthemes-prime-slider' ),
+						'no-repeat' => _x( 'No-repeat', 'bdthemes-prime-slider' ),
+						'repeat'    => _x( 'Repeat', 'bdthemes-prime-slider' ),
+						'repeat-x'  => _x( 'Repeat-x', 'bdthemes-prime-slider' ),
+						'repeat-y'  => _x( 'Repeat-y', 'bdthemes-prime-slider' ),
+					],
+					'selectors' => [
+						'{{WRAPPER}} '.$class_name.'' => 'background-repeat: {{VALUE}};',
+					],
+					'condition' => [
+						'background_image_toggle' => 'yes'
+					],
+					'render_type' => 'ui',
+				]
+			);
+			
+			$this->add_responsive_control(
+				'background_image_size',
+				[
+					'label'      => _x( 'Size', 'bdthemes-prime-slider' ),
+					'type'       => Controls_Manager::SELECT,
+					'default'    => '',
+					'options'    => [
+						''        => _x( 'Default', 'bdthemes-prime-slider' ),
+						'auto'    => _x( 'Auto', 'bdthemes-prime-slider' ),
+						'cover'   => _x( 'Cover', 'bdthemes-prime-slider' ),
+						'contain' => _x( 'Contain', 'bdthemes-prime-slider' ),
+						'initial' => _x( 'Custom', 'bdthemes-prime-slider' ),
+					],
+					'selectors' => [
+						'{{WRAPPER}} '.$class_name.'' => 'background-size: {{VALUE}};',
+					],
+					'condition' => [
+						'background_image_toggle' => 'yes'
+					],
+					'render_type' => 'ui',
+				]
+			);
+			
+			$this->add_responsive_control(
+				'background_image_width',
+				[
+					'label' => _x( 'Width', 'bdthemes-prime-slider' ),
+					'type' => Controls_Manager::SLIDER,
+					'size_units' => [ 'px', 'em', '%', 'vw' ],
+					'range' => [
+						'px' => [
+							'min' => 0,
+							'max' => 1000,
+						],
+						'%' => [
+							'min' => 0,
+							'max' => 100,
+						],
+						'vw' => [
+							'min' => 0,
+							'max' => 100,
+						],
+					],
+					'default' => [
+						'size' => 100,
+						'unit' => '%',
+					],
+					'required' => true,
+					'selectors' => [
+						'{{WRAPPER}} '.$class_name.'' => 'background-size: {{SIZE}}{{UNIT}} auto',
+	
+					],
+					'condition' => [
+						'background_image_size' => [ 'initial' ],
+					],
+					'render_type' => 'ui',
+				]
+			);
+	
+			$this->end_popover();
+
+		}
 	}

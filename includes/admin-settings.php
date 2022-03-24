@@ -346,6 +346,18 @@ class PrimeSlider_Admin_Settings
                 'video_url'    => '',
             ];
         }
+        if ( ps_is_pieces_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'pieces',
+                'label'        => esc_html__( 'Pieces', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'static new',
+                'demo_url'     => 'https://primeslider.pro/demo/pieces/',
+                'video_url'    => '',
+            ];
+        }
         if ( ps_is_reveal_enabled() ) {
             $settings_fields['prime_slider_active_modules'][] = [
                 'name'         => 'reveal',

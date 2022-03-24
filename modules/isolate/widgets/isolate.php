@@ -98,17 +98,17 @@ class Isolate extends Widget_Base
         ],
         ] );
         $this->add_control( 'show_logo', [
-            'label'   => esc_html__( 'Show Logo', 'bdthemes-prime-slider' ),
+            'label'   => esc_html__( 'Show Logo (Deprecated)', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
         $this->add_control( 'show_menu', [
-            'label'   => esc_html__( 'Show Menu', 'bdthemes-prime-slider' ),
+            'label'   => esc_html__( 'Show Menu (Deprecated)', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
         $this->add_control( 'show_offcanvas', [
-            'label'   => esc_html__( 'Show Offcanvas', 'bdthemes-prime-slider' ),
+            'label'   => esc_html__( 'Show Offcanvas (Deprecated)', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
@@ -237,7 +237,7 @@ class Isolate extends Widget_Base
         ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_content_header', [
-            'label'      => esc_html__( 'Header', 'bdthemes-prime-slider' ),
+            'label'      => esc_html__( 'Header (Deprecated)', 'bdthemes-prime-slider' ),
             'conditions' => [
             'relation' => 'or',
             'terms'    => [ [
@@ -1198,7 +1198,7 @@ class Isolate extends Widget_Base
         $this->end_controls_section();
         //Style Start
         $this->start_controls_section( 'section_header_style', [
-            'label'      => __( 'Header', 'bdthemes-prime-slider' ),
+            'label'      => __( 'Header (Deprecated)', 'bdthemes-prime-slider' ),
             'tab'        => Controls_Manager::TAB_STYLE,
             'conditions' => [
             'relation' => 'or',
@@ -2532,6 +2532,44 @@ class Isolate extends Widget_Base
             'show_navigation_arrows' => [ 'yes' ],
         ],
         ] );
+        $this->add_responsive_control( 'arrows_padding', [
+            'label'      => __( 'Padding', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'       => Controls_Manager::DIMENSIONS,
+            'size_units' => [ 'px', 'em', '%' ],
+            'selectors'  => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+        ],
+            'condition'  => [
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_responsive_control( 'arrows_margin', [
+            'label'      => __( 'Margin', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'       => Controls_Manager::DIMENSIONS,
+            'size_units' => [ 'px', 'em', '%' ],
+            'selectors'  => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+        ],
+            'condition'  => [
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_group_control( Group_Control_Typography::get_type(), [
+            'name'      => 'arrows_size',
+            'label'     => __( 'Typography', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous',
+            'condition' => [
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_control( 'pagination_heading', [
+            'label'     => __( 'Pagination', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::HEADING,
+            'condition' => [
+            'show_navigation_dots' => [ 'yes' ],
+        ],
+            'separator' => 'before',
+        ] );
         $this->add_control( 'navi_dot_color', [
             'label'     => __( 'Dot Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
@@ -2575,6 +2613,15 @@ class Isolate extends Widget_Base
             '{{WRAPPER}} .bdt-prime-slider .bdt-ps-dotnav li a, {{WRAPPER}} .bdt-prime-slider .bdt-ps-dotnav span' => 'color: {{VALUE}}',
             '{{WRAPPER}} .bdt-prime-slider .bdt-ps-dotnav span:before'                                             => 'background: {{VALUE}}',
         ],
+            'condition' => [
+            'show_navigation_dots' => [ 'yes' ],
+            '_skin'                => [ 'locate', 'slice' ],
+        ],
+        ] );
+        $this->add_group_control( Group_Control_Typography::get_type(), [
+            'name'      => 'dots_size',
+            'label'     => __( 'Typography', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-dotnav li a, {{WRAPPER}} .bdt-prime-slider .bdt-ps-dotnav span',
             'condition' => [
             'show_navigation_dots' => [ 'yes' ],
             '_skin'                => [ 'locate', 'slice' ],

@@ -14,6 +14,7 @@ use  PrimeSlider\Utils ;
 use  Elementor\Repeater ;
 use  Elementor\Icons_Manager ;
 use  PrimeSlider\Prime_Slider_Loader ;
+use  PrimeSlider\Traits\Global_Widget_Controls ;
 use  PrimeSlider\Modules\General\Skins ;
 if ( !defined( 'ABSPATH' ) ) {
     exit;
@@ -21,6 +22,7 @@ if ( !defined( 'ABSPATH' ) ) {
 // Exit if accessed directly
 class General extends Widget_Base
 {
+    use  Global_Widget_Controls ;
     public function get_name()
     {
         return 'prime-slider-general';
@@ -124,17 +126,17 @@ class General extends Widget_Base
             'type' => Controls_Manager::DIVIDER,
         ] );
         $this->add_control( 'show_logo', [
-            'label'   => esc_html__( 'Show Logo', 'bdthemes-prime-slider' ),
+            'label'   => esc_html__( 'Show Logo (Deprecated)', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
         $this->add_control( 'show_menu', [
-            'label'   => esc_html__( 'Show Menu', 'bdthemes-prime-slider' ),
+            'label'   => esc_html__( 'Show Menu (Deprecated)', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
         $this->add_control( 'show_offcanvas', [
-            'label'   => esc_html__( 'Show Offcanvas', 'bdthemes-prime-slider' ),
+            'label'   => esc_html__( 'Show Offcanvas (Deprecated)', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
@@ -215,7 +217,7 @@ class General extends Widget_Base
         ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_content_header', [
-            'label'      => esc_html__( 'Header', 'bdthemes-prime-slider' ),
+            'label'      => esc_html__( 'Header (Deprecated)', 'bdthemes-prime-slider' ),
             'conditions' => [
             'relation' => 'or',
             'terms'    => [ [
@@ -1001,93 +1003,8 @@ class General extends Widget_Base
             'prefix_class' => 'bdt-prime-slider-thumbnail-size-',
             'separator'    => 'before',
         ] );
-        $this->add_control( 'background_image_toggle', [
-            'label'        => __( 'Image Settings', 'bdthemes-element-pack' ) . BDTPS_NC,
-            'type'         => Controls_Manager::POPOVER_TOGGLE,
-            'label_off'    => __( 'None', 'bdthemes-element-pack' ),
-            'label_on'     => __( 'Custom', 'bdthemes-element-pack' ),
-            'return_value' => 'yes',
-        ] );
-        $this->start_popover();
-        $this->add_responsive_control( 'background_image_position', [
-            'label'       => _x( 'Position', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SELECT,
-            'default'     => '',
-            'options'     => [
-            ''              => _x( 'Default', 'bdthemes-prime-slider' ),
-            'center center' => _x( 'Center Center', 'bdthemes-prime-slider' ),
-            'center left'   => _x( 'Center Left', 'bdthemes-prime-slider' ),
-            'center right'  => _x( 'Center Right', 'bdthemes-prime-slider' ),
-            'top center'    => _x( 'Top Center', 'bdthemes-prime-slider' ),
-            'top left'      => _x( 'Top Left', 'bdthemes-prime-slider' ),
-            'top right'     => _x( 'Top Right', 'bdthemes-prime-slider' ),
-            'bottom center' => _x( 'Bottom Center', 'bdthemes-prime-slider' ),
-            'bottom left'   => _x( 'Bottom Left', 'bdthemes-prime-slider' ),
-            'bottom right'  => _x( 'Bottom Right', 'bdthemes-prime-slider' ),
-        ],
-            'selectors'   => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' => 'background-position: {{VALUE}};',
-        ],
-            'condition'   => [
-            'background_image_toggle' => 'yes',
-        ],
-            'render_type' => 'ui',
-        ] );
-        $this->add_responsive_control( 'background_image_attachment', [
-            'label'       => _x( 'Attachment', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SELECT,
-            'default'     => '',
-            'options'     => [
-            ''       => _x( 'Default', 'bdthemes-prime-slider' ),
-            'scroll' => _x( 'Scroll', 'bdthemes-prime-slider' ),
-            'fixed'  => _x( 'Fixed', 'bdthemes-prime-slider' ),
-        ],
-            'selectors'   => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' => 'background-attachment: {{VALUE}};',
-        ],
-            'condition'   => [
-            'background_image_toggle' => 'yes',
-        ],
-            'render_type' => 'ui',
-        ] );
-        $this->add_responsive_control( 'background_image_repeat', [
-            'label'       => _x( 'Repeat', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SELECT,
-            'default'     => '',
-            'options'     => [
-            ''          => _x( 'Default', 'bdthemes-prime-slider' ),
-            'no-repeat' => _x( 'No-repeat', 'bdthemes-prime-slider' ),
-            'repeat'    => _x( 'Repeat', 'bdthemes-prime-slider' ),
-            'repeat-x'  => _x( 'Repeat-x', 'bdthemes-prime-slider' ),
-            'repeat-y'  => _x( 'Repeat-y', 'bdthemes-prime-slider' ),
-        ],
-            'selectors'   => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' => 'background-repeat: {{VALUE}};',
-        ],
-            'condition'   => [
-            'background_image_toggle' => 'yes',
-        ],
-            'render_type' => 'ui',
-        ] );
-        $this->add_responsive_control( 'background_image_size', [
-            'label'       => _x( 'Size', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SELECT,
-            'default'     => '',
-            'options'     => [
-            ''        => _x( 'Default', 'bdthemes-prime-slider' ),
-            'auto'    => _x( 'Auto', 'bdthemes-prime-slider' ),
-            'cover'   => _x( 'Cover', 'bdthemes-prime-slider' ),
-            'contain' => _x( 'Contain', 'bdthemes-prime-slider' ),
-        ],
-            'selectors'   => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' => 'background-size: {{VALUE}};',
-        ],
-            'condition'   => [
-            'background_image_toggle' => 'yes',
-        ],
-            'render_type' => 'ui',
-        ] );
-        $this->end_popover();
+        //Global background settings Controls
+        $this->register_background_settings( '.bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' );
         $this->end_controls_section();
         $this->start_controls_section( 'section_content_social_link', [
             'label'     => __( 'Social Icon', 'bdthemes-prime-slider' ),
@@ -1287,7 +1204,7 @@ class General extends Widget_Base
         $this->end_controls_section();
         //Style Start
         $this->start_controls_section( 'section_header_style', [
-            'label'      => __( 'Header', 'bdthemes-prime-slider' ),
+            'label'      => __( 'Header (Deprecated)', 'bdthemes-prime-slider' ),
             'tab'        => Controls_Manager::TAB_STYLE,
             'conditions' => [
             'relation' => 'or',

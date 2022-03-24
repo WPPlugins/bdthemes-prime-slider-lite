@@ -3,29 +3,50 @@ Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, soha
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
-Tested up to: 5.9.1
+Tested up to: 5.9.2
 Requires PHP: 5.6.42
-Stable tag: 2.7.1
+Stable tag: 2.8.0
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.5.6
+Elementor tested up to: 3.6.0
 
-Best Addon for Elementor WordPress Plugin with 35+ Awesome slider design that you can use your modern website with elementor page builder.
+Best Addon for Elementor WordPress Plugin with 40+ Awesome slider design that you can use your modern website with elementor page builder.
 
 == Description ==
 
-An out of the box slider, [Prime slider](http://primeslider.pro/) comes with modern and trendy design feature and ready to go options. Based on [Elementor Page Builder](https://wordpress.org/plugins/elementor/), this is a drag and drop slider with lots of variation. Prime Slider for Elementor has been developed with world’s best practice code standard and meets proper validation using the latest CSS, HTML5 and PHP 8.x technologies to bring you a professional level slider for Elementor Page Builder Plugin that is WordPress 5.8x ready.
+Looking for an addon/ plugin that is dedicated to creating sliders for any website built in WordPress & Elementor? 
 
-Fully responsive unique hero come slider & all type of device responsive ready each slide.
+[Prime slider](http://primeslider.pro/) is a fast, fully customizable, functional plugin - fit for every site including Blogging, eCommerce, etc. Again, it includes an up-to-date UI/UX. 
 
-We follow latest trendy design with social share button, title, sub title and background. Also another great part is you can  manage your logo, menu, offcanvas etc in one place.
+It is a slider builder that is compatible with any WP theme & [Elementor Page Builder](https://wordpress.org/plugins/elementor/) plugin - meaning you’re safe from any unexpected issues.
 
-Very easy to use and user friendly designs. Everything is done by us, you just have to edit the design that we pre made in our prime slider. Within few clicks your site will be a wow website.
+Tired of the static & non-functional sliders? Fear not!
 
-It’s also multilingual ready.
+= Why Prime Slider when dozens of slider plugins are out there? The fact is, it will help you make your slider: =
 
-= Widget Demos =
+* Eye-catchy with useful info
+* Responsive (perfectly viewable on any device including mobile, tablet, & desktop)
+* SEO optimized (with title, bread crumb, link, etc.)
+* Highly optimized for web & server performance. 
+
+We always give importance to our customer's experience & expectations like you have. So, we put 100+ effort into making our product more active and functional. 
+
+Moreover, our highly professional team works hard to make room so that your business dominates in today’s competitive digital world. 
+
+Another thing is that we hear our customers and take attempts accordingly.
+
+= The features from Prime Slider: =
+
+* WooCommerce Ready
+* Responsive
+* RTL & Translation Ready
+* Regular Updated
+* Support from the Expert of BdThemes
+
+In search of an all-in-one plugin for creating a slider for a WordPress website? Look no further. Prime Slider is speed optimized - good for SEO, easy to customize, WooCommerce ready slider addon for Elementor that you can use for building sliders of any sort of website.
+
+== Demo of all Widgets ==
 
 = Full Featured Free Widgets For Lifetime =
 
@@ -56,8 +77,9 @@ social share buttons, slider number and navigation with heading and sub heading 
 24. [Rubix](https://primeslider.pro/demo/rubix/) - Rubix makes it a fun experience for your blog visitors by adding a box-puzzle type blog layout on your web page. This is a first-ever widget that is completely responsive and looks unique or modern. See the demo
 25. [Pacific](https://primeslider.pro/demo/pacific/) - Pacific Slider lets you add a responsive slider widget to your blog. It has several cool features. Not only does this make the slider look unique but it also makes it more eye-catching and dynamic than other sliders on the market. See the demo
 26. [Paranoia](https://primeslider.pro/demo/paranoia/) - Up for an eccentric post layout for your blogging website? The Paranoia slider widget is a totally unique concept for blogs with a fun and interesting post layout animation to boost your user experience. See the demo
-27. [Reveal](https://primeslider.pro/demo/reveal/) - Now make robust and dynamic hero page with morphed slider background using our Prime Slider reveal widget. See the demo
-28. [Woocircle](https://primeslider.pro/demo/woocircle/) - Do you want to display products in circles? Then Woocircle is the perfect widget to put you products on the price list and let customers enjoy a nice view.
+27. [Pieces](https://primeslider.pro/demo/pieces/) - Ready for the futuristic slider for your blog site? Grab Pieces slider and bend the rules of graphics and animation into a fun and super amazing slider interface.
+28. [Reveal](https://primeslider.pro/demo/reveal/) - Now make robust and dynamic hero page with morphed slider background using our Prime Slider reveal widget. See the demo
+29. [Woocircle](https://primeslider.pro/demo/woocircle/) - Do you want to display products in circles? Then Woocircle is the perfect widget to put you products on the price list and let customers enjoy a nice view.
 
 = Pro Version =
 
@@ -73,26 +95,52 @@ social share buttons, slider number and navigation with heading and sub heading 
 10. [Astoria](https://primeslider.pro/demo/astoria/) - Astoria is a wonderful slider widget for decorating your hero page with the perfect and elegant looking slide. Equipped with social share buttons, the slider can easily catch your visitor's eyes, enough to boost the first impression to the maximum. See the demo
 11. [Crossroad](https://primeslider.pro/demo/crossroad/) - Looking for something fun? The Crossroad Slider widget is the craziest looking slider you will ever find owned by the Prime Slider plugin. Now you can display slider posts in a marveled way using a totally new concept of art. See the demo
 
-WPTuts:
+== Featured By: == Famous Publications
+
+= WPTuts: =
+
 https://youtu.be/KwDq6wiS6go
-Paul Charlton, a renowned WordPress influencer, has featured Prime Slider in WPTuts. He found PS for creative, responsive, and dynamic slider solution plugins.
 
-Uriel Soto:
-https://youtu.be/3vR2zk_2LXc
-Uriel Soto, expert in WordPress & Elementor, makes helpful WordPress tutorials for everyone. Prime Slider, an add-on for Elementor, has been featured on Youtube Channel named Uriel Soto by this guy.
+Paul Charlton, a renowned WordPress influencer, has featured Prime Slider in WPTuts. He found Prime Slider for creative, responsive, and dynamic slider solution plugins.
 
-themesCode:
+= themesCode: =
+
 https://youtu.be/WNvdJBS08T8
+
 Thanks to Imran Emu, a professional  Web Designer and Developer, for featuring Prime Slider on the YouTube channel titled themesCode and finding it helpful for his viewers.
 
-Fran Salas - PluginsWeb:
-https://youtu.be/h6SvBsNfP7o
+[Uriel Soto:](https://youtu.be/3vR2zk_2LXc)
+
+Uriel Soto, expert in WordPress & Elementor, makes helpful WordPress tutorials for everyone. Prime Slider, an add-on for Elementor, has been featured on Youtube Channel named Uriel Soto by this guy.
+
+[Fran Salas - PluginsWeb:](https://youtu.be/h6SvBsNfP7o)
+
 Fran Salas is a WordPress passionate. He makes videos on plugin, template, and extension.Same as he makes Tutorial type video showing-off Prime Slier, an add-on for Elementor.   
 
-Brainstorm Force:
-https://youtu.be/ZeogOxqdKJI?t=435
+[Brainstorm Force:](https://youtu.be/ZeogOxqdKJI?t=435)
+
 A mastermind of some outstanding WP products including theme Astra, has a Youtube Channel. Thankful to the energetic team who makes an awesome video spotlighting Prime Slider and shares on Brainstorm Force, a channel for WordPress Tutorials.
 
+== Supports: ==
+
+We provide support to both free & paid users. If you have any problem or feature request for our slider plugin, no hesitation! Please feel free to contact us [here](https://wordpress.org/support/plugin/bdthemes-prime-slider-lite/)(free users) & [here](https://bdthemes.com/support/)(premium users)! 
+
+== Documentations: ==
+
+Empower yourself or your team to understand how all the widgets of Prime Slider are in action. Find our widget-specific [documentation here](https://bdthemes.com/all-knowledge-base-of-prime-slider/).
+
+== Compatibility: ==
+
+We hope the Prime slider will be compatible with each & every theme coming from any corner. In case, any issue rises, you can contact our support engineer. We'll be on the prompt action.  So,  breathe a sigh of relief! 
+
+== Compatible Browsers: ==
+
+Firefox
+Safari
+Opera
+Chrome
+iOS browser
+Android browser
 
 == Installation ==
  
@@ -105,6 +153,13 @@ e.g.
  
 == Changelog ==
 
+= 2.8.0 =
+
+* Added: Pieces Widget Added
+* Added: Arrows padding, margin option added in Isolate Widget
+* Added: Pagination typography option added in Flexure Widget
+* Added: Background Image Custom Size Option added in Astoria, Blog, Dragon, Event Calendar, Flexure, Flogia, Fluent, General, Mount, Pagepiling, Paranoia, Reveal, Storker, Woocommerce, Woostand, Wooexpand Widgets
+
 = 2.7.1 =
 
 * Fixed: Woocircle Widget not showing issue fixed
@@ -113,7 +168,6 @@ e.g.
 
 * Added: Woocircle Widget Added
 * Fixed: Deprecated issue fixed in Blog, General, Isolate Slider Widgets (Thanks to BeautyMed Co)
-* Security: Freemius ajax call security issue fixed.
 
 = 2.6.2 =
 

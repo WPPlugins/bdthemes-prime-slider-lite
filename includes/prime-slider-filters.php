@@ -261,3 +261,15 @@
     //         return apply_filters( 'primeslider/widgets/diagonal', true );
     //     }
     // }
+
+    // if ( !function_exists( 'ps_is_rasher_enabled' ) ) {
+    //     function ps_is_rasher_enabled() {
+    //         return apply_filters( 'primeslider/widgets/rasher', true );
+    //     }
+    // }
+
+    if ( !function_exists( 'ps_is_pieces_enabled' ) ) {
+        function ps_is_pieces_enabled() {
+            return apply_filters( 'primeslider/widgets/pieces', true );
+        }
+    }
