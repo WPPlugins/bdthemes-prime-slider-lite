@@ -79,11 +79,6 @@ class Blog extends Widget_Base
     
     protected function register_controls()
     {
-        $this->register_query_section_controls();
-    }
-    
-    private function register_query_section_controls()
-    {
         $this->start_controls_section( 'section_content_layout', [
             'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),
         ] );

@@ -58,11 +58,7 @@
         //     return 'https://youtu.be/G32YlydUcHg';
         // }
         
-        protected function _register_controls() {
-            $this->register_query_section_controls();
-        }
-        
-        private function register_query_section_controls() {
+        protected function register_controls() {
             
             $this->start_controls_section(
                 'section_content_layout',
@@ -490,15 +486,6 @@
                 ]
             );
     
-            // $this->add_control(
-            //     'show_navigation',
-            //     [
-            //         'label' => __('Show Navigation', 'bdthemes-prime-slider'),
-            //         'type'  => Controls_Manager::SWITCHER,
-            //         'default' => 'yes',
-            //         'separator' => 'before'
-            //     ]
-            // );
 
             $this->end_controls_section();
 
@@ -1715,9 +1702,6 @@
             $settings = $this->get_settings_for_display();
             ?>
                     </div>
-                    <!-- <?php if ($settings['show_navigation']) : ?>
-                  
-                    <?php endif; ?>  -->
                 </div>
             <?php
 		}

@@ -51,11 +51,7 @@ class Pagepiling extends Widget_Base {
 		return 'https://youtu.be/L7eWKJaZj5I';
 	}
 
-	protected function _register_controls() {
-		$this->register_query_section_controls();
-	}
-
-	private function register_query_section_controls() {
+	protected function register_controls() {
 
 		$this->start_controls_section(
 			'section_content_sliders',

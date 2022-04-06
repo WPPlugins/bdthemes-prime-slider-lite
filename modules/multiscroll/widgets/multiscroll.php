@@ -50,11 +50,7 @@ class Multiscroll extends Widget_Base {
 		return 'https://youtu.be/uzBHDw_mdRE';
 	}
 
-	protected function _register_controls() {
-		$this->register_query_section_controls();
-	}
-
-	private function register_query_section_controls() {
+	protected function register_controls() {
 
 		$this->start_controls_section(
 			'section_content_layout',

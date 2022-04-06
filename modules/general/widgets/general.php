@@ -68,11 +68,6 @@ class General extends Widget_Base
         return 'https://youtu.be/VMBuGusjvtM';
     }
     
-    protected function _register_controls()
-    {
-        $this->register_query_section_controls();
-    }
-    
     public function register_skins()
     {
         $this->add_skin( new Skins\Skin_Slide( $this ) );
@@ -80,7 +75,7 @@ class General extends Widget_Base
         $this->add_skin( new Skins\Skin_Meteor( $this ) );
     }
     
-    private function register_query_section_controls()
+    protected function register_controls()
     {
         $this->start_controls_section( 'section_content_layout', [
             'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),

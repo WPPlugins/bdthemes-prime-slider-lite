@@ -59,7 +59,7 @@
             return 'https://youtu.be/ktEB9YdU8A8';
         }
         
-        protected function _register_controls() {
+        protected function register_controls() {
             
             $this->start_controls_section(
                 'section_content_layout',
