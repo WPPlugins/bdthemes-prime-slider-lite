@@ -960,7 +960,7 @@ class Mount extends Widget_Base {
 							"ratio"             => $ratio,
 							"min-height"        => ($settings["slider_min_height"]["size"]) ? $settings["slider_min_height"]["size"] : 460,
 							"autoplay"          => ($settings["autoplay"]) ? true : false,
-							"finite"            => ($settings["finite"]) ? true : false,
+							"finite"            => ($settings["finite"] == 'yes') ? false : true,
 							"autoplay-interval" => $settings["autoplay_interval"],
 							"pause-on-hover"    => ("yes" === $settings["pause_on_hover"]) ? true : false,
 						])
