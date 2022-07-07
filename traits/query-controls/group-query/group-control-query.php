@@ -602,7 +602,7 @@ trait Group_Control_Query {
 			 * Make Current Query
 			 */
 			$args = $GLOBALS['wp_query']->query_vars;
-			$args = apply_filters('element_pack/query/get_query_args/current_query', $args);
+			$args = apply_filters('prime_slider/query/get_query_args/current_query', $args);
 		} elseif ('_related_post_type' === $this->getGroupControlQueryPostType()) {
 			/**
 			 * Set Related Query
@@ -628,7 +628,7 @@ trait Group_Control_Query {
 			}
 
 			$args['ignore_sticky_posts'] = 1;
-			$args                        = apply_filters('element_pack/query/get_query_args/related_query', $args);
+			$args                        = apply_filters('prime_slider/query/get_query_args/related_query', $args);
 		} else {
 
 			/**
@@ -729,6 +729,8 @@ trait Group_Control_Query {
 		if (!empty($query_id)) {
 			add_action('pre_get_posts', [$this, 'pre_get_posts_query_filter']);
 		}
+		add_action('pre_get_posts', [$this, 'fix_query_offset'], 1);
+		add_filter('found_posts', [$this, 'prefix_adjust_offset_pagination'], 1, 2);
 
 		return $args;
 	}
@@ -810,10 +812,37 @@ trait Group_Control_Query {
 		return $post_types;
 	}
 
+	/**
+	 * @param WP_Query $query fix the offset
+	 */
+	public function fix_query_offset(&$query) {
+		if (!empty($query->query_vars['offset_to_fix'])) {
+			if ($query->is_paged) {
+				$query->query_vars['offset'] = $query->query_vars['offset_to_fix'] + (($query->query_vars['paged'] - 1) * $query->query_vars['posts_per_page']);
+			} else {
+				$query->query_vars['offset'] = $query->query_vars['offset_to_fix'];
+			}
+		}
+	}
+
+	public function prefix_adjust_offset_pagination($found_posts, $query) {
+
+		if (isset($query->query_vars['offset_to_fix'])) {
+			$offset_to_fix = intval($query->query_vars['offset_to_fix']);
+
+			if ($offset_to_fix) {
+				$found_posts -= $offset_to_fix;
+			}
+		}
+
+		return $found_posts;
+	}
+
+
 	public function pre_get_posts_query_filter($wp_query) {
 		if ($this) {
 			$query_id = $this->get_settings_for_display('query_id');
-			do_action("element_pack/query/{$query_id}", $wp_query, $this);
+			do_action("prime_slider/query/{$query_id}", $wp_query, $this);
 		}
 	}
 }

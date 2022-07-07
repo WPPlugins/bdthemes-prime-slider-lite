@@ -54,9 +54,9 @@
             return ['ps-rubix'];
         }
         
-        // public function get_custom_help_url() {
-        //     return 'https://youtu.be/G32YlydUcHg';
-        // }
+        public function get_custom_help_url() {
+            return 'https://youtu.be/mEPQjmjhCkY';
+        }
         
         protected function register_controls() {
             

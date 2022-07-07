@@ -3,13 +3,13 @@ Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, soha
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
-Tested up to: 5.9.3
+Tested up to: 6.0.0
 Requires PHP: 5.6.42
-Stable tag: 2.9.4
+Stable tag: 2.9.5
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.6.5
+Elementor tested up to: 3.6.6
 
 Best Addon for Elementor WordPress Plugin with 40+ Awesome slider design that you can use your modern website with elementor page builder.
 
@@ -153,6 +153,11 @@ e.g.
 2. Activate the plugin through the 'Plugins' menu in WordPress
  
 == Changelog ==
+
+= 2.9.5 [22th June 2022] =
+
+* Fixed: Navigation css conflict issue fixed
+* Fixed: Button Link target issue fixed in General Slider Widget (Thanks to Reggie Scott)
 
 = 2.9.4 [10th May 2022] =
 

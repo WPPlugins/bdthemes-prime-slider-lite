@@ -113,7 +113,7 @@ class PrimeSlider_Admin_Settings
                 'widget_type'  => 'pro',
                 'content_type' => 'static',
                 'demo_url'     => 'https://primeslider.pro/demo/crossroad/',
-                'video_url'    => '',
+                'video_url'    => 'https://youtu.be/zXYPK3yER1I',
             ];
         }
         if ( ps_is_custom_enabled() ) {
@@ -403,7 +403,7 @@ class PrimeSlider_Admin_Settings
                 'widget_type'  => 'pro',
                 'content_type' => 'static new',
                 'demo_url'     => 'https://primeslider.pro/demo/reveal/',
-                'video_url'    => '',
+                'video_url'    => 'https://youtu.be/pmBWj3tkuO8',
             ];
         }
         if ( ps_is_rubix_enabled() ) {
@@ -415,7 +415,7 @@ class PrimeSlider_Admin_Settings
                 'widget_type'  => 'free',
                 'content_type' => 'post carousel',
                 'demo_url'     => 'https://primeslider.pro/demo/rubix/',
-                'video_url'    => '',
+                'video_url'    => 'https://youtu.be/mEPQjmjhCkY',
             ];
         }
         if ( ps_is_sequester_enabled() ) {

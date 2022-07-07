@@ -3357,7 +3357,7 @@ class General extends Widget_Base
 		<?php 
         $this->render_offcanvas();
         ?>
-		<?php 
+	<?php 
     }
     
     public function rendar_item_image( $item, $alt = '' )
@@ -3374,24 +3374,24 @@ class General extends Widget_Base
         }
         
         ?>
-			
-					<div class="bdt-ps-slide-img" style="background-image: url('<?php 
+
+		<div class="bdt-ps-slide-img" style="background-image: url('<?php 
         echo  esc_url( $image_final_src ) ;
         ?>')"></div>
-			
-					<?php 
+
+		<?php 
     }
     
     public function rendar_item_video( $link )
     {
         $video_src = $link['video_link'];
         ?>
-		<video autoplay loop muted playsinline bdt-cover>
-			<source src="<?php 
+				<video autoplay loop muted playsinline bdt-cover>
+					<source src="<?php 
         echo  $video_src ;
         ?>" type="video/mp4">
-		</video>
-	<?php 
+				</video>
+			<?php 
     }
     
     public function rendar_item_youtube( $link )
@@ -3400,10 +3400,10 @@ class General extends Widget_Base
         $id = ( preg_match( '%(?:youtube(?:-nocookie)?\\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\\.be/)([^"&?/ ]{11})%i', $link['youtube_link'], $match ) ? $match[1] : false );
         $url = '//www.youtube.com/embed/' . $id . '?autoplay=1&amp;controls=0&amp;showinfo=0&amp;rel=0&amp;loop=1&amp;modestbranding=1&amp;wmode=transparent&amp;playsinline=1&playlist=' . $id;
         ?>
-		<iframe src="<?php 
+						<iframe src="<?php 
         echo  esc_url( $url ) ;
         ?>" allowfullscreen bdt-cover></iframe>
-	<?php 
+					<?php 
     }
     
     public function render_button( $content )
@@ -3416,13 +3416,14 @@ class General extends Widget_Base
             true
         );
         
-        if ( isset( $content['button_link']['url'] ) ) {
+        if ( isset( $content['button_link']['url'] ) && !empty($content['button_link']['url']) ) {
             $this->add_render_attribute(
                 'slider-button',
                 'href',
                 $content['button_link']['url'],
                 true
             );
+            
             if ( $content['button_link']['is_external'] ) {
                 $this->add_render_attribute(
                     'slider-button',
@@ -3430,7 +3431,15 @@ class General extends Widget_Base
                     '_blank',
                     true
                 );
+            } else {
+                $this->add_render_attribute(
+                    'slider-button',
+                    'target',
+                    '_self',
+                    true
+                );
             }
+            
             if ( $content['button_link']['nofollow'] ) {
                 $this->add_render_attribute(
                     'slider-button',
@@ -3443,7 +3452,7 @@ class General extends Widget_Base
             $this->add_render_attribute(
                 'slider-button',
                 'href',
-                '#',
+                'javascript:void(0);',
                 true
             );
         }
@@ -3510,7 +3519,7 @@ class General extends Widget_Base
         
         $this->add_render_attribute( 'slide_content_animate', 'class', 'bdt-prime-slider-content' );
         $title_link_href = ( isset( $slide_content['title_link']['url'] ) ? esc_url( $slide_content['title_link']['url'] ) : 'javascript:void(0);' );
-        $title_link_target = ( isset( $slide_content['title_link']['is_external'] ) ? '_blank' : '_self' );
+        $title_link_target = ( $slide_content['title_link']['is_external'] ? '_blank' : '_self' );
         $this->add_render_attribute(
             [
             'title-link' => [
@@ -3710,7 +3719,7 @@ class General extends Widget_Base
             ?>
 			</li>
 
-			<?php 
+<?php 
         }
     }
     

@@ -366,7 +366,7 @@ class Woocircle extends Widget_Base
 				'label'     => esc_html__('Circle Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-elastic-slider .deco--circle, {{WRAPPER}} .bdt-elastic-slider .scrollable' => 'background: {{VALUE}};',
+					'{{WRAPPER}} .bdt-elastic-slider .deco--circle' => 'background: {{VALUE}};',
 				]
 			]
 		);
