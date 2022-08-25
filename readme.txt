@@ -5,11 +5,11 @@ Tags: elementor, prime slider, modern slider, slider addons, elementor addons, d
 Requires at least: 5.0.0
 Tested up to: 6.0.0
 Requires PHP: 5.6.42
-Stable tag: 2.9.5
+Stable tag: 2.10.0
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.6.6
+Elementor tested up to: 3.6.7
 
 Best Addon for Elementor WordPress Plugin with 40+ Awesome slider design that you can use your modern website with elementor page builder.
 
@@ -17,13 +17,13 @@ Best Addon for Elementor WordPress Plugin with 40+ Awesome slider design that yo
 
 Looking for an addon/ plugin that is dedicated to creating sliders for any website built in WordPress & Elementor? 
 
-[Prime slider](http://primeslider.pro/) is a fast, fully customizable, functional plugin - fit for every site including Blogging, eCommerce, etc. Again, it includes an up-to-date UI/UX. 
+**[Prime slider](http://primeslider.pro/)** is a fast, fully customizable, functional plugin - fit for every site including Blogging, eCommerce, etc. Again, it includes an up-to-date UI/UX. 
 
 It is a slider builder that is compatible with any WP theme & [Elementor Page Builder](https://wordpress.org/plugins/elementor/) plugin - meaning you’re safe from any unexpected issues.
 
 Tired of the static & non-functional sliders? Fear not!
 
-= Why Prime Slider when dozens of slider plugins are out there? The fact is, it will help you make your slider: =
+= Why **Prime Slider** when dozens of slider plugins are out there? The fact is, it will help you make your slider: =
 
 * Eye-catchy with useful info
 * Responsive (perfectly viewable on any device including mobile, tablet, & desktop)
@@ -44,57 +44,58 @@ Another thing is that we hear our customers and take attempts accordingly.
 * Regular Updated
 * Support from the Expert of BdThemes
 
-In search of an all-in-one plugin for creating a slider for a WordPress website? Look no further. Prime Slider is speed optimized - good for SEO, easy to customize, WooCommerce ready slider addon for Elementor that you can use for building sliders of any sort of website.
+In search of an all-in-one plugin for creating a slider for a WordPress website? Look no further. Prime Slider is speed optimized - good for SEO, easy to customize, **WooCommerce** ready slider addon for Elementor that you can use for building sliders of any sort of website.
 
 == Demo of all Widgets ==
 
 = Full Featured Free Widgets For Lifetime =
 
-1. [General - Base](https://primeslider.pro/demo/general/) - General is an optimistic slider widget to power future WordPress blogging sites with a fine-tuned layout suitable for any kind of website. Packed with smooth transition effects and text animations to bring life to your website
-2. [Meteor - Skin](https://primeslider.pro/demo/general-skin-meteor/) - Meteor is a skin of General Slider that takes a completely different turn to display your post content with a sleek minimalistic layout. Slow transitions combined with thumb posts makes the interface suitable for all blogs and websites
-3. [Crelly - Skin](https://primeslider.pro/demo/general-skin-crelly/) - As a part of General Base slider, Crelly combines fluid color swatches with a wide canvas to bring out the inner beauty of your posts. The slider has heightened social share buttons, adding more impact on social engagements
-4. [Slide - Skin](https://primeslider.pro/demo/general-skin-slide/) -  The Slide skin of General Base is the best slider for making an accent hero page focused on your business identity tincture. With a minimalistic design and creative shade design, the slider is made perfect for any website
-5. [Isolate - Base](https://primeslider.pro/demo/isolate/) - The Isolate base slider is committed to highlight details of your product, conjuring a dynamic slider with a product image, a mega heading, interactive buttons, and slider navigations. The slider comes witha slide away button too
-6. [Locate - Skin](https://primeslider.pro/demo/isolate-skin-locate/) - The Locate skin comes with a minimalistic slider design, offering a more compact view of your product along with colorful social share buttons and navigations. It takes just you and Locate to design your dream website in not time
-7. [Slice - Skin](https://primeslider.pro/demo/isolate-skin-slice/) - Slice is a heavier version of the Isolate slider, with more graphics, transitions, social share buttons, and a thumb video button at the bottom right. Use Slice to highlight your featured products in your brand color on hero pages
-8. [Blog - Base](https://primeslider.pro/demo/blog-page/) - Blog base makes the most profound layout to display your blog posts on any modern WordPress blogging website. The slider offers a eye-catchy post interface combined with accent colors to bring the most out of the whole layout
-9. [Coral - Skin](https://primeslider.pro/demo/blog-skin-coral/) - Part of Blog slider, the Coral skin boosts the slider navigations by adding thumb post module along with scroll down button to jump to the designated section in one click. Enjoy modern blog interfaces with lavish background images
-10. [Folio - Skin](https://primeslider.pro/demo/blog-skin-folio/) - The Blog skin Folio is an automated blog slider with crystal clear graphics, crisp text animations, and a smooth background transition. Made for blogs, the slider comes with a wide bezel with giant social share buttons curved out
-11. [Zinest - Skin](https://primeslider.pro/demo/blog-skin-zinest/) - Blog skin Zinest has the most vibrant post interface for publishing WordPress blogs. The slider comes with a professional post layout having animated blog info, a thumb post gallery at the bottom and an inline navigation system.
-12. [Flogia](https://primeslider.pro/demo/flogia/) - Flogia is a unique slider for WordPress that combines retina-ready graphics with animated navigation, cool text animations, and a floating thumb gallery to engage the visitors with top-notch content delivery, just what you need
-13. [WooCommerce](https://primeslider.pro/demo/woocommerce/) - WooCommerce slider for Elementor makes the perfect homepage slider to showcase your business using a direct content focus by showing the whole detail of the products along with the price, an add-to-cart button, and social share
-14. [Woolamp](https://primeslider.pro/demo/woolamp/) - The Woolamp slider was designed to create a direct connection with your users and push them to make decisions faster, securing more ROI and boosting your business. The slider offers a minimalistic but appealing content delivery
-15. [Multiscroll](https://primeslider.pro/demo/multiscroll/) - Creative WordPress sliders like Multiscroll can turn your average website into a super dynamic hero page that changes with cursor scrollings and makes the slider occupy the whole canvas for a broad user-interactive layout
-16. [Dragon](https://primeslider.pro/demo/dragon/) - Dragon is a charming WordPress slider plugin for displaying posts, products, services on your landing page with an exquisite interface made to perform beyond your expectations. Comes with animations and smart navigation
-17. [Pagepiling](https://primeslider.pro/demo/pagepiling/) - The combination of a minimalistic background graphics and sleek slider scrolling effect, just like a paper flip, makes Pagepilling a one-of-a-kind slider for WordPress websites. It's easy, fun, and fast page slider widget.
-18. [Sequester](https://primeslider.pro/demo/sequester/) - Squester is another minimalistic slider for WordPress that was intended to increase your brand value, social engagement, and promote products with customizable animated navigations, mega heading, button social share, and more
-19. [Mount](https://primeslider.pro/demo/mount/) - Want a WordPress slider that can create big impact in your audience? Mount Slider of Prime Slider plugin offers a broad animated headline along with smooth background, text, and navigation transistions over an HD background 
-20. [Storker](https://primeslider.pro/demo/storker/) - Storker is the most attractive slider for blogging website, offering a fast-paced post delivery with thumb post gallery, navigations, button, category, and meta. The slider has a smooth transistion effect parralelled with the thumb gallery
-21. [Mercury](https://primeslider.pro/demo/mercury/) - Wanting to create the perfect post slider for your blogging website? Mercury answers your call with a fresh new outlook to showcase your blog posts with a minimalistic combination of text and image side-by-side and lots of smooth transitions to keep your visitors engaged.
-22. [Fiestar](https://primeslider.pro/demo/fiestar/) - Fiestar is a polymorphed slider widget by the Prime Slider plugin that combines post accordion and slider together to create the perfect harmony as a landing page slider widget to feature your posts, products, and everything you need.
-23. [Vertex](https://primeslider.pro/demo/vertex/) - Dive into the memory lane of your top-list blog posts by featuring them with Vertex. This is a seamless slider widget that combines visual graphics with cool animation effects to capture the eyes of your visitors in a hurry.
-24. [Rubix](https://primeslider.pro/demo/rubix/) - Rubix is a unique slider widget brought to you by Prime Slider that is designed to deliver content with a modded layout interface to maximize user experience with a fresh new innovative design and animations for WordPress websites
-25. [Pacific](https://primeslider.pro/demo/pacific/) - Pacific is a minimalistic slider widget for WordPress that offers a dramatic post background layout with a category, title, meta, read more button, and seamless navigation systems. The interface is similar to accordion's and is best for a quick blog walkthrough.
-26. [Paranoia](https://primeslider.pro/demo/paranoia/) - Up for an eccentric post layout for your blogging website? The Paranoia slider widget is a totally unique concept for blogs with a fun and interesting post layout animation to boost your user experience. See the demo
-27. [Pieces](https://primeslider.pro/demo/pieces/) - Ready for the futuristic slider for your blog site? Grab Pieces slider and bend the rules of graphics and animation into a fun and super amazing slider interface.
-28. [Woocircle](https://primeslider.pro/demo/woocircle/) - Do you want to display products in circles? Then Woocircle is the perfect widget to put you products on the price list and let customers enjoy a nice view.
-29. [Elysium](https://primeslider.pro/demo/elysium/) - The Elysium slider widget can be the right choice for your website to showcase your featured products, items, or services with a peek-a-boo slideshow interface and seamless navigation. The perfect fit for your WordPress website.
+1. **[General - Base](https://primeslider.pro/demo/general/)** - General is an optimistic slider widget to power future WordPress blogging sites with a fine-tuned layout suitable for any kind of website. Packed with smooth transition effects and text animations to bring life to your website
+2. **[Meteor - Skin](https://primeslider.pro/demo/general-skin-meteor/)** - Meteor is a skin of General Slider that takes a completely different turn to display your post content with a sleek minimalistic layout. Slow transitions combined with thumb posts makes the interface suitable for all blogs and websites
+3. **[Crelly - Skin](https://primeslider.pro/demo/general-skin-crelly/)** - As a part of General Base slider, Crelly combines fluid color swatches with a wide canvas to bring out the inner beauty of your posts. The slider has heightened social share buttons, adding more impact on social engagements
+4. **[Slide - Skin](https://primeslider.pro/demo/general-skin-slide/)** -  The Slide skin of General Base is the best slider for making an accent hero page focused on your business identity tincture. With a minimalistic design and creative shade design, the slider is made perfect for any website
+5. **[Isolate - Base](https://primeslider.pro/demo/isolate/)** - The Isolate base slider is committed to highlight details of your product, conjuring a dynamic slider with a product image, a mega heading, interactive buttons, and slider navigations. The slider comes witha slide away button too
+6. **[Locate - Skin](https://primeslider.pro/demo/isolate-skin-locate/)** - The Locate skin comes with a minimalistic slider design, offering a more compact view of your product along with colorful social share buttons and navigations. It takes just you and Locate to design your dream website in not time
+7. **[Slice - Skin](https://primeslider.pro/demo/isolate-skin-slice/)** - Slice is a heavier version of the Isolate slider, with more graphics, transitions, social share buttons, and a thumb video button at the bottom right. Use Slice to highlight your featured products in your brand color on hero pages
+8. **[Blog - Base](https://primeslider.pro/demo/blog-page/)** - Blog base makes the most profound layout to display your blog posts on any modern WordPress blogging website. The slider offers a eye-catchy post interface combined with accent colors to bring the most out of the whole layout
+9. **[Coral - Skin](https://primeslider.pro/demo/blog-skin-coral/)** - Part of Blog slider, the Coral skin boosts the slider navigations by adding thumb post module along with scroll down button to jump to the designated section in one click. Enjoy modern blog interfaces with lavish background images
+10. **[Folio - Skin](https://primeslider.pro/demo/blog-skin-folio/)** - The Blog skin Folio is an automated blog slider with crystal clear graphics, crisp text animations, and a smooth background transition. Made for blogs, the slider comes with a wide bezel with giant social share buttons curved out
+11. **[Zinest - Skin](https://primeslider.pro/demo/blog-skin-zinest/)** - Blog skin Zinest has the most vibrant post interface for publishing WordPress blogs. The slider comes with a professional post layout having animated blog info, a thumb post gallery at the bottom and an inline navigation system.
+12. **[Flogia](https://primeslider.pro/demo/flogia/)** - Flogia is a unique slider for WordPress that combines retina-ready graphics with animated navigation, cool text animations, and a floating thumb gallery to engage the visitors with top-notch content delivery, just what you need
+13. **[WooCommerce](https://primeslider.pro/demo/woocommerce/)** - WooCommerce slider for Elementor makes the perfect homepage slider to showcase your business using a direct content focus by showing the whole detail of the products along with the price, an add-to-cart button, and social share
+14. **[Woolamp](https://primeslider.pro/demo/woolamp/)** - The Woolamp slider was designed to create a direct connection with your users and push them to make decisions faster, securing more ROI and boosting your business. The slider offers a minimalistic but appealing content delivery
+15. **[Multiscroll](https://primeslider.pro/demo/multiscroll/)** - Creative WordPress sliders like Multiscroll can turn your average website into a super dynamic hero page that changes with cursor scrollings and makes the slider occupy the whole canvas for a broad user-interactive layout
+16. **[Dragon](https://primeslider.pro/demo/dragon/)** - Dragon is a charming WordPress slider plugin for displaying posts, products, services on your landing page with an exquisite interface made to perform beyond your expectations. Comes with animations and smart navigation
+17. **[Pagepiling](https://primeslider.pro/demo/pagepiling/)** - The combination of a minimalistic background graphics and sleek slider scrolling effect, just like a paper flip, makes Pagepilling a one-of-a-kind slider for WordPress websites. It's easy, fun, and fast page slider widget.
+18. **[Sequester](https://primeslider.pro/demo/sequester/)** - Squester is another minimalistic slider for WordPress that was intended to increase your brand value, social engagement, and promote products with customizable animated navigations, mega heading, button social share, and more
+19. **[Mount](https://primeslider.pro/demo/mount/)** - Want a WordPress slider that can create big impact in your audience? Mount Slider of Prime Slider plugin offers a broad animated headline along with smooth background, text, and navigation transistions over an HD background 
+20. **[Storker](https://primeslider.pro/demo/storker/)** - Storker is the most attractive slider for blogging website, offering a fast-paced post delivery with thumb post gallery, navigations, button, category, and meta. The slider has a smooth transistion effect parralelled with the thumb gallery
+21. **[Mercury](https://primeslider.pro/demo/mercury/)** - Wanting to create the perfect post slider for your blogging website? Mercury answers your call with a fresh new outlook to showcase your blog posts with a minimalistic combination of text and image side-by-side and lots of smooth transitions to keep your visitors engaged.
+22. **[Fiestar](https://primeslider.pro/demo/fiestar/)** - Fiestar is a polymorphed slider widget by the Prime Slider plugin that combines post accordion and slider together to create the perfect harmony as a landing page slider widget to feature your posts, products, and everything you need.
+23. **[Vertex](https://primeslider.pro/demo/vertex/)** - Dive into the memory lane of your top-list blog posts by featuring them with Vertex. This is a seamless slider widget that combines visual graphics with cool animation effects to capture the eyes of your visitors in a hurry.
+24. **[Rubix](https://primeslider.pro/demo/rubix/)** - Rubix is a unique slider widget brought to you by Prime Slider that is designed to deliver content with a modded layout interface to maximize user experience with a fresh new innovative design and animations for WordPress websites
+25. **[Pacific](https://primeslider.pro/demo/pacific/)** - Pacific is a minimalistic slider widget for WordPress that offers a dramatic post background layout with a category, title, meta, read more button, and seamless navigation systems. The interface is similar to accordion's and is best for a quick blog walkthrough.
+26. **[Paranoia](https://primeslider.pro/demo/paranoia/)** - Up for an eccentric post layout for your blogging website? The Paranoia slider widget is a totally unique concept for blogs with a fun and interesting post layout animation to boost your user experience. See the demo
+27. **[Pieces](https://primeslider.pro/demo/pieces/)** - Ready for the futuristic slider for your blog site? Grab Pieces slider and bend the rules of graphics and animation into a fun and super amazing slider interface.
+28. **[Woocircle](https://primeslider.pro/demo/woocircle/)** - Do you want to display products in circles? Then Woocircle is the perfect widget to put you products on the price list and let customers enjoy a nice view.
+29. **[Elysium](https://primeslider.pro/demo/elysium/)** - The Elysium slider widget can be the right choice for your website to showcase your featured products, items, or services with a peek-a-boo slideshow interface and seamless navigation. The perfect fit for your WordPress website.
+30. **[Tango](https://primeslider.pro/demo/tango/)** - Tango is a carousel-type slider that makes product or content showcasing purpose better than ever. With the feature of focus on one content at a time, It will help to obejectify one image at a time
 
 = Pro Version =
 
-1. [Custom](https://primeslider.pro/demo/custom/) - You can make any design by this slider. Create your template then select in the custom slider that's it.
-2. [WooStand](https://primeslider.pro/demo/woostand/) - WooStand is an WooCommerce based slider that brings out the potential of your online shop. Best for selling products online with an eye-grabbing layout. see the demo
-3. [Event Calendar](https://primeslider.pro/demo/event-calendar/) - Event Calendar slider comes with some uniue features with Event Calendar Countdown feature. We focused on visitors need. You must need this if you’re bulding a event based sites.
-4. [Fluent](https://primeslider.pro/demo/fluent/) - You can make brand new blogging slider with this widget. it's support post query so you can show your post by query.
-5. [Flexure](https://primeslider.pro/demo/flexure/) - Flexure is a full-width slider widget with an eye-catchy background synchronization. It has a tab-like layout that changes the background images by simply hovering over the titles. See the demo
-6. [Monster](https://primeslider.pro/demo/monster/) - The Monster slider comes with a coverflow carousel layout by default. It has a minimalistic content delivery with a full-width section coverage. Best for featuring products or posts. See the demo
-7. [Wooexpand](https://primeslider.pro/demo/wooexpand/) - Wooexpand slider is made for WooCommerce websites. This is an accordion type website having a smooth background animation. It integrates fully with WooCommerce and all of its applications. See the demo
-8. [Knily](https://primeslider.pro/demo/knily/) - Knily slider is a full-width slider widget, packed with a wide base display and floating thumb tabs. This slider can occupy your hero section to show your most treasured post with style. See the demo
-9. [Marble](https://primeslider.pro/demo/marble/) - Marble base slider is a unique and tricky slider widget that presents your posts resembling a horizontal timeline. The whole slider can be customized to perfectly fit as a featured section on your site. See the demo
-10. [Astoria](https://primeslider.pro/demo/astoria/) - Astoria is a wonderful slider widget for decorating your hero page with the perfect and elegant looking slide. Equipped with social share buttons, the slider can easily catch your visitor's eyes, enough to boost the first impression to the maximum. See the demo
-11. [Crossroad](https://primeslider.pro/demo/crossroad/) - Looking for something fun? The Crossroad Slider widget is the craziest looking slider you will ever find owned by the Prime Slider plugin. Now you can display slider posts in a marveled way using a totally new concept of art. See the demo
-12. [Reveal](https://primeslider.pro/demo/reveal/) - The Reveal slider has been developed to deliver content with active reveal transitions to pique user interest and boost your overall user engagement. The slider interface packs a lot of animation properties but easier to operate
-13. [Prism](https://primeslider.pro/demo/prism/) - The Prism slider presents a dignified post layout having a pristine background graphic and centered item image to drag the focus of your visitors on your product into your WordPress website. Make your website go viral with the awesome Prism slider widget for WordPress.
+1. **[Custom](https://primeslider.pro/demo/custom/)** - You can make any design by this slider. Create your template then select in the custom slider that's it.
+2. **[WooStand](https://primeslider.pro/demo/woostand/)** - WooStand is an WooCommerce based slider that brings out the potential of your online shop. Best for selling products online with an eye-grabbing layout. see the demo
+3. **[Event Calendar](https://primeslider.pro/demo/event-calendar/)** - Event Calendar slider comes with some uniue features with Event Calendar Countdown feature. We focused on visitors need. You must need this if you’re bulding a event based sites.
+4. **[Fluent](https://primeslider.pro/demo/fluent/)** - You can make brand new blogging slider with this widget. it's support post query so you can show your post by query.
+5. **[Flexure](https://primeslider.pro/demo/flexure/)** - Flexure is a full-width slider widget with an eye-catchy background synchronization. It has a tab-like layout that changes the background images by simply hovering over the titles. See the demo
+6. **[Monster](https://primeslider.pro/demo/monster/)** - The Monster slider comes with a coverflow carousel layout by default. It has a minimalistic content delivery with a full-width section coverage. Best for featuring products or posts. See the demo
+7. **[Wooexpand](https://primeslider.pro/demo/wooexpand/)** - Wooexpand slider is made for WooCommerce websites. This is an accordion type website having a smooth background animation. It integrates fully with WooCommerce and all of its applications. See the demo
+8. **[Knily](https://primeslider.pro/demo/knily/)** - Knily slider is a full-width slider widget, packed with a wide base display and floating thumb tabs. This slider can occupy your hero section to show your most treasured post with style. See the demo
+9. **[Marble](https://primeslider.pro/demo/marble/)** - Marble base slider is a unique and tricky slider widget that presents your posts resembling a horizontal timeline. The whole slider can be customized to perfectly fit as a featured section on your site. See the demo
+10. **[Astoria](https://primeslider.pro/demo/astoria/)** - Astoria is a wonderful slider widget for decorating your hero page with the perfect and elegant looking slide. Equipped with social share buttons, the slider can easily catch your visitor's eyes, enough to boost the first impression to the maximum. See the demo
+11. **[Crossroad](https://primeslider.pro/demo/crossroad/)** - Looking for something fun? The Crossroad Slider widget is the craziest looking slider you will ever find owned by the Prime Slider plugin. Now you can display slider posts in a marveled way using a totally new concept of art. See the demo
+12. **[Reveal](https://primeslider.pro/demo/reveal/)** - The Reveal slider has been developed to deliver content with active reveal transitions to pique user interest and boost your overall user engagement. The slider interface packs a lot of animation properties but easier to operate
+13. **[Prism](https://primeslider.pro/demo/prism/)** - The Prism slider presents a dignified post layout having a pristine background graphic and centered item image to drag the focus of your visitors on your product into your WordPress website. Make your website go viral with the awesome Prism slider widget for WordPress.
 
 == Featured By: == Famous Publications
 
@@ -136,12 +137,12 @@ We hope the Prime slider will be compatible with each & every theme coming from 
 
 == Compatible Browsers: ==
 
-Firefox
-Safari
-Opera
-Chrome
-iOS browser
-Android browser
+- Firefox
+- Safari
+- Opera
+- Chrome
+- iOS browser
+- Android browser
 
 == Installation ==
  
@@ -153,6 +154,10 @@ e.g.
 2. Activate the plugin through the 'Plugins' menu in WordPress
  
 == Changelog ==
+
+= 2.10.0 [7th July 2022] =
+
+* Added: Tango widget added
 
 = 2.9.5 [22th June 2022] =
 

@@ -3519,7 +3519,7 @@ class General extends Widget_Base
         
         $this->add_render_attribute( 'slide_content_animate', 'class', 'bdt-prime-slider-content' );
         $title_link_href = ( isset( $slide_content['title_link']['url'] ) ? esc_url( $slide_content['title_link']['url'] ) : 'javascript:void(0);' );
-        $title_link_target = ( $slide_content['title_link']['is_external'] ? '_blank' : '_self' );
+        $title_link_target = ( isset( $slide_content['title_link']['is_external'] ) ? '_blank' : '_self' );
         $this->add_render_attribute(
             [
             'title-link' => [

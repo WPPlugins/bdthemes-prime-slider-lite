@@ -442,6 +442,18 @@ class PrimeSlider_Admin_Settings
                 'video_url'    => 'https://youtu.be/Lsg15pGppb0',
             ];
         }
+        if ( ps_is_tango_enabled() ) {
+            $settings_fields['prime_slider_active_modules'][] = [
+                'name'         => 'tango',
+                'label'        => esc_html__( 'Tango', 'bdthemes-prime-slider' ),
+                'type'         => 'checkbox',
+                'default'      => "off",
+                'widget_type'  => 'free',
+                'content_type' => 'static',
+                'demo_url'     => 'https://primeslider.pro/demo/tango/',
+                'video_url'    => '',
+            ];
+        }
         if ( ps_is_vertex_enabled() ) {
             $settings_fields['prime_slider_active_modules'][] = [
                 'name'         => 'vertex',

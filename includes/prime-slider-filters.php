@@ -195,6 +195,12 @@
             return apply_filters( 'primeslider/widgets/storker', true );
         }
     }
+
+    if ( !function_exists( 'ps_is_tango_enabled' ) ) {
+        function ps_is_tango_enabled() {
+            return apply_filters( 'primeslider/widgets/tango', true );
+        }
+    }
     
     if ( !function_exists( 'ps_is_knily_enabled' ) ) {
         function ps_is_knily_enabled() {

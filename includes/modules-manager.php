@@ -120,6 +120,9 @@ final class Manager
         if ( ps_is_storker_enabled() ) {
             $modules[] = 'storker';
         }
+        if ( ps_is_tango_enabled() ) {
+            $modules[] = 'tango';
+        }
         if ( ps_is_vertex_enabled() ) {
             $modules[] = 'vertex';
         }
