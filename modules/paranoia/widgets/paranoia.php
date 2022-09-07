@@ -31,7 +31,7 @@ class Paranoia extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'bdt-widget-icon ps-wi-paranoia bdt-new';
+		return 'bdt-widget-icon ps-wi-paranoia';
 	}
 
 	public function get_categories() {

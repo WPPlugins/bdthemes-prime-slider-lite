@@ -1278,8 +1278,6 @@
 					],
 				]
 			);
-
-            $this->end_controls_tab();
             
             $this->add_control(
                 'thumb_title_heading',
@@ -1327,8 +1325,6 @@
                 ]
             );
 
-            $this->end_controls_tab();
-
             $this->add_control(
                 'thumb_meta_heading',
                 [
@@ -1357,7 +1353,8 @@
                     'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-meta',
                 ]
             );
-          $this->end_controls_tab();
+
+            $this->end_controls_tab();
 
             $this->start_controls_tab(
                 'tab_thumbs_hover',

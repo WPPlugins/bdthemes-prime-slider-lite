@@ -1159,7 +1159,7 @@ class Multiscroll extends Widget_Base {
 
 	}
 
-	protected function rendar_item_image($content) {
+	public function rendar_item_image($content) {
 		$settings = $this->get_settings_for_display();
 
 		if ('' == $settings['show_image']) {
@@ -1180,7 +1180,7 @@ class Multiscroll extends Widget_Base {
 		<?php
 	}
 
-	protected function rendar_background_image($position_bg) {
+	public function rendar_background_image($position_bg) {
 		
 		$settings = $this->get_settings_for_display();
 
@@ -1193,20 +1193,7 @@ class Multiscroll extends Widget_Base {
 		return 'background-image: url('. esc_url($slide_image) . ')';
 	}
 
- 
-
-	// protected function rendar_right_background_image($content) {
-	// 	$settings = $this->get_settings_for_display();
-
-	// 	$slide_image = Group_Control_Image_Size::get_attachment_image_src( $content['right_background_image']['id'], 'full', $settings);
-	// 	if ( ! $slide_image ) {
-	// 		$slide_image = $content['right_background_image']['url'];
-	// 	}
-
-	// 	return 'background-image: url('. esc_url($slide_image) . ')';
-	// }
-
-	protected function rendar_item_content($content) {
+	public function rendar_item_content($content) {
 		$settings = $this->get_settings_for_display();
 
 		?>
@@ -1242,7 +1229,7 @@ class Multiscroll extends Widget_Base {
 		<?php
 	}
 
-	protected function render_content_center() {
+	public function render_content_center() {
 		$settings = $this->get_settings_for_display();
 
 		$this->add_render_attribute('button-position', 'class', 'bdt-mltiscroll-slider-button bdt-btn-position-' . $settings['button_position']);
@@ -1262,7 +1249,7 @@ class Multiscroll extends Widget_Base {
 					$this->add_render_attribute('ms_section_left', 'id', 'bdt-ms-section-left', true);
 				}
 
-				if ( $slide['left_background_image']['id'] ) {
+				if ( isset($slide['left_background_image']['id']) ) {
 					$left_bg = $this->rendar_background_image($slide['left_background_image']['id']);
 				}
 
@@ -1308,7 +1295,7 @@ class Multiscroll extends Widget_Base {
 					$this->add_render_attribute('ms_section_right', 'id', 'bdt-ms-section-right', true);
 				}
 
-				if ( $slide['right_background_image']['id'] ) {
+				if ( isset( $slide['right_background_image']['id'] ) ) {
 					$right_bg = $this->rendar_background_image($slide['right_background_image']['id']);
 				}
 
@@ -1348,7 +1335,7 @@ class Multiscroll extends Widget_Base {
 		<?php
 	}
 
-	protected function render_content_text_left() {
+	public function render_content_text_left() {
 		$settings = $this->get_settings_for_display();
 
 		$this->add_render_attribute('button-position', 'class', 'bdt-mltiscroll-slider-button bdt-btn-position-' . $settings['button_position']);
@@ -1369,7 +1356,7 @@ class Multiscroll extends Widget_Base {
 					$this->add_render_attribute('ms_section_left', 'id', 'bdt-ms-section-left', true);
 				}
 				
-				if ( $slide['left_background_image']['id'] ) {
+				if ( isset($slide['left_background_image']['id']) ) {
 					$left_bg = $this->rendar_background_image($slide['left_background_image']['id']);
 				}
 				?>
@@ -1411,7 +1398,7 @@ class Multiscroll extends Widget_Base {
 					$this->add_render_attribute('ms_section_right', 'id', 'bdt-ms-section-right', true);
 				}
 				
-				if ( $slide['right_background_image']['id'] ) {
+				if ( isset( $slide['right_background_image']['id'] ) ) {
 					$right_bg = $this->rendar_background_image($slide['right_background_image']['id']);
 				}
 				?>
@@ -1443,7 +1430,7 @@ class Multiscroll extends Widget_Base {
 		<?php
 	}
 
-	protected function render_content_text_right() {
+	public function render_content_text_right() {
 		$settings = $this->get_settings_for_display();
 
 		$this->add_render_attribute('button-position', 'class', 'bdt-mltiscroll-slider-button bdt-btn-position-' . $settings['button_position']);
@@ -1463,7 +1450,7 @@ class Multiscroll extends Widget_Base {
 					$this->add_render_attribute('ms_section_left', 'class', ['ms-section', 'bdt-ms-section', 'bdt-ms-section-left', 'elementor-repeater-item-' . esc_attr($slide['_id'])], true);
 					$this->add_render_attribute('ms_section_left', 'id', 'bdt-ms-section-left', true);
 				}
-				if ( $slide['left_background_image']['id'] ) {
+				if ( isset($slide['left_background_image']['id']) ) {
 					$left_bg = $this->rendar_background_image($slide['left_background_image']['id']);
 				}
 				?>
@@ -1536,7 +1523,7 @@ class Multiscroll extends Widget_Base {
 		<?php
 	}
 
-	protected function render() {
+	public function render() {
 		$settings         = $this->get_settings_for_display();
 		$id = 'bdt-' . $this->get_id();
 

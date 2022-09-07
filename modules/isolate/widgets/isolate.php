@@ -57,7 +57,7 @@ class Isolate extends Widget_Base
     
     public function get_script_depends()
     {
-        return [ 'bdt-uikit-icons' ];
+        return [];
     }
     
     public function get_custom_help_url()

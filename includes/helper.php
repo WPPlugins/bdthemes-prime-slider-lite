@@ -1,19 +1,52 @@
 <?php
-    
-    use PrimeSlider\Notices;
-    use PrimeSlider\Prime_Slider_Loader;
-    
-    define('BDTPS', ''); //Add prefix for all widgets
-    define('BDTPS_CP', '<span class="bdt-ps-widget-badge"></span>'); // if you have any custom style
-    define('BDTPS_SLUG', 'prime-slider'); // set your own alias
-    define('BDTPS_TITLE', 'Prime Slider'); // Set your own name for plugin
-    if ( !defined('BDTPS_NC') ) {
-        define('BDTPS_NC', '<span class="bdt-ps-new-control"></span>');
-    } // if you have any custom style
-    if ( !defined('BDTPS_PC') ) {
-        define('BDTPS_PC', '<span class="bdt-ps-pro-control"></span>');
-    } // if you have any custom style
 
+use PrimeSlider\Notices;
+use PrimeSlider\Prime_Slider_Loader;
+use Elementor\Plugin;
+
+/**
+ * You can easily add white label branding for for extended license or multi site license.
+ * Don't try for regular license otherwise your license will be invalid.
+ * return white label
+ */
+define('BDTPS_PNAME', basename(dirname(BDTPS__FILE__)));
+define('BDTPS_PBNAME', plugin_basename(BDTPS__FILE__));
+define('BDTPS_PATH', plugin_dir_path(BDTPS__FILE__));
+define('BDTPS_URL', plugins_url('/', BDTPS__FILE__));
+define('BDTPS_ADMIN_PATH', BDTPS_PATH . 'admin/');
+define('BDTPS_ADMIN_URL', BDTPS_URL . 'admin/');
+define('BDTPS_MODULES_PATH', BDTPS_PATH . 'modules/');
+define('BDTPS_INC_PATH', BDTPS_PATH . 'includes/');
+define('BDTPS_ASSETS_URL', BDTPS_URL . 'assets/');
+define('BDTPS_ASSETS_PATH', BDTPS_PATH . 'assets/');
+define('BDTPS_MODULES_URL', BDTPS_URL . 'modules/');
+
+if (!defined('BDTPS')) {
+    define('BDTPS', '');
+} //Add prefix for all widgets <span class="bdt-widget-badge"></span>
+if (!defined('BDTPS_CP')) {
+    define('BDTPS_CP', '<span class="bdt-ps-widget-badge"></span>');
+} //Add prefix for all widgets <span class="bdt-widget-badge"></span>
+if (!defined('BDTPS_NC')) {
+    define('BDTPS_NC', '<span class="bdt-ps-new-control"></span>');
+} // if you have any custom style
+if (!defined('BDTPS_PC')) {
+    define('BDTPS_PC', '<span class="bdt-ps-pro-control"></span>');
+} // if you have any custom style
+if (!defined('BDTPS_SLUG')) {
+    define('BDTPS_SLUG', 'prime-slider');
+} // set your own alias
+if (!defined('BDTPS_TITLE')) {
+    define('BDTPS_TITLE', 'Prime Slider');
+} // set your own alias
+
+function prime_slider_is_edit() {
+    return Plugin::$instance->editor->is_edit_mode();
+}
+
+function prime_slider_is_preview() {
+    return Plugin::$instance->preview->is_preview_mode();
+}
 
 
 /**
@@ -24,14 +57,14 @@
  * @return helper           [description]
  */
 function prime_slider_alert($message, $type = 'warning', $close = true) {
-    ?>
+?>
     <div class="bdt-alert-<?php echo esc_attr($type); ?>" bdt-alert>
-        <?php if($close) : ?>
+        <?php if ($close) : ?>
             <a class="bdt-alert-close" bdt-close></a>
         <?php endif; ?>
-        <?php echo wp_kses_post( $message ); ?>
+        <?php echo wp_kses_post($message); ?>
     </div>
-    <?php
+<?php
 }
 
 /**
@@ -40,12 +73,12 @@ function prime_slider_alert($message, $type = 'warning', $close = true) {
  * @return proper string
  */
 
-function prime_slider_get_post_types(){
+function prime_slider_get_post_types() {
 
-    $cpts = get_post_types( array( 'public'   => true, 'show_in_nav_menus' => true ) );
-    $exclude_cpts = array( 'elementor_library', 'attachment', 'product' );
+    $cpts = get_post_types(array('public'   => true, 'show_in_nav_menus' => true));
+    $exclude_cpts = array('elementor_library', 'attachment', 'product');
 
-    foreach ( $exclude_cpts as $exclude_cpt ) {
+    foreach ($exclude_cpts as $exclude_cpt) {
         unset($cpts[$exclude_cpt]);
     }
 
@@ -53,7 +86,7 @@ function prime_slider_get_post_types(){
     return $post_types;
 }
 
-function prime_slider_allow_tags( $tag = null ) {
+function prime_slider_allow_tags($tag = null) {
     $tag_allowed = wp_kses_allowed_html('post');
 
     $tag_allowed['input'] = [
@@ -114,12 +147,12 @@ function prime_slider_allow_tags( $tag = null ) {
         ],
     ];
 
-    if( $tag == null ){
+    if ($tag == null) {
         return $tag_allowed;
-    } elseif( is_array($tag) ){
+    } elseif (is_array($tag)) {
         $new_tag_allow = [];
-        
-        foreach ( $tag as $_tag ){
+
+        foreach ($tag as $_tag) {
             $new_tag_allow[$_tag] = $tag_allowed[$_tag];
         }
 
@@ -129,11 +162,11 @@ function prime_slider_allow_tags( $tag = null ) {
     }
 }
 
-function prime_slider_dashboard_link( $suffix = '#welcome' ) {
-    return add_query_arg( [ 'page' => 'prime_slider_options' . $suffix ], admin_url( 'admin.php' ) );
+function prime_slider_dashboard_link($suffix = '#welcome') {
+    return add_query_arg(['page' => 'prime_slider_options' . $suffix], admin_url('admin.php'));
 }
 
-function prime_slider_get_category( $taxonomy = 'category' ) {
+function prime_slider_get_category($taxonomy = 'category') {
 
     $post_options = [];
 
@@ -142,24 +175,23 @@ function prime_slider_get_category( $taxonomy = 'category' ) {
         'hide_empty' => false,
     ]);
 
-    if ( is_wp_error($post_categories) ) {
+    if (is_wp_error($post_categories)) {
         return $post_options;
     }
 
-    if ( false !== $post_categories and is_array($post_categories) ) {
-        foreach ( $post_categories as $category ) {
+    if (false !== $post_categories and is_array($post_categories)) {
+        foreach ($post_categories as $category) {
             $post_options[$category->slug] = $category->name;
         }
     }
     return $post_options;
 }
 
-function prime_slider_first_word( $string ) {
-    
-    $words = explode(' ', $string);
-    $html = '<span class="frist-word">' . $words[0] . '</span> ' . implode(" ", array_slice($words,1));
-    return $html;
+function prime_slider_first_word($string) {
 
+    $words = explode(' ', $string);
+    $html = '<span class="frist-word">' . $words[0] . '</span> ' . implode(" ", array_slice($words, 1));
+    return $html;
 }
 
 /**
@@ -169,29 +201,29 @@ function prime_slider_first_word( $string ) {
  * @param string $default default text if it's not found
  * @return mixed
  */
-function prime_slider_option( $option, $section, $default = '' ) {
+function prime_slider_option($option, $section, $default = '') {
 
-    $options = get_option( $section );
+    $options = get_option($section);
 
-    if ( isset( $options[$option] ) ) {
+    if (isset($options[$option])) {
         return $options[$option];
     }
 
     return $default;
 }
 
-// Elementor Saved Template 
+// Elementor Saved Template
 function prime_slider_et_options() {
 
     $templates = Prime_Slider_Loader::elementor()->templates_manager->get_source('local')->get_items();
     $types     = [];
 
-    if ( empty($templates) ) {
+    if (empty($templates)) {
         $template_options = ['0' => __('Template Not Found!', 'bdthemes-prime-slider')];
     } else {
         $template_options = ['0' => __('Select Template', 'bdthemes-prime-slider')];
 
-        foreach ( $templates as $template ) {
+        foreach ($templates as $template) {
             $template_options[$template['template_id']] = $template['title'] . ' (' . $template['type'] . ')';
             $types[$template['template_id']]            = $template['type'];
         }
@@ -200,12 +232,12 @@ function prime_slider_et_options() {
     return $template_options;
 }
 
-function prime_slider_template_edit_link( $template_id ) {
-    if ( Prime_Slider_Loader::elementor()->editor->is_edit_mode() ) {
-        
-        $final_url = add_query_arg( [ 'elementor' => '' ], get_permalink( $template_id ) );
+function prime_slider_template_edit_link($template_id) {
+    if (Prime_Slider_Loader::elementor()->editor->is_edit_mode()) {
 
-        $output = sprintf( '<a class="bdt-elementor-template-edit-link" href="%s" title="%s" target="_blank"><i class="eicon-edit"></i></a>', esc_url( $final_url ), esc_html__( 'Edit Template', 'bdthemes-prime-slider' ) );
+        $final_url = add_query_arg(['elementor' => ''], get_permalink($template_id));
+
+        $output = sprintf('<a class="bdt-elementor-template-edit-link" href="%s" title="%s" target="_blank"><i class="eicon-edit"></i></a>', esc_url($final_url), esc_html__('Edit Template', 'bdthemes-prime-slider'));
 
         return $output;
     }
@@ -215,26 +247,26 @@ function prime_slider_template_edit_link( $template_id ) {
 // Sidebar Widgets
 function prime_slider_sidebar_options() {
 
-    $data = get_transient( 'ps_sidebar_options' );
+    $data = get_transient('ps_sidebar_options');
 
-    if ( false === $data ) {
-        
+    if (false === $data) {
+
         global $wp_registered_sidebars;
         $sidebar_options = [];
 
-        if ( ! $wp_registered_sidebars ) {
-            $sidebar_options['0'] = esc_html__( 'No sidebars were found', 'bdthemes-prime-slider' );
+        if (!$wp_registered_sidebars) {
+            $sidebar_options['0'] = esc_html__('No sidebars were found', 'bdthemes-prime-slider');
         } else {
-            $sidebar_options['0'] = esc_html__( 'Select Sidebar', 'bdthemes-prime-slider' );
+            $sidebar_options['0'] = esc_html__('Select Sidebar', 'bdthemes-prime-slider');
 
-            foreach ( $wp_registered_sidebars as $sidebar_id => $sidebar ) {
-                $sidebar_options[ $sidebar_id ] = $sidebar['name'];
+            foreach ($wp_registered_sidebars as $sidebar_id => $sidebar) {
+                $sidebar_options[$sidebar_id] = $sidebar['name'];
             }
         }
 
-        set_transient( 'ps_sidebar_options', $sidebar_options, DAY_IN_SECONDS );
+        set_transient('ps_sidebar_options', $sidebar_options, DAY_IN_SECONDS);
 
-        return get_transient( 'ps_sidebar_options' );
+        return get_transient('ps_sidebar_options');
     }
 
     return $data;
@@ -267,21 +299,21 @@ function prime_slider_transition_options() {
 // BDT Blend Type
 function prime_slider_blend_options() {
     $blend_options = [
-        'multiply'    => esc_html__( 'Multiply', 'bdthemes-prime-slider' ),
-        'screen'      => esc_html__( 'Screen', 'bdthemes-prime-slider' ),
-        'overlay'     => esc_html__( 'Overlay', 'bdthemes-prime-slider' ),
-        'darken'      => esc_html__( 'Darken', 'bdthemes-prime-slider' ),
-        'lighten'     => esc_html__( 'Lighten', 'bdthemes-prime-slider' ),
-        'color-dodge' => esc_html__( 'Color-Dodge', 'bdthemes-prime-slider' ),
-        'color-burn'  => esc_html__( 'Color-Burn', 'bdthemes-prime-slider' ),
-        'hard-light'  => esc_html__( 'Hard-Light', 'bdthemes-prime-slider' ),
-        'soft-light'  => esc_html__( 'Soft-Light', 'bdthemes-prime-slider' ),
-        'difference'  => esc_html__( 'Difference', 'bdthemes-prime-slider' ),
-        'exclusion'   => esc_html__( 'Exclusion', 'bdthemes-prime-slider' ),
-        'hue'         => esc_html__( 'Hue', 'bdthemes-prime-slider' ),
-        'saturation'  => esc_html__( 'Saturation', 'bdthemes-prime-slider' ),
-        'color'       => esc_html__( 'Color', 'bdthemes-prime-slider' ),
-        'luminosity'  => esc_html__( 'Luminosity', 'bdthemes-prime-slider' ),
+        'multiply'    => esc_html__('Multiply', 'bdthemes-prime-slider'),
+        'screen'      => esc_html__('Screen', 'bdthemes-prime-slider'),
+        'overlay'     => esc_html__('Overlay', 'bdthemes-prime-slider'),
+        'darken'      => esc_html__('Darken', 'bdthemes-prime-slider'),
+        'lighten'     => esc_html__('Lighten', 'bdthemes-prime-slider'),
+        'color-dodge' => esc_html__('Color-Dodge', 'bdthemes-prime-slider'),
+        'color-burn'  => esc_html__('Color-Burn', 'bdthemes-prime-slider'),
+        'hard-light'  => esc_html__('Hard-Light', 'bdthemes-prime-slider'),
+        'soft-light'  => esc_html__('Soft-Light', 'bdthemes-prime-slider'),
+        'difference'  => esc_html__('Difference', 'bdthemes-prime-slider'),
+        'exclusion'   => esc_html__('Exclusion', 'bdthemes-prime-slider'),
+        'hue'         => esc_html__('Hue', 'bdthemes-prime-slider'),
+        'saturation'  => esc_html__('Saturation', 'bdthemes-prime-slider'),
+        'color'       => esc_html__('Color', 'bdthemes-prime-slider'),
+        'luminosity'  => esc_html__('Luminosity', 'bdthemes-prime-slider'),
     ];
 
     return $blend_options;
@@ -291,15 +323,15 @@ function prime_slider_blend_options() {
 function prime_slider_position() {
     $position_options = [
         ''              => esc_html__('Default', 'bdthemes-prime-slider'),
-        'top-left'      => esc_html__('Top Left', 'bdthemes-prime-slider') ,
-        'top-center'    => esc_html__('Top Center', 'bdthemes-prime-slider') ,
-        'top-right'     => esc_html__('Top Right', 'bdthemes-prime-slider') ,
-        'center'        => esc_html__('Center', 'bdthemes-prime-slider') ,
-        'center-left'   => esc_html__('Center Left', 'bdthemes-prime-slider') ,
-        'center-right'  => esc_html__('Center Right', 'bdthemes-prime-slider') ,
-        'bottom-left'   => esc_html__('Bottom Left', 'bdthemes-prime-slider') ,
-        'bottom-center' => esc_html__('Bottom Center', 'bdthemes-prime-slider') ,
-        'bottom-right'  => esc_html__('Bottom Right', 'bdthemes-prime-slider') ,
+        'top-left'      => esc_html__('Top Left', 'bdthemes-prime-slider'),
+        'top-center'    => esc_html__('Top Center', 'bdthemes-prime-slider'),
+        'top-right'     => esc_html__('Top Right', 'bdthemes-prime-slider'),
+        'center'        => esc_html__('Center', 'bdthemes-prime-slider'),
+        'center-left'   => esc_html__('Center Left', 'bdthemes-prime-slider'),
+        'center-right'  => esc_html__('Center Right', 'bdthemes-prime-slider'),
+        'bottom-left'   => esc_html__('Bottom Left', 'bdthemes-prime-slider'),
+        'bottom-center' => esc_html__('Bottom Center', 'bdthemes-prime-slider'),
+        'bottom-right'  => esc_html__('Bottom Right', 'bdthemes-prime-slider'),
     ];
 
     return $position_options;
@@ -308,14 +340,14 @@ function prime_slider_position() {
 // BDT Thumbnavs Position
 function prime_slider_thumbnavs_position() {
     $position_options = [
-        'top-left'      => esc_html__('Top Left', 'bdthemes-prime-slider') ,
-        'top-center'    => esc_html__('Top Center', 'bdthemes-prime-slider') ,
-        'top-right'     => esc_html__('Top Right', 'bdthemes-prime-slider') ,
-        'center-left'   => esc_html__('Center Left', 'bdthemes-prime-slider') ,
-        'center-right'  => esc_html__('Center Right', 'bdthemes-prime-slider') ,
-        'bottom-left'   => esc_html__('Bottom Left', 'bdthemes-prime-slider') ,
-        'bottom-center' => esc_html__('Bottom Center', 'bdthemes-prime-slider') ,
-        'bottom-right'  => esc_html__('Bottom Right', 'bdthemes-prime-slider') ,
+        'top-left'      => esc_html__('Top Left', 'bdthemes-prime-slider'),
+        'top-center'    => esc_html__('Top Center', 'bdthemes-prime-slider'),
+        'top-right'     => esc_html__('Top Right', 'bdthemes-prime-slider'),
+        'center-left'   => esc_html__('Center Left', 'bdthemes-prime-slider'),
+        'center-right'  => esc_html__('Center Right', 'bdthemes-prime-slider'),
+        'bottom-left'   => esc_html__('Bottom Left', 'bdthemes-prime-slider'),
+        'bottom-center' => esc_html__('Bottom Center', 'bdthemes-prime-slider'),
+        'bottom-right'  => esc_html__('Bottom Right', 'bdthemes-prime-slider'),
     ];
 
     return $position_options;
@@ -323,13 +355,13 @@ function prime_slider_thumbnavs_position() {
 
 function prime_slider_navigation_position() {
     $position_options = [
-        'top-left'      => esc_html__('Top Left', 'bdthemes-prime-slider') ,
-        'top-center'    => esc_html__('Top Center', 'bdthemes-prime-slider') ,
-        'top-right'     => esc_html__('Top Right', 'bdthemes-prime-slider') ,
-        'center'        => esc_html__('Center', 'bdthemes-prime-slider') ,
-        'bottom-left'   => esc_html__('Bottom Left', 'bdthemes-prime-slider') ,
-        'bottom-center' => esc_html__('Bottom Center', 'bdthemes-prime-slider') ,
-        'bottom-right'  => esc_html__('Bottom Right', 'bdthemes-prime-slider') ,
+        'top-left'      => esc_html__('Top Left', 'bdthemes-prime-slider'),
+        'top-center'    => esc_html__('Top Center', 'bdthemes-prime-slider'),
+        'top-right'     => esc_html__('Top Right', 'bdthemes-prime-slider'),
+        'center'        => esc_html__('Center', 'bdthemes-prime-slider'),
+        'bottom-left'   => esc_html__('Bottom Left', 'bdthemes-prime-slider'),
+        'bottom-center' => esc_html__('Bottom Center', 'bdthemes-prime-slider'),
+        'bottom-right'  => esc_html__('Bottom Right', 'bdthemes-prime-slider'),
     ];
 
     return $position_options;
@@ -338,12 +370,12 @@ function prime_slider_navigation_position() {
 
 function prime_slider_pagination_position() {
     $position_options = [
-        'top-left'      => esc_html__('Top Left', 'bdthemes-prime-slider') ,
-        'top-center'    => esc_html__('Top Center', 'bdthemes-prime-slider') ,
-        'top-right'     => esc_html__('Top Right', 'bdthemes-prime-slider') ,
-        'bottom-left'   => esc_html__('Bottom Left', 'bdthemes-prime-slider') ,
-        'bottom-center' => esc_html__('Bottom Center', 'bdthemes-prime-slider') ,
-        'bottom-right'  => esc_html__('Bottom Right', 'bdthemes-prime-slider') ,
+        'top-left'      => esc_html__('Top Left', 'bdthemes-prime-slider'),
+        'top-center'    => esc_html__('Top Center', 'bdthemes-prime-slider'),
+        'top-right'     => esc_html__('Top Right', 'bdthemes-prime-slider'),
+        'bottom-left'   => esc_html__('Bottom Left', 'bdthemes-prime-slider'),
+        'bottom-center' => esc_html__('Bottom Center', 'bdthemes-prime-slider'),
+        'bottom-right'  => esc_html__('Bottom Right', 'bdthemes-prime-slider'),
     ];
 
     return $position_options;
@@ -374,11 +406,11 @@ function prime_slider_drop_position() {
 // Button Size
 function prime_slider_button_sizes() {
     $button_sizes = [
-        'xs' => esc_html__( 'Extra Small', 'bdthemes-prime-slider' ),
-        'sm' => esc_html__( 'Small', 'bdthemes-prime-slider' ),
-        'md' => esc_html__( 'Medium', 'bdthemes-prime-slider' ),
-        'lg' => esc_html__( 'Large', 'bdthemes-prime-slider' ),
-        'xl' => esc_html__( 'Extra Large', 'bdthemes-prime-slider' ),
+        'xs' => esc_html__('Extra Small', 'bdthemes-prime-slider'),
+        'sm' => esc_html__('Small', 'bdthemes-prime-slider'),
+        'md' => esc_html__('Medium', 'bdthemes-prime-slider'),
+        'lg' => esc_html__('Large', 'bdthemes-prime-slider'),
+        'xl' => esc_html__('Extra Large', 'bdthemes-prime-slider'),
     ];
 
     return $button_sizes;
@@ -387,12 +419,12 @@ function prime_slider_button_sizes() {
 // Button Size
 function prime_slider_heading_size() {
     $heading_sizes = [
-        'h1' => esc_html__( 'H1', 'bdthemes-prime-slider' ),
-        'h2' => esc_html__( 'H2', 'bdthemes-prime-slider' ),
-        'h3' => esc_html__( 'H3', 'bdthemes-prime-slider' ),
-        'h4' => esc_html__( 'H4', 'bdthemes-prime-slider' ),
-        'h5' => esc_html__( 'H5', 'bdthemes-prime-slider' ),
-        'h6' => esc_html__( 'H6', 'bdthemes-prime-slider' ),
+        'h1' => esc_html__('H1', 'bdthemes-prime-slider'),
+        'h2' => esc_html__('H2', 'bdthemes-prime-slider'),
+        'h3' => esc_html__('H3', 'bdthemes-prime-slider'),
+        'h4' => esc_html__('H4', 'bdthemes-prime-slider'),
+        'h5' => esc_html__('H5', 'bdthemes-prime-slider'),
+        'h6' => esc_html__('H6', 'bdthemes-prime-slider'),
     ];
 
     return $heading_sizes;
@@ -401,48 +433,48 @@ function prime_slider_heading_size() {
 // Title Tags
 function prime_slider_title_tags() {
     $title_tags = [
-        'h1'   => esc_html__( 'H1', 'bdthemes-prime-slider' ),
-        'h2'   => esc_html__( 'H2', 'bdthemes-prime-slider' ),
-        'h3'   => esc_html__( 'H3', 'bdthemes-prime-slider' ),
-        'h4'   => esc_html__( 'H4', 'bdthemes-prime-slider' ),
-        'h5'   => esc_html__( 'H5', 'bdthemes-prime-slider' ),
-        'h6'   => esc_html__( 'H6', 'bdthemes-prime-slider' ),
-        'div'  => esc_html__( 'div', 'bdthemes-prime-slider' ),
-        'span' => esc_html__( 'span', 'bdthemes-prime-slider' ),
-        'p'    => esc_html__( 'p', 'bdthemes-prime-slider' ),
+        'h1'   => esc_html__('H1', 'bdthemes-prime-slider'),
+        'h2'   => esc_html__('H2', 'bdthemes-prime-slider'),
+        'h3'   => esc_html__('H3', 'bdthemes-prime-slider'),
+        'h4'   => esc_html__('H4', 'bdthemes-prime-slider'),
+        'h5'   => esc_html__('H5', 'bdthemes-prime-slider'),
+        'h6'   => esc_html__('H6', 'bdthemes-prime-slider'),
+        'div'  => esc_html__('div', 'bdthemes-prime-slider'),
+        'span' => esc_html__('span', 'bdthemes-prime-slider'),
+        'p'    => esc_html__('p', 'bdthemes-prime-slider'),
     ];
 
     return $title_tags;
 }
 
 function prime_slider_time_diff($from, $to = '') {
-	$diff    = human_time_diff($from, $to);
-	$replace = array(
-		' hour'    => 'h',
-		' hours'   => 'h',
-		' day'     => 'd',
-		' days'    => 'd',
-		' minute'  => 'm',
-		' minutes' => 'm',
-		' second'  => 's',
-		' seconds' => 's',
-	);
+    $diff    = human_time_diff($from, $to);
+    $replace = array(
+        ' hour'    => 'h',
+        ' hours'   => 'h',
+        ' day'     => 'd',
+        ' days'    => 'd',
+        ' minute'  => 'm',
+        ' minutes' => 'm',
+        ' second'  => 's',
+        ' seconds' => 's',
+    );
 
-	return strtr($diff, $replace);
+    return strtr($diff, $replace);
 }
 
 function prime_slider_post_time_diff($format = '') {
-	$displayAgo = esc_html__('ago', 'bdthemes-element-pack');
+    $displayAgo = esc_html__('ago', 'bdthemes-element-pack');
 
-	if ($format == 'short') {
-		$output = prime_slider_time_diff(strtotime(get_the_date()), current_time('timestamp'));
-	} else {
-		$output = human_time_diff(strtotime(get_the_date()), current_time('timestamp'));
-	}
+    if ($format == 'short') {
+        $output = prime_slider_time_diff(strtotime(get_the_date()), current_time('timestamp'));
+    } else {
+        $output = human_time_diff(strtotime(get_the_date()), current_time('timestamp'));
+    }
 
-	$output = $output . ' ' . $displayAgo;
+    $output = $output . ' ' . $displayAgo;
 
-	return $output;
+    return $output;
 }
 
 /**
@@ -471,7 +503,7 @@ function prime_slider_custom_excerpt($limit = 25, $strip_shortcode = false, $tra
         $output = wp_trim_words($output, $limit, $trail);
     }
 
-    if ( $strip_shortcode ) {
+    if ($strip_shortcode) {
         $output = strip_shortcodes($output);
     }
 
@@ -493,21 +525,21 @@ class ps_menu_walker extends Walker_Nav_Menu {
         $data    = array();
         $class   = '';
         $classes = empty($item->classes) ? array() : (array) $item->classes;
-        if($classes) {
+        if ($classes) {
             $class = trim(preg_replace('/menu-item(.+)/', '', implode(' ', $classes)));
         }
         //new class
         $classes = array();
         $data['style'] = '';
 
-        if($args->walker->has_children){
-            $classes[] =' bdt-parent';
+        if ($args->walker->has_children) {
+            $classes[] = ' bdt-parent';
         }
 
-        if($item->current || $item->current_item_parent || $item->current_item_ancestor) {
+        if ($item->current || $item->current_item_parent || $item->current_item_ancestor) {
             $classes[] = ' bdt-active';
         }
-        if($item->dropdown_child && $depth > 0) {
+        if ($item->dropdown_child && $depth > 0) {
             $classes[] = ' sub-dropdown';
         }
         // set id
@@ -521,9 +553,9 @@ class ps_menu_walker extends Walker_Nav_Menu {
         } elseif (preg_replace('/#(.+)$/', '', $item->url) == 'index.php' && (is_home() || is_front_page())) {
             $data['data-menu-active'] = 2;
         }
-        if($item->full_width){
+        if ($item->full_width) {
             $data['full_width'] = $item->full_width;
-        } elseif($item->style_position) {
+        } elseif ($item->style_position) {
             if ($item->style_position == 'bottom-left') {
                 $data_uk_dropdown = (is_rtl()) ? 'bottom-right' : 'bottom-left';
             } elseif ($item->style_position == 'bottom-right') {
@@ -541,16 +573,16 @@ class ps_menu_walker extends Walker_Nav_Menu {
         // create item output
         $id = apply_filters('nav_menu_item_id', '', $item, $args);
 
-        if($classes) {
+        if ($classes) {
             $class .= implode(' ', $classes);
         }
-        if($class) {
-            $class = ' class="'.$class.'"';
+        if ($class) {
+            $class = ' class="' . $class . '"';
         } else {
             $class = '';
         }
 
-        $output .= '<li'.(strlen($id) ? sprintf(' id="%s"', esc_attr($id)) : '').$attributes . $class.'>';
+        $output .= '<li' . (strlen($id) ? sprintf(' id="%s"', esc_attr($id)) : '') . $attributes . $class . '>';
 
         // set link attributes
         $attributes = '';
@@ -577,13 +609,13 @@ class ps_menu_walker extends Walker_Nav_Menu {
 
             $format     = '%s<a href="#" %s>%s</a>%s';
             $classes    = ' seperator';
-            $attributes = ' class="'.$classes.'" data-type="'.$type.'"';
+            $attributes = ' class="' . $classes . '" data-type="' . $type . '"';
         } else {
             $format = '%s<a%s>%s</a>%s';
         }
 
         // create link output
-        $item_output = sprintf($format, $args->before, $attributes, $args->link_before.apply_filters('the_title', $item->title, $item->ID).$args->link_after, $args->after);
+        $item_output = sprintf($format, $args->before, $attributes, $args->link_before . apply_filters('the_title', $item->title, $item->ID) . $args->link_after, $args->after);
 
         $output .= apply_filters('walker_nav_menu_start_el', $item_output, $item, $depth, $args);
     }
@@ -592,7 +624,7 @@ class ps_menu_walker extends Walker_Nav_Menu {
         $output .= '</li>';
     }
 
-    function display_element ($element, &$children_elements, $max_depth, $depth = 0, $args=[], &$output=null) {
+    function display_element($element, &$children_elements, $max_depth, $depth = 0, $args = [], &$output = null) {
         // attach to element so that it's available in start_el()
         $element->hasChildren = isset($children_elements[$element->ID]) && !empty($children_elements[$element->ID]);
         return parent::display_element($element, $children_elements, $max_depth, $depth, $args, $output);
@@ -602,9 +634,9 @@ class ps_menu_walker extends Walker_Nav_Menu {
 function prime_slider_get_menu() {
 
     $menus = wp_get_nav_menus();
-    $items = ['0' => esc_html__( 'Select Menu', 'bdthemes-prime-slider' ) ];
-    foreach ( $menus as $menu ) {
-        $items[ $menu->slug ] = $menu->name;
+    $items = ['0' => esc_html__('Select Menu', 'bdthemes-prime-slider')];
+    foreach ($menus as $menu) {
+        $items[$menu->slug] = $menu->name;
     }
 
     return $items;
@@ -615,11 +647,11 @@ function prime_slider_dynamic_menu($config, $menu_align = 'bdt-navbar-right') {
 
     $settings = $config->get_settings_for_display();
 
-    $nav_menu = ! empty( $settings['navbar'] ) ? wp_get_nav_menu_object( $settings['navbar'] ) : false;
+    $nav_menu = !empty($settings['navbar']) ? wp_get_nav_menu_object($settings['navbar']) : false;
 
-   
 
-    if ( ! $nav_menu ) {
+
+    if (!$nav_menu) {
         return;
     }
 
@@ -662,11 +694,11 @@ function prime_slider_dynamic_menu($config, $menu_align = 'bdt-navbar-right') {
         $config->add_render_attribute('navbar-attr', 'bdt-scrollspy', 'target: > div > ul > li;');
     }
 
-    ?>
+?>
 
-    <nav <?php echo $config->get_render_attribute_string( 'navbar-attr' ); ?>>
+    <nav <?php echo $config->get_render_attribute_string('navbar-attr'); ?>>
         <div class="<?php echo esc_attr($menu_align); ?>">
-            <?php wp_nav_menu( apply_filters( 'widget_nav_menu_args', $nav_menu_args, $nav_menu, $settings ) ); ?>
+            <?php wp_nav_menu(apply_filters('widget_nav_menu_args', $nav_menu_args, $nav_menu, $settings)); ?>
         </div>
     </nav>
 
@@ -674,7 +706,7 @@ function prime_slider_dynamic_menu($config, $menu_align = 'bdt-navbar-right') {
 }
 
 
-function prime_slider_static_menu($config, $menu_align = 'bdt-navbar-right' ) {
+function prime_slider_static_menu($config, $menu_align = 'bdt-navbar-right') {
     $settings = $config->get_settings_for_display();
 
     $config->add_render_attribute('nav_menu', 'class', 'bdt-navbar-nav bdt-prime-slider-menu-style-' . $settings['menu_style_type']);
@@ -701,7 +733,7 @@ function prime_slider_static_menu($config, $menu_align = 'bdt-navbar-right' ) {
 
                         <li class="bdt-menu-item">
                             <a href="<?php echo esc_url($item['menu_link']['url']); ?>" <?php echo wp_kses_post($target);
-                            echo wp_kses_post($nofollow); ?>><?php echo wp_kses($item['menu_title'], prime_slider_allow_tags('title')); ?>
+                                                                                        echo wp_kses_post($nofollow); ?>><?php echo wp_kses($item['menu_title'], prime_slider_allow_tags('title')); ?>
                             </a>
                         </li>
 
@@ -711,5 +743,5 @@ function prime_slider_static_menu($config, $menu_align = 'bdt-navbar-right' ) {
             </div>
         </nav>
 
-    <?php endif;
+<?php endif;
 }

@@ -28,7 +28,7 @@ class Pieces extends Widget_Base {
 
 	public function get_icon()
 	{
-		return 'bdt-widget-icon ps-wi-pieces bdt-new';
+		return 'bdt-widget-icon ps-wi-pieces';
 	}
 
 	public function get_categories()

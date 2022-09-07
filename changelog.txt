@@ -1,3 +1,30 @@
+## 3.0.0 [25th August 2022]
+
+### Added
+
+- Avatar widget added
+- Sniper widget added
+- Remote Arrows widget added
+- Remote Fraction widget added
+- Remote Pagination widget added
+- Remote Thumbs widget added
+- Live Copy or Paste feature added
+- Duplicate Post / Page / Elementor Template Feature added
+- Overlay Color (Advanced) added in Storker widget (Thanks to Ali Atakan)
+
+### Fixed
+
+- Normal, Hover and Active tab issue fixed in Rubix Slider Widget (Thanks to Ozgur Atilla Yilmaz)
+
+### Updated
+
+- Admin dashboard panel updated
+
+### Deprecated
+
+- Overlay Color option deprecated in Storker widget
+
+
 ## 2.10.0 [7th July 2022]
 
 ### Added

@@ -26,7 +26,7 @@ class Elysium extends Widget_Base {
 	}
 
 	public function get_icon() {
-		return 'bdt-widget-icon ps-wi-elysium bdt-new';
+		return 'bdt-widget-icon ps-wi-elysium';
 	}
 
 	public function get_categories() {

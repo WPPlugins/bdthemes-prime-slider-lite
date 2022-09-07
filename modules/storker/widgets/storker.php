@@ -450,8 +450,35 @@
                     'label'     => esc_html__('Overlay Color', 'bdthemes-prime-slider'),
                     'type'      => Controls_Manager::COLOR,
                     'selectors' => [
-                        '{{WRAPPER}} .bdt-prime-slider-storker .bdt-image-wrap::before' => 'background: {{VALUE}};',
+                        '{{WRAPPER}} .bdt-image-wrap::before' => 'background: {{VALUE}};',
                     ],
+                ]
+            );
+
+        $this->add_control(
+            'item_overlay_color_deprecated_notice',
+            [
+                'type'        => Controls_Manager::DEPRECATED_NOTICE,
+                'widget'      => ' control Overlay of this',
+                'since'       => '3.0.0',
+                'last'        => '3.1.0',
+                'replacement' => 'below new Overlay Color',
+            ]
+        );
+
+            $this->add_group_control(
+                Group_Control_Background::get_type(),
+                [
+                    'name'           => 'item_adv_overlay_color',
+                    'label'          => esc_html__('Overlay Color', 'bdthemes-prime-slider'),
+                    'types'          => ['classic', 'gradient'],
+                    'fields_options' => [
+                        'background' => [
+                            'label'   => esc_html__('Overlay', 'bdthemes-prime-slider') . BDTPS_NC,
+                            // 'default' => 'classic',
+                        ],
+                    ],
+                    'selector'       => '{{WRAPPER}} .bdt-prime-slider-storker .bdt-image-wrap::before',
                 ]
             );
 

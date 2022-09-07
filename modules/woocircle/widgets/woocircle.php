@@ -36,7 +36,7 @@ class Woocircle extends Widget_Base
 
 	public function get_icon()
 	{
-		return 'bdt-widget-icon ps-wi-woocircle bdt-new';
+		return 'bdt-widget-icon ps-wi-woocircle';
 	}
 
 	public function get_categories()

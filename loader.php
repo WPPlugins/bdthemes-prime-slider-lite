@@ -92,6 +92,12 @@ class Prime_Slider_Loader
      */
     private function _includes()
     {
+        $duplicator = prime_slider_option( 'duplicator', 'prime_slider_other_settings', 'off' );
+        $live_copy = prime_slider_option( 'live-copy', 'prime_slider_other_settings', 'off' );
+        // Admin settings controller
+        require_once BDTPS_ADMIN_PATH . 'module-settings.php';
+        //Assets Manager
+        // require_once 'admin/optimizer/asset-minifier-manager.php';
         // Dynamic Select control
         require BDTPS_PATH . 'traits/query-controls/select-input/dynamic-select-input-module.php';
         require BDTPS_PATH . 'traits/query-controls/select-input/dynamic-select.php';
@@ -100,18 +106,23 @@ class Prime_Slider_Loader
         //require_once BDTPS_PATH . 'traits/global-swiper-controls.php';
         //require_once BDTPS_PATH . 'traits/global-mask-controls.php';
         require BDTPS_PATH . 'includes/modules-manager.php';
+        if ( !class_exists( 'BdThemes_Duplicator' ) ) {
+            if ( $duplicator == 'on' ) {
+                require BDTPS_PATH . 'includes/class-duplicator.php';
+            }
+        }
+        if ( !class_exists( 'BdThemes_Live_Copy' ) ) {
+            if ( $live_copy == 'on' && !is_plugin_active( 'live-copy-paste/live-copy-paste.php' ) ) {
+                require_once BDTPS_PATH . 'includes/live-copy/class-live-copy.php';
+            }
+        }
         if ( ps_is_dashboard_enabled() ) {
             
             if ( is_admin() ) {
-                // Admin settings controller
-                require BDTPS_PATH . 'includes/class-settings-api.php';
-                // Prime Slider admin settings here
-                require BDTPS_PATH . 'includes/admin-settings.php';
                 // Load admin class for admin related content process
-                require BDTPS_PATH . 'includes/admin.php';
-                require BDTPS_PATH . 'includes/admin-feeds.php';
+                require_once BDTPS_ADMIN_PATH . 'admin.php';
+                // require BDTPS_PATH . 'includes/admin-feeds.php';
                 new Admin();
-                new Prime_Slider_Admin_Feeds();
             }
         
         }
@@ -170,65 +181,72 @@ class Prime_Slider_Loader
         $suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
         //TODO more attractive animation
         //Thirdparty widgets
-        wp_register_script(
-            'jquery-multiscroll',
-            BDTPS_ASSETS_URL . 'vendor/js/jquery.multiscroll' . $suffix . '.js',
-            [ 'jquery', 'elementor-frontend' ],
-            BDTPS_VER,
-            true
-        );
-        wp_register_script(
-            'jquery-pagepiling',
-            BDTPS_ASSETS_URL . 'vendor/js/jquery.pagepiling' . $suffix . '.js',
-            [ 'jquery', 'elementor-frontend' ],
-            BDTPS_VER,
-            true
-        );
-        wp_register_script(
-            'easings',
-            BDTPS_ASSETS_URL . 'vendor/js/jquery.easings' . $suffix . '.js',
-            [ 'jquery', 'elementor-frontend' ],
-            BDTPS_VER,
-            true
-        );
-        wp_register_script(
-            'mThumbnailScroller',
-            BDTPS_ASSETS_URL . 'vendor/js/jquery.mThumbnailScroller' . $suffix . '.js',
-            [ 'jquery', 'elementor-frontend' ],
-            BDTPS_VER,
-            true
-        );
-        wp_register_script(
-            'goodshare',
-            BDTPS_ASSETS_URL . 'vendor/js/goodshare' . $suffix . '.js',
-            [ 'jquery', 'elementor-frontend' ],
-            BDTPS_VER,
-            true
-        );
-        wp_register_script(
-            'classie',
-            BDTPS_ASSETS_URL . 'vendor/js/classie' . $suffix . '.js',
-            [ 'jquery', 'elementor-frontend' ],
-            BDTPS_VER,
-            true
-        );
-        wp_register_script(
-            'dynamics',
-            BDTPS_ASSETS_URL . 'vendor/js/dynamics' . $suffix . '.js',
-            [ 'jquery', 'elementor-frontend' ],
-            BDTPS_VER,
-            true
-        );
-        wp_register_script(
-            'pieces',
-            BDTPS_ASSETS_URL . 'vendor/js/pieces' . $suffix . '.js',
-            [ 'jquery', 'elementor-frontend' ],
-            BDTPS_VER,
-            true
-        );
+        
+        if ( prime_slider_is_widget_enabled( 'multiscroll' ) ) {
+            wp_register_script(
+                'jquery-multiscroll',
+                BDTPS_ASSETS_URL . 'vendor/js/jquery.multiscroll.min.js',
+                [ 'jquery', 'elementor-frontend' ],
+                BDTPS_VER,
+                true
+            );
+            wp_register_script(
+                'easings',
+                BDTPS_ASSETS_URL . 'vendor/js/jquery.easings.min.js',
+                [ 'jquery', 'elementor-frontend' ],
+                BDTPS_VER,
+                true
+            );
+        }
+        
+        if ( prime_slider_is_widget_enabled( 'pagepiling' ) ) {
+            wp_register_script(
+                'jquery-pagepiling',
+                BDTPS_ASSETS_URL . 'vendor/js/jquery.pagepiling.min.js',
+                [ 'jquery', 'elementor-frontend' ],
+                BDTPS_VER,
+                true
+            );
+        }
+        if ( prime_slider_is_widget_enabled( 'knily' ) or prime_slider_is_widget_enabled( 'woolamp' ) ) {
+            wp_register_script(
+                'goodshare',
+                BDTPS_ASSETS_URL . 'vendor/js/goodshare.min.js',
+                [ 'jquery', 'elementor-frontend' ],
+                BDTPS_VER,
+                true
+            );
+        }
+        
+        if ( prime_slider_is_widget_enabled( 'woocircle' ) ) {
+            wp_register_script(
+                'classie',
+                BDTPS_ASSETS_URL . 'vendor/js/classie.min.js',
+                [ 'jquery', 'elementor-frontend' ],
+                BDTPS_VER,
+                true
+            );
+            wp_register_script(
+                'dynamics',
+                BDTPS_ASSETS_URL . 'vendor/js/dynamics.min.js',
+                [ 'jquery', 'elementor-frontend' ],
+                BDTPS_VER,
+                true
+            );
+        }
+        
+        if ( prime_slider_is_widget_enabled( 'pieces' ) ) {
+            wp_register_script(
+                'pieces',
+                BDTPS_ASSETS_URL . 'vendor/js/pieces.min.js',
+                [ 'jquery', 'elementor-frontend' ],
+                BDTPS_VER,
+                true
+            );
+        }
         wp_register_script(
             'bdt-parallax',
-            BDTPS_ASSETS_URL . 'vendor/js/parallax' . $suffix . '.js',
+            BDTPS_ASSETS_URL . 'vendor/js/parallax.min.js',
             [ 'jquery' ],
             null,
             true
@@ -238,13 +256,6 @@ class Prime_Slider_Loader
     public function register_site_styles()
     {
         $direction_suffix = ( is_rtl() ? '.rtl' : '' );
-        wp_register_script(
-            'bdt-uikit-icons',
-            BDTPS_ASSETS_URL . 'js/bdt-uikit-icons' . $direction_suffix . '.js',
-            [ 'jquery', 'bdt-uikit' ],
-            '3.5.5',
-            true
-        );
         wp_register_style(
             'prime-slider-font',
             BDTPS_ASSETS_URL . 'css/prime-slider-font' . $direction_suffix . '.css',
@@ -272,6 +283,12 @@ class Prime_Slider_Loader
             [],
             BDTPS_VER
         );
+        wp_register_style(
+            'splitting',
+            BDTPS_ASSETS_URL . 'vendor/css/splitting' . $direction_suffix . '.css',
+            [],
+            BDTPS_VER
+        );
     }
     
     /**
@@ -283,7 +300,7 @@ class Prime_Slider_Loader
         $suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
         wp_enqueue_script(
             'bdt-uikit',
-            BDTPS_ASSETS_URL . 'js/bdt-uikit' . $suffix . '.js',
+            BDTPS_ASSETS_URL . 'js/bdt-uikit.min.js',
             [ 'jquery' ],
             '3.2'
         );
