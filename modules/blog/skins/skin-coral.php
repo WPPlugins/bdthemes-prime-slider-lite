@@ -234,9 +234,6 @@ class Skin_Coral extends Elementor_Skin_Base
         ?>
       </div>
         <?php 
-        $this->parent->render_offcanvas();
-        ?>
-        <?php 
     }
     
     public function rendar_thumb_image( $size = 'thumbnail' )

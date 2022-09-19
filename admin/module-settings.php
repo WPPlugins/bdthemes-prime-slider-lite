@@ -154,6 +154,17 @@ class ModuleService {
                 ],
 
                 [
+                    'name'         => 'fortune',
+                    'label'        => esc_html__( 'Fortune', 'bdthemes-prime-slider' ),
+                    'type'         => 'checkbox',
+                    'default'      => "off",
+                    'widget_type'  => 'pro',
+                    'content_type' => 'static new',
+                    'demo_url'     => 'https://primeslider.pro/demo/fortune/',
+                    'video_url'    => '',
+                ],
+
+                [
                     'name'         => 'general',
                     'label'        => esc_html__( 'General', 'bdthemes-prime-slider' ),
                     'type'         => 'checkbox',
@@ -296,6 +307,17 @@ class ModuleService {
                     'video_url'    => '',
                 ],
 
+                // [
+                //     'name'         => 'paramount',
+                //     'label'        => esc_html__( 'Paramount', 'bdthemes-prime-slider' ),
+                //     'type'         => 'checkbox',
+                //     'default'      => "off",
+                //     'widget_type'  => 'pro',
+                //     'content_type' => 'static',
+                //     'demo_url'     => 'https://primeslider.pro/demo/paramount/',
+                //     'video_url'    => '',
+                // ],
+
                 [
                     'name'         => 'remote-arrows',
                     'label'        => esc_html__( 'Remote Arrows', 'bdthemes-prime-slider' ),
@@ -374,6 +396,17 @@ class ModuleService {
                     'video_url'    => 'https://youtu.be/mEPQjmjhCkY',
                 ],
 
+                // [
+                //     'name'         => 'radar',
+                //     'label'        => esc_html__( 'Radar', 'bdthemes-prime-slider' ),
+                //     'type'         => 'checkbox',
+                //     'default'      => "off",
+                //     'widget_type'  => 'pro',
+                //     'content_type' => 'post carousel',
+                //     'demo_url'     => 'https://primeslider.pro/demo/radar/',
+                //     'video_url'    => 'https://youtu.be/mEPQjmjhCkY',
+                // ],
+
                 [
                     'name'         => 'sequester',
                     'label'        => esc_html__( 'Sequester', 'bdthemes-prime-slider' ),
@@ -417,6 +450,17 @@ class ModuleService {
                     'demo_url'     => 'https://primeslider.pro/demo/tango/',
                     'video_url'    => '',
                 ],
+
+                // [
+                //     'name'         => 'twinkle',
+                //     'label'        => esc_html__( 'Twinkle', 'bdthemes-prime-slider' ),
+                //     'type'         => 'checkbox',
+                //     'default'      => "off",
+                //     'widget_type'  => 'free',
+                //     'content_type' => 'static new',
+                //     'demo_url'     => 'https://primeslider.pro/demo/tango/',
+                //     'video_url'    => '',
+                // ],
 
                 [
                     'name'         => 'vertex',

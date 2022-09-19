@@ -136,9 +136,6 @@ class Skin_Folio extends Elementor_Skin_Base
     </div>
 
     </div>
-    <?php 
-        $this->parent->render_offcanvas();
-        ?>
   <?php 
     }
     

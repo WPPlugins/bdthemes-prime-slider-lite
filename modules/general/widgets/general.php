@@ -10,6 +10,7 @@ use  Elementor\Group_Control_Background ;
 use  Elementor\Group_Control_Box_Shadow ;
 use  Elementor\Group_Control_Image_Size ;
 use  Elementor\Group_Control_Text_Shadow ;
+use  Elementor\Group_Control_Text_Stroke ;
 use  PrimeSlider\Utils ;
 use  Elementor\Repeater ;
 use  Elementor\Icons_Manager ;
@@ -120,32 +121,6 @@ class General extends Widget_Base
         $this->add_control( 'hr', [
             'type' => Controls_Manager::DIVIDER,
         ] );
-        $this->add_control( 'show_logo', [
-            'label'   => esc_html__( 'Show Logo (Deprecated)', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_menu', [
-            'label'   => esc_html__( 'Show Menu (Deprecated)', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_offcanvas', [
-            'label'   => esc_html__( 'Show Offcanvas (Deprecated)', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'hide_offcanvas_desktop', [
-            'label'     => esc_html__( 'Hide Offcanvas Desktop?', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'show_offcanvas' => 'yes',
-            '_skin'          => '',
-        ],
-        ] );
-        $this->add_control( 'hr_1', [
-            'type' => Controls_Manager::DIVIDER,
-        ] );
         $this->add_control( 'show_sub_title', [
             'label'   => esc_html__( 'Show Sub Title', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
@@ -209,639 +184,6 @@ class General extends Widget_Base
             'label'   => esc_html__( 'Show Dots', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
-        ] );
-        $this->end_controls_section();
-        $this->start_controls_section( 'section_content_header', [
-            'label'      => esc_html__( 'Header (Deprecated)', 'bdthemes-prime-slider' ),
-            'conditions' => [
-            'relation' => 'or',
-            'terms'    => [ [
-            'name'     => 'show_logo',
-            'operator' => '==',
-            'value'    => 'yes',
-        ], [
-            'name'     => 'show_menu',
-            'operator' => '==',
-            'value'    => 'yes',
-        ], [
-            'name'     => 'show_offcanvas',
-            'operator' => '==',
-            'value'    => 'yes',
-        ] ],
-        ],
-        ] );
-        $this->start_controls_tabs( 'tabs_header_layout' );
-        $this->start_controls_tab( 'tab_logo_layout', [
-            'label'     => __( 'Logo', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'show_logo' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'logo_type', [
-            'label'     => esc_html__( 'Select Logo Type', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::CHOOSE,
-            'options'   => [
-            'text'  => [
-            'title' => esc_html__( 'Text', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-logo',
-        ],
-            'image' => [
-            'title' => esc_html__( 'Image', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-image',
-        ],
-        ],
-            'default'   => 'text',
-            'condition' => [
-            'show_logo' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'logo_text', [
-            'label'       => __( 'Logo Text', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'dynamic'     => [
-            'active' => true,
-        ],
-            'default'     => __( 'Brand', 'bdthemes-prime-slider' ),
-            'placeholder' => __( 'Your Brand Name', 'bdthemes-prime-slider' ),
-            'condition'   => [
-            'show_logo!' => '',
-            'logo_type'  => 'text',
-        ],
-        ] );
-        $this->add_control( 'logo_image', [
-            'label'     => __( 'Choose Image', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::MEDIA,
-            'dynamic'   => [
-            'active' => true,
-        ],
-            'default'   => [
-            'url' => BDTPS_ASSETS_URL . 'images/brand-logo.svg',
-        ],
-            'condition' => [
-            'show_logo!' => '',
-            'logo_type'  => 'image',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'      => 'logo_image_s',
-            'label'     => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
-            'exclude'   => [ 'custom' ],
-            'default'   => 'medium',
-            'condition' => [
-            'show_logo' => 'yes',
-            'logo_type' => 'image',
-        ],
-        ] );
-        $this->add_responsive_control( 'logo_image_width', [
-            'label'     => __( 'Logo Image Width', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 50,
-            'max' => 300,
-        ],
-        ],
-            'selectors' => [
-            '{{WRAPPER}} .bdt-header-wrapper .bdt-prime-slider-logo .bdt-logo-inner img' => 'width: {{SIZE}}px;',
-        ],
-            'condition' => [
-            'show_logo' => 'yes',
-            'logo_type' => 'image',
-        ],
-        ] );
-        $this->add_control( 'show_custom_logo_link', [
-            'label'     => esc_html__( 'Show Custom Link', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => '',
-            'condition' => [
-            'show_logo' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'logo_link', [
-            'label'     => __( 'URL', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::URL,
-            'dynamic'   => [
-            'active' => true,
-        ],
-            'default'   => [
-            'url' => '',
-        ],
-            'condition' => [
-            'show_logo!'            => '',
-            'show_custom_logo_link' => 'yes',
-        ],
-        ] );
-        $this->end_controls_tab();
-        $this->start_controls_tab( 'tab_menu_layout', [
-            'label'     => __( 'Menu', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'show_menu' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'dynamic_menu', [
-            'label' => esc_html__( 'Dynamic Menu', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'navbar', [
-            'label'     => esc_html__( 'Select Menu', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SELECT,
-            'options'   => prime_slider_get_menu(),
-            'default'   => 0,
-            'condition' => [
-            'dynamic_menu' => 'yes',
-        ],
-        ] );
-        $this->add_responsive_control( 'dropdown_align', [
-            'label'     => esc_html__( 'Dropdown Alignment', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::CHOOSE,
-            'options'   => [
-            'left'   => [
-            'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-h-align-left',
-        ],
-            'center' => [
-            'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-h-align-center',
-        ],
-            'right'  => [
-            'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-h-align-right',
-        ],
-        ],
-            'condition' => [
-            'dynamic_menu' => 'yes',
-        ],
-        ] );
-        $this->add_responsive_control( 'dropdown_link_align', [
-            'label'     => esc_html__( 'Item Alignment', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::CHOOSE,
-            'options'   => [
-            'left'   => [
-            'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-text-align-left',
-        ],
-            'center' => [
-            'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-text-align-center',
-        ],
-            'right'  => [
-            'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-text-align-right',
-        ],
-        ],
-            'selectors' => [
-            '{{WRAPPER}} .bdt-navbar-dropdown-nav > li > a' => 'text-align: {{VALUE}};',
-        ],
-            'condition' => [
-            'dynamic_menu' => 'yes',
-        ],
-        ] );
-        $this->add_responsive_control( 'dropdown_padding', [
-            'label'      => esc_html__( 'Dropdown Padding', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', '%' ],
-            'selectors'  => [
-            '{{WRAPPER}} .bdt-navbar-dropdown' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-            'condition'  => [
-            'dynamic_menu' => 'yes',
-        ],
-        ] );
-        $this->add_responsive_control( 'dropdown_width', [
-            'label'      => esc_html__( 'Dropdown Width', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::SLIDER,
-            'range'      => [
-            'px' => [
-            'min' => 150,
-            'max' => 350,
-        ],
-        ],
-            'size_units' => [ 'px' ],
-            'selectors'  => [
-            '{{WRAPPER}} .bdt-navbar-dropdown' => 'width: {{SIZE}}{{UNIT}};',
-        ],
-            'condition'  => [
-            'dynamic_menu' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'dropdown_delay_show', [
-            'label'     => esc_html__( 'Delay Show', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 0,
-            'max' => 2000,
-        ],
-        ],
-            'condition' => [
-            'dynamic_menu' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'dropdown_delay_hide', [
-            'label'     => esc_html__( 'Delay Hide', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 0,
-            'max' => 2000,
-        ],
-        ],
-            'default'   => [
-            'size' => 800,
-        ],
-            'condition' => [
-            'dynamic_menu' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'dropdown_duration', [
-            'label'     => esc_html__( 'Dropdown Duration', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 0,
-            'max' => 2000,
-        ],
-        ],
-            'default'   => [
-            'size' => 200,
-        ],
-            'condition' => [
-            'dynamic_menu' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'dropdown_offset', [
-            'label'     => esc_html__( 'Dropdown Offset', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 0,
-            'max' => 200,
-        ],
-        ],
-            'condition' => [
-            'dynamic_menu' => 'yes',
-        ],
-        ] );
-        $repeater = new Repeater();
-        $repeater->add_control( 'menu_title', [
-            'label'       => __( 'Title & Content', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'dynamic'     => [
-            'active' => true,
-        ],
-            'label_block' => true,
-        ] );
-        $repeater->add_control( 'menu_link', [
-            'label'       => __( 'Link', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::URL,
-            'dynamic'     => [
-            'active' => true,
-        ],
-            'default'     => [
-            'url' => '#',
-        ],
-            'label_block' => true,
-        ] );
-        $this->add_control( 'menus', [
-            'label'       => __( 'Menu Items', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::REPEATER,
-            'fields'      => $repeater->get_controls(),
-            'default'     => [
-            [
-            'menu_title' => __( 'About', 'bdthemes-prime-slider' ),
-            'menu_link'  => '#',
-        ],
-            [
-            'menu_title' => __( 'Projects', 'bdthemes-prime-slider' ),
-            'menu_link'  => '#',
-        ],
-            [
-            'menu_title' => __( 'Services', 'bdthemes-prime-slider' ),
-            'menu_link'  => '#',
-        ],
-            [
-            'menu_title' => __( 'Contacts', 'bdthemes-prime-slider' ),
-            'menu_link'  => '#',
-        ]
-        ],
-            'condition'   => [
-            'dynamic_menu' => '',
-        ],
-            'title_field' => '{{{ menu_title }}}',
-        ] );
-        $this->end_controls_tab();
-        $this->start_controls_tab( 'tab_offcanvas_layout', [
-            'label'     => __( 'Offcanvas', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'show_offcanvas' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_button_text', [
-            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'dynamic'     => [
-            'active' => true,
-        ],
-            'placeholder' => esc_html__( 'Offcanvas', 'bdthemes-prime-slider' ),
-        ] );
-        $this->add_responsive_control( 'offcanvas_button_align', [
-            'label'     => esc_html__( 'Button Alignment', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::CHOOSE,
-            'default'   => 'left',
-            'options'   => [
-            'left'  => [
-            'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-text-align-left',
-        ],
-            'right' => [
-            'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-text-align-right',
-        ],
-        ],
-            'condition' => [
-            '_skin' => [ '' ],
-        ],
-            'toggle'    => false,
-        ] );
-        $this->add_responsive_control( 'offcanvas_button_offset', [
-            'label'     => esc_html__( 'Offset', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => -150,
-            'max' => 150,
-        ],
-        ],
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button' => 'transform: translateX({{SIZE}}{{UNIT}});',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_button_icon', [
-            'label'   => esc_html__( 'Button Icon', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::ICONS,
-            'default' => [
-            'value'   => 'fas fa-bars',
-            'library' => 'fa-solid',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_button_icon_align', [
-            'label'     => esc_html__( 'Icon Position', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SELECT,
-            'default'   => 'left',
-            'options'   => [
-            'left'  => esc_html__( 'Before', 'bdthemes-prime-slider' ),
-            'right' => esc_html__( 'After', 'bdthemes-prime-slider' ),
-        ],
-            'condition' => [
-            'button_icon!' => '',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_button_icon_indent', [
-            'label'     => esc_html__( 'Icon Spacing', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'default'   => [
-            'size' => 8,
-        ],
-            'range'     => [
-            'px' => [
-            'max' => 50,
-        ],
-        ],
-            'condition' => [
-            'button_icon!' => '',
-        ],
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button .bdt-offcanvas-button-icon.elementor-align-icon-right' => 'margin-left: {{SIZE}}{{UNIT}};',
-            '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button .bdt-offcanvas-button-icon.elementor-align-icon-left'  => 'margin-right: {{SIZE}}{{UNIT}};',
-        ],
-        ] );
-        $this->add_control( 'layout', [
-            'label'   => esc_html__( 'Offcanvas', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SELECT,
-            'default' => 'default',
-            'options' => [
-            'default' => esc_html__( 'Default', 'bdthemes-prime-slider' ),
-            'custom'  => esc_html__( 'Custom Link', 'bdthemes-prime-slider' ),
-        ],
-        ] );
-        $this->add_control( 'offcanvas_custom_id', [
-            'label'       => esc_html__( 'Offcanvas Selector', 'bdthemes-prime-slider' ),
-            'description' => __( 'Set your offcanvas selector here. For example: <b>.custom-link</b> or <b>#customLink</b>. Set this selector where you want to link this offcanvas.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'default'     => esc_html__( '#bdt-custom-offcanvas', 'bdthemes-prime-slider' ),
-            'condition'   => [
-            'layout' => 'custom',
-        ],
-        ] );
-        $this->add_control( 'source', [
-            'label'   => esc_html__( 'Select Source', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SELECT,
-            'default' => 'sidebar',
-            'options' => [
-            'sidebar'   => esc_html__( 'Sidebar', 'bdthemes-prime-slider' ),
-            'elementor' => esc_html__( 'Elementor Template', 'bdthemes-prime-slider' ),
-        ],
-        ] );
-        $this->add_control( 'template_id', [
-            'label'       => __( 'Choose Template', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SELECT,
-            'default'     => '0',
-            'label_block' => 'true',
-            'condition'   => [
-            'source' => 'elementor',
-        ],
-            'options'     => prime_slider_et_options(),
-        ] );
-        $this->add_control( 'sidebars', [
-            'label'       => esc_html__( 'Choose Sidebar', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SELECT,
-            'default'     => '0',
-            'options'     => prime_slider_sidebar_options(),
-            'label_block' => 'true',
-            'condition'   => [
-            'source' => 'sidebar',
-        ],
-        ] );
-        $this->add_responsive_control( 'offcanvas_width', [
-            'label'      => esc_html__( 'Width', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::SLIDER,
-            'size_units' => [ 'px', 'vw' ],
-            'range'      => [
-            'px' => [
-            'min' => 240,
-            'max' => 1200,
-        ],
-            'vw' => [
-            'min' => 10,
-            'max' => 100,
-        ],
-        ],
-            'selectors'  => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar' => 'width: {{SIZE}}{{UNIT}};',
-        ],
-            'condition'  => [
-            'offcanvas_animations!' => [ 'push', 'reveal' ],
-        ],
-        ] );
-        $this->add_control( 'custom_content_before_switcher', [
-            'label' => esc_html__( 'Custom Content Before', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'custom_content_after_switcher', [
-            'label' => esc_html__( 'Custom Content After', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'offcanvas_overlay', [
-            'label' => esc_html__( 'Overlay', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'offcanvas_animations', [
-            'label'   => esc_html__( 'Animations', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SELECT,
-            'default' => 'slide',
-            'options' => [
-            'slide'  => esc_html__( 'Slide', 'bdthemes-prime-slider' ),
-            'push'   => esc_html__( 'Push', 'bdthemes-prime-slider' ),
-            'reveal' => esc_html__( 'Reveal', 'bdthemes-prime-slider' ),
-            'none'   => esc_html__( 'None', 'bdthemes-prime-slider' ),
-        ],
-        ] );
-        $this->add_control( 'offcanvas_flip', [
-            'label' => esc_html__( 'Flip', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'offcanvas_close_button', [
-            'label'   => esc_html__( 'Close Button', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->end_controls_tab();
-        $this->end_controls_tabs();
-        $this->add_control( 'header_sticky_on', [
-            'label'        => esc_html__( 'Enable Sticky', 'bdthemes-prime-slider' ),
-            'type'         => Controls_Manager::SWITCHER,
-            'return_value' => 'yes',
-            'description'  => esc_html__( 'Set sticky options by enable this option.', 'bdthemes-prime-slider' ),
-            'separator'    => 'before',
-        ] );
-        $this->end_controls_section();
-        $this->start_controls_section( 'header_sticky_controls', [
-            'label'     => __( 'Sticky', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'header_sticky_on' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'header_sticky_offset', [
-            'label'     => esc_html__( 'Offset', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'default'   => [
-            'size' => 0,
-        ],
-            'condition' => [
-            'header_sticky_on' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'header_sticky_active_bg', [
-            'label'     => esc_html__( 'Active Background Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-header-wrapper header.bdt-sticky:after' => 'background-color: {{VALUE}};',
-        ],
-            'condition' => [
-            'header_sticky_on' => 'yes',
-        ],
-        ] );
-        $this->add_responsive_control( 'header_sticky_active_padding', [
-            'label'      => esc_html__( 'Active Padding', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', '%' ],
-            'selectors'  => [
-            '{{WRAPPER}} .bdt-header-wrapper header.bdt-sticky.bdt-active' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-            'condition'  => [
-            'header_sticky_on' => 'yes',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Box_Shadow::get_type(), [
-            'label'     => esc_html__( 'Active Box Shadow', 'bdthemes-prime-slider' ),
-            'name'      => 'header_sticky_active_shadow',
-            'selector'  => '{{WRAPPER}} .bdt-header-wrapper header.bdt-sticky.bdt-active',
-            'condition' => [
-            'header_sticky_on' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'header_sticky_animation', [
-            'label'     => esc_html__( 'Animation', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SELECT,
-            'options'   => prime_slider_transition_options(),
-            'condition' => [
-            'header_sticky_on' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'header_sticky_bottom', [
-            'label'       => esc_html__( 'Scroll Until', 'bdthemes-prime-slider' ),
-            'description' => esc_html__( 'If you don\'t want to scroll after specific section so set that section ID/CLASS here. for example: #section1 or .section1 it\'s support ID/CLASS', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'condition'   => [
-            'header_sticky_on' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'header_sticky_on_scroll_up', [
-            'label'        => esc_html__( 'Sticky on Scroll Up', 'bdthemes-prime-slider' ),
-            'type'         => Controls_Manager::SWITCHER,
-            'return_value' => 'yes',
-            'description'  => esc_html__( 'Set sticky options when you scroll up your mouse.', 'bdthemes-prime-slider' ),
-            'condition'    => [
-            'header_sticky_on' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'header_sticky_off_media', [
-            'label'     => __( 'Turn Off', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::CHOOSE,
-            'options'   => [
-            '960' => [
-            'title' => __( 'On Tablet', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-device-tablet',
-        ],
-            '768' => [
-            'title' => __( 'On Mobile', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-device-mobile',
-        ],
-        ],
-            'condition' => [
-            'header_sticky_on' => 'yes',
-        ],
-            'separator' => 'before',
-        ] );
-        $this->end_controls_section();
-        $this->start_controls_section( 'section_content_custom_before', [
-            'label'     => esc_html__( 'Custom Content Before', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'custom_content_before_switcher' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'custom_content_before', [
-            'label'   => esc_html__( 'Custom Content Before', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::WYSIWYG,
-            'dynamic' => [
-            'active' => true,
-        ],
-            'default' => esc_html__( 'This is your custom content for before of your offcanvas.', 'bdthemes-prime-slider' ),
-        ] );
-        $this->end_controls_section();
-        $this->start_controls_section( 'section_content_custom_after', [
-            'label'     => esc_html__( 'Custom Content After', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'custom_content_after_switcher' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'custom_content_after', [
-            'label'   => esc_html__( 'Custom Content After', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::WYSIWYG,
-            'dynamic' => [
-            'active' => true,
-        ],
-            'default' => esc_html__( 'This is your custom content for after of your offcanvas.', 'bdthemes-prime-slider' ),
         ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_content_sliders', [
@@ -1171,546 +513,8 @@ class General extends Widget_Base
             'kenburns_animation' => 'yes',
         ],
         ] );
-        $this->add_control( 'show_logo_animation', [
-            'label'     => esc_html__( 'Show Logo Animation', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-            'condition' => [
-            'show_logo' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_menu_animation', [
-            'label'     => esc_html__( 'Show Menu Animation', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            'show_menu' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_offcanvas_animation', [
-            'label'     => esc_html__( 'Show Offcanvas Animation', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            'show_offcanvas' => 'yes',
-        ],
-        ] );
         $this->end_controls_section();
-        //Style Start
-        $this->start_controls_section( 'section_header_style', [
-            'label'      => __( 'Header (Deprecated)', 'bdthemes-prime-slider' ),
-            'tab'        => Controls_Manager::TAB_STYLE,
-            'conditions' => [
-            'relation' => 'or',
-            'terms'    => [ [
-            'name'     => 'show_logo',
-            'operator' => '==',
-            'value'    => 'yes',
-        ], [
-            'name'     => 'show_menu',
-            'operator' => '==',
-            'value'    => 'yes',
-        ], [
-            'name'     => 'show_offcanvas',
-            'operator' => '==',
-            'value'    => 'yes',
-        ] ],
-        ],
-        ] );
-        $this->add_control( 'header_background_color', [
-            'label'     => __( 'Background', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'default'   => '',
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider header' => 'background-color: {{VALUE}};',
-        ],
-        ] );
-        $this->start_controls_tabs( 'tabs_header_style' );
-        $this->start_controls_tab( 'tab_logo_style', [
-            'label'     => __( 'Logo', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'show_logo' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'logo_text_color', [
-            'label'     => __( 'Logo Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'default'   => '',
-            'selectors' => [
-            '{{WRAPPER}} .bdt-header-wrapper .bdt-prime-slider-logo .bdt-logo-inner' => 'color: {{VALUE}};',
-        ],
-            'condition' => [
-            'show_logo!' => '',
-            'logo_type'  => 'text',
-        ],
-        ] );
-        $this->add_control( 'logo_hover_color', [
-            'label'     => __( 'Logo Hover Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-header-wrapper .bdt-prime-slider-logo .bdt-logo-inner:hover' => 'color: {{VALUE}};',
-        ],
-            'condition' => [
-            'show_logo!' => '',
-            'logo_type'  => 'text',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Typography::get_type(), [
-            'name'      => 'logo_typography',
-            'selector'  => '{{WRAPPER}} .bdt-header-wrapper .bdt-prime-slider-logo .bdt-logo-inner',
-            'condition' => [
-            'show_logo!' => '',
-            'logo_type'  => 'text',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Border::get_type(), [
-            'name'        => 'logo_image_border',
-            'label'       => esc_html__( 'Border', 'bdthemes-prime-slider' ),
-            'placeholder' => '1px',
-            'default'     => '1px',
-            'selector'    => '{{WRAPPER}} .bdt-header-wrapper .bdt-prime-slider-logo img',
-            'condition'   => [
-            'show_logo!' => '',
-            'logo_type'  => 'image',
-        ],
-        ] );
-        $this->add_responsive_control( 'logo_image_border_radius', [
-            'label'      => esc_html__( 'Radius', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', '%' ],
-            'selectors'  => [
-            '{{WRAPPER}} .bdt-header-wrapper .bdt-prime-slider-logo img' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-            'condition'  => [
-            'show_logo!' => '',
-            'logo_type'  => 'image',
-        ],
-        ] );
-        $this->add_responsive_control( 'logo_image_padding', [
-            'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', 'em', '%' ],
-            'selectors'  => [
-            '{{WRAPPER}} .bdt-header-wrapper .bdt-prime-slider-logo img' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-            'condition'  => [
-            'show_logo!' => '',
-            'logo_type'  => 'image',
-        ],
-        ] );
-        $this->end_controls_tab();
-        $this->start_controls_tab( 'section_menu_style', [
-            'label'     => __( 'Menu', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'show_menu' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'slider_menu_style_normal', [
-            'label'     => esc_html__( 'Normal', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HEADING,
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'menu_text_color', [
-            'label'     => __( 'Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a' => 'color: {{VALUE}};',
-        ],
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'menu_background_color', [
-            'label'     => __( 'Background', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a' => 'background-color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Border::get_type(), [
-            'name'     => 'menu_border',
-            'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a',
-        ] );
-        $this->add_responsive_control( 'menu_border_radius', [
-            'label'      => __( 'Border Radius', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', '%' ],
-            'selectors'  => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-        ] );
-        $this->add_responsive_control( 'menu_text_padding', [
-            'label'      => __( 'Padding', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', 'em', '%' ],
-            'selectors'  => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-        ] );
-        $this->add_responsive_control( 'menu_text_margin', [
-            'label'      => __( 'Margin', 'bdthemes-prime-slider' ) . BDTPS_NC,
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', 'em', '%' ],
-            'selectors'  => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Typography::get_type(), [
-            'name'     => 'menu_typography',
-            'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a',
-        ] );
-        $this->add_control( 'slider_menu_style_hover', [
-            'label'     => esc_html__( 'Hover', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HEADING,
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'menu_hover_color', [
-            'label'     => __( 'Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a:hover' => 'color: {{VALUE}};',
-        ],
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'menu_background_hover_color', [
-            'label'     => __( 'Background', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a:hover' => 'background-color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'menu_hover_border_color', [
-            'label'     => __( 'Border Color', 'bdthemes-prime-slider' ) . BDTPS_NC,
-            'type'      => Controls_Manager::COLOR,
-            'condition' => [
-            'menu_border_border!' => '',
-        ],
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a:hover' => 'border-color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'menu_style_type', [
-            'label'   => esc_html__( 'Select Menu Style', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SELECT,
-            'default' => 'default',
-            'options' => [
-            'default'    => esc_html__( 'Default', 'bdthemes-prime-slider' ),
-            'background' => esc_html__( 'Background', 'bdthemes-prime-slider' ),
-            'line'       => esc_html__( 'Line', 'bdthemes-prime-slider' ),
-            'dotline'    => esc_html__( 'DotLine', 'bdthemes-prime-slider' ),
-        ],
-        ] );
-        $this->add_control( 'menu_before_style_color', [
-            'label'     => __( 'Menu Style Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a:after, {{WRAPPER}} .bdt-prime-slider .bdt-navbar-nav > li > a:before' => 'background: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'slider_dropdown_menu_style_normal', [
-            'label'     => esc_html__( 'Dropdown Menu', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HEADING,
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'dropdown_menu_text_color', [
-            'label'     => __( 'Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-dropdown-nav > li > a' => 'color: {{VALUE}};',
-        ],
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'dropdown_menu_text__hover_color', [
-            'label'     => __( 'Active Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-dropdown li>a:hover, .bdt-prime-slider .bdt-navbar-dropdown li>a.bdt-open' => 'color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'dropdown_menu_background_color', [
-            'label'     => __( 'Background', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-dropdown' => 'background-color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Typography::get_type(), [
-            'name'     => 'dropdown_menu_typography',
-            'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
-            'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-navbar-dropdown-nav > li > a',
-        ] );
-        $this->end_controls_tab();
-        $this->start_controls_tab( 'section_style_offcanvas_content', [
-            'label'     => esc_html__( 'Offcanvas', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'show_offcanvas' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_content_color', [
-            'label'     => esc_html__( 'Text Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar *' => 'color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_content_link_color', [
-            'label'     => esc_html__( 'Link Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar a'   => 'color: {{VALUE}};',
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar a *' => 'color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_content_link_hover_color', [
-            'label'     => esc_html__( 'Link Hover Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar a:hover' => 'color: {{VALUE}} !important;',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_content_background_color', [
-            'label'     => esc_html__( 'Background Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar' => 'background-color: {{VALUE}} !important;',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Box_Shadow::get_type(), [
-            'name'      => 'offcanvas_content_shadow',
-            'selector'  => '#bdt-offcanvas-{{ID}}.bdt-offcanvas > div',
-            'separator' => 'before',
-        ] );
-        $this->add_responsive_control( 'offcanvas_content_padding', [
-            'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', 'em', '%' ],
-            'selectors'  => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-            'separator'  => 'after',
-        ] );
-        $this->add_control( 'style_offcanvas_widget', [
-            'label' => esc_html__( 'WIDGET', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::HEADING,
-        ] );
-        $this->add_group_control( Group_Control_Border::get_type(), [
-            'name'        => 'offcanvas_widget_border',
-            'label'       => esc_html__( 'Border', 'bdthemes-prime-slider' ),
-            'placeholder' => '1px',
-            'default'     => '1px',
-            'selector'    => '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar .widget',
-            'separator'   => 'before',
-        ] );
-        $this->add_responsive_control( 'widget_border_radius', [
-            'label'      => esc_html__( 'Radius', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', '%' ],
-            'selectors'  => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar .widget' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-        ] );
-        $this->add_responsive_control( 'offcanvas_widget_padding', [
-            'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', 'em', '%' ],
-            'selectors'  => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar .widget' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-        ] );
-        $this->add_responsive_control( 'offcanvas_vertical_spacing', [
-            'label'     => esc_html__( 'Vertical Spacing', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'selectors' => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar .widget:not(:first-child)' => 'margin-top: {{SIZE}}{{UNIT}};',
-        ],
-            'separator' => 'after',
-        ] );
-        $this->add_control( 'tab_style_offcanvas_button', [
-            'label'     => esc_html__( 'OFFCANVAS BUTTON', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HEADING,
-            'condition' => [
-            'layout' => 'default',
-        ],
-        ] );
-        $this->add_control( 'slider_style_offcanvas_button_normal', [
-            'label'     => esc_html__( 'Normal', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HEADING,
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'offcanvas_button_text_color', [
-            'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button' => 'color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_button_background_color', [
-            'label'     => esc_html__( 'Background', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button' => 'background-color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_primary_background_color', [
-            'label'     => esc_html__( 'Primary Background', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-header-skin-meteor .bdt-header-inner .bdt-offcanvas-button-wrapper' => 'background-color: {{VALUE}}',
-        ],
-            'condition' => [
-            '_skin' => 'meteor',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Border::get_type(), [
-            'name'        => 'offcanvas_button_border',
-            'label'       => esc_html__( 'Border', 'bdthemes-prime-slider' ),
-            'placeholder' => '1px',
-            'default'     => '1px',
-            'selector'    => '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button',
-        ] );
-        $this->add_control( 'offcanvas_button_border_radius', [
-            'label'      => esc_html__( 'Radius', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', '%' ],
-            'selectors'  => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-        ] );
-        $this->add_responsive_control( 'offcanvas_button_padding', [
-            'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', 'em', '%' ],
-            'selectors'  => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Box_Shadow::get_type(), [
-            'name'     => 'offcanvas_button_shadow',
-            'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button',
-        ] );
-        $this->add_group_control( Group_Control_Typography::get_type(), [
-            'name'     => 'offcanvas_button_typography',
-            'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
-            'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button',
-        ] );
-        $this->add_control( 'slider_style_offcanvas_button_hover', [
-            'label'     => esc_html__( 'Hover', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HEADING,
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'offcanvas_button_hover_color', [
-            'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button:hover' => 'color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_button_background_hover_color', [
-            'label'     => esc_html__( 'Background', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button:hover' => 'background-color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'offcanvas_button_hover_border_color', [
-            'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'condition' => [
-            'offcanvas_button_border_border!' => '',
-        ],
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-offcanvas-button:hover' => 'border-color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'hover_animation', [
-            'label'     => esc_html__( 'Button Animation', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HOVER_ANIMATION,
-            'separator' => 'after',
-        ] );
-        $this->add_control( 'tab_style_close_button', [
-            'label'     => esc_html__( 'CLOSE BUTTON', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HEADING,
-            'condition' => [
-            'offcanvas_close_button' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'slider_style_close_button_normal', [
-            'label'     => esc_html__( 'Normal', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HEADING,
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'close_button_color', [
-            'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar .bdt-offcanvas-close *' => 'color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'close_button_bg', [
-            'label'     => esc_html__( 'Background', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-close' => 'background-color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Border::get_type(), [
-            'name'        => 'close_button_border',
-            'label'       => esc_html__( 'Border', 'bdthemes-prime-slider' ),
-            'placeholder' => '1px',
-            'default'     => '1px',
-            'selector'    => '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-close',
-        ] );
-        $this->add_control( 'close_button_radius', [
-            'label'      => esc_html__( 'Radius', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', '%' ],
-            'selectors'  => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-close' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-        ] );
-        $this->add_responsive_control( 'close_button_padding', [
-            'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::DIMENSIONS,
-            'size_units' => [ 'px', 'em', '%' ],
-            'selectors'  => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-close' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
-        ],
-        ] );
-        $this->add_group_control( Group_Control_Box_Shadow::get_type(), [
-            'name'     => 'close_button_shadow',
-            'selector' => '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-close',
-        ] );
-        $this->add_control( 'slider_style_close_button_hover', [
-            'label'     => esc_html__( 'Hover', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HEADING,
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'close_button_hover_color', [
-            'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-bar .bdt-offcanvas-close:hover *' => 'color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'close_button_hover_bg', [
-            'label'     => esc_html__( 'Background', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-close:hover' => 'background-color: {{VALUE}};',
-        ],
-        ] );
-        $this->add_control( 'close_button_hover_border_color', [
-            'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'condition' => [
-            'close_button_border_border!' => '',
-        ],
-            'selectors' => [
-            '#bdt-offcanvas-{{ID}}.bdt-offcanvas .bdt-offcanvas-close:hover' => 'border-color: {{VALUE}};',
-        ],
-        ] );
-        $this->end_controls_tab();
-        $this->end_controls_tabs();
-        $this->end_controls_section();
+        //Style
         $this->start_controls_section( 'section_style_sliders', [
             'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
             'tab'   => Controls_Manager::TAB_STYLE,
@@ -1786,19 +590,22 @@ class General extends Widget_Base
             'show_title' => [ 'yes' ],
         ],
         ] );
-        $this->add_control( 'show_text_stroke', [
-            'label'        => esc_html__( 'Text Stroke', 'bdthemes-prime-slider' ) . BDTPS_NC,
-            'type'         => Controls_Manager::SWITCHER,
-            'prefix_class' => 'bdt-text-stroke--',
-            'condition'    => [
-            'show_title' => [ 'yes' ],
-        ],
-        ] );
+        // $this->add_control(
+        // 	'show_text_stroke',
+        // 	[
+        // 		'label'   => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_NC,
+        // 		'type'    => Controls_Manager::SWITCHER,
+        // 		'prefix_class' => 'bdt-text-stroke--',
+        // 		'condition' => [
+        // 			'show_title' => ['yes'],
+        // 		],
+        // 	]
+        // );
         $this->add_control( 'title_color', [
             'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag' => 'color: {{VALUE}}; -webkit-text-stroke-color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag' => 'color: {{VALUE}};',
         ],
             'condition' => [
             'show_title' => [ 'yes' ],
@@ -1809,6 +616,18 @@ class General extends Widget_Base
             'label'     => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
             'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag',
             'condition' => [
+            'show_title' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_group_control( Group_Control_Text_Stroke::get_type(), [
+            'name'           => 'title_text_stroke',
+            'selector'       => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag',
+            'fields_options' => [
+            'text_stroke_type' => [
+            'label' => esc_html__( 'Text Stroke', 'bdthemes-prime-slider' ) . BDTPS_NC,
+        ],
+        ],
+            'condition'      => [
             'show_title' => [ 'yes' ],
         ],
         ] );
@@ -2693,8 +1512,6 @@ class General extends Widget_Base
     public function render_header( $skin_name = 'general' )
     {
         $settings = $this->get_settings_for_display();
-        $this->header_sticky_render();
-        $this->add_render_attribute( 'header', 'class', 'bdt-prime-header-skin-' . $skin_name );
         $this->add_render_attribute( 'slider', 'class', 'bdt-prime-slider-skin-' . $skin_name );
         $ratio = ( $settings['slider_size_ratio']['width'] && $settings['slider_size_ratio']['height'] ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:9' );
         $this->add_render_attribute( [
@@ -2714,446 +1531,39 @@ class General extends Widget_Base
         //function call
         $this->adv_anim();
         $this->add_render_attribute( 'slideshow', 'id', 'bdt-' . $this->get_id() );
-        
-        if ( 'yes' == $settings['hide_offcanvas_desktop'] ) {
-            $this->add_render_attribute( 'hide_offcanvas', 'class', 'bdt-hidden@m bdt-visible@m' );
-        } else {
-            $this->add_render_attribute( 'hide_offcanvas', 'class', 'bdt-visible@m' );
-        }
-        
         ?>
 		<div class="bdt-prime-slider">
-			<?php 
-        
-        if ( 'yes' == $settings['show_logo'] or 'yes' == $settings['show_menu'] or 'yes' == $settings['show_offcanvas'] ) {
-            ?>
-				<div class="bdt-header-wrapper bdt-position-top">
-					<header <?php 
-            $this->print_render_attribute_string( 'header' );
-            ?>>
-						<div class="bdt-prime-slider-container">
-							<div class="bdt-header-inner bdt-flex bdt-flex-middle" bdt-grid>
-								<div class="bdt-width-auto">
-									<div class="bdt-prime-slider-logo bdt-flex bdt-flex-middle">
-
-										<?php 
-            
-            if ( 'yes' == $settings['show_offcanvas'] ) {
-                ?>
-											<?php 
-                
-                if ( 'left' == $settings['offcanvas_button_align'] and 'general' == $skin_name ) {
-                    ?>
-												<div <?php 
-                    $this->print_render_attribute_string( 'hide_offcanvas' );
-                    ?>>
-													<?php 
-                    $this->render_offcanvas_button();
-                    ?>
-												</div>
-											<?php 
-                }
-                
-                ?>
-										<?php 
-            }
-            
-            ?>
-
-										<?php 
-            $this->render_logo();
-            ?>
-
-									</div>
-								</div>
-								<div class="bdt-width-expand">
-									<?php 
-            $menu_align = ( ('crelly' == $skin_name or 'meteor' == $skin_name) ? 'bdt-navbar-left' : 'bdt-navbar-right' );
-            ?>
-									<?php 
-            $this->render_menu( $skin_name, $menu_align );
-            ?>
-								</div>
-							</div>
-						</div>
-					</header>
-				</div>
-			<?php 
-        }
-        
-        ?>
-
 			<div <?php 
         $this->print_render_attribute_string( 'slider' );
         ?>>
-
 				<div class="bdt-position-relative bdt-visible-toggle" <?php 
         $this->print_render_attribute_string( 'slideshow' );
         ?>>
-
 					<ul class="bdt-slideshow-items">
 					<?php 
     }
     
-    public function render_logo()
+    public function render_footer()
     {
-        $settings = $this->get_settings_for_display();
-        
-        if ( 'image' == $settings['logo_type'] ) {
-            $image_html = '';
-            $image_html = Group_Control_Image_Size::get_attachment_image_src( $settings['logo_image']['id'], 'logo_image_s', $settings );
-            $placeholder_image_src = BDTPS_ASSETS_URL . 'images/brand-logo.svg';
-            
-            if ( !$image_html ) {
-                $image_html = '<img width="75" src="' . esc_url( $placeholder_image_src ) . '" alt="' . get_the_title() . '">';
-            } else {
-                $image_html = '<img width="75" src="' . esc_url( $image_html ) . '" alt="' . get_the_title() . '">';
-            }
-        
-        }
-        
-        $this->add_render_attribute( 'logo_link', 'class', 'bdt-logo-inner' );
-        
-        if ( 'yes' == $settings['show_logo_animation'] ) {
-            $this->add_render_attribute( 'logo_link', 'bdt-scrollspy', 'cls: bdt-animation-fade;' );
-            $this->add_render_attribute( 'logo_link', 'bdt-scrollspy', 'delay: 500;' );
-        }
-        
-        
-        if ( 'yes' == $settings['show_custom_logo_link'] and !empty($settings['logo_link']['url']) ) {
-            $this->add_render_attribute( 'logo_link', 'href', $settings['logo_link']['url'] );
-            if ( $settings['logo_link']['is_external'] ) {
-                $this->add_render_attribute( 'logo_link', 'target', '_blank' );
-            }
-            if ( $settings['logo_link']['nofollow'] ) {
-                $this->add_render_attribute( 'logo_link', 'rel', 'nofollow' );
-            }
-        } else {
-            $this->add_render_attribute( 'logo_link', 'href', get_bloginfo( 'url' ) );
-        }
-        
         ?>
 
-						<?php 
-        
-        if ( $settings['show_logo'] ) {
-            ?>
-
-							<a <?php 
-            $this->print_render_attribute_string( 'logo_link' );
-            ?>>
-
-								<?php 
-            
-            if ( 'image' == $settings['logo_type'] ) {
-                ?>
-
-									<?php 
-                echo  wp_kses_post( $image_html ) ;
-                ?>
-
-								<?php 
-            } else {
-                ?>
-
-									<?php 
-                echo  wp_kses( $settings['logo_text'], prime_slider_allow_tags( 'logo' ) ) ;
-                ?>
-
-								<?php 
-            }
-            
-            ?>
-
-							</a>
-
-						<?php 
-        }
-        
+					</ul>
+					<?php 
+        $this->render_navigation_arrows();
         ?>
 					<?php 
-    }
-    
-    public function render_menu( $skin_name = 'general', $menu_align = 'bdt-navbar-left' )
-    {
-        $settings = $this->get_settings_for_display();
+        $this->render_navigation_dots();
         ?>
-
-						<div class="bdt-prime-slider-navbar bdt-grid-small" bdt-grid>
-							<div class="bdt-width-expand">
-
-								<?php 
-        
-        if ( 'yes' == $settings['dynamic_menu'] ) {
-            ?>
-									<?php 
-            prime_slider_dynamic_menu( $this, $menu_align );
-            ?>
-								<?php 
-        } else {
-            ?>
-									<?php 
-            prime_slider_static_menu( $this, $menu_align );
-            ?>
-								<?php 
-        }
-        
+				</div>
+				<?php 
+        $this->render_social_link();
         ?>
-
-							</div>
-
-							<?php 
-        $show_offcanvas_right = '';
-        if ( 'left' == $settings['offcanvas_button_align'] and 'general' == $skin_name or 'slide' == $skin_name ) {
-            $show_offcanvas_right = ' bdt-hidden@m';
-        }
+				<?php 
+        $this->render_scroll_button();
         ?>
-							<?php 
-        
-        if ( 'yes' == $settings['show_offcanvas'] ) {
-            ?>
-								<div class="bdt-width-auto<?php 
-            echo  esc_attr( $show_offcanvas_right ) ;
-            ?>">
-
-									<?php 
-            $this->render_offcanvas_button();
-            ?>
-
-								</div>
-							<?php 
-        }
-        
-        ?>
-
-						</div>
-
-					<?php 
-    }
-    
-    public function render_offcanvas()
-    {
-        $settings = $this->get_settings_for_display();
-        $id = ( ('custom' == $settings['layout'] and !empty($settings['offcanvas_custom_id'])) ? $settings['offcanvas_custom_id'] : 'bdt-offcanvas-' . $this->get_id() );
-        $this->add_render_attribute( 'offcanvas', 'class', 'bdt-offcanvas' );
-        $this->add_render_attribute( 'offcanvas', 'id', $id );
-        $this->add_render_attribute( [
-            'offcanvas' => [
-            'data-settings' => [ wp_json_encode( array_filter( [
-            'id'     => $id,
-            'layout' => $settings['layout'],
-        ] ) ) ],
-        ],
-        ] );
-        $this->add_render_attribute( 'offcanvas', 'bdt-offcanvas', 'mode: ' . $settings['offcanvas_animations'] . ';' );
-        if ( $settings['offcanvas_overlay'] ) {
-            $this->add_render_attribute( 'offcanvas', 'bdt-offcanvas', 'overlay: true;' );
-        }
-        if ( $settings['offcanvas_flip'] ) {
-            $this->add_render_attribute( 'offcanvas', 'bdt-offcanvas', 'flip: true;' );
-        }
-        ?>
-
-						<div <?php 
-        $this->print_render_attribute_string( 'offcanvas' );
-        ?>>
-							<div class="bdt-offcanvas-bar">
-
-								<?php 
-        if ( $settings['offcanvas_close_button'] ) {
-            ?>
-									<button class="bdt-offcanvas-close" type="button" bdt-close></button>
-								<?php 
-        }
-        ?>
-
-								<?php 
-        
-        if ( $settings['custom_content_before_switcher'] or $settings['custom_content_after_switcher'] or !empty($settings['source']) ) {
-            ?>
-									<?php 
-            
-            if ( $settings['custom_content_before_switcher'] === 'yes' and !empty($settings['custom_content_before']) ) {
-                ?>
-										<div class="bdt-offcanvas-custom-content-before widget">
-											<?php 
-                echo  wp_kses_post( $settings['custom_content_before'] ) ;
-                ?>
-										</div>
-									<?php 
-            }
-            
-            ?>
-
-									<?php 
-            
-            if ( 'sidebar' == $settings['source'] and !empty($settings['sidebars']) ) {
-                dynamic_sidebar( $settings['sidebars'] );
-            } elseif ( 'elementor' == $settings['source'] and !empty($settings['template_id']) ) {
-                echo  Prime_Slider_Loader::elementor()->frontend->get_builder_content_for_display( $settings['template_id'] ) ;
-            }
-            
-            ?>
-
-									<?php 
-            
-            if ( $settings['custom_content_after_switcher'] === 'yes' and !empty($settings['custom_content_after']) ) {
-                ?>
-										<div class="bdt-offcanvas-custom-content-after widget">
-											<?php 
-                echo  wp_kses_post( $settings['custom_content_after'] ) ;
-                ?>
-										</div>
-									<?php 
-            }
-            
-            ?>
-								<?php 
-        } else {
-            ?>
-									<div class="bdt-offcanvas-custom-content-after widget">
-										<div class="bdt-alert-warning" bdt-alert><?php 
-            esc_html_e( 'Ops you don\'t select or enter any content! Add your offcanvas content from editor.', 'bdthemes-prime-slider' );
-            ?></div>
-									</div>
-								<?php 
-        }
-        
-        ?>
-							</div>
-						</div>
-
-					<?php 
-    }
-    
-    public function render_offcanvas_button()
-    {
-        $settings = $this->get_settings_for_display();
-        $id = 'bdt-offcanvas-' . $this->get_id();
-        if ( 'default' !== $settings['layout'] ) {
-            return;
-        }
-        $this->add_render_attribute(
-            'button',
-            'class',
-            [ 'bdt-offcanvas-button', 'elementor-button' ],
-            true
-        );
-        
-        if ( 'yes' == $settings['show_offcanvas_animation'] ) {
-            $this->add_render_attribute( 'button', 'bdt-scrollspy', 'cls: bdt-animation-fade;' );
-            $this->add_render_attribute( 'button', 'bdt-scrollspy', 'delay: 500;' );
-        }
-        
-        if ( $settings['hover_animation'] ) {
-            $this->add_render_attribute( 'button', 'class', 'elementor-animation-' . $settings['hover_animation'] );
-        }
-        $this->add_render_attribute(
-            'button',
-            'bdt-toggle',
-            'target: #' . esc_attr( $id ),
-            true
-        );
-        $this->add_render_attribute(
-            'button',
-            'href',
-            '#',
-            true
-        );
-        $this->add_render_attribute(
-            'content-wrapper',
-            'class',
-            'elementor-button-content-wrapper',
-            true
-        );
-        $this->add_render_attribute(
-            'icon-align',
-            'class',
-            'elementor-align-icon-' . $settings['offcanvas_button_icon_align'],
-            true
-        );
-        $this->add_render_attribute( 'icon-align', 'class', 'bdt-offcanvas-button-icon elementor-button-icon' );
-        $this->add_render_attribute(
-            'text',
-            'class',
-            'elementor-button-text',
-            true
-        );
-        ?>
-
-						<div class="bdt-offcanvas-button-wrapper">
-							<a <?php 
-        $this->print_render_attribute_string( 'button' );
-        ?>>
-
-								<span <?php 
-        $this->print_render_attribute_string( 'content-wrapper' );
-        ?>>
-									<?php 
-        
-        if ( !empty($settings['offcanvas_button_icon']['value']) ) {
-            ?>
-										<span <?php 
-            $this->print_render_attribute_string( 'icon-align' );
-            ?>>
-
-											<?php 
-            Icons_Manager::render_icon( $settings['offcanvas_button_icon'], [
-                'aria-hidden' => 'true',
-                'class'       => 'fa-fw',
-            ] );
-            ?>
-
-										</span>
-									<?php 
-        }
-        
-        ?>
-									<?php 
-        
-        if ( !empty($settings['offcanvas_button_text']) ) {
-            ?>
-										<span <?php 
-            $this->print_render_attribute_string( 'text' );
-            ?>><?php 
-            echo  wp_kses( $settings['offcanvas_button_text'], prime_slider_allow_tags( 'title' ) ) ;
-            ?></span>
-									<?php 
-        }
-        
-        ?>
-								</span>
-
-							</a>
-						</div>
-					<?php 
-    }
-    
-    public function header_sticky_render()
-    {
-        $settings = $this->get_settings_for_display();
-        
-        if ( !empty($settings['header_sticky_on']) == 'yes' ) {
-            $sticky_option = [];
-            if ( !empty($settings['header_sticky_on_scroll_up']) ) {
-                $sticky_option['show-on-up'] = 'show-on-up: true';
-            }
-            if ( !empty($settings['header_sticky_offset']['size']) ) {
-                $sticky_option['offset'] = 'offset: ' . $settings['header_sticky_offset']['size'];
-            }
-            if ( !empty($settings['header_sticky_animation']) ) {
-                $sticky_option['animation'] = 'animation: bdt-animation-' . $settings['header_sticky_animation'] . '; top: 100';
-            }
-            if ( !empty($settings['header_sticky_bottom']) ) {
-                $sticky_option['bottom'] = 'bottom: ' . $settings['header_sticky_bottom'];
-            }
-            if ( !empty($settings['header_sticky_off_media']) ) {
-                $sticky_option['media'] = 'media: ' . $settings['header_sticky_off_media'];
-            }
-            $this->add_render_attribute( 'header', 'bdt-sticky', implode( ";", $sticky_option ) );
-            $this->add_render_attribute( 'header', 'class', 'bdt-sticky' );
-        }
-    
+			</div>
+		</div>
+		<?php 
     }
     
     public function render_social_link( $position = 'right', $label = false, $class = array() )
@@ -3166,45 +1576,45 @@ class General extends Widget_Base
         $this->add_render_attribute( 'social-icon', 'class', $class );
         ?>
 
-						<div <?php 
+			<div <?php 
         $this->print_render_attribute_string( 'social-icon' );
         ?>>
 
-							<?php 
+				<?php 
         
         if ( $label ) {
             ?>
-								<h3><?php 
+					<h3><?php 
             esc_html_e( 'Share Us', 'bdthemes-prime-slider' );
             ?></h3>
-							<?php 
+				<?php 
         }
         
         ?>
 
-							<?php 
+				<?php 
         foreach ( $settings['social_link_list'] as $link ) {
             $tooltip = ( 'yes' == $settings['social_icon_tooltip'] ? ' title="' . esc_attr( $link['social_link_title'] ) . '" bdt-tooltip="pos: ' . $position . '"' : '' );
             ?>
 
-								<a class="bdt-social-animate" href="<?php 
+					<a class="bdt-social-animate" href="<?php 
             echo  esc_url( $link['social_link'] ) ;
             ?>" target="_blank" <?php 
             echo  wp_kses_post( $tooltip ) ;
             ?>>
-									<?php 
+						<?php 
             Icons_Manager::render_icon( $link['social_icon'], [
                 'aria-hidden' => 'true',
                 'class'       => 'fa-fw',
             ] );
             ?>
-								</a>
-							<?php 
+					</a>
+				<?php 
         }
         ?>
-						</div>
+			</div>
 
-					<?php 
+		<?php 
     }
     
     public function render_scroll_button_text( $settings )
@@ -3213,42 +1623,42 @@ class General extends Widget_Base
         $this->add_render_attribute( 'content-wrapper', 'class', 'bdt-scroll-down-content-wrapper' );
         $this->add_render_attribute( 'text', 'class', 'bdt-scroll-down-text' );
         ?>
-						<span bdt-scrollspy="cls: bdt-animation-slide-right; repeat: true" <?php 
+			<span bdt-scrollspy="cls: bdt-animation-slide-right; repeat: true" <?php 
         $this->print_render_attribute_string( 'content-wrapper' );
         ?>>
-							<span class="bdt-scroll-icon">
+				<span class="bdt-scroll-icon">
 
-								<svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
-									<g>
-										<g>
-											<polygon points="31,0 31,60.586 23.707,53.293 22.293,54.854 31.293,64 32.707,64 41.707,54.854 40.293,53.366 33,60.586 33,0 " />
-										</g>
-									</g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-									<g></g>
-								</svg>
+					<svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
+						<g>
+							<g>
+								<polygon points="31,0 31,60.586 23.707,53.293 22.293,54.854 31.293,64 32.707,64 41.707,54.854 40.293,53.366 33,60.586 33,0 " />
+							</g>
+						</g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+						<g></g>
+					</svg>
 
-							</span>
-							<span <?php 
+				</span>
+				<span <?php 
         $this->print_render_attribute_string( 'text' );
         ?>><?php 
         echo  wp_kses( $settings['scroll_button_text'], prime_slider_allow_tags( 'title' ) ) ;
         ?></span>
-						</span>
-					<?php 
+			</span>
+		<?php 
     }
     
     public function render_scroll_button()
@@ -3269,19 +1679,19 @@ class General extends Widget_Base
         $this->add_render_attribute( 'bdt-scroll-down', 'data-selector', '#' . esc_attr( $settings['section_id'] ) );
         $this->add_render_attribute( 'bdt-scroll-wrapper', 'class', 'bdt-scroll-down-wrapper' );
         ?>
-						<div <?php 
+			<div <?php 
         $this->print_render_attribute_string( 'bdt-scroll-wrapper' );
         ?>>
-							<button <?php 
+				<button <?php 
         $this->print_render_attribute_string( 'bdt-scroll-down' );
         ?>>
-								<?php 
+					<?php 
         $this->render_scroll_button_text( $settings );
         ?>
-							</button>
-						</div>
+				</button>
+			</div>
 
-					<?php 
+		<?php 
     }
     
     public function render_navigation_arrows()
@@ -3289,24 +1699,24 @@ class General extends Widget_Base
         $settings = $this->get_settings_for_display();
         ?>
 
-						<?php 
+			<?php 
         
         if ( $settings['show_navigation_arrows'] ) {
             ?>
 
-							<div <?php 
+				<div <?php 
             $this->print_render_attribute_string( 'navi_arrow_animate' );
             ?>>
-								<a class="bdt-position-bottom-right bdt-prime-slider-previous" href="#" bdt-slidenav-previous bdt-slideshow-item="previous"></a>
-								<a class="bdt-position-bottom-right bdt-prime-slider-next" href="#" bdt-slidenav-next bdt-slideshow-item="next"></a>
-							</div>
+					<a class="bdt-position-bottom-right bdt-prime-slider-previous" href="#" bdt-slidenav-previous bdt-slideshow-item="previous"></a>
+					<a class="bdt-position-bottom-right bdt-prime-slider-next" href="#" bdt-slidenav-next bdt-slideshow-item="next"></a>
+				</div>
 
-						<?php 
+			<?php 
         }
         
         ?>
 
-					<?php 
+		<?php 
     }
     
     public function render_navigation_dots()
@@ -3314,50 +1724,21 @@ class General extends Widget_Base
         $settings = $this->get_settings_for_display();
         ?>
 
-						<?php 
+			<?php 
         
         if ( $settings['show_navigation_dots'] ) {
             ?>
-							<div <?php 
+				<div <?php 
             $this->print_render_attribute_string( 'navi_dots_animate' );
             ?>>
-								<ul class="bdt-slideshow-nav bdt-dotnav bdt-margin-large bdt-position-bottom-left bdt-text-center"></ul>
-							</div>
-						<?php 
+					<ul class="bdt-slideshow-nav bdt-dotnav bdt-margin-large bdt-position-bottom-left bdt-text-center"></ul>
+				</div>
+			<?php 
         }
         
         ?>
 
-					<?php 
-    }
-    
-    public function render_footer()
-    {
-        ?>
-
-					</ul>
-
-					<?php 
-        $this->render_navigation_arrows();
-        ?>
-					<?php 
-        $this->render_navigation_dots();
-        ?>
-				</div>
-
-				<?php 
-        $this->render_social_link();
-        ?>
-				<?php 
-        $this->render_scroll_button();
-        ?>
-			</div>
-		</div>
-
 		<?php 
-        $this->render_offcanvas();
-        ?>
-	<?php 
     }
     
     public function rendar_item_image( $item, $alt = '' )
@@ -3386,12 +1767,12 @@ class General extends Widget_Base
     {
         $video_src = $link['video_link'];
         ?>
-				<video autoplay loop muted playsinline bdt-cover>
-					<source src="<?php 
+			<video autoplay loop muted playsinline bdt-cover>
+				<source src="<?php 
         echo  $video_src ;
         ?>" type="video/mp4">
-				</video>
-			<?php 
+			</video>
+		<?php 
     }
     
     public function rendar_item_youtube( $link )
@@ -3400,10 +1781,10 @@ class General extends Widget_Base
         $id = ( preg_match( '%(?:youtube(?:-nocookie)?\\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\\.be/)([^"&?/ ]{11})%i', $link['youtube_link'], $match ) ? $match[1] : false );
         $url = '//www.youtube.com/embed/' . $id . '?autoplay=1&amp;controls=0&amp;showinfo=0&amp;rel=0&amp;loop=1&amp;modestbranding=1&amp;wmode=transparent&amp;playsinline=1&playlist=' . $id;
         ?>
-						<iframe src="<?php 
+			<iframe src="<?php 
         echo  esc_url( $url ) ;
         ?>" allowfullscreen bdt-cover></iframe>
-					<?php 
+		<?php 
     }
     
     public function render_button( $content )
@@ -3719,7 +2100,7 @@ class General extends Widget_Base
             ?>
 			</li>
 
-<?php 
+		<?php 
         }
     }
     

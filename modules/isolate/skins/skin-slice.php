@@ -229,9 +229,6 @@ class Skin_Slice extends Elementor_Skin_Base
         ?>
         </div>
         <?php 
-        $this->parent->render_offcanvas();
-        ?>
-        <?php 
     }
     
     public function render_social_link( $position = 'left', $class = array() )

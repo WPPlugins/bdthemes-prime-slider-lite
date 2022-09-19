@@ -123,9 +123,6 @@ class Skin_Zinest extends Elementor_Skin_Base
 
       </div>
         <?php 
-        $this->parent->render_offcanvas();
-        ?>
-        <?php 
     }
     
     public function rendar_item_image()

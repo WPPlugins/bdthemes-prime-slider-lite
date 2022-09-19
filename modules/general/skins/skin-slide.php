@@ -46,8 +46,6 @@ class Skin_Slide extends Elementor_Skin_Base
     public function render_header( $skin_name = 'slide' )
     {
         $settings = $this->parent->get_settings_for_display();
-        $this->parent->header_sticky_render();
-        $this->parent->add_render_attribute( 'header', 'class', 'bdt-prime-header-skin-' . $skin_name );
         $this->parent->add_render_attribute( 'slider', 'class', 'bdt-prime-slider-skin-' . $skin_name );
         $ratio = ( $settings['slider_size_ratio']['width'] && $settings['slider_size_ratio']['height'] ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:9' );
         $this->parent->add_render_attribute( [
@@ -68,33 +66,6 @@ class Skin_Slide extends Elementor_Skin_Base
         $this->parent->add_render_attribute( 'slideshow', 'id', 'bdt-' . $this->parent->get_id() );
         ?>
 			<div class="bdt-prime-slider">
-				<div class="bdt-header-wrapper bdt-position-top">
-					<header <?php 
-        $this->parent->print_render_attribute_string( 'header' );
-        ?>>
-						<div class="bdt-prime-slider-container">
-							<div class="bdt-header-inner bdt-flex bdt-flex-middle" bdt-grid>
-								<div class="bdt-width-auto">
-									<div class="bdt-prime-slider-logo bdt-flex bdt-flex-middle">
-
-										<?php 
-        $this->parent->render_logo();
-        ?>
-
-									</div>
-								</div>
-								<div class="bdt-width-expand">
-
-									<?php 
-        $this->parent->render_menu( $skin_name, 'bdt-width-expand' );
-        ?>
-
-								</div>
-							</div>
-						</div>
-					</header>
-				</div>
-
 				<div <?php 
         $this->parent->print_render_attribute_string( 'slider' );
         ?>>
@@ -162,9 +133,6 @@ class Skin_Slide extends Elementor_Skin_Base
 
             </div>
         </div>
-        <?php 
-        $this->parent->render_offcanvas();
-        ?>
         <?php 
     }
     

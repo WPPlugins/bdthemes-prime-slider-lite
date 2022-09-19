@@ -9,7 +9,7 @@
         if (!$reveal.length) {
             return;
         }
-        
+
 
         class Slide {
             constructor(el) {
@@ -61,18 +61,31 @@
                 }
                 // set the class current.
             setCurrent(hideBefore = true) {
-                    this.isCurrent = true;
+                this.isCurrent = true;
+                var hasTitle = $($reveal).find('.slide__title-inner');
+                var hasSubTitle = $($reveal).find('.slide__subtitle-inner');
+                var hasDescription = $($reveal).find('.bdt-description');
 
                     if (hideBefore) {
                         // Hide the image.
                         this.showRevealer({ animation: false });
+
                         // And the texts.
-                        this.DOM.titleInner.style.opacity = 0;
-                        this.DOM.subtitleInner.style.opacity = 0;
-                        this.DOM.titleBox.style.opacity = 0;
-                        this.DOM.subtitleBox.style.opacity = 0;
-                        this.DOM.explore.style.opacity = 0;
-                        this.DOM.quote.style.opacity = 0;
+                        if (hasTitle.length > 0){
+                                this.DOM.titleInner.style.opacity = 0;
+                                this.DOM.titleBox.style.opacity = 0;
+                            }
+
+                        if(hasSubTitle.length > 0){
+                            this.DOM.subtitleInner.style.opacity = 0;
+                            this.DOM.subtitleBox.style.opacity = 0;
+                        }
+                        if (hasDescription.length > 0){
+                            this.DOM.quote.style.opacity = 0;
+                        }
+
+
+                            this.DOM.explore.style.opacity = 0;
                     }
 
                     this.DOM.el.classList.add('slide--current', 'slide--visible');
@@ -100,9 +113,12 @@
                 // Show the revealer and reset the texts that are visible for the left and right slides.
             resetLeftRight() {
                     this.showRevealer({ animation: false });
+                var hasTitle = $($reveal).find('.slide__title-inner');
                     // Reset texts.
-                    this.DOM.titleInner.style.opacity = 0;
-                    this.DOM.titleInner.style.transform = 'none';
+                    if(hasTitle.length > 0){
+                        this.DOM.titleInner.style.opacity = 0;
+                        this.DOM.titleInner.style.transform = 'none';
+                    }
                 }
                 // Check if the slide is positioned on the right side (if it´s the next slide in the slideshow).
             isPositionedRight() {
@@ -177,43 +193,55 @@
                 this.toggleTexts('show', direction, delay);
             }
             toggleTexts(action, direction, delay) {
+                var hasTitle = $($reveal).find('.slide__title-inner');
+                var hasSubTitle = $($reveal).find('.slide__subtitle-inner');
+                var hasDescription = $($reveal).find('.bdt-description');
                 if (this.isPositionedCenter()) {
-                    this.DOM.titleBox.style.transformOrigin = this.DOM.subtitleBox.style.transformOrigin = action === 'hide' ? '100% 50%' : '0% 50%';
+
+                    // console.log(typeof hasSubtitle);
+                    if (hasSubTitle.length > 0  && hasTitle.length > 0){
+                        this.DOM.titleBox.style.transformOrigin = this.DOM.subtitleBox.style.transformOrigin = action === 'hide' ? '100% 50%' : '0% 50%';
+                    }
 
                     const speed = action === 'hide' ? 0.2 : 0.6;
                     const ease = action === 'hide' ? 'Power3.easeInOut' : 'Expo.easeOut';
 
-                    TweenMax.to(this.DOM.titleInner, speed, {
-                        ease: ease,
-                        delay: action === 'hide' ? delay : delay + 0.2,
-                        startAt: action === 'show' ? { x: '-100%' } : {},
-                        x: action === 'hide' ? '100%' : '0%',
-                        opacity: action === 'hide' ? 0 : 1
-                    });
 
-                    TweenMax.to(this.DOM.titleBox, speed, {
-                        ease: ease,
-                        delay: action === 'hide' ? delay + 0.2 : delay,
-                        startAt: action === 'show' ? { scaleX: 0 } : {},
-                        scaleX: action === 'hide' ? 0 : 1,
-                        opacity: 1
-                    });
+                    if (hasTitle.length > 0){
+                        TweenMax.to(this.DOM.titleInner, speed, {
+                            ease: ease,
+                            delay: action === 'hide' ? delay : delay + 0.2,
+                            startAt: action === 'show' ? { x: '-100%' } : {},
+                            x: action === 'hide' ? '100%' : '0%',
+                            opacity: action === 'hide' ? 0 : 1
+                        });
 
-                    TweenMax.to(this.DOM.subtitleInner, speed, {
-                        ease: ease,
-                        delay: action === 'hide' ? delay + 0.3 : delay + 0.5,
-                        startAt: action === 'show' ? { x: '-100%' } : {},
-                        x: action === 'hide' ? '100%' : '0%',
-                        opacity: action === 'hide' ? 0 : 1
-                    });
+                        TweenMax.to(this.DOM.titleBox, speed, {
+                            ease: ease,
+                            delay: action === 'hide' ? delay + 0.2 : delay,
+                            startAt: action === 'show' ? { scaleX: 0 } : {},
+                            scaleX: action === 'hide' ? 0 : 1,
+                            opacity: 1
+                        });
+                    }
 
-                    TweenMax.to(this.DOM.subtitleBox, speed, {
-                        ease: ease,
-                        delay: action === 'hide' ? delay + 0.5 : delay + 0.3,
-                        startAt: action === 'show' ? { scaleX: 0 } : {},
-                        scaleX: action === 'hide' ? 0 : 1,
-                        opacity: 1
-                    });
+                    if (hasSubTitle.length > 0){
+
+                        TweenMax.to(this.DOM.subtitleInner, speed, {
+                            ease: ease,
+                            delay: action === 'hide' ? delay + 0.3 : delay + 0.5,
+                            startAt: action === 'show' ? { x: '-100%' } : {},
+                            x: action === 'hide' ? '100%' : '0%',
+                            opacity: action === 'hide' ? 0 : 1
+                        });
+                        TweenMax.to(this.DOM.subtitleBox, speed, {
+                            ease: ease,
+                            delay: action === 'hide' ? delay + 0.5 : delay + 0.3,
+                            startAt: action === 'show' ? { scaleX: 0 } : {},
+                            scaleX: action === 'hide' ? 0 : 1,
+                            opacity: 1
+                        });
+                    }
 
                     TweenMax.to(this.DOM.explore, speed, {
                         ease: ease,
@@ -222,24 +250,32 @@
                         y: action === 'hide' ? '-100%' : '0%',
                         opacity: action === 'hide' ? 0 : 1
                     });
-                    TweenMax.to(this.DOM.quote, speed, {
-                        ease: ease,
-                        delay: delay + 0.2,
-                        startAt: action === 'show' ? { y: '100%' } : {},
-                        y: action === 'hide' ? '-100%' : '0%',
-                        opacity: action === 'hide' ? 0 : 1
-                    });
+
+                    if (hasDescription.length > 0){
+                        TweenMax.to(this.DOM.quote, speed, {
+                            ease: ease,
+                            delay: delay + 0.2,
+                            startAt: action === 'show' ? { y: '100%' } : {},
+                            y: action === 'hide' ? '-100%' : '0%',
+                            opacity: action === 'hide' ? 0 : 1
+                        });
+                    }
                 } else {
-                    TweenMax.to(this.DOM.titleInner, this.config.revealer.speed.hide, {
-                        ease: 'Quint.easeOut',
-                        delay: delay,
-                        startAt: action === 'show' ? { x: direction === 'next' ? '-50%' : '50%', opacity: 0 } : {},
-                        x: action === 'show' ? '0%' : direction === 'next' ? '50%' : '-50%',
-                        opacity: action === 'hide' ? 0 : 1
-                    });
+
+                    if (hasTitle.length > 0) {
+                        TweenMax.to(this.DOM.titleInner, this.config.revealer.speed.hide, {
+                            ease: 'Quint.easeOut',
+                            delay: delay,
+                            startAt: action === 'show' ? { x: direction === 'next' ? '-50%' : '50%', opacity: 0 } : {},
+                            x: action === 'show' ? '0%' : direction === 'next' ? '50%' : '-50%',
+                            opacity: action === 'hide' ? 0 : 1
+                        });
+                    }
+
                 }
             }
             load() {
+                var hasDescription = $($reveal).find('.bdt-description');
                     // Scale up the images.
                     this.zoom({
                         scale: 1.1,
@@ -254,12 +290,14 @@
                             y: '0%',
                             opacity: 1
                         });
-                        TweenMax.to(this.DOM.quote, this.config.revealer.speed['show'] * 2.5, {
-                            ease: this.config.revealer.ease.hide,
-                            startAt: { y: '100%', opacity: 0 },
-                            y: '0%',
-                            opacity: 1
-                        });
+                       if(hasDescription.length > 0){
+                           TweenMax.to(this.DOM.quote, this.config.revealer.speed['show'] * 2.5, {
+                               ease: this.config.revealer.ease.hide,
+                               startAt: { y: '100%', opacity: 0 },
+                               y: '0%',
+                               opacity: 1
+                           });
+                       }
                     }
                 }
                 // Zooms in/out the image.
@@ -293,7 +331,7 @@
                 }
                 // Current slide position.
                 this.current = 0;
-                // Set the current/right/left slides. 
+                // Set the current/right/left slides.
                 // Passing false indicates we dont need to show the revealer (white container that hides the images) on the images.
                 this.render(false);
                 // Init/Bind events.

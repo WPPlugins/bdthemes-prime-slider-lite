@@ -741,7 +741,6 @@ class PrimeSlider_Admin_Settings {
                     ?>
                 </div>
             </li>
-
             <li>
                 <div>
                     <span class="label1">Max Post Limit: </span>

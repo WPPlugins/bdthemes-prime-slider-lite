@@ -1,3 +1,31 @@
+## 3.1.0 [7th September 2022]
+
+### Added
+
+- Fortune widget added
+- Title width issue fixed in Reveal widget
+
+### Fixed
+
+- Title style issue fixed in Reveal widget
+
+## 3.0.1 [5th September 2022]
+
+### Added
+
+- Content Reverse option added in Rubix widget
+- Viewport Height option added in Blog widget (Thanks to Eemad)
+- Autoplay option added in Pagepiling widget (Thanks to Richard Jansma)
+
+### Fixed
+
+- Link URL issue fixed in Crossroad widget (Thanks to Joshua Slot)
+- Script error issue fixed in Reveal widget (Thanks to Yeasir Jamal)
+
+### Removed
+
+- Header logo, menu, offcanvas option removed in general, blog, isolate widgets
+
 ## 3.0.0 [25th August 2022]
 
 ### Added

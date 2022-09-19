@@ -11,15 +11,19 @@
         }
         var $settings = $pagepiling.data('settings');
 
-        // var interval;
-        // var timeout;
-        // var autoPlayDuration = $settings.autoplay;
+        var interval;
+        var timeout;
+        var autoPlayDuration = (typeof $settings.autoplay !== 'undefined') ? ($settings.autoplay.autoplay_duration || 1000) : 1000;
 
-        // function getInterval() {
-        //     return setInterval(function () {
-        //         $.fn.pagepiling.moveSectionDown();
-        //     }, autoPlayDuration);
-        // }
+        if ((typeof $settings.autoplay == 'undefined')) {
+            $settings.autoplay = false;
+        }
+
+        function getInterval() {
+            return setInterval(function () {
+                $.fn.pagepiling.moveSectionDown();
+            }, autoPlayDuration);
+        }
 
         $($pagepiling).pagepiling({
             menu: null,
@@ -38,17 +42,19 @@
             touchSensitivity: 5,
             keyboardScrolling: true,
             sectionSelector: '.section',
-            // afterLoad: function (anchorLink, index) {
-            //     clearInterval(interval);
-            //     clearTimeout(timeout);
-            //     timeout = setTimeout(function () {
-            //         interval = getInterval();
-            //     }, autoPlayDuration);
-            // },
-            // afterRender: function () {
-            //     interval = getInterval();
-            // }
+
+            afterLoad: $settings.autoplay !== false ? function (anchorLink, index) {
+                clearInterval(interval);
+                clearTimeout(timeout);
+                timeout = setTimeout(function () {
+                    interval = getInterval();
+                }, autoPlayDuration);
+            } : false,
+            afterRender: $settings.autoplay !== false ? function () {
+                interval = getInterval();
+            } : false
         });
+
 
     };
 

@@ -190,9 +190,6 @@ class Skin_Locate extends Elementor_Skin_Base
         ?>
         </div>
         <?php 
-        $this->parent->render_offcanvas();
-        ?>
-        <?php 
     }
     
     public function render_item_content( $slide_content )

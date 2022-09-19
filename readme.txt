@@ -5,11 +5,11 @@ Tags: elementor, prime slider, modern slider, slider addons, elementor addons, d
 Requires at least: 5.0.0
 Tested up to: 6.0.1
 Requires PHP: 5.6.42
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.7.2
+Elementor tested up to: 3.7.4
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -102,6 +102,7 @@ More free widgets & extensions are coming soon...
 0. **[Custom](https://primeslider.pro/demo/custom/)** - You can make any design by this slider. Create your template then select in the custom slider that's it.
 0. **[Flexure](https://primeslider.pro/demo/flexure/)** - Flexure is a full-width slider widget with an eye-catchy background synchronization. It has a tab-like layout that changes the background images by simply hovering over the titles. See the demo
 0. **[Fluent](https://primeslider.pro/demo/fluent/)** - You can make brand new blogging slider with this widget. it's support post query so you can show your post by query.
+0. **[Fortune](https://primeslider.pro/demo/fortune/)** - 
 0. **[Knily](https://primeslider.pro/demo/knily/)** - Knily slider is a full-width slider widget, packed with a wide base display and floating thumb tabs. This slider can occupy your hero section to show your most treasured post with style. See the demo
 0. **[Marble](https://primeslider.pro/demo/marble/)** - Marble base slider is a unique and tricky slider widget that presents your posts resembling a horizontal timeline. The whole slider can be customized to perfectly fit as a featured section on your site. See the demo
 0. **[Monster](https://primeslider.pro/demo/monster/)** - The Monster slider comes with a coverflow carousel layout by default. It has a minimalistic content delivery with a full-width section coverage. Best for featuring products or posts. See the demo
@@ -150,7 +151,7 @@ A mastermind of some outstanding WP products including theme Astra, has a Youtub
 
 1. **Elementor editor fails to load**
 Ans. It is due to your server PHP setting. You can increase PHP memory limit from wp-config.php file or php.ini file 
-[View Documentation](https://www.elementpack.pro/how-to-resolve-elementor-widget-panel-stall-on-loading/)
+[View Documentation](https://bdthemes.com/fix-elementor-stuck-on-loading-screen-instantly/)
 
 == Need Help? 🙂 ==
 
@@ -185,6 +186,21 @@ e.g.
 2. Activate the plugin through the 'Plugins' menu in WordPress
  
 == Changelog ==
+
+= 3.1.0 [7th September 2022] =
+
+* Added: Fortune widget added
+* Added: Title width issue fixed in Reveal widget
+* Fixed: Title style issue fixed in Reveal widget
+
+= 3.0.1 [5th September 2022] =
+
+* Added: Content Reverse option added in Rubix widget
+* Added: Viewport Height option added in Blog widget (Thanks to Eemad)
+* Added: Autoplay option added in Pagepiling widget (Thanks to Richard Jansma)
+* Fixed: Link URL issue fixed in Crossroad widget (Thanks to Joshua Slot)
+* Fixed: Script error issue fixed in Reveal widget (Thanks to Yeasir Jamal)
+* Removed: Header logo, menu, offcanvas option removed in general, blog, isolate widgets
 
 = 3.0.0 [25th August 2022] =
 

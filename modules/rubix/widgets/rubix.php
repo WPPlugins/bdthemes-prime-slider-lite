@@ -131,7 +131,7 @@
                 ]
             );
 
-            $this->add_responsive_control(
+            $this->add_control(
                 'thumbs_position',
                 [
                     'label'     => esc_html__( 'Thumbs Position', 'bdthemes-prime-slider' ),
@@ -148,6 +148,15 @@
                             'icon'  => 'eicon-v-align-bottom',
                         ],
                     ],
+                ]
+            );
+
+            $this->add_control(
+                'content_reverse',
+                [
+                    'label'   => esc_html__('Content Reverse', 'bdthemes-prime-slider') . BDTPS_NC,
+                    'type'    => Controls_Manager::SWITCHER,
+                    'prefix_class' => 'bdt-ps-reverese--',
                 ]
             );
 

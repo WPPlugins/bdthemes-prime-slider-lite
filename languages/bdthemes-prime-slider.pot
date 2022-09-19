@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Prime Slider\n"
-"POT-Creation-Date: 2022-08-25 17:28+0600\n"
+"POT-Creation-Date: 2022-09-07 17:21+0600\n"
 "PO-Revision-Date: 2021-11-21 16:23+0600\n"
 "Last-Translator: Selim Rana <selim@bdthemes.com>\n"
 "Language-Team: Selim Rana <selim@bdthemes.com>\n"
@@ -74,19 +74,19 @@ msgid ""
 "is Not Enabled."
 msgstr ""
 
-#: admin/admin-settings.php:999
+#: admin/admin-settings.php:998
 msgid "Please wait, Saving settings..."
 msgstr ""
 
-#: admin/admin-settings.php:1007
+#: admin/admin-settings.php:1006
 msgid "Settings Saved Successfully."
 msgstr ""
 
-#: admin/admin-settings.php:1014
+#: admin/admin-settings.php:1013
 msgid "Unknown error, make sure access is correct!"
 msgstr ""
 
-#: admin/admin-settings.php:1078
+#: admin/admin-settings.php:1077
 msgid ""
 "Please activate <strong>Usage Data Sharing</strong> features from Elementor, "
 "otherwise Widgets Analytics will not work. Please activate the settings from "
@@ -141,7 +141,7 @@ msgid "Avatar"
 msgstr ""
 
 #: admin/module-settings.php:58 modules/crossroad/module.info.php:5
-#: modules/crossroad/widgets/crossroad.php:26
+#: modules/crossroad/widgets/crossroad.php:32
 msgid "Crossroad"
 msgstr ""
 
@@ -179,181 +179,184 @@ msgstr ""
 msgid "Fluent"
 msgstr ""
 
-#: admin/module-settings.php:158 modules/general/module.info.php:5
-#: modules/general/widgets/general.php:36
+#: admin/module-settings.php:158 modules/fortune/module.info.php:5
+#: modules/fortune/widgets/fortune.php:24
+msgid "Fortune"
+msgstr ""
+
+#: admin/module-settings.php:169 modules/general/module.info.php:5
+#: modules/general/widgets/general.php:34
 msgid "General"
 msgstr ""
 
-#: admin/module-settings.php:169 modules/isolate/module.info.php:5
-#: modules/isolate/widgets/isolate.php:29
+#: admin/module-settings.php:180 modules/isolate/module.info.php:5
+#: modules/isolate/widgets/isolate.php:31
 msgid "Isolate"
 msgstr ""
 
-#: admin/module-settings.php:180 modules/knily/module.info.php:5
+#: admin/module-settings.php:191 modules/knily/module.info.php:5
 #: modules/knily/widgets/knily.php:38
 msgid "Knily"
 msgstr ""
 
-#: admin/module-settings.php:191 modules/marble/module.info.php:5
+#: admin/module-settings.php:202 modules/marble/module.info.php:5
 #: modules/marble/widgets/marble.php:34
 msgid "Marble"
 msgstr ""
 
-#: admin/module-settings.php:202 modules/mercury/module.info.php:5
+#: admin/module-settings.php:213 modules/mercury/module.info.php:5
 #: modules/mercury/widgets/mercury.php:34
 msgid "Mercury"
 msgstr ""
 
-#: admin/module-settings.php:213 modules/monster/module.info.php:5
+#: admin/module-settings.php:224 modules/monster/module.info.php:5
 msgid "Monster"
 msgstr ""
 
-#: admin/module-settings.php:224 modules/mount/module.info.php:5
+#: admin/module-settings.php:235 modules/mount/module.info.php:5
 #: modules/mount/widgets/mount.php:29
 msgid "Mount"
 msgstr ""
 
-#: admin/module-settings.php:235 modules/multiscroll/module.info.php:5
+#: admin/module-settings.php:246 modules/multiscroll/module.info.php:5
 #: modules/multiscroll/widgets/multiscroll.php:26
 msgid "Multiscroll"
 msgstr ""
 
-#: admin/module-settings.php:246 modules/pacific/module.info.php:5
+#: admin/module-settings.php:257 modules/pacific/module.info.php:5
 #: modules/pacific/widgets/pacific.php:39
 msgid "Pacific"
 msgstr ""
 
-#: admin/module-settings.php:257 modules/pagepiling/module.info.php:5
+#: admin/module-settings.php:268 modules/pagepiling/module.info.php:5
 #: modules/pagepiling/widgets/pagepiling.php:27
 msgid "Pagepiling"
 msgstr ""
 
-#: admin/module-settings.php:268 modules/paranoia/module.info.php:5
+#: admin/module-settings.php:279 modules/paranoia/module.info.php:5
 #: modules/paranoia/widgets/paranoia.php:30
 msgid "Paranoia"
 msgstr ""
 
-#: admin/module-settings.php:279 modules/pieces/module.info.php:5
+#: admin/module-settings.php:290 modules/pieces/module.info.php:5
 #: modules/pieces/widgets/pieces.php:26
 msgid "Pieces"
 msgstr ""
 
-#: admin/module-settings.php:290 modules/prism/module.info.php:5
+#: admin/module-settings.php:301 modules/prism/module.info.php:5
 #: modules/prism/widgets/prism.php:32
 msgid "Prism"
 msgstr ""
 
-#: admin/module-settings.php:301 modules/remote-arrows/module.info.php:5
+#: admin/module-settings.php:323 modules/remote-arrows/module.info.php:5
 #: modules/remote-arrows/widgets/remote-arrows.php:29
 #: modules/remote-arrows/widgets/remote-arrows.php:74
 #: modules/remote-arrows/widgets/remote-arrows.php:203
 msgid "Remote Arrows"
 msgstr ""
 
-#: admin/module-settings.php:312 modules/remote-fraction/module.info.php:5
+#: admin/module-settings.php:334 modules/remote-fraction/module.info.php:5
 #: modules/remote-fraction/widgets/remote-fraction.php:27
 #: modules/remote-fraction/widgets/remote-fraction.php:67
 #: modules/remote-fraction/widgets/remote-fraction.php:126
 msgid "Remote Fraction"
 msgstr ""
 
-#: admin/module-settings.php:323 modules/remote-pagination/module.info.php:5
+#: admin/module-settings.php:345 modules/remote-pagination/module.info.php:5
 #: modules/remote-pagination/widgets/remote-pagination.php:31
 #: modules/remote-pagination/widgets/remote-pagination.php:71
 #: modules/remote-pagination/widgets/remote-pagination.php:160
 msgid "Remote Pagination"
 msgstr ""
 
-#: admin/module-settings.php:334 modules/remote-thumbs/module.info.php:5
+#: admin/module-settings.php:356 modules/remote-thumbs/module.info.php:5
 #: modules/remote-thumbs/widgets/remote-thumbs.php:31
 #: modules/remote-thumbs/widgets/remote-thumbs.php:71
 #: modules/remote-thumbs/widgets/remote-thumbs.php:169
 msgid "Remote Thumbs"
 msgstr ""
 
-#: admin/module-settings.php:357 modules/blog/widgets/blog.php:1035
-#: modules/general/widgets/general.php:931
-#: modules/isolate/widgets/isolate.php:909 modules/reveal/module.info.php:5
+#: admin/module-settings.php:379 modules/reveal/module.info.php:5
 #: modules/reveal/widgets/reveal.php:30
 msgid "Reveal"
 msgstr ""
 
-#: admin/module-settings.php:368 modules/rubix/module.info.php:5
+#: admin/module-settings.php:390 modules/rubix/module.info.php:5
 #: modules/rubix/widgets/rubix.php:34
 msgid "Rubix"
 msgstr ""
 
-#: admin/module-settings.php:379 modules/sequester/widgets/sequester.php:23
+#: admin/module-settings.php:412 modules/sequester/widgets/sequester.php:23
 msgid "Sequester"
 msgstr ""
 
-#: admin/module-settings.php:390 modules/sniper/module.info.php:5
+#: admin/module-settings.php:423 modules/sniper/module.info.php:5
 #: modules/sniper/widgets/sniper.php:23
 msgid "Sniper"
 msgstr ""
 
-#: admin/module-settings.php:401 modules/storker/module.info.php:5
+#: admin/module-settings.php:434 modules/storker/module.info.php:5
 #: modules/storker/widgets/storker.php:35
 msgid "Storker"
 msgstr ""
 
-#: admin/module-settings.php:412 modules/tango/module.info.php:5
+#: admin/module-settings.php:445 modules/tango/module.info.php:5
 #: modules/tango/widgets/tango.php:25
 msgid "Tango"
 msgstr ""
 
-#: admin/module-settings.php:423 modules/vertex/widgets/vertex.php:35
+#: admin/module-settings.php:467 modules/vertex/widgets/vertex.php:35
 msgid "Vertex"
 msgstr ""
 
-#: admin/module-settings.php:436 modules/event-calendar/module.info.php:5
+#: admin/module-settings.php:480 modules/event-calendar/module.info.php:5
 #: modules/event-calendar/widgets/event-calendar.php:31
 msgid "Event Calendar"
 msgstr ""
 
-#: admin/module-settings.php:449 modules/woocommerce/widgets/woocommerce.php:29
+#: admin/module-settings.php:493 modules/woocommerce/widgets/woocommerce.php:29
 msgid "WooCommerce"
 msgstr ""
 
-#: admin/module-settings.php:462 modules/woocircle/module.info.php:5
+#: admin/module-settings.php:506 modules/woocircle/module.info.php:5
 #: modules/woocircle/widgets/woocircle.php:34
 msgid "Woocircle"
 msgstr ""
 
-#: admin/module-settings.php:475 modules/wooexpand/module.info.php:5
+#: admin/module-settings.php:519 modules/wooexpand/module.info.php:5
 #: modules/wooexpand/widgets/wooexpand.php:25
 msgid "Wooexpand"
 msgstr ""
 
-#: admin/module-settings.php:488 modules/woolamp/module.info.php:5
+#: admin/module-settings.php:532 modules/woolamp/module.info.php:5
 #: modules/woolamp/widgets/woolamp.php:31
 msgid "Woolamp"
 msgstr ""
 
-#: admin/module-settings.php:501
+#: admin/module-settings.php:545
 msgid "WooStand"
 msgstr ""
 
-#: admin/module-settings.php:516
+#: admin/module-settings.php:560
 msgid "Live Copy or Paste"
 msgstr ""
 
-#: admin/module-settings.php:517
+#: admin/module-settings.php:561
 msgid ""
 "Live copy is a copy feature that allow you to copy and paste content from "
 "one domain to another. For example you can copy demo content directly from "
 "our demo website."
 msgstr ""
 
-#: admin/module-settings.php:524
+#: admin/module-settings.php:568
 msgid "Live Copy/Paste"
 msgstr ""
 
-#: admin/module-settings.php:540 admin/module-settings.php:548
+#: admin/module-settings.php:584 admin/module-settings.php:592
 msgid "Duplicator"
 msgstr ""
 
-#: admin/module-settings.php:541
+#: admin/module-settings.php:585
 msgid ""
 "Just hit the button below to enable the duplicator. It can duplicate "
 "anything like posts,pages and elementor templates. A masterclass duplication "
@@ -426,15 +429,13 @@ msgid "Select Sidebar"
 msgstr ""
 
 #: includes/helper.php:278 modules/astoria/widgets/astoria.php:193
-#: modules/astoria/widgets/astoria.php:508 modules/blog/widgets/blog.php:1036
-#: modules/blog/widgets/blog.php:2507 modules/dragon/widgets/dragon.php:415
+#: modules/astoria/widgets/astoria.php:508 modules/blog/widgets/blog.php:919
+#: modules/dragon/widgets/dragon.php:415
 #: modules/event-calendar/widgets/event-calendar.php:477
 #: modules/flogia/widgets/flogia.php:385 modules/fluent/widgets/fluent.php:570
-#: modules/general/widgets/general.php:932
-#: modules/general/widgets/general.php:2623
-#: modules/isolate/widgets/isolate.php:910
-#: modules/isolate/widgets/isolate.php:1269
-#: modules/isolate/widgets/isolate.php:2580 modules/mount/widgets/mount.php:399
+#: modules/general/widgets/general.php:885
+#: modules/isolate/widgets/isolate.php:422
+#: modules/isolate/widgets/isolate.php:942 modules/mount/widgets/mount.php:399
 #: modules/paranoia/widgets/paranoia.php:365
 #: modules/paranoia/widgets/paranoia.php:433
 #: modules/paranoia/widgets/paranoia.php:551
@@ -447,7 +448,7 @@ msgid "None"
 msgstr ""
 
 #: includes/helper.php:279 modules/custom/widgets/custom.php:640
-#: modules/general/widgets/general.php:1561
+#: modules/general/widgets/general.php:661
 #: modules/mercury/widgets/mercury.php:332
 #: modules/monster/widgets/monster.php:547
 msgid "Fade"
@@ -518,14 +519,11 @@ msgid "Screen"
 msgstr ""
 
 #: includes/helper.php:304 modules/astoria/widgets/astoria.php:504
-#: modules/blog/widgets/blog.php:1021 modules/blog/widgets/blog.php:2503
-#: modules/dragon/widgets/dragon.php:411
+#: modules/blog/widgets/blog.php:915 modules/dragon/widgets/dragon.php:411
 #: modules/elysium/widgets/elysium.php:430
 #: modules/flogia/widgets/flogia.php:381 modules/fluent/widgets/fluent.php:566
-#: modules/general/widgets/general.php:917
-#: modules/general/widgets/general.php:2619
-#: modules/isolate/widgets/isolate.php:895
-#: modules/isolate/widgets/isolate.php:2576 modules/mount/widgets/mount.php:395
+#: modules/general/widgets/general.php:881
+#: modules/isolate/widgets/isolate.php:938 modules/mount/widgets/mount.php:395
 #: modules/pacific/widgets/pacific.php:512 modules/prism/widgets/prism.php:528
 #: modules/reveal/widgets/reveal.php:387 modules/sniper/widgets/sniper.php:415
 #: modules/storker/widgets/storker.php:477
@@ -585,25 +583,21 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:1438
 #: modules/astoria/widgets/astoria.php:1508
 #: modules/avatar/widgets/avatar.php:518 modules/avatar/widgets/avatar.php:578
-#: modules/avatar/widgets/avatar.php:796 modules/blog/widgets/blog.php:1872
-#: modules/blog/widgets/blog.php:1957 modules/blog/widgets/blog.php:2029
-#: modules/blog/widgets/blog.php:2230 modules/blog/widgets/blog.php:2313
-#: modules/blog/widgets/blog.php:2378 modules/blog/widgets/blog.php:2452
-#: modules/blog/widgets/blog.php:2589 modules/blog/widgets/blog.php:2673
-#: modules/blog/widgets/blog.php:2761 modules/blog/widgets/blog.php:2843
-#: modules/blog/widgets/blog.php:2908 modules/blog/widgets/blog.php:3048
-#: modules/blog/widgets/blog.php:3110 modules/blog/widgets/blog.php:3140
-#: modules/blog/widgets/blog.php:3179 modules/blog/widgets/blog.php:3260
-#: modules/blog/widgets/blog.php:3342 modules/blog/widgets/blog.php:3422
-#: modules/blog/widgets/blog.php:3516 modules/blog/widgets/blog.php:3556
-#: modules/blog/widgets/blog.php:3633
-#: modules/crossroad/widgets/crossroad.php:415
-#: modules/crossroad/widgets/crossroad.php:516
-#: modules/crossroad/widgets/crossroad.php:753
-#: modules/crossroad/widgets/crossroad.php:830
-#: modules/crossroad/widgets/crossroad.php:893
-#: modules/crossroad/widgets/crossroad.php:978
-#: modules/crossroad/widgets/crossroad.php:1096
+#: modules/avatar/widgets/avatar.php:796 modules/blog/widgets/blog.php:1001
+#: modules/blog/widgets/blog.php:1085 modules/blog/widgets/blog.php:1173
+#: modules/blog/widgets/blog.php:1255 modules/blog/widgets/blog.php:1320
+#: modules/blog/widgets/blog.php:1460 modules/blog/widgets/blog.php:1522
+#: modules/blog/widgets/blog.php:1552 modules/blog/widgets/blog.php:1591
+#: modules/blog/widgets/blog.php:1672 modules/blog/widgets/blog.php:1754
+#: modules/blog/widgets/blog.php:1834 modules/blog/widgets/blog.php:1928
+#: modules/blog/widgets/blog.php:1968 modules/blog/widgets/blog.php:2045
+#: modules/crossroad/widgets/crossroad.php:427
+#: modules/crossroad/widgets/crossroad.php:528
+#: modules/crossroad/widgets/crossroad.php:765
+#: modules/crossroad/widgets/crossroad.php:842
+#: modules/crossroad/widgets/crossroad.php:905
+#: modules/crossroad/widgets/crossroad.php:990
+#: modules/crossroad/widgets/crossroad.php:1108
 #: modules/custom/widgets/custom.php:717 modules/custom/widgets/custom.php:828
 #: modules/custom/widgets/custom.php:891 modules/custom/widgets/custom.php:1069
 #: modules/custom/widgets/custom.php:1172
@@ -650,45 +644,39 @@ msgstr ""
 #: modules/fluent/widgets/fluent.php:1125
 #: modules/fluent/widgets/fluent.php:1215
 #: modules/fluent/widgets/fluent.php:1346
-#: modules/general/widgets/general.php:1233
-#: modules/general/widgets/general.php:1255
-#: modules/general/widgets/general.php:1974
-#: modules/general/widgets/general.php:2058
-#: modules/general/widgets/general.php:2130
-#: modules/general/widgets/general.php:2331
-#: modules/general/widgets/general.php:2428
-#: modules/general/widgets/general.php:2493
-#: modules/general/widgets/general.php:2567
-#: modules/general/widgets/general.php:2731
-#: modules/general/widgets/general.php:2873
-#: modules/general/widgets/general.php:2925
-#: modules/general/widgets/general.php:3089
-#: modules/general/widgets/general.php:3202
-#: modules/general/widgets/general.php:3333
-#: modules/general/widgets/general.php:3400
-#: modules/general/widgets/general.php:3467
-#: modules/general/widgets/general.php:3631
-#: modules/general/widgets/general.php:3694
-#: modules/general/widgets/general.php:3724
-#: modules/isolate/widgets/isolate.php:1941
-#: modules/isolate/widgets/isolate.php:2026
-#: modules/isolate/widgets/isolate.php:2098
-#: modules/isolate/widgets/isolate.php:2302
-#: modules/isolate/widgets/isolate.php:2385
-#: modules/isolate/widgets/isolate.php:2450
-#: modules/isolate/widgets/isolate.php:2524
-#: modules/isolate/widgets/isolate.php:2750
-#: modules/isolate/widgets/isolate.php:2827
-#: modules/isolate/widgets/isolate.php:2882
-#: modules/isolate/widgets/isolate.php:2934
-#: modules/isolate/widgets/isolate.php:3036
-#: modules/isolate/widgets/isolate.php:3134
-#: modules/isolate/widgets/isolate.php:3262
-#: modules/isolate/widgets/isolate.php:3324
-#: modules/isolate/widgets/isolate.php:3412
-#: modules/isolate/widgets/isolate.php:3527
-#: modules/isolate/widgets/isolate.php:3590
-#: modules/isolate/widgets/isolate.php:3674 modules/knily/widgets/knily.php:560
+#: modules/fortune/widgets/fortune.php:467
+#: modules/fortune/widgets/fortune.php:545
+#: modules/fortune/widgets/fortune.php:598
+#: modules/fortune/widgets/fortune.php:636
+#: modules/fortune/widgets/fortune.php:760
+#: modules/fortune/widgets/fortune.php:878
+#: modules/fortune/widgets/fortune.php:1020
+#: modules/fortune/widgets/fortune.php:1109
+#: modules/general/widgets/general.php:333
+#: modules/general/widgets/general.php:355
+#: modules/general/widgets/general.php:993
+#: modules/general/widgets/general.php:1151
+#: modules/general/widgets/general.php:1203
+#: modules/general/widgets/general.php:1367
+#: modules/general/widgets/general.php:1480
+#: modules/general/widgets/general.php:1611
+#: modules/general/widgets/general.php:1678
+#: modules/general/widgets/general.php:1745
+#: modules/general/widgets/general.php:1909
+#: modules/general/widgets/general.php:1972
+#: modules/general/widgets/general.php:2002
+#: modules/isolate/widgets/isolate.php:1112
+#: modules/isolate/widgets/isolate.php:1217
+#: modules/isolate/widgets/isolate.php:1272
+#: modules/isolate/widgets/isolate.php:1324
+#: modules/isolate/widgets/isolate.php:1426
+#: modules/isolate/widgets/isolate.php:1524
+#: modules/isolate/widgets/isolate.php:1652
+#: modules/isolate/widgets/isolate.php:1714
+#: modules/isolate/widgets/isolate.php:1802
+#: modules/isolate/widgets/isolate.php:1917
+#: modules/isolate/widgets/isolate.php:1980
+#: modules/isolate/widgets/isolate.php:2064 modules/knily/widgets/knily.php:560
 #: modules/knily/widgets/knily.php:631 modules/knily/widgets/knily.php:703
 #: modules/knily/widgets/knily.php:791 modules/knily/widgets/knily.php:871
 #: modules/knily/widgets/knily.php:947 modules/knily/widgets/knily.php:1041
@@ -757,15 +745,15 @@ msgstr ""
 #: modules/remote-fraction/widgets/remote-fraction.php:272
 #: modules/remote-pagination/widgets/remote-pagination.php:255
 #: modules/remote-pagination/widgets/remote-pagination.php:338
-#: modules/reveal/widgets/reveal.php:486 modules/reveal/widgets/reveal.php:574
-#: modules/reveal/widgets/reveal.php:618 modules/reveal/widgets/reveal.php:710
-#: modules/reveal/widgets/reveal.php:760 modules/reveal/widgets/reveal.php:836
-#: modules/reveal/widgets/reveal.php:886 modules/reveal/widgets/reveal.php:939
-#: modules/reveal/widgets/reveal.php:996 modules/rubix/widgets/rubix.php:533
-#: modules/rubix/widgets/rubix.php:574 modules/rubix/widgets/rubix.php:645
-#: modules/rubix/widgets/rubix.php:716 modules/rubix/widgets/rubix.php:745
-#: modules/rubix/widgets/rubix.php:869 modules/rubix/widgets/rubix.php:964
-#: modules/rubix/widgets/rubix.php:1294 modules/rubix/widgets/rubix.php:1340
+#: modules/reveal/widgets/reveal.php:486 modules/reveal/widgets/reveal.php:601
+#: modules/reveal/widgets/reveal.php:645 modules/reveal/widgets/reveal.php:738
+#: modules/reveal/widgets/reveal.php:788 modules/reveal/widgets/reveal.php:865
+#: modules/reveal/widgets/reveal.php:915 modules/reveal/widgets/reveal.php:968
+#: modules/reveal/widgets/reveal.php:1025 modules/rubix/widgets/rubix.php:542
+#: modules/rubix/widgets/rubix.php:583 modules/rubix/widgets/rubix.php:654
+#: modules/rubix/widgets/rubix.php:725 modules/rubix/widgets/rubix.php:754
+#: modules/rubix/widgets/rubix.php:878 modules/rubix/widgets/rubix.php:973
+#: modules/rubix/widgets/rubix.php:1303 modules/rubix/widgets/rubix.php:1349
 #: modules/sequester/widgets/sequester.php:538
 #: modules/sequester/widgets/sequester.php:610
 #: modules/sequester/widgets/sequester.php:662
@@ -861,16 +849,12 @@ msgstr ""
 msgid "Luminosity"
 msgstr ""
 
-#: includes/helper.php:325 modules/blog/widgets/blog.php:921
-#: modules/blog/widgets/blog.php:1531 modules/blog/widgets/blog.php:1998
+#: includes/helper.php:325 modules/blog/widgets/blog.php:730
 #: modules/custom/widgets/custom.php:1136
 #: modules/flexure/widgets/flexure.php:829
-#: modules/general/widgets/general.php:817
-#: modules/general/widgets/general.php:1633
-#: modules/general/widgets/general.php:2099
-#: modules/isolate/widgets/isolate.php:795
-#: modules/isolate/widgets/isolate.php:1600
-#: modules/isolate/widgets/isolate.php:2067
+#: modules/fortune/widgets/fortune.php:832
+#: modules/general/widgets/general.php:733
+#: modules/isolate/widgets/isolate.php:753
 #: modules/remote-arrows/widgets/remote-arrows.php:95
 msgid "Default"
 msgstr ""
@@ -896,22 +880,18 @@ msgstr ""
 
 #: includes/helper.php:329 includes/helper.php:361
 #: modules/astoria/widgets/astoria.php:129
-#: modules/avatar/widgets/avatar.php:175 modules/blog/widgets/blog.php:387
-#: modules/blog/widgets/blog.php:415 modules/blog/widgets/blog.php:639
-#: modules/blog/widgets/blog.php:662
-#: modules/crossroad/widgets/crossroad.php:282
+#: modules/avatar/widgets/avatar.php:175 modules/blog/widgets/blog.php:395
+#: modules/blog/widgets/blog.php:423
+#: modules/crossroad/widgets/crossroad.php:295
 #: modules/elysium/widgets/elysium.php:156
 #: modules/event-calendar/widgets/event-calendar.php:99
 #: modules/fiestar/widgets/fiestar.php:158
 #: modules/flexure/widgets/flexure.php:295
 #: modules/flogia/widgets/flogia.php:234 modules/flogia/widgets/flogia.php:830
 #: modules/fluent/widgets/fluent.php:102
-#: modules/general/widgets/general.php:125
-#: modules/general/widgets/general.php:507
-#: modules/general/widgets/general.php:530
-#: modules/isolate/widgets/isolate.php:240
-#: modules/isolate/widgets/isolate.php:511
-#: modules/isolate/widgets/isolate.php:534 modules/knily/widgets/knily.php:133
+#: modules/fortune/widgets/fortune.php:194
+#: modules/general/widgets/general.php:115
+#: modules/isolate/widgets/isolate.php:215 modules/knily/widgets/knily.php:133
 #: modules/knily/widgets/knily.php:1799 modules/marble/widgets/marble.php:132
 #: modules/mercury/widgets/mercury.php:130
 #: modules/monster/widgets/monster.php:214 modules/mount/widgets/mount.php:154
@@ -922,7 +902,7 @@ msgstr ""
 #: modules/remote-fraction/widgets/remote-fraction.php:142
 #: modules/remote-pagination/widgets/remote-pagination.php:176
 #: modules/remote-thumbs/widgets/remote-thumbs.php:185
-#: modules/rubix/widgets/rubix.php:165
+#: modules/rubix/widgets/rubix.php:174
 #: modules/sequester/widgets/sequester.php:166
 #: modules/sniper/widgets/sniper.php:144
 #: modules/storker/widgets/storker.php:121
@@ -1056,9 +1036,7 @@ msgstr ""
 msgid "p"
 msgstr ""
 
-#: includes/helper.php:637 modules/blog/widgets/blog.php:620
-#: modules/general/widgets/general.php:487
-#: modules/isolate/widgets/isolate.php:491
+#: includes/helper.php:637
 msgid "Select Menu"
 msgstr ""
 
@@ -1071,8 +1049,9 @@ msgstr ""
 #: modules/dragon/widgets/dragon.php:55 modules/elysium/widgets/elysium.php:57
 #: modules/event-calendar/widgets/event-calendar.php:67
 #: modules/fiestar/widgets/fiestar.php:67 modules/flogia/widgets/flogia.php:56
-#: modules/fluent/widgets/fluent.php:63 modules/general/widgets/general.php:86
-#: modules/isolate/widgets/isolate.php:71 modules/knily/widgets/knily.php:70
+#: modules/fluent/widgets/fluent.php:63 modules/fortune/widgets/fortune.php:55
+#: modules/general/widgets/general.php:76
+#: modules/isolate/widgets/isolate.php:73 modules/knily/widgets/knily.php:70
 #: modules/marble/widgets/marble.php:66 modules/mercury/widgets/mercury.php:66
 #: modules/monster/widgets/monster.php:57
 #: modules/monster/widgets/monster.php:394 modules/mount/widgets/mount.php:57
@@ -1093,13 +1072,15 @@ msgid "Layout"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:69 modules/avatar/widgets/avatar.php:202
-#: modules/crossroad/widgets/crossroad.php:229
-#: modules/crossroad/widgets/crossroad.php:1169
+#: modules/blog/widgets/blog.php:125
+#: modules/crossroad/widgets/crossroad.php:242
+#: modules/crossroad/widgets/crossroad.php:1181
 #: modules/elysium/widgets/elysium.php:698
 #: modules/elysium/widgets/elysium.php:770
 #: modules/event-calendar/widgets/event-calendar.php:74
 #: modules/fiestar/widgets/fiestar.php:116
-#: modules/flexure/widgets/flexure.php:183 modules/knily/widgets/knily.php:77
+#: modules/flexure/widgets/flexure.php:183
+#: modules/fortune/widgets/fortune.php:62 modules/knily/widgets/knily.php:77
 #: modules/marble/widgets/marble.php:89
 #: modules/pagepiling/widgets/pagepiling.php:1144
 #: modules/paranoia/widgets/paranoia.php:66 modules/prism/widgets/prism.php:72
@@ -1107,27 +1088,29 @@ msgstr ""
 #: modules/remote-pagination/widgets/remote-pagination.php:357
 #: modules/remote-thumbs/widgets/remote-thumbs.php:268
 #: modules/remote-thumbs/widgets/remote-thumbs.php:340
-#: modules/reveal/widgets/reveal.php:225 modules/rubix/widgets/rubix.php:544
-#: modules/rubix/widgets/rubix.php:1268 modules/sniper/widgets/sniper.php:61
+#: modules/reveal/widgets/reveal.php:225 modules/rubix/widgets/rubix.php:553
+#: modules/rubix/widgets/rubix.php:1277 modules/sniper/widgets/sniper.php:61
 #: modules/storker/widgets/storker.php:74 modules/vertex/widgets/vertex.php:90
 #: modules/wooexpand/widgets/wooexpand.php:64
 msgid "Height"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:95
+#: modules/fortune/widgets/fortune.php:88
 #: modules/wooexpand/widgets/wooexpand.php:81
 msgid "Content Width"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:121
-#: modules/avatar/widgets/avatar.php:167 modules/blog/widgets/blog.php:379
-#: modules/crossroad/widgets/crossroad.php:274
+#: modules/avatar/widgets/avatar.php:167 modules/blog/widgets/blog.php:387
+#: modules/crossroad/widgets/crossroad.php:287
 #: modules/elysium/widgets/elysium.php:148
 #: modules/event-calendar/widgets/event-calendar.php:91
 #: modules/fiestar/widgets/fiestar.php:150
 #: modules/flogia/widgets/flogia.php:226 modules/flogia/widgets/flogia.php:822
-#: modules/fluent/widgets/fluent.php:94 modules/general/widgets/general.php:117
-#: modules/isolate/widgets/isolate.php:232 modules/knily/widgets/knily.php:125
+#: modules/fluent/widgets/fluent.php:94 modules/fortune/widgets/fortune.php:186
+#: modules/general/widgets/general.php:107
+#: modules/isolate/widgets/isolate.php:207 modules/knily/widgets/knily.php:125
 #: modules/knily/widgets/knily.php:1791 modules/marble/widgets/marble.php:124
 #: modules/mercury/widgets/mercury.php:122
 #: modules/monster/widgets/monster.php:206 modules/mount/widgets/mount.php:146
@@ -1139,7 +1122,7 @@ msgstr ""
 #: modules/remote-fraction/widgets/remote-fraction.php:134
 #: modules/remote-pagination/widgets/remote-pagination.php:168
 #: modules/remote-thumbs/widgets/remote-thumbs.php:177
-#: modules/rubix/widgets/rubix.php:157
+#: modules/rubix/widgets/rubix.php:166
 #: modules/sequester/widgets/sequester.php:158
 #: modules/sniper/widgets/sniper.php:136
 #: modules/storker/widgets/storker.php:113
@@ -1154,23 +1137,18 @@ msgid "Alignment"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:125
-#: modules/avatar/widgets/avatar.php:171 modules/blog/widgets/blog.php:383
-#: modules/blog/widgets/blog.php:411 modules/blog/widgets/blog.php:635
-#: modules/blog/widgets/blog.php:658
-#: modules/crossroad/widgets/crossroad.php:278
+#: modules/avatar/widgets/avatar.php:171 modules/blog/widgets/blog.php:391
+#: modules/blog/widgets/blog.php:419
+#: modules/crossroad/widgets/crossroad.php:291
 #: modules/custom/widgets/custom.php:1046
 #: modules/elysium/widgets/elysium.php:152
 #: modules/event-calendar/widgets/event-calendar.php:95
 #: modules/fiestar/widgets/fiestar.php:154
 #: modules/flogia/widgets/flogia.php:230 modules/flogia/widgets/flogia.php:826
-#: modules/fluent/widgets/fluent.php:98 modules/general/widgets/general.php:121
-#: modules/general/widgets/general.php:503
-#: modules/general/widgets/general.php:526
-#: modules/general/widgets/general.php:725
-#: modules/isolate/widgets/isolate.php:236
-#: modules/isolate/widgets/isolate.php:260
-#: modules/isolate/widgets/isolate.php:507
-#: modules/isolate/widgets/isolate.php:530 modules/knily/widgets/knily.php:129
+#: modules/fluent/widgets/fluent.php:98 modules/fortune/widgets/fortune.php:190
+#: modules/general/widgets/general.php:111
+#: modules/isolate/widgets/isolate.php:211
+#: modules/isolate/widgets/isolate.php:235 modules/knily/widgets/knily.php:129
 #: modules/marble/widgets/marble.php:128
 #: modules/mercury/widgets/mercury.php:126
 #: modules/monster/widgets/monster.php:210 modules/mount/widgets/mount.php:150
@@ -1184,7 +1162,7 @@ msgstr ""
 #: modules/remote-fraction/widgets/remote-fraction.php:138
 #: modules/remote-pagination/widgets/remote-pagination.php:172
 #: modules/remote-thumbs/widgets/remote-thumbs.php:181
-#: modules/rubix/widgets/rubix.php:161
+#: modules/rubix/widgets/rubix.php:170
 #: modules/sequester/widgets/sequester.php:162
 #: modules/sniper/widgets/sniper.php:140
 #: modules/storker/widgets/storker.php:117 modules/tango/widgets/tango.php:201
@@ -1199,24 +1177,19 @@ msgid "Left"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:133
-#: modules/avatar/widgets/avatar.php:179 modules/blog/widgets/blog.php:391
-#: modules/blog/widgets/blog.php:419 modules/blog/widgets/blog.php:643
-#: modules/blog/widgets/blog.php:666
-#: modules/crossroad/widgets/crossroad.php:286
+#: modules/avatar/widgets/avatar.php:179 modules/blog/widgets/blog.php:399
+#: modules/blog/widgets/blog.php:427
+#: modules/crossroad/widgets/crossroad.php:299
 #: modules/custom/widgets/custom.php:1047
 #: modules/elysium/widgets/elysium.php:160
 #: modules/event-calendar/widgets/event-calendar.php:103
 #: modules/fiestar/widgets/fiestar.php:162
 #: modules/flogia/widgets/flogia.php:238 modules/flogia/widgets/flogia.php:834
 #: modules/fluent/widgets/fluent.php:106
-#: modules/general/widgets/general.php:129
-#: modules/general/widgets/general.php:511
-#: modules/general/widgets/general.php:534
-#: modules/general/widgets/general.php:730
-#: modules/isolate/widgets/isolate.php:244
-#: modules/isolate/widgets/isolate.php:264
-#: modules/isolate/widgets/isolate.php:515
-#: modules/isolate/widgets/isolate.php:538 modules/knily/widgets/knily.php:137
+#: modules/fortune/widgets/fortune.php:198
+#: modules/general/widgets/general.php:119
+#: modules/isolate/widgets/isolate.php:219
+#: modules/isolate/widgets/isolate.php:239 modules/knily/widgets/knily.php:137
 #: modules/marble/widgets/marble.php:136
 #: modules/mercury/widgets/mercury.php:134
 #: modules/monster/widgets/monster.php:218 modules/mount/widgets/mount.php:158
@@ -1229,7 +1202,7 @@ msgstr ""
 #: modules/remote-fraction/widgets/remote-fraction.php:146
 #: modules/remote-pagination/widgets/remote-pagination.php:180
 #: modules/remote-thumbs/widgets/remote-thumbs.php:189
-#: modules/rubix/widgets/rubix.php:169
+#: modules/rubix/widgets/rubix.php:178
 #: modules/sequester/widgets/sequester.php:170
 #: modules/sniper/widgets/sniper.php:148
 #: modules/storker/widgets/storker.php:125 modules/tango/widgets/tango.php:209
@@ -1244,8 +1217,9 @@ msgid "Right"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:146 modules/dragon/widgets/dragon.php:95
-#: modules/general/widgets/general.php:195
-#: modules/isolate/widgets/isolate.php:138 modules/mount/widgets/mount.php:97
+#: modules/fortune/widgets/fortune.php:115
+#: modules/general/widgets/general.php:139
+#: modules/isolate/widgets/isolate.php:113 modules/mount/widgets/mount.php:97
 #: modules/multiscroll/widgets/multiscroll.php:416
 #: modules/pagepiling/widgets/pagepiling.php:215
 #: modules/paranoia/widgets/paranoia.php:88
@@ -1256,15 +1230,16 @@ msgid "Show Sub Title"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:156 modules/avatar/widgets/avatar.php:90
-#: modules/blog/widgets/blog.php:154
-#: modules/crossroad/widgets/crossroad.php:299
+#: modules/blog/widgets/blog.php:162
+#: modules/crossroad/widgets/crossroad.php:312
 #: modules/dragon/widgets/dragon.php:86 modules/elysium/widgets/elysium.php:98
 #: modules/event-calendar/widgets/event-calendar.php:116
 #: modules/fiestar/widgets/fiestar.php:184
 #: modules/flexure/widgets/flexure.php:232
 #: modules/flogia/widgets/flogia.php:119 modules/fluent/widgets/fluent.php:134
-#: modules/general/widgets/general.php:204
-#: modules/isolate/widgets/isolate.php:129 modules/knily/widgets/knily.php:189
+#: modules/fortune/widgets/fortune.php:125
+#: modules/general/widgets/general.php:148
+#: modules/isolate/widgets/isolate.php:104 modules/knily/widgets/knily.php:189
 #: modules/marble/widgets/marble.php:158
 #: modules/mercury/widgets/mercury.php:186
 #: modules/monster/widgets/monster.php:123 modules/mount/widgets/mount.php:88
@@ -1273,7 +1248,7 @@ msgstr ""
 #: modules/pagepiling/widgets/pagepiling.php:206
 #: modules/paranoia/widgets/paranoia.php:98
 #: modules/pieces/widgets/pieces.php:136 modules/prism/widgets/prism.php:98
-#: modules/reveal/widgets/reveal.php:261 modules/rubix/widgets/rubix.php:221
+#: modules/reveal/widgets/reveal.php:261 modules/rubix/widgets/rubix.php:230
 #: modules/sequester/widgets/sequester.php:82
 #: modules/sniper/widgets/sniper.php:87 modules/storker/widgets/storker.php:190
 #: modules/tango/widgets/tango.php:123 modules/vertex/widgets/vertex.php:159
@@ -1286,16 +1261,17 @@ msgid "Show Title"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:166
-#: modules/avatar/widgets/avatar.php:128 modules/blog/widgets/blog.php:366
-#: modules/crossroad/widgets/crossroad.php:309
+#: modules/avatar/widgets/avatar.php:128 modules/blog/widgets/blog.php:374
+#: modules/crossroad/widgets/crossroad.php:322
 #: modules/dragon/widgets/dragon.php:140
 #: modules/elysium/widgets/elysium.php:135
 #: modules/fiestar/widgets/fiestar.php:194
 #: modules/flexure/widgets/flexure.php:277
 #: modules/flexure/widgets/flexure.php:321
 #: modules/flogia/widgets/flogia.php:129 modules/fluent/widgets/fluent.php:144
-#: modules/general/widgets/general.php:213
-#: modules/isolate/widgets/isolate.php:219 modules/knily/widgets/knily.php:199
+#: modules/fortune/widgets/fortune.php:134
+#: modules/general/widgets/general.php:157
+#: modules/isolate/widgets/isolate.php:194 modules/knily/widgets/knily.php:199
 #: modules/marble/widgets/marble.php:168
 #: modules/mercury/widgets/mercury.php:196
 #: modules/monster/widgets/monster.php:193 modules/mount/widgets/mount.php:133
@@ -1305,7 +1281,7 @@ msgstr ""
 #: modules/paranoia/widgets/paranoia.php:108
 #: modules/pieces/widgets/pieces.php:146 modules/prism/widgets/prism.php:108
 #: modules/prism/widgets/prism.php:141 modules/reveal/widgets/reveal.php:271
-#: modules/rubix/widgets/rubix.php:231
+#: modules/rubix/widgets/rubix.php:240
 #: modules/sequester/widgets/sequester.php:145
 #: modules/sniper/widgets/sniper.php:123
 #: modules/storker/widgets/storker.php:200 modules/tango/widgets/tango.php:184
@@ -1318,12 +1294,13 @@ msgstr ""
 msgid "Title HTML Tag"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:179 modules/blog/widgets/blog.php:164
+#: modules/astoria/widgets/astoria.php:179 modules/blog/widgets/blog.php:172
 #: modules/elysium/widgets/elysium.php:107
 #: modules/flogia/widgets/flogia.php:142 modules/fluent/widgets/fluent.php:157
-#: modules/knily/widgets/knily.php:212 modules/mercury/widgets/mercury.php:209
+#: modules/fortune/widgets/fortune.php:147 modules/knily/widgets/knily.php:212
+#: modules/mercury/widgets/mercury.php:209
 #: modules/paranoia/widgets/paranoia.php:121
-#: modules/reveal/widgets/reveal.php:284 modules/rubix/widgets/rubix.php:244
+#: modules/reveal/widgets/reveal.php:284 modules/rubix/widgets/rubix.php:253
 #: modules/storker/widgets/storker.php:213
 msgid "Show Text"
 msgstr ""
@@ -1341,17 +1318,17 @@ msgstr ""
 msgid "Show Social Link"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:212 modules/blog/widgets/blog.php:236
+#: modules/astoria/widgets/astoria.php:212 modules/blog/widgets/blog.php:244
 #: modules/fluent/widgets/fluent.php:297
-#: modules/general/widgets/general.php:276
-#: modules/isolate/widgets/isolate.php:189
+#: modules/general/widgets/general.php:220
+#: modules/isolate/widgets/isolate.php:164
 #: modules/woocommerce/widgets/woocommerce.php:174
 msgid "Show Scroll Button"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:223
 #: modules/astoria/widgets/astoria.php:496
-#: modules/avatar/widgets/avatar.php:240 modules/blog/widgets/blog.php:2495
+#: modules/avatar/widgets/avatar.php:240 modules/blog/widgets/blog.php:907
 #: modules/custom/widgets/custom.php:154 modules/dragon/widgets/dragon.php:177
 #: modules/dragon/widgets/dragon.php:403
 #: modules/elysium/widgets/elysium.php:186
@@ -1359,10 +1336,12 @@ msgstr ""
 #: modules/fiestar/widgets/fiestar.php:361
 #: modules/flexure/widgets/flexure.php:62 modules/flogia/widgets/flogia.php:373
 #: modules/fluent/widgets/fluent.php:558
-#: modules/general/widgets/general.php:1149
-#: modules/general/widgets/general.php:2611
-#: modules/isolate/widgets/isolate.php:1127
-#: modules/isolate/widgets/isolate.php:2568 modules/knily/widgets/knily.php:504
+#: modules/fortune/widgets/fortune.php:214
+#: modules/fortune/widgets/fortune.php:447
+#: modules/general/widgets/general.php:249
+#: modules/general/widgets/general.php:873
+#: modules/isolate/widgets/isolate.php:280
+#: modules/isolate/widgets/isolate.php:930 modules/knily/widgets/knily.php:504
 #: modules/marble/widgets/marble.php:344
 #: modules/monster/widgets/monster.php:233
 #: modules/monster/widgets/monster.php:672 modules/mount/widgets/mount.php:173
@@ -1388,19 +1367,21 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:232
 #: modules/astoria/widgets/astoria.php:758
 #: modules/dragon/widgets/dragon.php:186 modules/dragon/widgets/dragon.php:598
-#: modules/general/widgets/general.php:1158
-#: modules/general/widgets/general.php:1600
-#: modules/general/widgets/general.php:2863
-#: modules/isolate/widgets/isolate.php:1136
-#: modules/isolate/widgets/isolate.php:1567
-#: modules/isolate/widgets/isolate.php:2872 modules/mount/widgets/mount.php:182
+#: modules/fortune/widgets/fortune.php:232
+#: modules/fortune/widgets/fortune.php:535
+#: modules/general/widgets/general.php:258
+#: modules/general/widgets/general.php:700
+#: modules/general/widgets/general.php:1141
+#: modules/isolate/widgets/isolate.php:289
+#: modules/isolate/widgets/isolate.php:720
+#: modules/isolate/widgets/isolate.php:1262 modules/mount/widgets/mount.php:182
 #: modules/mount/widgets/mount.php:641
 #: modules/multiscroll/widgets/multiscroll.php:68
 #: modules/pagepiling/widgets/pagepiling.php:68
 #: modules/pagepiling/widgets/pagepiling.php:609
 #: modules/paranoia/widgets/paranoia.php:159
 #: modules/paranoia/widgets/paranoia.php:401
-#: modules/reveal/widgets/reveal.php:90 modules/reveal/widgets/reveal.php:607
+#: modules/reveal/widgets/reveal.php:90 modules/reveal/widgets/reveal.php:634
 #: modules/sequester/widgets/sequester.php:194
 #: modules/sequester/widgets/sequester.php:600
 #: modules/sniper/widgets/sniper.php:172 modules/sniper/widgets/sniper.php:520
@@ -1411,11 +1392,11 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:370
 #: modules/astoria/widgets/astoria.php:583
 #: modules/avatar/widgets/avatar.php:249 modules/avatar/widgets/avatar.php:507
-#: modules/blog/widgets/blog.php:1296 modules/blog/widgets/blog.php:1499
-#: modules/blog/widgets/blog.php:2546 modules/blog/widgets/blog.php:3507
-#: modules/crossroad/widgets/crossroad.php:76
-#: modules/crossroad/widgets/crossroad.php:405
-#: modules/crossroad/widgets/crossroad.php:743
+#: modules/blog/widgets/blog.php:495 modules/blog/widgets/blog.php:698
+#: modules/blog/widgets/blog.php:958 modules/blog/widgets/blog.php:1919
+#: modules/crossroad/widgets/crossroad.php:89
+#: modules/crossroad/widgets/crossroad.php:417
+#: modules/crossroad/widgets/crossroad.php:755
 #: modules/custom/widgets/custom.php:219 modules/dragon/widgets/dragon.php:196
 #: modules/dragon/widgets/dragon.php:322 modules/dragon/widgets/dragon.php:488
 #: modules/elysium/widgets/elysium.php:195
@@ -1428,14 +1409,16 @@ msgstr ""
 #: modules/flexure/widgets/flexure.php:394
 #: modules/flogia/widgets/flogia.php:437 modules/fluent/widgets/fluent.php:373
 #: modules/fluent/widgets/fluent.php:641 modules/fluent/widgets/fluent.php:1118
-#: modules/general/widgets/general.php:1169
-#: modules/general/widgets/general.php:1362
-#: modules/general/widgets/general.php:1601
-#: modules/general/widgets/general.php:2684
-#: modules/isolate/widgets/isolate.php:1146
-#: modules/isolate/widgets/isolate.php:1355
-#: modules/isolate/widgets/isolate.php:1568
-#: modules/isolate/widgets/isolate.php:2708 modules/knily/widgets/knily.php:549
+#: modules/fortune/widgets/fortune.php:242
+#: modules/fortune/widgets/fortune.php:457
+#: modules/general/widgets/general.php:269
+#: modules/general/widgets/general.php:462
+#: modules/general/widgets/general.php:701
+#: modules/general/widgets/general.php:946
+#: modules/isolate/widgets/isolate.php:299
+#: modules/isolate/widgets/isolate.php:508
+#: modules/isolate/widgets/isolate.php:721
+#: modules/isolate/widgets/isolate.php:1070 modules/knily/widgets/knily.php:549
 #: modules/marble/widgets/marble.php:407
 #: modules/mercury/widgets/mercury.php:459
 #: modules/monster/widgets/monster.php:252
@@ -1454,7 +1437,7 @@ msgstr ""
 #: modules/prism/widgets/prism.php:175 modules/prism/widgets/prism.php:415
 #: modules/prism/widgets/prism.php:586 modules/reveal/widgets/reveal.php:80
 #: modules/reveal/widgets/reveal.php:347 modules/reveal/widgets/reveal.php:466
-#: modules/reveal/widgets/reveal.php:932 modules/rubix/widgets/rubix.php:563
+#: modules/reveal/widgets/reveal.php:961 modules/rubix/widgets/rubix.php:572
 #: modules/sequester/widgets/sequester.php:205
 #: modules/sequester/widgets/sequester.php:337
 #: modules/sequester/widgets/sequester.php:496
@@ -1478,8 +1461,9 @@ msgstr ""
 #: modules/avatar/widgets/avatar.php:259 modules/dragon/widgets/dragon.php:206
 #: modules/elysium/widgets/elysium.php:205
 #: modules/flexure/widgets/flexure.php:82
-#: modules/general/widgets/general.php:1179
-#: modules/isolate/widgets/isolate.php:1156
+#: modules/fortune/widgets/fortune.php:297
+#: modules/general/widgets/general.php:279
+#: modules/isolate/widgets/isolate.php:309
 #: modules/monster/widgets/monster.php:262 modules/mount/widgets/mount.php:202
 #: modules/multiscroll/widgets/multiscroll.php:90
 #: modules/pagepiling/widgets/pagepiling.php:90
@@ -1493,16 +1477,14 @@ msgstr ""
 
 #: modules/astoria/widgets/astoria.php:266
 #: modules/astoria/widgets/astoria.php:472
-#: modules/avatar/widgets/avatar.php:273 modules/blog/widgets/blog.php:210
-#: modules/blog/widgets/blog.php:837 modules/blog/widgets/blog.php:1401
-#: modules/crossroad/widgets/crossroad.php:137
+#: modules/avatar/widgets/avatar.php:273 modules/blog/widgets/blog.php:218
+#: modules/blog/widgets/blog.php:600
+#: modules/crossroad/widgets/crossroad.php:150
 #: modules/dragon/widgets/dragon.php:220
-#: modules/general/widgets/general.php:710
-#: modules/general/widgets/general.php:1193
-#: modules/general/widgets/general.php:1471
-#: modules/isolate/widgets/isolate.php:713
-#: modules/isolate/widgets/isolate.php:1170
-#: modules/isolate/widgets/isolate.php:1458 modules/knily/widgets/knily.php:332
+#: modules/general/widgets/general.php:293
+#: modules/general/widgets/general.php:571
+#: modules/isolate/widgets/isolate.php:323
+#: modules/isolate/widgets/isolate.php:611 modules/knily/widgets/knily.php:332
 #: modules/multiscroll/widgets/multiscroll.php:115
 #: modules/pagepiling/widgets/pagepiling.php:104
 #: modules/sequester/widgets/sequester.php:230
@@ -1512,16 +1494,17 @@ msgid "Button Text"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:268
+#: modules/fortune/widgets/fortune.php:254
 #: modules/paranoia/widgets/paranoia.php:181
 msgid "Explore our works"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:277
 #: modules/avatar/widgets/avatar.php:284
-#: modules/crossroad/widgets/crossroad.php:148
+#: modules/crossroad/widgets/crossroad.php:161
 #: modules/dragon/widgets/dragon.php:231
-#: modules/general/widgets/general.php:1204
-#: modules/isolate/widgets/isolate.php:1181
+#: modules/general/widgets/general.php:304
+#: modules/isolate/widgets/isolate.php:334
 #: modules/multiscroll/widgets/multiscroll.php:126
 #: modules/pagepiling/widgets/pagepiling.php:115
 #: modules/sequester/widgets/sequester.php:241
@@ -1530,24 +1513,23 @@ msgstr ""
 
 #: modules/astoria/widgets/astoria.php:290
 #: modules/astoria/widgets/astoria.php:802
-#: modules/avatar/widgets/avatar.php:570 modules/blog/widgets/blog.php:481
-#: modules/blog/widgets/blog.php:1500 modules/blog/widgets/blog.php:3413
-#: modules/blog/widgets/blog.php:3547
-#: modules/crossroad/widgets/crossroad.php:883
+#: modules/avatar/widgets/avatar.php:570 modules/blog/widgets/blog.php:699
+#: modules/blog/widgets/blog.php:1825 modules/blog/widgets/blog.php:1959
+#: modules/crossroad/widgets/crossroad.php:895
 #: modules/elysium/widgets/elysium.php:219
 #: modules/elysium/widgets/elysium.php:535
 #: modules/fluent/widgets/fluent.php:764
-#: modules/general/widgets/general.php:349
-#: modules/isolate/widgets/isolate.php:349 modules/knily/widgets/knily.php:620
+#: modules/fortune/widgets/fortune.php:311
+#: modules/fortune/widgets/fortune.php:588 modules/knily/widgets/knily.php:620
 #: modules/mercury/widgets/mercury.php:530
 #: modules/paranoia/widgets/paranoia.php:238
 #: modules/paranoia/widgets/paranoia.php:469
 #: modules/prism/widgets/prism.php:199 modules/prism/widgets/prism.php:685
 #: modules/remote-arrows/widgets/remote-arrows.php:138
 #: modules/remote-arrows/widgets/remote-arrows.php:172
-#: modules/reveal/widgets/reveal.php:169 modules/reveal/widgets/reveal.php:699
-#: modules/reveal/widgets/reveal.php:989 modules/rubix/widgets/rubix.php:634
-#: modules/rubix/widgets/rubix.php:709 modules/storker/widgets/storker.php:585
+#: modules/reveal/widgets/reveal.php:169 modules/reveal/widgets/reveal.php:727
+#: modules/reveal/widgets/reveal.php:1018 modules/rubix/widgets/rubix.php:643
+#: modules/rubix/widgets/rubix.php:718 modules/storker/widgets/storker.php:585
 #: modules/woocircle/widgets/woocircle.php:914
 #: modules/wooexpand/widgets/wooexpand.php:643
 msgid "Text"
@@ -1555,17 +1537,15 @@ msgstr ""
 
 #: modules/astoria/widgets/astoria.php:300
 #: modules/avatar/widgets/avatar.php:308 modules/avatar/widgets/avatar.php:477
-#: modules/blog/widgets/blog.php:486
-#: modules/crossroad/widgets/crossroad.php:649
-#: modules/crossroad/widgets/crossroad.php:1162
+#: modules/crossroad/widgets/crossroad.php:661
+#: modules/crossroad/widgets/crossroad.php:1174
 #: modules/dragon/widgets/dragon.php:255
 #: modules/elysium/widgets/elysium.php:230
 #: modules/elysium/widgets/elysium.php:421
-#: modules/general/widgets/general.php:354
-#: modules/general/widgets/general.php:1237
-#: modules/general/widgets/general.php:1270
-#: modules/isolate/widgets/isolate.php:354
-#: modules/isolate/widgets/isolate.php:1205
+#: modules/fortune/widgets/fortune.php:276
+#: modules/general/widgets/general.php:337
+#: modules/general/widgets/general.php:370
+#: modules/isolate/widgets/isolate.php:358
 #: modules/monster/widgets/monster.php:276
 #: modules/monster/widgets/monster.php:810 modules/mount/widgets/mount.php:216
 #: modules/multiscroll/widgets/multiscroll.php:140
@@ -1584,11 +1564,11 @@ msgstr ""
 
 #: modules/astoria/widgets/astoria.php:312
 #: modules/avatar/widgets/avatar.php:320
-#: modules/crossroad/widgets/crossroad.php:58
+#: modules/crossroad/widgets/crossroad.php:71
 #: modules/custom/widgets/custom.php:184 modules/dragon/widgets/dragon.php:267
 #: modules/elysium/widgets/elysium.php:242
-#: modules/general/widgets/general.php:1311
-#: modules/isolate/widgets/isolate.php:1232
+#: modules/general/widgets/general.php:411
+#: modules/isolate/widgets/isolate.php:385
 #: modules/monster/widgets/monster.php:288 modules/mount/widgets/mount.php:228
 #: modules/pagepiling/widgets/pagepiling.php:166
 #: modules/pieces/widgets/pieces.php:103 modules/prism/widgets/prism.php:221
@@ -1600,6 +1580,9 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:317
 #: modules/astoria/widgets/astoria.php:323
 #: modules/astoria/widgets/astoria.php:329
+#: modules/fortune/widgets/fortune.php:329
+#: modules/fortune/widgets/fortune.php:335
+#: modules/fortune/widgets/fortune.php:340
 #: modules/paranoia/widgets/paranoia.php:256
 #: modules/paranoia/widgets/paranoia.php:262
 #: modules/paranoia/widgets/paranoia.php:267
@@ -1608,12 +1591,15 @@ msgid "Explore"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:318
+#: modules/fortune/widgets/fortune.php:330
 #: modules/paranoia/widgets/paranoia.php:257
 msgid "Massive"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:319
-#: modules/crossroad/widgets/crossroad.php:191
+#: modules/crossroad/widgets/crossroad.php:204
+#: modules/fortune/widgets/fortune.php:313
+#: modules/fortune/widgets/fortune.php:331
 #: modules/paranoia/widgets/paranoia.php:240
 #: modules/paranoia/widgets/paranoia.php:258
 #: modules/prism/widgets/prism.php:228 modules/reveal/widgets/reveal.php:190
@@ -1624,6 +1610,7 @@ msgid ""
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:324
+#: modules/fortune/widgets/fortune.php:336
 #: modules/paranoia/widgets/paranoia.php:263
 msgid "Vibrant"
 msgstr ""
@@ -1636,6 +1623,7 @@ msgid ""
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:330
+#: modules/fortune/widgets/fortune.php:341
 #: modules/paranoia/widgets/paranoia.php:268
 msgid "Wallow"
 msgstr ""
@@ -1648,16 +1636,15 @@ msgid ""
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:343
-#: modules/avatar/widgets/avatar.php:349 modules/blog/widgets/blog.php:112
-#: modules/blog/widgets/blog.php:537 modules/dragon/widgets/dragon.php:295
+#: modules/avatar/widgets/avatar.php:349 modules/blog/widgets/blog.php:148
+#: modules/dragon/widgets/dragon.php:295
 #: modules/elysium/widgets/elysium.php:174
 #: modules/event-calendar/widgets/event-calendar.php:190
 #: modules/flexure/widgets/flexure.php:160
 #: modules/flogia/widgets/flogia.php:105 modules/fluent/widgets/fluent.php:120
-#: modules/general/widgets/general.php:405
-#: modules/general/widgets/general.php:1333
-#: modules/isolate/widgets/isolate.php:405
-#: modules/isolate/widgets/isolate.php:1257
+#: modules/fortune/widgets/fortune.php:353
+#: modules/general/widgets/general.php:433
+#: modules/isolate/widgets/isolate.php:410
 #: modules/monster/widgets/monster.php:321 modules/mount/widgets/mount.php:256
 #: modules/multiscroll/widgets/multiscroll.php:326
 #: modules/pagepiling/widgets/pagepiling.php:274
@@ -1681,15 +1668,12 @@ msgstr ""
 msgid "Social Link"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:378 modules/blog/widgets/blog.php:786
-#: modules/blog/widgets/blog.php:1304 modules/custom/widgets/custom.php:228
-#: modules/dragon/widgets/dragon.php:330
+#: modules/astoria/widgets/astoria.php:378 modules/blog/widgets/blog.php:503
+#: modules/custom/widgets/custom.php:228 modules/dragon/widgets/dragon.php:330
 #: modules/flexure/widgets/flexure.php:359
 #: modules/fluent/widgets/fluent.php:381
-#: modules/general/widgets/general.php:654
-#: modules/general/widgets/general.php:1371
-#: modules/isolate/widgets/isolate.php:658
-#: modules/isolate/widgets/isolate.php:1363
+#: modules/general/widgets/general.php:471
+#: modules/isolate/widgets/isolate.php:516
 #: modules/monster/widgets/monster.php:353 modules/mount/widgets/mount.php:291
 #: modules/pagepiling/widgets/pagepiling.php:381
 #: modules/sequester/widgets/sequester.php:346
@@ -1697,22 +1681,22 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:386 modules/blog/widgets/blog.php:1312
+#: modules/astoria/widgets/astoria.php:386 modules/blog/widgets/blog.php:511
 #: modules/custom/widgets/custom.php:237 modules/fluent/widgets/fluent.php:389
-#: modules/general/widgets/general.php:1380
-#: modules/isolate/widgets/isolate.php:1371
+#: modules/general/widgets/general.php:480
+#: modules/isolate/widgets/isolate.php:524
 msgid "Choose Icon"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:398 modules/blog/widgets/blog.php:1326
+#: modules/astoria/widgets/astoria.php:398 modules/blog/widgets/blog.php:525
 #: modules/custom/widgets/custom.php:230 modules/custom/widgets/custom.php:251
 #: modules/dragon/widgets/dragon.php:342
 #: modules/flexure/widgets/flexure.php:361
 #: modules/flexure/widgets/flexure.php:372
 #: modules/fluent/widgets/fluent.php:401
-#: modules/general/widgets/general.php:1373
-#: modules/general/widgets/general.php:1396
-#: modules/isolate/widgets/isolate.php:1383
+#: modules/general/widgets/general.php:473
+#: modules/general/widgets/general.php:496
+#: modules/isolate/widgets/isolate.php:536
 #: modules/monster/widgets/monster.php:355
 #: modules/monster/widgets/monster.php:366 modules/mount/widgets/mount.php:293
 #: modules/mount/widgets/mount.php:304
@@ -1725,12 +1709,12 @@ msgstr ""
 msgid "http://www.facebook.com/bdthemes/"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:406 modules/blog/widgets/blog.php:1334
+#: modules/astoria/widgets/astoria.php:406 modules/blog/widgets/blog.php:533
 #: modules/custom/widgets/custom.php:259 modules/dragon/widgets/dragon.php:346
 #: modules/flexure/widgets/flexure.php:376
 #: modules/fluent/widgets/fluent.php:406
-#: modules/general/widgets/general.php:1404
-#: modules/isolate/widgets/isolate.php:1391
+#: modules/general/widgets/general.php:504
+#: modules/isolate/widgets/isolate.php:544
 #: modules/monster/widgets/monster.php:370 modules/mount/widgets/mount.php:308
 #: modules/pagepiling/widgets/pagepiling.php:398
 #: modules/sequester/widgets/sequester.php:363
@@ -1738,12 +1722,12 @@ msgstr ""
 msgid "http://www.twitter.com/bdthemes/"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:414 modules/blog/widgets/blog.php:1342
+#: modules/astoria/widgets/astoria.php:414 modules/blog/widgets/blog.php:541
 #: modules/custom/widgets/custom.php:267 modules/dragon/widgets/dragon.php:350
 #: modules/flexure/widgets/flexure.php:380
 #: modules/fluent/widgets/fluent.php:416
-#: modules/general/widgets/general.php:1412
-#: modules/isolate/widgets/isolate.php:1399
+#: modules/general/widgets/general.php:512
+#: modules/isolate/widgets/isolate.php:552
 #: modules/monster/widgets/monster.php:374 modules/mount/widgets/mount.php:312
 #: modules/pagepiling/widgets/pagepiling.php:402
 #: modules/sequester/widgets/sequester.php:367
@@ -1754,18 +1738,18 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:431
 #: modules/astoria/widgets/astoria.php:475
 #: modules/astoria/widgets/astoria.php:476
-#: modules/astoria/widgets/astoria.php:1234 modules/blog/widgets/blog.php:1359
-#: modules/blog/widgets/blog.php:1404 modules/blog/widgets/blog.php:1405
-#: modules/blog/widgets/blog.php:3089 modules/fluent/widgets/fluent.php:308
+#: modules/astoria/widgets/astoria.php:1234 modules/blog/widgets/blog.php:558
+#: modules/blog/widgets/blog.php:603 modules/blog/widgets/blog.php:604
+#: modules/blog/widgets/blog.php:1501 modules/fluent/widgets/fluent.php:308
 #: modules/fluent/widgets/fluent.php:1388
-#: modules/general/widgets/general.php:1429
-#: modules/general/widgets/general.php:1474
-#: modules/general/widgets/general.php:1475
-#: modules/general/widgets/general.php:3673
-#: modules/isolate/widgets/isolate.php:1416
-#: modules/isolate/widgets/isolate.php:1461
-#: modules/isolate/widgets/isolate.php:1462
-#: modules/isolate/widgets/isolate.php:3569
+#: modules/general/widgets/general.php:529
+#: modules/general/widgets/general.php:574
+#: modules/general/widgets/general.php:575
+#: modules/general/widgets/general.php:1951
+#: modules/isolate/widgets/isolate.php:569
+#: modules/isolate/widgets/isolate.php:614
+#: modules/isolate/widgets/isolate.php:615
+#: modules/isolate/widgets/isolate.php:1959
 #: modules/woocommerce/widgets/woocommerce.php:463
 #: modules/woocommerce/widgets/woocommerce.php:507
 #: modules/woocommerce/widgets/woocommerce.php:508
@@ -1773,23 +1757,18 @@ msgstr ""
 msgid "Scroll Down"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:441 modules/blog/widgets/blog.php:1370
+#: modules/astoria/widgets/astoria.php:441 modules/blog/widgets/blog.php:569
 #: modules/fluent/widgets/fluent.php:318
-#: modules/general/widgets/general.php:1440
-#: modules/isolate/widgets/isolate.php:1427
+#: modules/general/widgets/general.php:540
+#: modules/isolate/widgets/isolate.php:580
 #: modules/woocommerce/widgets/woocommerce.php:473
 msgid "Duration"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:457 modules/blog/widgets/blog.php:847
-#: modules/blog/widgets/blog.php:1086 modules/blog/widgets/blog.php:1386
+#: modules/astoria/widgets/astoria.php:457 modules/blog/widgets/blog.php:585
 #: modules/fluent/widgets/fluent.php:334
-#: modules/general/widgets/general.php:745
-#: modules/general/widgets/general.php:985
-#: modules/general/widgets/general.php:1456
-#: modules/isolate/widgets/isolate.php:723
-#: modules/isolate/widgets/isolate.php:963
-#: modules/isolate/widgets/isolate.php:1443
+#: modules/general/widgets/general.php:556
+#: modules/isolate/widgets/isolate.php:596
 #: modules/paranoia/widgets/paranoia.php:363
 #: modules/paranoia/widgets/paranoia.php:431
 #: modules/paranoia/widgets/paranoia.php:549
@@ -1799,18 +1778,18 @@ msgstr ""
 msgid "Offset"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:483 modules/blog/widgets/blog.php:1412
+#: modules/astoria/widgets/astoria.php:483 modules/blog/widgets/blog.php:611
 #: modules/custom/widgets/custom.php:120 modules/fluent/widgets/fluent.php:349
-#: modules/general/widgets/general.php:1482
-#: modules/isolate/widgets/isolate.php:1469
+#: modules/general/widgets/general.php:582
+#: modules/isolate/widgets/isolate.php:622
 #: modules/woocommerce/widgets/woocommerce.php:515
 msgid "Section ID"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:486 modules/blog/widgets/blog.php:1415
+#: modules/astoria/widgets/astoria.php:486 modules/blog/widgets/blog.php:614
 #: modules/fluent/widgets/fluent.php:352
-#: modules/general/widgets/general.php:1485
-#: modules/isolate/widgets/isolate.php:1472
+#: modules/general/widgets/general.php:585
+#: modules/isolate/widgets/isolate.php:625
 #: modules/woocommerce/widgets/woocommerce.php:518
 msgid ""
 "By clicking this scroll button, to which section in your page you want to "
@@ -1820,59 +1799,39 @@ msgstr ""
 
 #: modules/astoria/widgets/astoria.php:509
 #: modules/astoria/widgets/astoria.php:519
-#: modules/astoria/widgets/astoria.php:617 modules/blog/widgets/blog.php:1737
-#: modules/blog/widgets/blog.php:1885 modules/blog/widgets/blog.php:1969
-#: modules/blog/widgets/blog.php:1999 modules/blog/widgets/blog.php:2052
-#: modules/blog/widgets/blog.php:2241 modules/blog/widgets/blog.php:2324
-#: modules/blog/widgets/blog.php:2389 modules/blog/widgets/blog.php:2464
-#: modules/blog/widgets/blog.php:2508 modules/blog/widgets/blog.php:2775
-#: modules/blog/widgets/blog.php:2856 modules/blog/widgets/blog.php:3190
-#: modules/blog/widgets/blog.php:3271 modules/blog/widgets/blog.php:3355
-#: modules/blog/widgets/blog.php:3707 modules/blog/widgets/blog.php:3819
-#: modules/custom/widgets/custom.php:664 modules/custom/widgets/custom.php:729
-#: modules/custom/widgets/custom.php:840 modules/custom/widgets/custom.php:1189
+#: modules/astoria/widgets/astoria.php:617 modules/blog/widgets/blog.php:920
+#: modules/blog/widgets/blog.php:1187 modules/blog/widgets/blog.php:1268
+#: modules/blog/widgets/blog.php:1602 modules/blog/widgets/blog.php:1683
+#: modules/blog/widgets/blog.php:1767 modules/blog/widgets/blog.php:2119
+#: modules/blog/widgets/blog.php:2231 modules/custom/widgets/custom.php:664
+#: modules/custom/widgets/custom.php:729 modules/custom/widgets/custom.php:840
+#: modules/custom/widgets/custom.php:1189
 #: modules/custom/widgets/custom.php:1340 modules/dragon/widgets/dragon.php:416
 #: modules/dragon/widgets/dragon.php:672 modules/dragon/widgets/dragon.php:686
 #: modules/flexure/widgets/flexure.php:890
 #: modules/flexure/widgets/flexure.php:979
 #: modules/flogia/widgets/flogia.php:386 modules/flogia/widgets/flogia.php:640
 #: modules/fluent/widgets/fluent.php:571 modules/fluent/widgets/fluent.php:841
-#: modules/general/widgets/general.php:1227
-#: modules/general/widgets/general.php:1839
-#: modules/general/widgets/general.php:1986
+#: modules/fortune/widgets/fortune.php:893
+#: modules/fortune/widgets/fortune.php:1035
+#: modules/general/widgets/general.php:327
+#: modules/general/widgets/general.php:886
+#: modules/general/widgets/general.php:1064
 #: modules/general/widgets/general.php:2070
-#: modules/general/widgets/general.php:2100
-#: modules/general/widgets/general.php:2153
-#: modules/general/widgets/general.php:2342
-#: modules/general/widgets/general.php:2439
-#: modules/general/widgets/general.php:2504
-#: modules/general/widgets/general.php:2579
-#: modules/general/widgets/general.php:2624
-#: modules/general/widgets/general.php:2786
-#: modules/general/widgets/general.php:3792
-#: modules/general/widgets/general.php:3962
-#: modules/isolate/widgets/isolate.php:1806
-#: modules/isolate/widgets/isolate.php:1954
-#: modules/isolate/widgets/isolate.php:2038
-#: modules/isolate/widgets/isolate.php:2068
-#: modules/isolate/widgets/isolate.php:2121
-#: modules/isolate/widgets/isolate.php:2313
-#: modules/isolate/widgets/isolate.php:2396
-#: modules/isolate/widgets/isolate.php:2461
-#: modules/isolate/widgets/isolate.php:2536
-#: modules/isolate/widgets/isolate.php:2581
-#: modules/isolate/widgets/isolate.php:2650
-#: modules/isolate/widgets/isolate.php:2945
-#: modules/isolate/widgets/isolate.php:3050
-#: modules/isolate/widgets/isolate.php:3065
-#: modules/isolate/widgets/isolate.php:3147
-#: modules/isolate/widgets/isolate.php:3162
-#: modules/isolate/widgets/isolate.php:3273
-#: modules/isolate/widgets/isolate.php:3601
-#: modules/isolate/widgets/isolate.php:3685
-#: modules/isolate/widgets/isolate.php:3770
-#: modules/isolate/widgets/isolate.php:3964
-#: modules/isolate/widgets/isolate.php:3981
+#: modules/general/widgets/general.php:2240
+#: modules/isolate/widgets/isolate.php:943
+#: modules/isolate/widgets/isolate.php:1012
+#: modules/isolate/widgets/isolate.php:1335
+#: modules/isolate/widgets/isolate.php:1440
+#: modules/isolate/widgets/isolate.php:1455
+#: modules/isolate/widgets/isolate.php:1537
+#: modules/isolate/widgets/isolate.php:1552
+#: modules/isolate/widgets/isolate.php:1663
+#: modules/isolate/widgets/isolate.php:1991
+#: modules/isolate/widgets/isolate.php:2075
+#: modules/isolate/widgets/isolate.php:2160
+#: modules/isolate/widgets/isolate.php:2354
+#: modules/isolate/widgets/isolate.php:2371
 #: modules/monster/widgets/monster.php:689
 #: modules/monster/widgets/monster.php:749
 #: modules/monster/widgets/monster.php:818 modules/mount/widgets/mount.php:400
@@ -1911,22 +1870,22 @@ msgstr ""
 msgid "Background"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:510 modules/blog/widgets/blog.php:2509
+#: modules/astoria/widgets/astoria.php:510 modules/blog/widgets/blog.php:921
 #: modules/dragon/widgets/dragon.php:417 modules/flogia/widgets/flogia.php:387
 #: modules/fluent/widgets/fluent.php:572
-#: modules/general/widgets/general.php:2625
-#: modules/isolate/widgets/isolate.php:2582 modules/mount/widgets/mount.php:401
+#: modules/general/widgets/general.php:887
+#: modules/isolate/widgets/isolate.php:944 modules/mount/widgets/mount.php:401
 #: modules/prism/widgets/prism.php:534 modules/reveal/widgets/reveal.php:393
 #: modules/woocommerce/widgets/woocommerce.php:606
 #: modules/woostand/widgets/woostand.php:1268
 msgid "Blend"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:540 modules/blog/widgets/blog.php:2531
+#: modules/astoria/widgets/astoria.php:540 modules/blog/widgets/blog.php:943
 #: modules/dragon/widgets/dragon.php:440 modules/flogia/widgets/flogia.php:410
 #: modules/fluent/widgets/fluent.php:595
-#: modules/general/widgets/general.php:2647
-#: modules/isolate/widgets/isolate.php:2608 modules/mount/widgets/mount.php:424
+#: modules/general/widgets/general.php:909
+#: modules/isolate/widgets/isolate.php:970 modules/mount/widgets/mount.php:424
 #: modules/prism/widgets/prism.php:567 modules/reveal/widgets/reveal.php:423
 #: modules/woocommerce/widgets/woocommerce.php:628
 #: modules/woostand/widgets/woostand.php:1291
@@ -1939,12 +1898,9 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:1113
 #: modules/astoria/widgets/astoria.php:1479
 #: modules/avatar/widgets/avatar.php:680 modules/avatar/widgets/avatar.php:852
-#: modules/blog/widgets/blog.php:1835 modules/blog/widgets/blog.php:1916
-#: modules/blog/widgets/blog.php:2138 modules/blog/widgets/blog.php:2186
-#: modules/blog/widgets/blog.php:2275 modules/blog/widgets/blog.php:2423
-#: modules/blog/widgets/blog.php:2806 modules/blog/widgets/blog.php:2939
-#: modules/blog/widgets/blog.php:3221
-#: modules/crossroad/widgets/crossroad.php:1031
+#: modules/blog/widgets/blog.php:1218 modules/blog/widgets/blog.php:1351
+#: modules/blog/widgets/blog.php:1633
+#: modules/crossroad/widgets/crossroad.php:1043
 #: modules/custom/widgets/custom.php:673 modules/custom/widgets/custom.php:772
 #: modules/custom/widgets/custom.php:923 modules/custom/widgets/custom.php:1257
 #: modules/dragon/widgets/dragon.php:462
@@ -1958,25 +1914,15 @@ msgstr ""
 #: modules/flexure/widgets/flexure.php:927
 #: modules/flogia/widgets/flogia.php:672 modules/fluent/widgets/fluent.php:873
 #: modules/fluent/widgets/fluent.php:1247
-#: modules/general/widgets/general.php:1937
-#: modules/general/widgets/general.php:2017
-#: modules/general/widgets/general.php:2239
-#: modules/general/widgets/general.php:2287
-#: modules/general/widgets/general.php:2390
-#: modules/general/widgets/general.php:2538
-#: modules/general/widgets/general.php:2846
-#: modules/general/widgets/general.php:3131
-#: modules/general/widgets/general.php:3524
-#: modules/isolate/widgets/isolate.php:1904
-#: modules/isolate/widgets/isolate.php:1985
-#: modules/isolate/widgets/isolate.php:2208
-#: modules/isolate/widgets/isolate.php:2256
-#: modules/isolate/widgets/isolate.php:2347
-#: modules/isolate/widgets/isolate.php:2495
-#: modules/isolate/widgets/isolate.php:3097
-#: modules/isolate/widgets/isolate.php:3444
-#: modules/isolate/widgets/isolate.php:3641
-#: modules/isolate/widgets/isolate.php:3808 modules/knily/widgets/knily.php:830
+#: modules/fortune/widgets/fortune.php:705
+#: modules/fortune/widgets/fortune.php:933
+#: modules/general/widgets/general.php:1124
+#: modules/general/widgets/general.php:1409
+#: modules/general/widgets/general.php:1802
+#: modules/isolate/widgets/isolate.php:1487
+#: modules/isolate/widgets/isolate.php:1834
+#: modules/isolate/widgets/isolate.php:2031
+#: modules/isolate/widgets/isolate.php:2198 modules/knily/widgets/knily.php:830
 #: modules/knily/widgets/knily.php:986 modules/knily/widgets/knily.php:1139
 #: modules/knily/widgets/knily.php:1327 modules/marble/widgets/marble.php:536
 #: modules/mercury/widgets/mercury.php:758
@@ -1994,10 +1940,10 @@ msgstr ""
 #: modules/prism/widgets/prism.php:780
 #: modules/remote-arrows/widgets/remote-arrows.php:321
 #: modules/remote-thumbs/widgets/remote-thumbs.php:245
-#: modules/reveal/widgets/reveal.php:439 modules/reveal/widgets/reveal.php:525
-#: modules/reveal/widgets/reveal.php:657 modules/reveal/widgets/reveal.php:799
-#: modules/rubix/widgets/rubix.php:785 modules/rubix/widgets/rubix.php:909
-#: modules/rubix/widgets/rubix.php:1071 modules/rubix/widgets/rubix.php:1237
+#: modules/reveal/widgets/reveal.php:439 modules/reveal/widgets/reveal.php:526
+#: modules/reveal/widgets/reveal.php:685 modules/reveal/widgets/reveal.php:828
+#: modules/rubix/widgets/rubix.php:794 modules/rubix/widgets/rubix.php:918
+#: modules/rubix/widgets/rubix.php:1080 modules/rubix/widgets/rubix.php:1246
 #: modules/sequester/widgets/sequester.php:803
 #: modules/sequester/widgets/sequester.php:996
 #: modules/storker/widgets/storker.php:794
@@ -2030,29 +1976,31 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:639
 #: modules/astoria/widgets/astoria.php:780
 #: modules/astoria/widgets/astoria.php:841
-#: modules/avatar/widgets/avatar.php:692 modules/blog/widgets/blog.php:1928
-#: modules/crossroad/widgets/crossroad.php:544
-#: modules/crossroad/widgets/crossroad.php:621
-#: modules/crossroad/widgets/crossroad.php:858
-#: modules/crossroad/widgets/crossroad.php:907
-#: modules/crossroad/widgets/crossroad.php:1046
+#: modules/avatar/widgets/avatar.php:692
+#: modules/crossroad/widgets/crossroad.php:556
+#: modules/crossroad/widgets/crossroad.php:633
+#: modules/crossroad/widgets/crossroad.php:870
+#: modules/crossroad/widgets/crossroad.php:919
+#: modules/crossroad/widgets/crossroad.php:1058
 #: modules/dragon/widgets/dragon.php:474
 #: modules/elysium/widgets/elysium.php:495
-#: modules/general/widgets/general.php:2029
-#: modules/general/widgets/general.php:3143
-#: modules/isolate/widgets/isolate.php:1997
-#: modules/isolate/widgets/isolate.php:3823 modules/knily/widgets/knily.php:642
+#: modules/fortune/widgets/fortune.php:509
+#: modules/fortune/widgets/fortune.php:559
+#: modules/fortune/widgets/fortune.php:720
+#: modules/fortune/widgets/fortune.php:948
+#: modules/general/widgets/general.php:1421
+#: modules/isolate/widgets/isolate.php:2213 modules/knily/widgets/knily.php:642
 #: modules/knily/widgets/knily.php:1151 modules/mercury/widgets/mercury.php:552
 #: modules/monster/widgets/monster.php:841
 #: modules/pacific/widgets/pacific.php:967
 #: modules/pacific/widgets/pacific.php:1035
 #: modules/paranoia/widgets/paranoia.php:503
 #: modules/pieces/widgets/pieces.php:462 modules/prism/widgets/prism.php:909
-#: modules/reveal/widgets/reveal.php:452 modules/reveal/widgets/reveal.php:537
-#: modules/reveal/widgets/reveal.php:669 modules/reveal/widgets/reveal.php:721
-#: modules/reveal/widgets/reveal.php:897 modules/reveal/widgets/reveal.php:950
-#: modules/rubix/widgets/rubix.php:656 modules/rubix/widgets/rubix.php:797
-#: modules/rubix/widgets/rubix.php:1094 modules/storker/widgets/storker.php:607
+#: modules/reveal/widgets/reveal.php:452 modules/reveal/widgets/reveal.php:538
+#: modules/reveal/widgets/reveal.php:697 modules/reveal/widgets/reveal.php:749
+#: modules/reveal/widgets/reveal.php:926 modules/reveal/widgets/reveal.php:979
+#: modules/rubix/widgets/rubix.php:665 modules/rubix/widgets/rubix.php:806
+#: modules/rubix/widgets/rubix.php:1103 modules/storker/widgets/storker.php:607
 #: modules/storker/widgets/storker.php:1065
 #: modules/woocircle/widgets/woocircle.php:422
 #: modules/woocircle/widgets/woocircle.php:464
@@ -2081,7 +2029,9 @@ msgstr ""
 #: modules/event-calendar/widgets/event-calendar.php:702
 #: modules/event-calendar/widgets/event-calendar.php:1033
 #: modules/fiestar/widgets/fiestar.php:436
-#: modules/flexure/widgets/flexure.php:416 modules/knily/widgets/knily.php:571
+#: modules/flexure/widgets/flexure.php:416
+#: modules/fortune/widgets/fortune.php:481
+#: modules/fortune/widgets/fortune.php:1123 modules/knily/widgets/knily.php:571
 #: modules/knily/widgets/knily.php:715 modules/knily/widgets/knily.php:1515
 #: modules/marble/widgets/marble.php:429
 #: modules/mercury/widgets/mercury.php:481
@@ -2093,7 +2043,7 @@ msgstr ""
 #: modules/pacific/widgets/pacific.php:955
 #: modules/pacific/widgets/pacific.php:1011
 #: modules/pacific/widgets/pacific.php:1126 modules/prism/widgets/prism.php:898
-#: modules/rubix/widgets/rubix.php:585 modules/sniper/widgets/sniper.php:450
+#: modules/rubix/widgets/rubix.php:594 modules/sniper/widgets/sniper.php:450
 #: modules/storker/widgets/storker.php:536
 #: modules/storker/widgets/storker.php:679 modules/tango/widgets/tango.php:639
 #: modules/tango/widgets/tango.php:758 modules/vertex/widgets/vertex.php:423
@@ -2106,12 +2056,13 @@ msgstr ""
 
 #: modules/astoria/widgets/astoria.php:660
 #: modules/avatar/widgets/avatar.php:560
-#: modules/crossroad/widgets/crossroad.php:441
-#: modules/crossroad/widgets/crossroad.php:779
+#: modules/crossroad/widgets/crossroad.php:453
+#: modules/crossroad/widgets/crossroad.php:791
 #: modules/elysium/widgets/elysium.php:525
 #: modules/elysium/widgets/elysium.php:567
 #: modules/fiestar/widgets/fiestar.php:457
-#: modules/general/widgets/general.php:2798 modules/knily/widgets/knily.php:609
+#: modules/general/widgets/general.php:1076
+#: modules/isolate/widgets/isolate.php:1154 modules/knily/widgets/knily.php:609
 #: modules/marble/widgets/marble.php:450
 #: modules/mercury/widgets/mercury.php:519
 #: modules/monster/widgets/monster.php:974 modules/mount/widgets/mount.php:576
@@ -2124,7 +2075,7 @@ msgstr ""
 #: modules/prism/widgets/prism.php:930
 #: modules/remote-fraction/widgets/remote-fraction.php:204
 #: modules/remote-fraction/widgets/remote-fraction.php:241
-#: modules/reveal/widgets/reveal.php:971 modules/rubix/widgets/rubix.php:623
+#: modules/reveal/widgets/reveal.php:1000 modules/rubix/widgets/rubix.php:632
 #: modules/storker/widgets/storker.php:574 modules/tango/widgets/tango.php:659
 #: modules/vertex/widgets/vertex.php:444
 msgid "Text Shadow"
@@ -2132,30 +2083,30 @@ msgstr ""
 
 #: modules/astoria/widgets/astoria.php:668
 #: modules/fluent/widgets/fluent.php:726
-#: modules/isolate/widgets/isolate.php:2818
+#: modules/isolate/widgets/isolate.php:1208
 msgid "First Word Style"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:702
 #: modules/astoria/widgets/astoria.php:824
-#: modules/crossroad/widgets/crossroad.php:922
+#: modules/crossroad/widgets/crossroad.php:934
 #: modules/event-calendar/widgets/event-calendar.php:652
 #: modules/knily/widgets/knily.php:654 modules/mercury/widgets/mercury.php:564
-#: modules/prism/widgets/prism.php:706 modules/reveal/widgets/reveal.php:1007
-#: modules/rubix/widgets/rubix.php:668 modules/storker/widgets/storker.php:619
+#: modules/prism/widgets/prism.php:706 modules/reveal/widgets/reveal.php:1036
+#: modules/rubix/widgets/rubix.php:677 modules/storker/widgets/storker.php:619
 #: modules/woocircle/widgets/woocircle.php:710
 msgid "Max Width"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:725 modules/blog/widgets/blog.php:2577
-#: modules/crossroad/widgets/crossroad.php:452
-#: modules/crossroad/widgets/crossroad.php:790
+#: modules/astoria/widgets/astoria.php:725 modules/blog/widgets/blog.php:989
+#: modules/crossroad/widgets/crossroad.php:464
+#: modules/crossroad/widgets/crossroad.php:802
 #: modules/dragon/widgets/dragon.php:568
 #: modules/elysium/widgets/elysium.php:516
 #: modules/event-calendar/widgets/event-calendar.php:682
 #: modules/flogia/widgets/flogia.php:469 modules/fluent/widgets/fluent.php:668
-#: modules/general/widgets/general.php:2719
-#: modules/isolate/widgets/isolate.php:2738 modules/mount/widgets/mount.php:482
+#: modules/general/widgets/general.php:1023
+#: modules/isolate/widgets/isolate.php:1141 modules/mount/widgets/mount.php:482
 #: modules/multiscroll/widgets/multiscroll.php:647
 #: modules/pagepiling/widgets/pagepiling.php:526
 #: modules/prism/widgets/prism.php:446 modules/prism/widgets/prism.php:675
@@ -2168,18 +2119,18 @@ msgid "Text Stroke"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:736
-#: modules/crossroad/widgets/crossroad.php:466
-#: modules/crossroad/widgets/crossroad.php:607
-#: modules/crossroad/widgets/crossroad.php:804
+#: modules/crossroad/widgets/crossroad.php:478
+#: modules/crossroad/widgets/crossroad.php:619
+#: modules/crossroad/widgets/crossroad.php:816
 msgid "Stroke Width"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:897 modules/blog/widgets/blog.php:212
-#: modules/blog/widgets/blog.php:213 modules/pacific/widgets/pacific.php:362
+#: modules/astoria/widgets/astoria.php:897 modules/blog/widgets/blog.php:220
+#: modules/blog/widgets/blog.php:221 modules/pacific/widgets/pacific.php:362
 #: modules/pacific/widgets/pacific.php:871
 #: modules/paranoia/widgets/paranoia.php:587
-#: modules/reveal/widgets/reveal.php:743 modules/rubix/widgets/rubix.php:356
-#: modules/rubix/widgets/rubix.php:1004
+#: modules/reveal/widgets/reveal.php:771 modules/rubix/widgets/rubix.php:365
+#: modules/rubix/widgets/rubix.php:1013
 msgid "Read More"
 msgstr ""
 
@@ -2188,12 +2139,11 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:1247
 #: modules/astoria/widgets/astoria.php:1431
 #: modules/avatar/widgets/avatar.php:634 modules/avatar/widgets/avatar.php:789
-#: modules/blog/widgets/blog.php:1863 modules/blog/widgets/blog.php:2221
-#: modules/blog/widgets/blog.php:2369 modules/blog/widgets/blog.php:2752
-#: modules/blog/widgets/blog.php:2901 modules/blog/widgets/blog.php:3103
-#: modules/blog/widgets/blog.php:3172 modules/blog/widgets/blog.php:3458
-#: modules/blog/widgets/blog.php:3684 modules/custom/widgets/custom.php:710
-#: modules/custom/widgets/custom.php:884 modules/custom/widgets/custom.php:1162
+#: modules/blog/widgets/blog.php:1164 modules/blog/widgets/blog.php:1313
+#: modules/blog/widgets/blog.php:1515 modules/blog/widgets/blog.php:1584
+#: modules/blog/widgets/blog.php:1870 modules/blog/widgets/blog.php:2096
+#: modules/custom/widgets/custom.php:710 modules/custom/widgets/custom.php:884
+#: modules/custom/widgets/custom.php:1162
 #: modules/custom/widgets/custom.php:1384 modules/dragon/widgets/dragon.php:769
 #: modules/dragon/widgets/dragon.php:874
 #: modules/elysium/widgets/elysium.php:663
@@ -2205,20 +2155,15 @@ msgstr ""
 #: modules/flexure/widgets/flexure.php:865
 #: modules/flogia/widgets/flogia.php:858 modules/fluent/widgets/fluent.php:1208
 #: modules/fluent/widgets/fluent.php:1436
+#: modules/fortune/widgets/fortune.php:868
+#: modules/general/widgets/general.php:1738
 #: modules/general/widgets/general.php:1965
-#: modules/general/widgets/general.php:2322
-#: modules/general/widgets/general.php:2484
-#: modules/general/widgets/general.php:3460
-#: modules/general/widgets/general.php:3687
-#: modules/general/widgets/general.php:3768
-#: modules/isolate/widgets/isolate.php:1932
-#: modules/isolate/widgets/isolate.php:2293
-#: modules/isolate/widgets/isolate.php:2441
-#: modules/isolate/widgets/isolate.php:3027
-#: modules/isolate/widgets/isolate.php:3255
-#: modules/isolate/widgets/isolate.php:3405
-#: modules/isolate/widgets/isolate.php:3583
-#: modules/isolate/widgets/isolate.php:3747 modules/knily/widgets/knily.php:784
+#: modules/general/widgets/general.php:2046
+#: modules/isolate/widgets/isolate.php:1417
+#: modules/isolate/widgets/isolate.php:1645
+#: modules/isolate/widgets/isolate.php:1795
+#: modules/isolate/widgets/isolate.php:1973
+#: modules/isolate/widgets/isolate.php:2137 modules/knily/widgets/knily.php:784
 #: modules/knily/widgets/knily.php:940 modules/knily/widgets/knily.php:1093
 #: modules/knily/widgets/knily.php:1289 modules/knily/widgets/knily.php:1574
 #: modules/marble/widgets/marble.php:490 modules/marble/widgets/marble.php:643
@@ -2239,8 +2184,8 @@ msgstr ""
 #: modules/remote-arrows/widgets/remote-arrows.php:274
 #: modules/remote-pagination/widgets/remote-pagination.php:248
 #: modules/remote-thumbs/widgets/remote-thumbs.php:261
-#: modules/reveal/widgets/reveal.php:753 modules/rubix/widgets/rubix.php:862
-#: modules/rubix/widgets/rubix.php:1014 modules/rubix/widgets/rubix.php:1202
+#: modules/reveal/widgets/reveal.php:781 modules/rubix/widgets/rubix.php:871
+#: modules/rubix/widgets/rubix.php:1023 modules/rubix/widgets/rubix.php:1211
 #: modules/sequester/widgets/sequester.php:741
 #: modules/sequester/widgets/sequester.php:949
 #: modules/sequester/widgets/sequester.php:1111
@@ -2266,31 +2211,21 @@ msgstr ""
 
 #: modules/astoria/widgets/astoria.php:936
 #: modules/astoria/widgets/astoria.php:1091
-#: modules/astoria/widgets/astoria.php:1457 modules/blog/widgets/blog.php:1805
-#: modules/blog/widgets/blog.php:2163 modules/blog/widgets/blog.php:2253
-#: modules/blog/widgets/blog.php:2401
-#: modules/crossroad/widgets/crossroad.php:1003
+#: modules/astoria/widgets/astoria.php:1457
+#: modules/crossroad/widgets/crossroad.php:1015
 #: modules/custom/widgets/custom.php:749 modules/custom/widgets/custom.php:1449
 #: modules/event-calendar/widgets/event-calendar.php:882
 #: modules/event-calendar/widgets/event-calendar.php:1109
 #: modules/flogia/widgets/flogia.php:652 modules/flogia/widgets/flogia.php:794
 #: modules/fluent/widgets/fluent.php:853
-#: modules/general/widgets/general.php:1907
-#: modules/general/widgets/general.php:2264
-#: modules/general/widgets/general.php:2368
-#: modules/general/widgets/general.php:2516
-#: modules/isolate/widgets/isolate.php:1874
-#: modules/isolate/widgets/isolate.php:2233
-#: modules/isolate/widgets/isolate.php:2325
-#: modules/isolate/widgets/isolate.php:2473
 #: modules/mercury/widgets/mercury.php:721
 #: modules/multiscroll/widgets/multiscroll.php:823
 #: modules/multiscroll/widgets/multiscroll.php:1000
 #: modules/pacific/widgets/pacific.php:1205 modules/prism/widgets/prism.php:336
 #: modules/prism/widgets/prism.php:634 modules/prism/widgets/prism.php:760
-#: modules/reveal/widgets/reveal.php:505 modules/reveal/widgets/reveal.php:637
-#: modules/reveal/widgets/reveal.php:779 modules/rubix/widgets/rubix.php:765
-#: modules/rubix/widgets/rubix.php:889
+#: modules/reveal/widgets/reveal.php:506 modules/reveal/widgets/reveal.php:665
+#: modules/reveal/widgets/reveal.php:808 modules/rubix/widgets/rubix.php:774
+#: modules/rubix/widgets/rubix.php:898
 #: modules/woocircle/widgets/woocircle.php:580
 #: modules/woocircle/widgets/woocircle.php:984
 #: modules/woocircle/widgets/woocircle.php:1136
@@ -2308,12 +2243,11 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:1101
 #: modules/astoria/widgets/astoria.php:1467
 #: modules/avatar/widgets/avatar.php:493 modules/avatar/widgets/avatar.php:668
-#: modules/avatar/widgets/avatar.php:823 modules/blog/widgets/blog.php:1904
-#: modules/blog/widgets/blog.php:2794 modules/blog/widgets/blog.php:2951
-#: modules/blog/widgets/blog.php:3209 modules/blog/widgets/blog.php:3371
-#: modules/blog/widgets/blog.php:3730
-#: modules/crossroad/widgets/crossroad.php:663
-#: modules/crossroad/widgets/crossroad.php:1016
+#: modules/avatar/widgets/avatar.php:823 modules/blog/widgets/blog.php:1206
+#: modules/blog/widgets/blog.php:1363 modules/blog/widgets/blog.php:1621
+#: modules/blog/widgets/blog.php:1783 modules/blog/widgets/blog.php:2142
+#: modules/crossroad/widgets/crossroad.php:675
+#: modules/crossroad/widgets/crossroad.php:1028
 #: modules/custom/widgets/custom.php:760 modules/custom/widgets/custom.php:935
 #: modules/custom/widgets/custom.php:1212
 #: modules/custom/widgets/custom.php:1457
@@ -2329,18 +2263,17 @@ msgstr ""
 #: modules/flexure/widgets/flexure.php:915
 #: modules/flogia/widgets/flogia.php:802 modules/fluent/widgets/fluent.php:990
 #: modules/fluent/widgets/fluent.php:1259
-#: modules/general/widgets/general.php:2005
-#: modules/general/widgets/general.php:2820
-#: modules/general/widgets/general.php:3119
-#: modules/general/widgets/general.php:3238
-#: modules/general/widgets/general.php:3512
-#: modules/general/widgets/general.php:3817
-#: modules/isolate/widgets/isolate.php:1973
-#: modules/isolate/widgets/isolate.php:3085
-#: modules/isolate/widgets/isolate.php:3292
-#: modules/isolate/widgets/isolate.php:3456
-#: modules/isolate/widgets/isolate.php:3626
-#: modules/isolate/widgets/isolate.php:3793 modules/knily/widgets/knily.php:818
+#: modules/fortune/widgets/fortune.php:918
+#: modules/general/widgets/general.php:1098
+#: modules/general/widgets/general.php:1397
+#: modules/general/widgets/general.php:1516
+#: modules/general/widgets/general.php:1790
+#: modules/general/widgets/general.php:2095
+#: modules/isolate/widgets/isolate.php:1475
+#: modules/isolate/widgets/isolate.php:1682
+#: modules/isolate/widgets/isolate.php:1846
+#: modules/isolate/widgets/isolate.php:2016
+#: modules/isolate/widgets/isolate.php:2183 modules/knily/widgets/knily.php:818
 #: modules/knily/widgets/knily.php:974 modules/knily/widgets/knily.php:1127
 #: modules/knily/widgets/knily.php:1315 modules/knily/widgets/knily.php:1671
 #: modules/knily/widgets/knily.php:1776 modules/marble/widgets/marble.php:364
@@ -2368,10 +2301,10 @@ msgstr ""
 #: modules/remote-arrows/widgets/remote-arrows.php:309
 #: modules/remote-pagination/widgets/remote-pagination.php:232
 #: modules/remote-thumbs/widgets/remote-thumbs.php:233
-#: modules/reveal/widgets/reveal.php:513 modules/reveal/widgets/reveal.php:645
-#: modules/reveal/widgets/reveal.php:787 modules/rubix/widgets/rubix.php:773
-#: modules/rubix/widgets/rubix.php:897 modules/rubix/widgets/rubix.php:1059
-#: modules/rubix/widgets/rubix.php:1225
+#: modules/reveal/widgets/reveal.php:514 modules/reveal/widgets/reveal.php:673
+#: modules/reveal/widgets/reveal.php:816 modules/rubix/widgets/rubix.php:782
+#: modules/rubix/widgets/rubix.php:906 modules/rubix/widgets/rubix.php:1068
+#: modules/rubix/widgets/rubix.php:1234
 #: modules/sequester/widgets/sequester.php:783
 #: modules/sequester/widgets/sequester.php:1008
 #: modules/storker/widgets/storker.php:782
@@ -2401,12 +2334,11 @@ msgstr ""
 
 #: modules/astoria/widgets/astoria.php:979
 #: modules/avatar/widgets/avatar.php:714 modules/avatar/widgets/avatar.php:890
-#: modules/blog/widgets/blog.php:2064 modules/blog/widgets/blog.php:2296
-#: modules/blog/widgets/blog.php:2615 modules/blog/widgets/blog.php:2685
-#: modules/blog/widgets/blog.php:3123 modules/blog/widgets/blog.php:3243
-#: modules/blog/widgets/blog.php:3434 modules/blog/widgets/blog.php:3528
-#: modules/blog/widgets/blog.php:3568
-#: modules/crossroad/widgets/crossroad.php:1073
+#: modules/blog/widgets/blog.php:1027 modules/blog/widgets/blog.php:1097
+#: modules/blog/widgets/blog.php:1535 modules/blog/widgets/blog.php:1655
+#: modules/blog/widgets/blog.php:1846 modules/blog/widgets/blog.php:1940
+#: modules/blog/widgets/blog.php:1980
+#: modules/crossroad/widgets/crossroad.php:1085
 #: modules/dragon/widgets/dragon.php:556 modules/dragon/widgets/dragon.php:620
 #: modules/dragon/widgets/dragon.php:702
 #: modules/event-calendar/widgets/event-calendar.php:714
@@ -2421,19 +2353,20 @@ msgstr ""
 #: modules/fluent/widgets/fluent.php:935 modules/fluent/widgets/fluent.php:1029
 #: modules/fluent/widgets/fluent.php:1108
 #: modules/fluent/widgets/fluent.php:1137
-#: modules/general/widgets/general.php:2165
-#: modules/general/widgets/general.php:2411
-#: modules/general/widgets/general.php:2746
-#: modules/general/widgets/general.php:2885
-#: modules/general/widgets/general.php:3013
-#: modules/general/widgets/general.php:3707
-#: modules/isolate/widgets/isolate.php:2133
-#: modules/isolate/widgets/isolate.php:2368
-#: modules/isolate/widgets/isolate.php:2894
-#: modules/isolate/widgets/isolate.php:2960
-#: modules/isolate/widgets/isolate.php:3657
-#: modules/isolate/widgets/isolate.php:3839
-#: modules/isolate/widgets/isolate.php:3927 modules/knily/widgets/knily.php:600
+#: modules/fortune/widgets/fortune.php:522
+#: modules/fortune/widgets/fortune.php:575
+#: modules/fortune/widgets/fortune.php:613
+#: modules/fortune/widgets/fortune.php:736
+#: modules/fortune/widgets/fortune.php:1153
+#: modules/general/widgets/general.php:1008
+#: modules/general/widgets/general.php:1163
+#: modules/general/widgets/general.php:1291
+#: modules/general/widgets/general.php:1985
+#: modules/isolate/widgets/isolate.php:1284
+#: modules/isolate/widgets/isolate.php:1350
+#: modules/isolate/widgets/isolate.php:2047
+#: modules/isolate/widgets/isolate.php:2229
+#: modules/isolate/widgets/isolate.php:2317 modules/knily/widgets/knily.php:600
 #: modules/knily/widgets/knily.php:672 modules/knily/widgets/knily.php:761
 #: modules/knily/widgets/knily.php:851 modules/knily/widgets/knily.php:1024
 #: modules/knily/widgets/knily.php:1172 modules/knily/widgets/knily.php:1394
@@ -2460,11 +2393,11 @@ msgstr ""
 #: modules/pagepiling/widgets/pagepiling.php:1039
 #: modules/paranoia/widgets/paranoia.php:721
 #: modules/paranoia/widgets/paranoia.php:798
-#: modules/pieces/widgets/pieces.php:484 modules/rubix/widgets/rubix.php:614
-#: modules/rubix/widgets/rubix.php:686 modules/rubix/widgets/rubix.php:728
-#: modules/rubix/widgets/rubix.php:810 modules/rubix/widgets/rubix.php:947
-#: modules/rubix/widgets/rubix.php:1116 modules/rubix/widgets/rubix.php:1323
-#: modules/rubix/widgets/rubix.php:1352
+#: modules/pieces/widgets/pieces.php:484 modules/rubix/widgets/rubix.php:623
+#: modules/rubix/widgets/rubix.php:695 modules/rubix/widgets/rubix.php:737
+#: modules/rubix/widgets/rubix.php:819 modules/rubix/widgets/rubix.php:956
+#: modules/rubix/widgets/rubix.php:1125 modules/rubix/widgets/rubix.php:1332
+#: modules/rubix/widgets/rubix.php:1361
 #: modules/sequester/widgets/sequester.php:567
 #: modules/sequester/widgets/sequester.php:622
 #: modules/sequester/widgets/sequester.php:674
@@ -2515,12 +2448,10 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:1299
 #: modules/astoria/widgets/astoria.php:1501
 #: modules/avatar/widgets/avatar.php:724 modules/avatar/widgets/avatar.php:900
-#: modules/blog/widgets/blog.php:1948 modules/blog/widgets/blog.php:2304
-#: modules/blog/widgets/blog.php:2443 modules/blog/widgets/blog.php:2834
-#: modules/blog/widgets/blog.php:3041 modules/blog/widgets/blog.php:3133
-#: modules/blog/widgets/blog.php:3253 modules/blog/widgets/blog.php:3578
-#: modules/blog/widgets/blog.php:3796 modules/custom/widgets/custom.php:821
-#: modules/custom/widgets/custom.php:1062
+#: modules/blog/widgets/blog.php:1246 modules/blog/widgets/blog.php:1453
+#: modules/blog/widgets/blog.php:1545 modules/blog/widgets/blog.php:1665
+#: modules/blog/widgets/blog.php:1990 modules/blog/widgets/blog.php:2208
+#: modules/custom/widgets/custom.php:821 modules/custom/widgets/custom.php:1062
 #: modules/custom/widgets/custom.php:1297
 #: modules/custom/widgets/custom.php:1471 modules/dragon/widgets/dragon.php:822
 #: modules/dragon/widgets/dragon.php:924
@@ -2533,20 +2464,15 @@ msgstr ""
 #: modules/flexure/widgets/flexure.php:954
 #: modules/flogia/widgets/flogia.php:900 modules/fluent/widgets/fluent.php:1339
 #: modules/fluent/widgets/fluent.php:1488
-#: modules/general/widgets/general.php:2049
-#: modules/general/widgets/general.php:2419
-#: modules/general/widgets/general.php:2558
-#: modules/general/widgets/general.php:3624
-#: modules/general/widgets/general.php:3717
-#: modules/general/widgets/general.php:3936
-#: modules/isolate/widgets/isolate.php:2017
-#: modules/isolate/widgets/isolate.php:2376
-#: modules/isolate/widgets/isolate.php:2515
-#: modules/isolate/widgets/isolate.php:3125
-#: modules/isolate/widgets/isolate.php:3317
-#: modules/isolate/widgets/isolate.php:3520
-#: modules/isolate/widgets/isolate.php:3667
-#: modules/isolate/widgets/isolate.php:3941 modules/knily/widgets/knily.php:861
+#: modules/fortune/widgets/fortune.php:1010
+#: modules/general/widgets/general.php:1902
+#: modules/general/widgets/general.php:1995
+#: modules/general/widgets/general.php:2214
+#: modules/isolate/widgets/isolate.php:1515
+#: modules/isolate/widgets/isolate.php:1707
+#: modules/isolate/widgets/isolate.php:1910
+#: modules/isolate/widgets/isolate.php:2057
+#: modules/isolate/widgets/isolate.php:2331 modules/knily/widgets/knily.php:861
 #: modules/knily/widgets/knily.php:1034 modules/knily/widgets/knily.php:1182
 #: modules/knily/widgets/knily.php:1433 modules/marble/widgets/marble.php:584
 #: modules/marble/widgets/marble.php:827
@@ -2563,8 +2489,8 @@ msgstr ""
 #: modules/paranoia/widgets/paranoia.php:731
 #: modules/pieces/widgets/pieces.php:494 modules/prism/widgets/prism.php:834
 #: modules/remote-arrows/widgets/remote-arrows.php:343
-#: modules/reveal/widgets/reveal.php:829 modules/rubix/widgets/rubix.php:957
-#: modules/rubix/widgets/rubix.php:1126 modules/rubix/widgets/rubix.php:1362
+#: modules/reveal/widgets/reveal.php:858 modules/rubix/widgets/rubix.php:966
+#: modules/rubix/widgets/rubix.php:1135 modules/rubix/widgets/rubix.php:1371
 #: modules/sequester/widgets/sequester.php:853
 #: modules/sequester/widgets/sequester.php:1054
 #: modules/sequester/widgets/sequester.php:1233
@@ -2596,11 +2522,9 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:1318
 #: modules/astoria/widgets/astoria.php:1527
 #: modules/avatar/widgets/avatar.php:750 modules/avatar/widgets/avatar.php:926
-#: modules/blog/widgets/blog.php:1980 modules/blog/widgets/blog.php:2335
-#: modules/blog/widgets/blog.php:2475 modules/blog/widgets/blog.php:2867
-#: modules/blog/widgets/blog.php:3069 modules/blog/widgets/blog.php:3282
-#: modules/blog/widgets/blog.php:3834
-#: modules/crossroad/widgets/crossroad.php:1121
+#: modules/blog/widgets/blog.php:1279 modules/blog/widgets/blog.php:1481
+#: modules/blog/widgets/blog.php:1694 modules/blog/widgets/blog.php:2246
+#: modules/crossroad/widgets/crossroad.php:1133
 #: modules/custom/widgets/custom.php:851 modules/custom/widgets/custom.php:1091
 #: modules/custom/widgets/custom.php:1352
 #: modules/custom/widgets/custom.php:1495
@@ -2612,22 +2536,19 @@ msgstr ""
 #: modules/flexure/widgets/flexure.php:720
 #: modules/flexure/widgets/flexure.php:994
 #: modules/fluent/widgets/fluent.php:1368
-#: modules/general/widgets/general.php:2081
-#: modules/general/widgets/general.php:2450
-#: modules/general/widgets/general.php:2590
-#: modules/general/widgets/general.php:3368
-#: modules/general/widgets/general.php:3425
-#: modules/general/widgets/general.php:3653
-#: modules/general/widgets/general.php:3974
-#: modules/isolate/widgets/isolate.php:2049
-#: modules/isolate/widgets/isolate.php:2407
-#: modules/isolate/widgets/isolate.php:2547
-#: modules/isolate/widgets/isolate.php:3174
-#: modules/isolate/widgets/isolate.php:3346
-#: modules/isolate/widgets/isolate.php:3549
-#: modules/isolate/widgets/isolate.php:3699
-#: modules/isolate/widgets/isolate.php:3895
-#: modules/isolate/widgets/isolate.php:3997 modules/knily/widgets/knily.php:890
+#: modules/fortune/widgets/fortune.php:650
+#: modules/fortune/widgets/fortune.php:785
+#: modules/fortune/widgets/fortune.php:1048
+#: modules/general/widgets/general.php:1646
+#: modules/general/widgets/general.php:1703
+#: modules/general/widgets/general.php:1931
+#: modules/general/widgets/general.php:2252
+#: modules/isolate/widgets/isolate.php:1564
+#: modules/isolate/widgets/isolate.php:1736
+#: modules/isolate/widgets/isolate.php:1939
+#: modules/isolate/widgets/isolate.php:2089
+#: modules/isolate/widgets/isolate.php:2285
+#: modules/isolate/widgets/isolate.php:2387 modules/knily/widgets/knily.php:890
 #: modules/knily/widgets/knily.php:1060 modules/knily/widgets/knily.php:1211
 #: modules/knily/widgets/knily.php:1440 modules/marble/widgets/marble.php:610
 #: modules/marble/widgets/marble.php:853
@@ -2646,9 +2567,9 @@ msgstr ""
 #: modules/remote-arrows/widgets/remote-arrows.php:370
 #: modules/remote-pagination/widgets/remote-pagination.php:403
 #: modules/remote-thumbs/widgets/remote-thumbs.php:386
-#: modules/reveal/widgets/reveal.php:855 modules/rubix/widgets/rubix.php:983
-#: modules/rubix/widgets/rubix.php:1163 modules/rubix/widgets/rubix.php:1377
-#: modules/rubix/widgets/rubix.php:1442
+#: modules/reveal/widgets/reveal.php:884 modules/rubix/widgets/rubix.php:992
+#: modules/rubix/widgets/rubix.php:1172 modules/rubix/widgets/rubix.php:1386
+#: modules/rubix/widgets/rubix.php:1451
 #: modules/sequester/widgets/sequester.php:886
 #: modules/sequester/widgets/sequester.php:1081
 #: modules/sequester/widgets/sequester.php:1145
@@ -2677,15 +2598,12 @@ msgstr ""
 msgid "Border Color"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:1037 modules/blog/widgets/blog.php:1141
-#: modules/blog/widgets/blog.php:1424
-#: modules/crossroad/widgets/crossroad.php:1149
+#: modules/astoria/widgets/astoria.php:1037 modules/blog/widgets/blog.php:623
+#: modules/crossroad/widgets/crossroad.php:1161
 #: modules/dragon/widgets/dragon.php:363 modules/flogia/widgets/flogia.php:289
 #: modules/fluent/widgets/fluent.php:475
-#: modules/general/widgets/general.php:1040
-#: modules/isolate/widgets/isolate.php:1018
-#: modules/isolate/widgets/isolate.php:1482
-#: modules/isolate/widgets/isolate.php:3206 modules/mount/widgets/mount.php:325
+#: modules/isolate/widgets/isolate.php:635
+#: modules/isolate/widgets/isolate.php:1596 modules/mount/widgets/mount.php:325
 #: modules/sequester/widgets/sequester.php:380
 #: modules/woocommerce/widgets/woocommerce.php:528
 #: modules/woolamp/widgets/woolamp.php:438
@@ -2695,24 +2613,25 @@ msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1133
 #: modules/astoria/widgets/astoria.php:1378
-#: modules/avatar/widgets/avatar.php:864 modules/blog/widgets/blog.php:2971
+#: modules/avatar/widgets/avatar.php:864 modules/blog/widgets/blog.php:1383
 #: modules/custom/widgets/custom.php:784 modules/custom/widgets/custom.php:955
 #: modules/fluent/widgets/fluent.php:1279
-#: modules/general/widgets/general.php:3544
-#: modules/isolate/widgets/isolate.php:3476 modules/prism/widgets/prism.php:792
+#: modules/general/widgets/general.php:1822
+#: modules/isolate/widgets/isolate.php:1866 modules/prism/widgets/prism.php:792
 msgid "Icon Size"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1150
 #: modules/astoria/widgets/astoria.php:1396
 #: modules/fiestar/widgets/fiestar.php:555
-#: modules/fluent/widgets/fluent.php:894 modules/knily/widgets/knily.php:743
+#: modules/fluent/widgets/fluent.php:894
+#: modules/fortune/widgets/fortune.php:963 modules/knily/widgets/knily.php:743
 #: modules/knily/widgets/knily.php:998 modules/knily/widgets/knily.php:1526
 #: modules/knily/widgets/knily.php:1592 modules/marble/widgets/marble.php:548
 #: modules/mercury/widgets/mercury.php:635
 #: modules/mercury/widgets/mercury.php:770
 #: modules/pacific/widgets/pacific.php:667
-#: modules/pacific/widgets/pacific.php:788 modules/rubix/widgets/rubix.php:921
+#: modules/pacific/widgets/pacific.php:788 modules/rubix/widgets/rubix.php:930
 #: modules/storker/widgets/storker.php:707
 #: modules/storker/widgets/storker.php:962
 #: modules/storker/widgets/storker.php:1519
@@ -2736,26 +2655,24 @@ msgstr ""
 msgid "Horizontal Offset"
 msgstr ""
 
-#: modules/astoria/widgets/astoria.php:1177 modules/blog/widgets/blog.php:3030
+#: modules/astoria/widgets/astoria.php:1177 modules/blog/widgets/blog.php:1442
 #: modules/custom/widgets/custom.php:1033
 #: modules/fluent/widgets/fluent.php:1328
-#: modules/general/widgets/general.php:3613
-#: modules/isolate/widgets/isolate.php:3509
+#: modules/general/widgets/general.php:1891
+#: modules/isolate/widgets/isolate.php:1899
 msgid "Show Tooltip"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1254
 #: modules/astoria/widgets/astoria.php:1306
 #: modules/avatar/widgets/avatar.php:641 modules/avatar/widgets/avatar.php:731
-#: modules/avatar/widgets/avatar.php:907 modules/blog/widgets/blog.php:2084
-#: modules/blog/widgets/blog.php:3004 modules/blog/widgets/blog.php:3604
-#: modules/dragon/widgets/dragon.php:778 modules/dragon/widgets/dragon.php:831
-#: modules/dragon/widgets/dragon.php:881 modules/dragon/widgets/dragon.php:931
+#: modules/avatar/widgets/avatar.php:907 modules/blog/widgets/blog.php:1416
+#: modules/blog/widgets/blog.php:2016 modules/dragon/widgets/dragon.php:778
+#: modules/dragon/widgets/dragon.php:831 modules/dragon/widgets/dragon.php:881
+#: modules/dragon/widgets/dragon.php:931
 #: modules/flexure/widgets/flexure.php:544
 #: modules/flexure/widgets/flexure.php:579
-#: modules/general/widgets/general.php:2185
-#: modules/general/widgets/general.php:3479
-#: modules/isolate/widgets/isolate.php:2154
+#: modules/general/widgets/general.php:1757
 #: modules/monster/widgets/monster.php:1091 modules/mount/widgets/mount.php:707
 #: modules/multiscroll/widgets/multiscroll.php:282
 #: modules/pacific/widgets/pacific.php:888
@@ -2765,7 +2682,7 @@ msgstr ""
 #: modules/pagepiling/widgets/pagepiling.php:814
 #: modules/paranoia/widgets/paranoia.php:786
 #: modules/pieces/widgets/pieces.php:410 modules/pieces/widgets/pieces.php:501
-#: modules/rubix/widgets/rubix.php:1021 modules/rubix/widgets/rubix.php:1133
+#: modules/rubix/widgets/rubix.php:1030 modules/rubix/widgets/rubix.php:1142
 #: modules/wooexpand/widgets/wooexpand.php:903
 msgid "Text Color"
 msgstr ""
@@ -2774,14 +2691,14 @@ msgstr ""
 #: modules/dragon/widgets/dragon.php:791
 #: modules/pagepiling/widgets/pagepiling.php:743
 #: modules/pagepiling/widgets/pagepiling.php:825
-#: modules/rubix/widgets/rubix.php:1032 modules/rubix/widgets/rubix.php:1144
+#: modules/rubix/widgets/rubix.php:1041 modules/rubix/widgets/rubix.php:1153
 #: modules/wooexpand/widgets/wooexpand.php:954
 #: modules/wooexpand/widgets/wooexpand.php:1060
 msgid "Icon Color"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1336
-#: modules/avatar/widgets/avatar.php:779 modules/blog/widgets/blog.php:3646
+#: modules/avatar/widgets/avatar.php:779 modules/blog/widgets/blog.php:2058
 #: modules/custom/widgets/custom.php:284 modules/custom/widgets/custom.php:1111
 #: modules/dragon/widgets/dragon.php:948
 #: modules/elysium/widgets/elysium.php:577
@@ -2791,8 +2708,9 @@ msgstr ""
 #: modules/fiestar/widgets/fiestar.php:638
 #: modules/flexure/widgets/flexure.php:740
 #: modules/flogia/widgets/flogia.php:848 modules/fluent/widgets/fluent.php:1423
-#: modules/general/widgets/general.php:3743
-#: modules/isolate/widgets/isolate.php:3722
+#: modules/fortune/widgets/fortune.php:809
+#: modules/general/widgets/general.php:2021
+#: modules/isolate/widgets/isolate.php:2112
 #: modules/knily/widgets/knily.php:1484 modules/marble/widgets/marble.php:741
 #: modules/mercury/widgets/mercury.php:853
 #: modules/monster/widgets/monster.php:1252 modules/mount/widgets/mount.php:868
@@ -2816,6 +2734,7 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:1344
 #: modules/custom/widgets/custom.php:325 modules/custom/widgets/custom.php:417
 #: modules/flexure/widgets/flexure.php:825
+#: modules/fortune/widgets/fortune.php:828
 #: modules/remote-arrows/widgets/remote-arrows.php:91
 msgid "Arrows Icon"
 msgstr ""
@@ -2823,6 +2742,7 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:1348
 #: modules/custom/widgets/custom.php:1137
 #: modules/flexure/widgets/flexure.php:830
+#: modules/fortune/widgets/fortune.php:833
 #: modules/remote-arrows/widgets/remote-arrows.php:96
 msgid "Style 1"
 msgstr ""
@@ -2830,6 +2750,7 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:1349
 #: modules/custom/widgets/custom.php:1138
 #: modules/flexure/widgets/flexure.php:831
+#: modules/fortune/widgets/fortune.php:834
 #: modules/remote-arrows/widgets/remote-arrows.php:97
 msgid "Style 2"
 msgstr ""
@@ -2837,6 +2758,7 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:1350
 #: modules/custom/widgets/custom.php:1139
 #: modules/flexure/widgets/flexure.php:832
+#: modules/fortune/widgets/fortune.php:835
 #: modules/remote-arrows/widgets/remote-arrows.php:98
 msgid "Style 3"
 msgstr ""
@@ -2844,120 +2766,140 @@ msgstr ""
 #: modules/astoria/widgets/astoria.php:1351
 #: modules/custom/widgets/custom.php:1140
 #: modules/flexure/widgets/flexure.php:833
+#: modules/fortune/widgets/fortune.php:836
 #: modules/remote-arrows/widgets/remote-arrows.php:99
 msgid "Style 4"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1352
 #: modules/flexure/widgets/flexure.php:834
+#: modules/fortune/widgets/fortune.php:837
 #: modules/remote-arrows/widgets/remote-arrows.php:100
 msgid "Style 5"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1353
 #: modules/flexure/widgets/flexure.php:835
+#: modules/fortune/widgets/fortune.php:838
 #: modules/remote-arrows/widgets/remote-arrows.php:101
 msgid "Style 6"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1354
 #: modules/flexure/widgets/flexure.php:836
+#: modules/fortune/widgets/fortune.php:839
 #: modules/remote-arrows/widgets/remote-arrows.php:102
 msgid "Style 7"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1355
 #: modules/flexure/widgets/flexure.php:837
+#: modules/fortune/widgets/fortune.php:840
 #: modules/remote-arrows/widgets/remote-arrows.php:103
 msgid "Style 8"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1356
 #: modules/flexure/widgets/flexure.php:838
+#: modules/fortune/widgets/fortune.php:841
 #: modules/remote-arrows/widgets/remote-arrows.php:104
 msgid "Style 9"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1357
 #: modules/flexure/widgets/flexure.php:839
+#: modules/fortune/widgets/fortune.php:842
 #: modules/remote-arrows/widgets/remote-arrows.php:105
 msgid "Style 10"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1358
 #: modules/flexure/widgets/flexure.php:840
+#: modules/fortune/widgets/fortune.php:843
 #: modules/remote-arrows/widgets/remote-arrows.php:106
 msgid "Style 11"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1359
 #: modules/flexure/widgets/flexure.php:841
+#: modules/fortune/widgets/fortune.php:844
 #: modules/remote-arrows/widgets/remote-arrows.php:107
 msgid "Style 12"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1360
 #: modules/flexure/widgets/flexure.php:842
+#: modules/fortune/widgets/fortune.php:845
 #: modules/remote-arrows/widgets/remote-arrows.php:108
 msgid "Style 13"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1361
 #: modules/flexure/widgets/flexure.php:843
+#: modules/fortune/widgets/fortune.php:846
 #: modules/remote-arrows/widgets/remote-arrows.php:109
 msgid "Style 14"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1362
 #: modules/flexure/widgets/flexure.php:844
+#: modules/fortune/widgets/fortune.php:847
 #: modules/remote-arrows/widgets/remote-arrows.php:110
 msgid "Style 15"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1363
 #: modules/flexure/widgets/flexure.php:845
+#: modules/fortune/widgets/fortune.php:848
 #: modules/remote-arrows/widgets/remote-arrows.php:111
 msgid "Style 16"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1364
 #: modules/flexure/widgets/flexure.php:846
+#: modules/fortune/widgets/fortune.php:849
 #: modules/remote-arrows/widgets/remote-arrows.php:112
 msgid "Style 17"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1365
 #: modules/flexure/widgets/flexure.php:847
+#: modules/fortune/widgets/fortune.php:850
 #: modules/remote-arrows/widgets/remote-arrows.php:113
 msgid "Style 18"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1366
 #: modules/flexure/widgets/flexure.php:848
+#: modules/fortune/widgets/fortune.php:851
 #: modules/remote-arrows/widgets/remote-arrows.php:114
 msgid "Style 19"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1367
 #: modules/flexure/widgets/flexure.php:849
+#: modules/fortune/widgets/fortune.php:852
 #: modules/remote-arrows/widgets/remote-arrows.php:115
 msgid "Style 20"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1368
 #: modules/flexure/widgets/flexure.php:850
+#: modules/fortune/widgets/fortune.php:853
 #: modules/remote-arrows/widgets/remote-arrows.php:116
 msgid "Style 21"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1369
 #: modules/flexure/widgets/flexure.php:851
+#: modules/fortune/widgets/fortune.php:854
 #: modules/remote-arrows/widgets/remote-arrows.php:117
 msgid "Style 22"
 msgstr ""
 
 #: modules/astoria/widgets/astoria.php:1370
 #: modules/flexure/widgets/flexure.php:852
+#: modules/fortune/widgets/fortune.php:855
 #: modules/remote-arrows/widgets/remote-arrows.php:118
 msgid "Style 23"
 msgstr ""
@@ -2970,11 +2912,11 @@ msgstr ""
 msgid "Vertical Offset"
 msgstr ""
 
-#: modules/avatar/widgets/avatar.php:73 modules/blog/widgets/blog.php:97
+#: modules/avatar/widgets/avatar.php:73 modules/blog/widgets/blog.php:100
 #: modules/custom/widgets/custom.php:69 modules/dragon/widgets/dragon.php:72
 #: modules/flogia/widgets/flogia.php:73 modules/fluent/widgets/fluent.php:80
-#: modules/general/widgets/general.php:103
-#: modules/isolate/widgets/isolate.php:88
+#: modules/general/widgets/general.php:93
+#: modules/isolate/widgets/isolate.php:90
 #: modules/monster/widgets/monster.php:106 modules/mount/widgets/mount.php:74
 #: modules/pagepiling/widgets/pagepiling.php:302
 #: modules/sequester/widgets/sequester.php:68
@@ -2986,11 +2928,11 @@ msgid "Minimum Height"
 msgstr ""
 
 #: modules/avatar/widgets/avatar.php:99
-#: modules/crossroad/widgets/crossroad.php:332
+#: modules/crossroad/widgets/crossroad.php:345
 #: modules/dragon/widgets/dragon.php:113
 #: modules/event-calendar/widgets/event-calendar.php:135
-#: modules/general/widgets/general.php:235
-#: modules/isolate/widgets/isolate.php:156
+#: modules/general/widgets/general.php:179
+#: modules/isolate/widgets/isolate.php:131
 #: modules/pagepiling/widgets/pagepiling.php:233
 #: modules/sequester/widgets/sequester.php:109
 #: modules/woocircle/widgets/woocircle.php:148
@@ -3000,11 +2942,12 @@ msgstr ""
 msgid "Show Excerpt"
 msgstr ""
 
-#: modules/avatar/widgets/avatar.php:108 modules/blog/widgets/blog.php:198
-#: modules/crossroad/widgets/crossroad.php:342
+#: modules/avatar/widgets/avatar.php:108 modules/blog/widgets/blog.php:206
+#: modules/crossroad/widgets/crossroad.php:355
 #: modules/dragon/widgets/dragon.php:104
-#: modules/general/widgets/general.php:226
-#: modules/isolate/widgets/isolate.php:147 modules/knily/widgets/knily.php:322
+#: modules/fortune/widgets/fortune.php:157
+#: modules/general/widgets/general.php:170
+#: modules/isolate/widgets/isolate.php:122 modules/knily/widgets/knily.php:322
 #: modules/multiscroll/widgets/multiscroll.php:442
 #: modules/pagepiling/widgets/pagepiling.php:224
 #: modules/sequester/widgets/sequester.php:100
@@ -3012,10 +2955,11 @@ msgstr ""
 msgid "Show Button"
 msgstr ""
 
-#: modules/avatar/widgets/avatar.php:118 modules/blog/widgets/blog.php:342
+#: modules/avatar/widgets/avatar.php:118 modules/blog/widgets/blog.php:350
 #: modules/custom/widgets/custom.php:86 modules/flexure/widgets/flexure.php:259
-#: modules/general/widgets/general.php:285
-#: modules/isolate/widgets/isolate.php:201
+#: modules/fortune/widgets/fortune.php:166
+#: modules/general/widgets/general.php:229
+#: modules/isolate/widgets/isolate.php:176
 #: modules/monster/widgets/monster.php:150 modules/mount/widgets/mount.php:115
 #: modules/sequester/widgets/sequester.php:127
 #: modules/sniper/widgets/sniper.php:105 modules/tango/widgets/tango.php:141
@@ -3037,38 +2981,37 @@ msgstr ""
 msgid "Thumbs Image"
 msgstr ""
 
-#: modules/avatar/widgets/avatar.php:219 modules/blog/widgets/blog.php:980
+#: modules/avatar/widgets/avatar.php:219
 #: modules/elysium/widgets/elysium.php:684
 #: modules/elysium/widgets/elysium.php:756
 #: modules/flexure/widgets/flexure.php:481
-#: modules/general/widgets/general.php:876
-#: modules/isolate/widgets/isolate.php:854
 #: modules/pagepiling/widgets/pagepiling.php:1128
 #: modules/prism/widgets/prism.php:301
 #: modules/remote-pagination/widgets/remote-pagination.php:298
 #: modules/remote-pagination/widgets/remote-pagination.php:380
 #: modules/remote-thumbs/widgets/remote-thumbs.php:292
 #: modules/remote-thumbs/widgets/remote-thumbs.php:363
+#: modules/reveal/widgets/reveal.php:566
 msgid "Width"
 msgstr ""
 
 #: modules/avatar/widgets/avatar.php:275 modules/dragon/widgets/dragon.php:222
-#: modules/general/widgets/general.php:1195
-#: modules/isolate/widgets/isolate.php:1172
+#: modules/general/widgets/general.php:295
+#: modules/isolate/widgets/isolate.php:325
 msgid "Details"
 msgstr ""
 
-#: modules/avatar/widgets/avatar.php:297 modules/blog/widgets/blog.php:2663
-#: modules/crossroad/widgets/crossroad.php:161
+#: modules/avatar/widgets/avatar.php:297 modules/blog/widgets/blog.php:1075
+#: modules/crossroad/widgets/crossroad.php:174
 #: modules/dragon/widgets/dragon.php:244 modules/dragon/widgets/dragon.php:650
 #: modules/event-calendar/widgets/event-calendar.php:784
 #: modules/flogia/widgets/flogia.php:540
-#: modules/general/widgets/general.php:1216
-#: modules/general/widgets/general.php:1602
-#: modules/general/widgets/general.php:2915
-#: modules/isolate/widgets/isolate.php:1194
-#: modules/isolate/widgets/isolate.php:1569
-#: modules/isolate/widgets/isolate.php:2924
+#: modules/general/widgets/general.php:316
+#: modules/general/widgets/general.php:702
+#: modules/general/widgets/general.php:1193
+#: modules/isolate/widgets/isolate.php:347
+#: modules/isolate/widgets/isolate.php:722
+#: modules/isolate/widgets/isolate.php:1314
 #: modules/pagepiling/widgets/pagepiling.php:128
 #: modules/pagepiling/widgets/pagepiling.php:661
 #: modules/sequester/widgets/sequester.php:254
@@ -3079,10 +3022,10 @@ msgid "Excerpt"
 msgstr ""
 
 #: modules/avatar/widgets/avatar.php:299
-#: modules/crossroad/widgets/crossroad.php:163
+#: modules/crossroad/widgets/crossroad.php:176
 #: modules/dragon/widgets/dragon.php:246
-#: modules/general/widgets/general.php:1218
-#: modules/isolate/widgets/isolate.php:1196
+#: modules/general/widgets/general.php:318
+#: modules/isolate/widgets/isolate.php:349
 #: modules/pagepiling/widgets/pagepiling.php:130
 #: modules/sequester/widgets/sequester.php:256
 msgid ""
@@ -3108,34 +3051,38 @@ msgid "avatar Slider Item Four"
 msgstr ""
 
 #: modules/avatar/widgets/avatar.php:362
-#: modules/crossroad/widgets/crossroad.php:222
+#: modules/crossroad/widgets/crossroad.php:235
 #: modules/custom/widgets/custom.php:574
 #: modules/elysium/widgets/elysium.php:277
 #: modules/event-calendar/widgets/event-calendar.php:540
 #: modules/fiestar/widgets/fiestar.php:240
 #: modules/flexure/widgets/flexure.php:175
-#: modules/general/widgets/general.php:1495 modules/knily/widgets/knily.php:419
+#: modules/fortune/widgets/fortune.php:364
+#: modules/general/widgets/general.php:595 modules/knily/widgets/knily.php:419
 #: modules/marble/widgets/marble.php:223
 #: modules/mercury/widgets/mercury.php:321
-#: modules/monster/widgets/monster.php:387 modules/rubix/widgets/rubix.php:370
+#: modules/monster/widgets/monster.php:387 modules/rubix/widgets/rubix.php:379
 #: modules/sniper/widgets/sniper.php:265
 #: modules/storker/widgets/storker.php:346 modules/tango/widgets/tango.php:324
 #: modules/vertex/widgets/vertex.php:215
 msgid "Slider Settings"
 msgstr ""
 
-#: modules/avatar/widgets/avatar.php:369 modules/blog/widgets/blog.php:1440
+#: modules/avatar/widgets/avatar.php:369 modules/blog/widgets/blog.php:639
 #: modules/custom/widgets/custom.php:590 modules/dragon/widgets/dragon.php:370
 #: modules/elysium/widgets/elysium.php:286
 #: modules/event-calendar/widgets/event-calendar.php:547
 #: modules/fiestar/widgets/fiestar.php:247
 #: modules/flogia/widgets/flogia.php:305 modules/fluent/widgets/fluent.php:491
-#: modules/general/widgets/general.php:1511
-#: modules/isolate/widgets/isolate.php:1498 modules/knily/widgets/knily.php:426
+#: modules/fortune/widgets/fortune.php:371
+#: modules/general/widgets/general.php:611
+#: modules/isolate/widgets/isolate.php:651 modules/knily/widgets/knily.php:426
 #: modules/marble/widgets/marble.php:230
 #: modules/mercury/widgets/mercury.php:341
 #: modules/monster/widgets/monster.php:567 modules/mount/widgets/mount.php:340
-#: modules/pacific/widgets/pacific.php:393 modules/rubix/widgets/rubix.php:377
+#: modules/pacific/widgets/pacific.php:393
+#: modules/pagepiling/widgets/pagepiling.php:472
+#: modules/rubix/widgets/rubix.php:386
 #: modules/sequester/widgets/sequester.php:396
 #: modules/sniper/widgets/sniper.php:272
 #: modules/storker/widgets/storker.php:353 modules/tango/widgets/tango.php:468
@@ -3148,29 +3095,31 @@ msgstr ""
 
 #: modules/avatar/widgets/avatar.php:379
 #: modules/elysium/widgets/elysium.php:296
-#: modules/fiestar/widgets/fiestar.php:257 modules/knily/widgets/knily.php:436
+#: modules/fiestar/widgets/fiestar.php:257
+#: modules/fortune/widgets/fortune.php:381 modules/knily/widgets/knily.php:436
 #: modules/marble/widgets/marble.php:240
 #: modules/mercury/widgets/mercury.php:351
 #: modules/monster/widgets/monster.php:577
-#: modules/pacific/widgets/pacific.php:403 modules/rubix/widgets/rubix.php:387
+#: modules/pacific/widgets/pacific.php:403 modules/rubix/widgets/rubix.php:396
 #: modules/sniper/widgets/sniper.php:282
 #: modules/storker/widgets/storker.php:363 modules/tango/widgets/tango.php:478
 #: modules/vertex/widgets/vertex.php:232
 msgid "Autoplay Speed"
 msgstr ""
 
-#: modules/avatar/widgets/avatar.php:391 modules/blog/widgets/blog.php:1461
+#: modules/avatar/widgets/avatar.php:391 modules/blog/widgets/blog.php:660
 #: modules/custom/widgets/custom.php:611 modules/dragon/widgets/dragon.php:391
 #: modules/elysium/widgets/elysium.php:308
 #: modules/event-calendar/widgets/event-calendar.php:569
 #: modules/fiestar/widgets/fiestar.php:269
 #: modules/flogia/widgets/flogia.php:326 modules/fluent/widgets/fluent.php:512
-#: modules/general/widgets/general.php:1532
-#: modules/isolate/widgets/isolate.php:1519 modules/knily/widgets/knily.php:448
+#: modules/fortune/widgets/fortune.php:393
+#: modules/general/widgets/general.php:632
+#: modules/isolate/widgets/isolate.php:672 modules/knily/widgets/knily.php:448
 #: modules/marble/widgets/marble.php:252
 #: modules/mercury/widgets/mercury.php:363
 #: modules/monster/widgets/monster.php:589 modules/mount/widgets/mount.php:361
-#: modules/pacific/widgets/pacific.php:415 modules/rubix/widgets/rubix.php:399
+#: modules/pacific/widgets/pacific.php:415 modules/rubix/widgets/rubix.php:408
 #: modules/sequester/widgets/sequester.php:417
 #: modules/sniper/widgets/sniper.php:294
 #: modules/storker/widgets/storker.php:375 modules/tango/widgets/tango.php:490
@@ -3183,29 +3132,31 @@ msgstr ""
 
 #: modules/avatar/widgets/avatar.php:399
 #: modules/elysium/widgets/elysium.php:344
-#: modules/fiestar/widgets/fiestar.php:306 modules/knily/widgets/knily.php:456
+#: modules/fiestar/widgets/fiestar.php:306
+#: modules/fortune/widgets/fortune.php:401 modules/knily/widgets/knily.php:456
 #: modules/marble/widgets/marble.php:289
 #: modules/mercury/widgets/mercury.php:371
 #: modules/monster/widgets/monster.php:625
-#: modules/pacific/widgets/pacific.php:455 modules/rubix/widgets/rubix.php:439
+#: modules/pacific/widgets/pacific.php:455 modules/rubix/widgets/rubix.php:448
 #: modules/sniper/widgets/sniper.php:331
 #: modules/storker/widgets/storker.php:383 modules/tango/widgets/tango.php:517
 #: modules/vertex/widgets/vertex.php:281
 msgid "Grab Cursor"
 msgstr ""
 
-#: modules/avatar/widgets/avatar.php:407 modules/blog/widgets/blog.php:1431
+#: modules/avatar/widgets/avatar.php:407 modules/blog/widgets/blog.php:630
 #: modules/custom/widgets/custom.php:581
 #: modules/elysium/widgets/elysium.php:352
 #: modules/event-calendar/widgets/event-calendar.php:594
 #: modules/fiestar/widgets/fiestar.php:322
 #: modules/flogia/widgets/flogia.php:296 modules/fluent/widgets/fluent.php:482
-#: modules/general/widgets/general.php:1502
-#: modules/isolate/widgets/isolate.php:1489
+#: modules/fortune/widgets/fortune.php:409
+#: modules/general/widgets/general.php:602
+#: modules/isolate/widgets/isolate.php:642
 #: modules/marble/widgets/marble.php:305
 #: modules/mercury/widgets/mercury.php:379
 #: modules/monster/widgets/monster.php:633 modules/mount/widgets/mount.php:332
-#: modules/pacific/widgets/pacific.php:463 modules/rubix/widgets/rubix.php:455
+#: modules/pacific/widgets/pacific.php:463 modules/rubix/widgets/rubix.php:464
 #: modules/sequester/widgets/sequester.php:387
 #: modules/sniper/widgets/sniper.php:347
 #: modules/storker/widgets/storker.php:391 modules/tango/widgets/tango.php:525
@@ -3219,11 +3170,12 @@ msgstr ""
 #: modules/avatar/widgets/avatar.php:418
 #: modules/elysium/widgets/elysium.php:363
 #: modules/event-calendar/widgets/event-calendar.php:605
-#: modules/fiestar/widgets/fiestar.php:333 modules/knily/widgets/knily.php:464
+#: modules/fiestar/widgets/fiestar.php:333
+#: modules/fortune/widgets/fortune.php:419 modules/knily/widgets/knily.php:464
 #: modules/marble/widgets/marble.php:316
 #: modules/mercury/widgets/mercury.php:389
 #: modules/monster/widgets/monster.php:644
-#: modules/pacific/widgets/pacific.php:474 modules/rubix/widgets/rubix.php:465
+#: modules/pacific/widgets/pacific.php:474 modules/rubix/widgets/rubix.php:474
 #: modules/sniper/widgets/sniper.php:358
 #: modules/storker/widgets/storker.php:402 modules/tango/widgets/tango.php:536
 #: modules/vertex/widgets/vertex.php:308
@@ -3233,11 +3185,12 @@ msgstr ""
 #: modules/avatar/widgets/avatar.php:434
 #: modules/elysium/widgets/elysium.php:379
 #: modules/event-calendar/widgets/event-calendar.php:621
-#: modules/fiestar/widgets/fiestar.php:349 modules/knily/widgets/knily.php:482
+#: modules/fiestar/widgets/fiestar.php:349
+#: modules/fortune/widgets/fortune.php:435 modules/knily/widgets/knily.php:482
 #: modules/marble/widgets/marble.php:332
 #: modules/mercury/widgets/mercury.php:407
 #: modules/monster/widgets/monster.php:660
-#: modules/pacific/widgets/pacific.php:492 modules/rubix/widgets/rubix.php:483
+#: modules/pacific/widgets/pacific.php:492 modules/rubix/widgets/rubix.php:492
 #: modules/sniper/widgets/sniper.php:374
 #: modules/storker/widgets/storker.php:420 modules/tango/widgets/tango.php:552
 #: modules/vertex/widgets/vertex.php:324
@@ -3247,11 +3200,12 @@ msgstr ""
 #: modules/avatar/widgets/avatar.php:435
 #: modules/elysium/widgets/elysium.php:380
 #: modules/event-calendar/widgets/event-calendar.php:622
-#: modules/fiestar/widgets/fiestar.php:350 modules/knily/widgets/knily.php:483
+#: modules/fiestar/widgets/fiestar.php:350
+#: modules/fortune/widgets/fortune.php:436 modules/knily/widgets/knily.php:483
 #: modules/marble/widgets/marble.php:333
 #: modules/mercury/widgets/mercury.php:408
 #: modules/monster/widgets/monster.php:661
-#: modules/pacific/widgets/pacific.php:493 modules/rubix/widgets/rubix.php:484
+#: modules/pacific/widgets/pacific.php:493 modules/rubix/widgets/rubix.php:493
 #: modules/sniper/widgets/sniper.php:375
 #: modules/storker/widgets/storker.php:421 modules/tango/widgets/tango.php:553
 #: modules/vertex/widgets/vertex.php:325
@@ -3261,25 +3215,26 @@ msgid ""
 msgstr ""
 
 #: modules/avatar/widgets/avatar.php:446
-#: modules/crossroad/widgets/crossroad.php:69
-#: modules/crossroad/widgets/crossroad.php:364
+#: modules/crossroad/widgets/crossroad.php:82
+#: modules/crossroad/widgets/crossroad.php:376
 #: modules/event-calendar/widgets/event-calendar.php:633
+#: modules/fortune/widgets/fortune.php:324
 #: modules/mercury/widgets/mercury.php:429
 #: modules/pacific/widgets/pacific.php:504
 #: modules/paranoia/widgets/paranoia.php:251
 #: modules/remote-pagination/widgets/remote-pagination.php:100
 #: modules/remote-thumbs/widgets/remote-thumbs.php:100
-#: modules/reveal/widgets/reveal.php:183 modules/rubix/widgets/rubix.php:496
+#: modules/reveal/widgets/reveal.php:183 modules/rubix/widgets/rubix.php:505
 msgid "Items"
 msgstr ""
 
 #: modules/avatar/widgets/avatar.php:462
-#: modules/crossroad/widgets/crossroad.php:729
+#: modules/crossroad/widgets/crossroad.php:741
 #: modules/elysium/widgets/elysium.php:407 modules/knily/widgets/knily.php:523
 #: modules/marble/widgets/marble.php:352
 #: modules/mercury/widgets/mercury.php:445
 #: modules/monster/widgets/monster.php:728 modules/mount/widgets/mount.php:437
-#: modules/pacific/widgets/pacific.php:546 modules/rubix/widgets/rubix.php:512
+#: modules/pacific/widgets/pacific.php:546 modules/rubix/widgets/rubix.php:521
 #: modules/storker/widgets/storker.php:488 modules/tango/widgets/tango.php:572
 #: modules/vertex/widgets/vertex.php:344
 #: modules/woocommerce/widgets/woocommerce.php:641
@@ -3289,7 +3244,7 @@ msgid "Content Padding"
 msgstr ""
 
 #: modules/avatar/widgets/avatar.php:540 modules/avatar/widgets/avatar.php:597
-#: modules/blog/widgets/blog.php:3402 modules/blog/widgets/blog.php:3536
+#: modules/blog/widgets/blog.php:1814 modules/blog/widgets/blog.php:1948
 #: modules/dragon/widgets/dragon.php:903
 #: modules/elysium/widgets/elysium.php:585
 #: modules/event-calendar/widgets/event-calendar.php:722
@@ -3323,8 +3278,8 @@ msgstr ""
 #: modules/remote-fraction/widgets/remote-fraction.php:159
 #: modules/remote-pagination/widgets/remote-pagination.php:193
 #: modules/remote-thumbs/widgets/remote-thumbs.php:202
-#: modules/rubix/widgets/rubix.php:596 modules/rubix/widgets/rubix.php:843
-#: modules/rubix/widgets/rubix.php:1305
+#: modules/rubix/widgets/rubix.php:605 modules/rubix/widgets/rubix.php:852
+#: modules/rubix/widgets/rubix.php:1314
 #: modules/sequester/widgets/sequester.php:1028
 #: modules/storker/widgets/storker.php:547
 #: modules/storker/widgets/storker.php:690
@@ -3367,11 +3322,11 @@ msgstr ""
 msgid "On&nbsp;"
 msgstr ""
 
-#: modules/blog/skins/skin-folio.php:65 modules/blog/widgets/blog.php:4648
+#: modules/blog/skins/skin-folio.php:65 modules/blog/widgets/blog.php:2772
 msgid "Published on"
 msgstr ""
 
-#: modules/blog/skins/skin-folio.php:82 modules/blog/widgets/blog.php:4671
+#: modules/blog/skins/skin-folio.php:82 modules/blog/widgets/blog.php:2795
 msgid "Comments By"
 msgstr ""
 
@@ -3381,8 +3336,8 @@ msgstr ""
 
 #: modules/blog/widgets/blog.php:87 modules/custom/widgets/custom.php:59
 #: modules/dragon/widgets/dragon.php:62 modules/flogia/widgets/flogia.php:63
-#: modules/fluent/widgets/fluent.php:70 modules/general/widgets/general.php:93
-#: modules/isolate/widgets/isolate.php:78 modules/mount/widgets/mount.php:64
+#: modules/fluent/widgets/fluent.php:70 modules/general/widgets/general.php:83
+#: modules/isolate/widgets/isolate.php:80 modules/mount/widgets/mount.php:64
 #: modules/sequester/widgets/sequester.php:58
 #: modules/woocommerce/widgets/woocommerce.php:64
 #: modules/woolamp/widgets/woolamp.php:70
@@ -3390,59 +3345,48 @@ msgstr ""
 msgid "Size Ratio"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:126 modules/general/widgets/general.php:149
-#: modules/isolate/widgets/isolate.php:102
-msgid "Show Logo (Deprecated)"
+#: modules/blog/widgets/blog.php:117
+msgid "Enable Viewport Height"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:136 modules/general/widgets/general.php:158
-#: modules/isolate/widgets/isolate.php:111
-msgid "Show Menu (Deprecated)"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:145 modules/general/widgets/general.php:167
-#: modules/isolate/widgets/isolate.php:120
-msgid "Show Offcanvas (Deprecated)"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:173 modules/flogia/widgets/flogia.php:152
+#: modules/blog/widgets/blog.php:181 modules/flogia/widgets/flogia.php:152
 #: modules/fluent/widgets/fluent.php:166 modules/knily/widgets/knily.php:222
 #: modules/mercury/widgets/mercury.php:219
-#: modules/pacific/widgets/pacific.php:262 modules/rubix/widgets/rubix.php:254
+#: modules/pacific/widgets/pacific.php:262 modules/rubix/widgets/rubix.php:263
 #: modules/storker/widgets/storker.php:223
 msgid "Text Limit"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:174 modules/flogia/widgets/flogia.php:153
+#: modules/blog/widgets/blog.php:182 modules/flogia/widgets/flogia.php:153
 #: modules/fluent/widgets/fluent.php:167 modules/knily/widgets/knily.php:223
 #: modules/mercury/widgets/mercury.php:220
-#: modules/pacific/widgets/pacific.php:263 modules/rubix/widgets/rubix.php:255
+#: modules/pacific/widgets/pacific.php:263 modules/rubix/widgets/rubix.php:264
 #: modules/storker/widgets/storker.php:224
 msgid ""
 "It's just work for main content, but not working with excerpt. If you set 0 "
 "so you will get full main content."
 msgstr ""
 
-#: modules/blog/widgets/blog.php:186 modules/flogia/widgets/flogia.php:165
+#: modules/blog/widgets/blog.php:194 modules/flogia/widgets/flogia.php:165
 #: modules/fluent/widgets/fluent.php:179 modules/knily/widgets/knily.php:235
-#: modules/mercury/widgets/mercury.php:232 modules/rubix/widgets/rubix.php:267
+#: modules/mercury/widgets/mercury.php:232 modules/rubix/widgets/rubix.php:276
 #: modules/storker/widgets/storker.php:236
 msgid "Strip Shortcode"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:224 modules/custom/widgets/custom.php:104
+#: modules/blog/widgets/blog.php:232 modules/custom/widgets/custom.php:104
 #: modules/fluent/widgets/fluent.php:269
-#: modules/general/widgets/general.php:264
-#: modules/isolate/widgets/isolate.php:177
+#: modules/general/widgets/general.php:208
+#: modules/isolate/widgets/isolate.php:152
 #: modules/pagepiling/widgets/pagepiling.php:251
 msgid "Show Social Icon"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:248 modules/fiestar/widgets/fiestar.php:207
+#: modules/blog/widgets/blog.php:256 modules/fiestar/widgets/fiestar.php:207
 #: modules/flogia/widgets/flogia.php:177 modules/fluent/widgets/fluent.php:213
 #: modules/knily/widgets/knily.php:247 modules/marble/widgets/marble.php:181
 #: modules/mercury/widgets/mercury.php:244
-#: modules/pacific/widgets/pacific.php:275 modules/rubix/widgets/rubix.php:279
+#: modules/pacific/widgets/pacific.php:275 modules/rubix/widgets/rubix.php:288
 #: modules/storker/widgets/storker.php:248
 #: modules/vertex/widgets/vertex.php:182
 #: modules/woocommerce/widgets/woocommerce.php:129
@@ -3451,35 +3395,35 @@ msgstr ""
 msgid "Show Category"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:264
+#: modules/blog/widgets/blog.php:272
 msgid "Show Meta"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:273 modules/blog/widgets/blog.php:286
+#: modules/blog/widgets/blog.php:281 modules/blog/widgets/blog.php:294
 #: modules/knily/widgets/knily.php:257 modules/mercury/widgets/mercury.php:254
-#: modules/pacific/widgets/pacific.php:285 modules/rubix/widgets/rubix.php:289
+#: modules/pacific/widgets/pacific.php:285 modules/rubix/widgets/rubix.php:298
 #: modules/storker/widgets/storker.php:258
 msgid "Show Author"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:299
+#: modules/blog/widgets/blog.php:307
 #: modules/event-calendar/widgets/event-calendar.php:126
 #: modules/fluent/widgets/fluent.php:223
 msgid "Show Date"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:311
+#: modules/blog/widgets/blog.php:319
 msgid "Show Comments"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:330
+#: modules/blog/widgets/blog.php:338
 msgid "Show Featured Post"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:354 modules/custom/widgets/custom.php:95
+#: modules/blog/widgets/blog.php:362 modules/custom/widgets/custom.php:95
 #: modules/dragon/widgets/dragon.php:131
-#: modules/general/widgets/general.php:294
-#: modules/isolate/widgets/isolate.php:210 modules/mount/widgets/mount.php:124
+#: modules/general/widgets/general.php:238
+#: modules/isolate/widgets/isolate.php:185 modules/mount/widgets/mount.php:124
 #: modules/sequester/widgets/sequester.php:136
 #: modules/woocommerce/widgets/woocommerce.php:192
 #: modules/woolamp/widgets/woolamp.php:189
@@ -3487,385 +3431,17 @@ msgstr ""
 msgid "Show Dots"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:407
+#: modules/blog/widgets/blog.php:415
 msgid "Meta Alignment"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:438 modules/blog/widgets/blog.php:1709
-#: modules/general/widgets/general.php:305
-#: modules/general/widgets/general.php:1811
-#: modules/isolate/widgets/isolate.php:305
-#: modules/isolate/widgets/isolate.php:1778
-msgid "Header (Deprecated)"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:467 modules/blog/widgets/blog.php:1751
-#: modules/general/widgets/general.php:335
-#: modules/general/widgets/general.php:1853
-#: modules/isolate/widgets/isolate.php:335
-#: modules/isolate/widgets/isolate.php:1820
-msgid "Logo"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:477 modules/general/widgets/general.php:345
-#: modules/isolate/widgets/isolate.php:345
-msgid "Select Logo Type"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:501 modules/general/widgets/general.php:369
-#: modules/isolate/widgets/isolate.php:369
-msgid "Logo Text"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:506 modules/general/widgets/general.php:374
-#: modules/isolate/widgets/isolate.php:374
-msgid "Brand"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:507 modules/general/widgets/general.php:375
-#: modules/isolate/widgets/isolate.php:375
-msgid "Your Brand Name"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:518 modules/general/widgets/general.php:386
-#: modules/isolate/widgets/isolate.php:386
-#: modules/remote-thumbs/widgets/remote-thumbs.php:109
-msgid "Choose Image"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:550 modules/general/widgets/general.php:418
-#: modules/isolate/widgets/isolate.php:418
-msgid "Logo Image Width"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:575 modules/general/widgets/general.php:439
-#: modules/isolate/widgets/isolate.php:443
-msgid "Show Custom Link"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:587 modules/general/widgets/general.php:451
-#: modules/isolate/widgets/isolate.php:455
-msgid "URL"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:605 modules/blog/widgets/blog.php:1853
-#: modules/general/widgets/general.php:469
-#: modules/general/widgets/general.php:1955
-#: modules/isolate/widgets/isolate.php:473
-#: modules/isolate/widgets/isolate.php:1922
-msgid "Menu"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:612 modules/general/widgets/general.php:479
-#: modules/isolate/widgets/isolate.php:483
-msgid "Dynamic Menu"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:631 modules/general/widgets/general.php:499
-#: modules/isolate/widgets/isolate.php:503
-msgid "Dropdown Alignment"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:654 modules/general/widgets/general.php:522
-#: modules/isolate/widgets/isolate.php:526
-msgid "Item Alignment"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:680 modules/general/widgets/general.php:548
-#: modules/isolate/widgets/isolate.php:552
-msgid "Dropdown Padding"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:693 modules/general/widgets/general.php:561
-#: modules/isolate/widgets/isolate.php:565
-msgid "Dropdown Width"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:712 modules/general/widgets/general.php:580
-#: modules/isolate/widgets/isolate.php:584
-msgid "Delay Show"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:727 modules/general/widgets/general.php:595
-#: modules/isolate/widgets/isolate.php:599
-msgid "Delay Hide"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:743 modules/general/widgets/general.php:611
-#: modules/isolate/widgets/isolate.php:615
-msgid "Dropdown Duration"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:759 modules/general/widgets/general.php:627
-#: modules/isolate/widgets/isolate.php:631
-msgid "Dropdown Offset"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:776 modules/general/widgets/general.php:644
-#: modules/isolate/widgets/isolate.php:648
-msgid "Title & Content"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:799 modules/general/widgets/general.php:667
-#: modules/isolate/widgets/isolate.php:671
-msgid "Menu Items"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:804 modules/general/widgets/general.php:672
-#: modules/isolate/widgets/isolate.php:676
-msgid "About"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:808 modules/general/widgets/general.php:676
-#: modules/isolate/widgets/isolate.php:680
-msgid "Projects"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:812 modules/general/widgets/general.php:680
-#: modules/isolate/widgets/isolate.php:684
-msgid "Services"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:816 modules/general/widgets/general.php:684
-#: modules/isolate/widgets/isolate.php:688
-msgid "Contacts"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:830 modules/blog/widgets/blog.php:840
-#: modules/blog/widgets/blog.php:917 modules/blog/widgets/blog.php:2074
-#: modules/general/widgets/general.php:700
-#: modules/general/widgets/general.php:713
-#: modules/general/widgets/general.php:813
-#: modules/general/widgets/general.php:2175
-#: modules/isolate/widgets/isolate.php:703
-#: modules/isolate/widgets/isolate.php:716
-#: modules/isolate/widgets/isolate.php:791
-#: modules/isolate/widgets/isolate.php:2144
-msgid "Offcanvas"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:864 modules/general/widgets/general.php:762
-#: modules/isolate/widgets/isolate.php:740
-msgid "Button Icon"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:878 modules/fluent/widgets/fluent.php:1312
-#: modules/general/widgets/general.php:774
-#: modules/isolate/widgets/isolate.php:752
-msgid "Icon Position"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:882 modules/general/widgets/general.php:778
-#: modules/isolate/widgets/isolate.php:756
-#: traits/query-controls/group-query/group-control-query.php:289
-msgid "Before"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:883 modules/general/widgets/general.php:779
-#: modules/isolate/widgets/isolate.php:757
-#: traits/query-controls/group-query/group-control-query.php:302
-msgid "After"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:894 modules/blog/widgets/blog.php:2988
-#: modules/custom/widgets/custom.php:1016
-#: modules/fluent/widgets/fluent.php:1296
-#: modules/general/widgets/general.php:790
-#: modules/general/widgets/general.php:3561
-#: modules/general/widgets/general.php:3580
-#: modules/isolate/widgets/isolate.php:768
-#: modules/isolate/widgets/isolate.php:3493
-#: modules/pagepiling/widgets/pagepiling.php:785
-#: modules/pagepiling/widgets/pagepiling.php:908
-#: modules/woocommerce/widgets/woocommerce.php:1377
-msgid "Icon Spacing"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:922
-#: modules/event-calendar/widgets/event-calendar.php:165
-#: modules/general/widgets/general.php:818
-#: modules/isolate/widgets/isolate.php:796
-msgid "Custom Link"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:930 modules/general/widgets/general.php:826
-#: modules/isolate/widgets/isolate.php:804
-msgid "Offcanvas Selector"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:931 modules/general/widgets/general.php:827
-#: modules/isolate/widgets/isolate.php:805
-msgid ""
-"Set your offcanvas selector here. For example: <b>.custom-link</b> or "
-"<b>#customLink</b>. Set this selector where you want to link this offcanvas."
-msgstr ""
-
-#: modules/blog/widgets/blog.php:933 modules/general/widgets/general.php:829
-#: modules/isolate/widgets/isolate.php:807
-msgid "#bdt-custom-offcanvas"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:943 modules/general/widgets/general.php:839
-#: modules/isolate/widgets/isolate.php:817
-msgid "Select Source"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:947 modules/general/widgets/general.php:843
-#: modules/isolate/widgets/isolate.php:821
-msgid "Sidebar"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:948 modules/general/widgets/general.php:844
-#: modules/isolate/widgets/isolate.php:822
-msgid "Elementor Template"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:956 modules/general/widgets/general.php:852
-#: modules/isolate/widgets/isolate.php:830
-msgid "Choose Template"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:968 modules/general/widgets/general.php:864
-#: modules/isolate/widgets/isolate.php:842
-msgid "Choose Sidebar"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1005 modules/blog/widgets/blog.php:1202
-#: modules/blog/widgets/blog.php:1212 modules/general/widgets/general.php:901
-#: modules/general/widgets/general.php:1103
-#: modules/general/widgets/general.php:1113
-#: modules/isolate/widgets/isolate.php:879
-#: modules/isolate/widgets/isolate.php:1081
-#: modules/isolate/widgets/isolate.php:1091
-msgid "Custom Content Before"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1013 modules/blog/widgets/blog.php:1224
-#: modules/blog/widgets/blog.php:1234 modules/general/widgets/general.php:909
-#: modules/general/widgets/general.php:1126
-#: modules/general/widgets/general.php:1137
-#: modules/isolate/widgets/isolate.php:887
-#: modules/isolate/widgets/isolate.php:1104
-#: modules/isolate/widgets/isolate.php:1115
-msgid "Custom Content After"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1029 modules/general/widgets/general.php:925
-#: modules/isolate/widgets/isolate.php:903
-msgid "Animations"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1033 modules/custom/widgets/custom.php:639
-#: modules/general/skins/skin-slide.php:16
-#: modules/general/widgets/general.php:929
-#: modules/general/widgets/general.php:1560
-#: modules/isolate/widgets/isolate.php:907
-#: modules/mercury/widgets/mercury.php:333
-#: modules/monster/widgets/monster.php:546
-msgid "Slide"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1034 modules/custom/widgets/custom.php:642
-#: modules/general/widgets/general.php:930
-#: modules/general/widgets/general.php:1563
-#: modules/isolate/widgets/isolate.php:908
-msgid "Push"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1044 modules/general/widgets/general.php:940
-#: modules/isolate/widgets/isolate.php:918
-msgid "Flip"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1052 modules/general/widgets/general.php:948
-#: modules/isolate/widgets/isolate.php:926
-msgid "Close Button"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1065 modules/general/widgets/general.php:963
-#: modules/isolate/widgets/isolate.php:941
-msgid "Enable Sticky"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1068 modules/general/widgets/general.php:966
-#: modules/isolate/widgets/isolate.php:944
-msgid "Set sticky options by enable this option."
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1078 modules/general/widgets/general.php:977
-#: modules/isolate/widgets/isolate.php:955
-msgid "Sticky"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1100 modules/general/widgets/general.php:999
-#: modules/isolate/widgets/isolate.php:977
-msgid "Active Background Color"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1114 modules/general/widgets/general.php:1013
-#: modules/isolate/widgets/isolate.php:991
-msgid "Active Padding"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1129 modules/general/widgets/general.php:1028
-#: modules/isolate/widgets/isolate.php:1006
-msgid "Active Box Shadow"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1153 modules/general/widgets/general.php:1052
-#: modules/isolate/widgets/isolate.php:1030
-msgid "Scroll Until"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1154 modules/general/widgets/general.php:1053
-#: modules/isolate/widgets/isolate.php:1031
-msgid ""
-"If you don't want to scroll after specific section so set that section ID/"
-"CLASS here. for example: #section1 or .section1 it's support ID/CLASS"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1165 modules/general/widgets/general.php:1064
-#: modules/isolate/widgets/isolate.php:1042
-msgid "Sticky on Scroll Up"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1168 modules/general/widgets/general.php:1067
-#: modules/isolate/widgets/isolate.php:1045
-msgid "Set sticky options when you scroll up your mouse."
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1178 modules/general/widgets/general.php:1078
-#: modules/isolate/widgets/isolate.php:1056
-msgid "Turn Off"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1182 modules/general/widgets/general.php:1082
-#: modules/isolate/widgets/isolate.php:1060
-msgid "On Tablet"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1186 modules/general/widgets/general.php:1086
-#: modules/isolate/widgets/isolate.php:1064
-msgid "On Mobile"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1215 modules/general/widgets/general.php:1116
-#: modules/isolate/widgets/isolate.php:1094
-msgid "This is your custom content for before of your offcanvas."
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1237 modules/general/widgets/general.php:1140
-#: modules/isolate/widgets/isolate.php:1118
-msgid "This is your custom content for after of your offcanvas."
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1247
+#: modules/blog/widgets/blog.php:446
 #: modules/event-calendar/widgets/event-calendar.php:330
 #: modules/fiestar/widgets/fiestar.php:220
 #: modules/flogia/widgets/flogia.php:254 modules/fluent/widgets/fluent.php:431
 #: modules/knily/widgets/knily.php:162 modules/marble/widgets/marble.php:203
 #: modules/mercury/widgets/mercury.php:159
-#: modules/pacific/widgets/pacific.php:192 modules/rubix/widgets/rubix.php:194
+#: modules/pacific/widgets/pacific.php:192 modules/rubix/widgets/rubix.php:203
 #: modules/storker/widgets/storker.php:155
 #: modules/vertex/widgets/vertex.php:195
 #: modules/woocircle/widgets/woocircle.php:180
@@ -3876,36 +3452,36 @@ msgstr ""
 msgid "Query"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1268 modules/flogia/widgets/flogia.php:267
+#: modules/blog/widgets/blog.php:467 modules/flogia/widgets/flogia.php:267
 #: modules/fluent/widgets/fluent.php:452
 msgid "Query (deprecated)"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1283 modules/blog/widgets/blog.php:2887
+#: modules/blog/widgets/blog.php:482 modules/blog/widgets/blog.php:1299
 #: modules/custom/widgets/custom.php:207 modules/custom/widgets/custom.php:871
 #: modules/fluent/widgets/fluent.php:361 modules/fluent/widgets/fluent.php:1168
-#: modules/general/widgets/general.php:1349
-#: modules/general/widgets/general.php:3446
-#: modules/isolate/widgets/isolate.php:1342
-#: modules/isolate/widgets/isolate.php:3363
+#: modules/general/widgets/general.php:449
+#: modules/general/widgets/general.php:1724
+#: modules/isolate/widgets/isolate.php:495
+#: modules/isolate/widgets/isolate.php:1753
 #: modules/pagepiling/widgets/pagepiling.php:351
 #: modules/pagepiling/widgets/pagepiling.php:865
 msgid "Social Icon"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1449 modules/dragon/widgets/dragon.php:379
+#: modules/blog/widgets/blog.php:648 modules/dragon/widgets/dragon.php:379
 #: modules/flogia/widgets/flogia.php:314 modules/fluent/widgets/fluent.php:500
-#: modules/general/widgets/general.php:1520 modules/mount/widgets/mount.php:349
+#: modules/general/widgets/general.php:620 modules/mount/widgets/mount.php:349
 #: modules/woocommerce/widgets/woocommerce.php:553
 #: modules/woolamp/widgets/woolamp.php:463
 #: modules/woostand/widgets/woostand.php:419
 msgid "Autoplay Interval (ms)"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1469 modules/custom/widgets/custom.php:619
+#: modules/blog/widgets/blog.php:668 modules/custom/widgets/custom.php:619
 #: modules/flogia/widgets/flogia.php:334 modules/fluent/widgets/fluent.php:520
-#: modules/general/widgets/general.php:1540
-#: modules/isolate/widgets/isolate.php:1527 modules/mount/widgets/mount.php:369
+#: modules/general/widgets/general.php:640
+#: modules/isolate/widgets/isolate.php:680 modules/mount/widgets/mount.php:369
 #: modules/sequester/widgets/sequester.php:425
 #: modules/woocommerce/widgets/woocommerce.php:573
 #: modules/woolamp/widgets/woolamp.php:483
@@ -3913,33 +3489,33 @@ msgstr ""
 msgid "Animation Speed"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1486 modules/general/widgets/general.php:1587
-#: modules/isolate/widgets/isolate.php:1554
+#: modules/blog/widgets/blog.php:685 modules/general/widgets/general.php:687
+#: modules/isolate/widgets/isolate.php:707
 msgid "Advanced Animation"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1495 modules/general/widgets/general.php:1596
-#: modules/isolate/widgets/isolate.php:1563
+#: modules/blog/widgets/blog.php:694 modules/general/widgets/general.php:696
+#: modules/isolate/widgets/isolate.php:716
 msgid "Animation Of"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1512 modules/general/widgets/general.php:1614
-#: modules/isolate/widgets/isolate.php:1581
+#: modules/blog/widgets/blog.php:711 modules/general/widgets/general.php:714
+#: modules/isolate/widgets/isolate.php:734
 msgid "Animation On"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1529 modules/general/widgets/general.php:1631
-#: modules/isolate/widgets/isolate.php:1598
+#: modules/blog/widgets/blog.php:728 modules/general/widgets/general.php:731
+#: modules/isolate/widgets/isolate.php:751
 msgid "Animation Options"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1532 modules/custom/module.info.php:5
+#: modules/blog/widgets/blog.php:731 modules/custom/module.info.php:5
 #: modules/custom/widgets/custom.php:24
 #: modules/event-calendar/widgets/event-calendar.php:374
 #: modules/event-calendar/widgets/event-calendar.php:401
-#: modules/general/widgets/general.php:1634
-#: modules/isolate/widgets/isolate.php:1270
-#: modules/isolate/widgets/isolate.php:1601
+#: modules/general/widgets/general.php:734
+#: modules/isolate/widgets/isolate.php:423
+#: modules/isolate/widgets/isolate.php:754
 #: modules/paranoia/widgets/paranoia.php:366
 #: modules/paranoia/widgets/paranoia.php:434
 #: modules/paranoia/widgets/paranoia.php:552
@@ -3950,201 +3526,73 @@ msgstr ""
 msgid "Custom"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1546 modules/general/widgets/general.php:1648
-#: modules/isolate/widgets/isolate.php:1615
+#: modules/blog/widgets/blog.php:745 modules/general/widgets/general.php:748
+#: modules/isolate/widgets/isolate.php:768
 msgid "Perspective"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1564 modules/general/widgets/general.php:1666
-#: modules/isolate/widgets/isolate.php:1633
+#: modules/blog/widgets/blog.php:763 modules/general/widgets/general.php:766
+#: modules/isolate/widgets/isolate.php:786
 msgid "Transition Duration"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1582 modules/custom/widgets/custom.php:641
-#: modules/general/widgets/general.php:1562
-#: modules/general/widgets/general.php:1684
-#: modules/isolate/widgets/isolate.php:1651
+#: modules/blog/widgets/blog.php:781 modules/custom/widgets/custom.php:641
+#: modules/general/widgets/general.php:662
+#: modules/general/widgets/general.php:784
+#: modules/isolate/widgets/isolate.php:804
 #: modules/monster/widgets/monster.php:548
 msgid "Scale"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1599 modules/general/widgets/general.php:1701
-#: modules/isolate/widgets/isolate.php:1668
+#: modules/blog/widgets/blog.php:798 modules/general/widgets/general.php:801
+#: modules/isolate/widgets/isolate.php:821
 msgid "rotationY"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1616 modules/general/widgets/general.php:1718
-#: modules/isolate/widgets/isolate.php:1685
+#: modules/blog/widgets/blog.php:815 modules/general/widgets/general.php:818
+#: modules/isolate/widgets/isolate.php:838
 msgid "rotationX"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1633 modules/general/widgets/general.php:1735
-#: modules/isolate/widgets/isolate.php:1702
+#: modules/blog/widgets/blog.php:832 modules/general/widgets/general.php:835
+#: modules/isolate/widgets/isolate.php:855
 msgid "Transform Origin"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1648 modules/flogia/widgets/flogia.php:349
+#: modules/blog/widgets/blog.php:847 modules/flogia/widgets/flogia.php:349
 #: modules/fluent/widgets/fluent.php:535
-#: modules/general/widgets/general.php:1750
-#: modules/isolate/widgets/isolate.php:1717
+#: modules/general/widgets/general.php:850
+#: modules/isolate/widgets/isolate.php:870
 #: modules/woostand/widgets/woostand.php:454
 msgid "Kenburns Animation"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1657 modules/flogia/widgets/flogia.php:358
+#: modules/blog/widgets/blog.php:856 modules/flogia/widgets/flogia.php:358
 #: modules/fluent/widgets/fluent.php:544
-#: modules/general/widgets/general.php:1759
-#: modules/isolate/widgets/isolate.php:1726
+#: modules/general/widgets/general.php:859
+#: modules/isolate/widgets/isolate.php:879
 #: modules/woostand/widgets/woostand.php:463
 msgid "Kenburn Reverse"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1668 modules/general/widgets/general.php:1770
-#: modules/isolate/widgets/isolate.php:1737
+#: modules/blog/widgets/blog.php:867 modules/isolate/widgets/isolate.php:890
 msgid "Show Logo Animation"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1681 modules/general/widgets/general.php:1783
-#: modules/isolate/widgets/isolate.php:1750
+#: modules/blog/widgets/blog.php:880 modules/isolate/widgets/isolate.php:903
 msgid "Show Menu Animation"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1693 modules/general/widgets/general.php:1795
-#: modules/isolate/widgets/isolate.php:1762
+#: modules/blog/widgets/blog.php:892 modules/isolate/widgets/isolate.php:915
 msgid "Show Offcanvas Animation"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:1761 modules/general/widgets/general.php:1863
-#: modules/isolate/widgets/isolate.php:1830
-msgid "Logo Color"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1777 modules/general/widgets/general.php:1879
-#: modules/isolate/widgets/isolate.php:1846
-msgid "Logo Hover Color"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1819 modules/blog/widgets/blog.php:2174
-#: modules/blog/widgets/blog.php:2263 modules/blog/widgets/blog.php:2411
-#: modules/custom/widgets/custom.php:1239
-#: modules/event-calendar/widgets/event-calendar.php:914
-#: modules/flogia/widgets/flogia.php:660 modules/fluent/widgets/fluent.php:861
-#: modules/general/widgets/general.php:1921
-#: modules/general/widgets/general.php:2275
-#: modules/general/widgets/general.php:2378
-#: modules/general/widgets/general.php:2526
-#: modules/isolate/widgets/isolate.php:1888
-#: modules/isolate/widgets/isolate.php:2244
-#: modules/isolate/widgets/isolate.php:2335
-#: modules/isolate/widgets/isolate.php:2483
-#: modules/multiscroll/widgets/multiscroll.php:854
-#: modules/pieces/widgets/pieces.php:247 modules/pieces/widgets/pieces.php:331
-#: modules/woostand/widgets/woostand.php:927
-#: modules/woostand/widgets/woostand.php:1056
-#: traits/global-widget-controls.php:91
-msgid "Radius"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:1994 modules/general/widgets/general.php:2095
-#: modules/isolate/widgets/isolate.php:2063
-msgid "Select Menu Style"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2000 modules/general/widgets/general.php:2101
-#: modules/isolate/widgets/isolate.php:2069
-msgid "Line"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2001 modules/general/widgets/general.php:2102
-#: modules/isolate/widgets/isolate.php:2070
-msgid "DotLine"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2009 modules/general/widgets/general.php:2110
-#: modules/isolate/widgets/isolate.php:2078
-msgid "Menu Style Color"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2020 modules/general/widgets/general.php:2121
-#: modules/isolate/widgets/isolate.php:2089
-msgid "Dropdown Menu"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2041 modules/dragon/widgets/dragon.php:985
-#: modules/flexure/widgets/flexure.php:427
-#: modules/flexure/widgets/flexure.php:773
-#: modules/general/widgets/general.php:2142
-#: modules/isolate/widgets/isolate.php:2110
-#: modules/monster/widgets/monster.php:1388
-#: modules/pacific/widgets/pacific.php:1023
-#: modules/pagepiling/widgets/pagepiling.php:1117
-#: modules/sniper/widgets/sniper.php:464 modules/tango/widgets/tango.php:861
-#: modules/woolamp/widgets/woolamp.php:1318
-#: modules/woostand/widgets/woostand.php:1171
-#: modules/woostand/widgets/woostand.php:1208
-msgid "Active Color"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2095 modules/general/widgets/general.php:2196
-#: modules/isolate/widgets/isolate.php:2165
-msgid "Link Color"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2107 modules/general/widgets/general.php:2208
-#: modules/isolate/widgets/isolate.php:2177
-msgid "Link Hover Color"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2118
-#: modules/event-calendar/widgets/event-calendar.php:1260
-#: modules/flogia/widgets/flogia.php:771
-#: modules/general/widgets/general.php:2219
-#: modules/isolate/widgets/isolate.php:2188
-#: modules/isolate/widgets/isolate.php:3335
-#: modules/isolate/widgets/isolate.php:3375
-#: modules/pagepiling/widgets/pagepiling.php:1067
-#: modules/pieces/widgets/pieces.php:239 modules/pieces/widgets/pieces.php:323
-#: modules/sniper/widgets/sniper.php:394
-msgid "Background Color"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2151 modules/general/widgets/general.php:2252
-#: modules/isolate/widgets/isolate.php:2221
-msgid "WIDGET"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2198 modules/custom/widgets/custom.php:530
-#: modules/custom/widgets/custom.php:999
-#: modules/fiestar/widgets/fiestar.php:133
-#: modules/general/widgets/general.php:2299
-#: modules/general/widgets/general.php:3273
-#: modules/isolate/widgets/isolate.php:2268
-#: modules/knily/widgets/knily.php:1365 modules/marble/widgets/marble.php:107
-#: modules/vertex/widgets/vertex.php:108
-msgid "Vertical Spacing"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2210 modules/general/widgets/general.php:2311
-#: modules/isolate/widgets/isolate.php:2282
-msgid "OFFCANVAS BUTTON"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2349 modules/general/widgets/general.php:2464
-#: modules/isolate/widgets/isolate.php:2421
-msgid "Button Animation"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2358 modules/general/widgets/general.php:2473
-#: modules/isolate/widgets/isolate.php:2430
-msgid "CLOSE BUTTON"
-msgstr ""
-
-#: modules/blog/widgets/blog.php:2517 modules/dragon/widgets/dragon.php:426
+#: modules/blog/widgets/blog.php:929 modules/dragon/widgets/dragon.php:426
 #: modules/event-calendar/widgets/event-calendar.php:641
 #: modules/flogia/widgets/flogia.php:396 modules/flogia/widgets/flogia.php:782
 #: modules/fluent/widgets/fluent.php:581
-#: modules/general/widgets/general.php:2633
-#: modules/isolate/widgets/isolate.php:2593 modules/knily/widgets/knily.php:512
+#: modules/general/widgets/general.php:895
+#: modules/isolate/widgets/isolate.php:955 modules/knily/widgets/knily.php:512
 #: modules/knily/widgets/knily.php:1296 modules/mount/widgets/mount.php:410
 #: modules/paranoia/widgets/paranoia.php:303
 #: modules/sequester/widgets/sequester.php:459
@@ -4156,28 +3604,29 @@ msgstr ""
 msgid "Overlay Color"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:2556 modules/dragon/widgets/dragon.php:498
+#: modules/blog/widgets/blog.php:968 modules/dragon/widgets/dragon.php:498
 #: modules/flogia/widgets/flogia.php:444 modules/fluent/widgets/fluent.php:648
-#: modules/general/widgets/general.php:2694
-#: modules/isolate/widgets/isolate.php:2718 modules/mount/widgets/mount.php:462
+#: modules/general/widgets/general.php:956
+#: modules/isolate/widgets/isolate.php:1080 modules/mount/widgets/mount.php:462
 #: modules/sequester/widgets/sequester.php:506
 #: modules/woocommerce/widgets/woocommerce.php:665
 msgid "Title Width"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:2603 modules/dragon/widgets/dragon.php:544
-#: modules/flogia/widgets/flogia.php:495 modules/mount/widgets/mount.php:548
+#: modules/blog/widgets/blog.php:1015 modules/dragon/widgets/dragon.php:544
+#: modules/flogia/widgets/flogia.php:495
+#: modules/fortune/widgets/fortune.php:495 modules/mount/widgets/mount.php:548
 #: modules/pagepiling/widgets/pagepiling.php:552
 #: modules/sequester/widgets/sequester.php:552
 #: modules/sniper/widgets/sniper.php:478
 msgid "First Word Color"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:2626 modules/dragon/widgets/dragon.php:576
+#: modules/blog/widgets/blog.php:1038 modules/dragon/widgets/dragon.php:576
 #: modules/flogia/widgets/flogia.php:518 modules/fluent/widgets/fluent.php:706
 #: modules/fluent/widgets/fluent.php:1145
-#: modules/general/widgets/general.php:2757
-#: modules/isolate/widgets/isolate.php:2775 modules/mount/widgets/mount.php:520
+#: modules/general/widgets/general.php:1035
+#: modules/isolate/widgets/isolate.php:1165 modules/mount/widgets/mount.php:520
 #: modules/pagepiling/widgets/pagepiling.php:587
 #: modules/sequester/widgets/sequester.php:578
 #: modules/woocommerce/widgets/woocommerce.php:723
@@ -4187,24 +3636,24 @@ msgstr ""
 msgid "Title Spacing"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:2646
+#: modules/blog/widgets/blog.php:1058
 msgid "Separetor Color"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:2693 modules/dragon/widgets/dragon.php:710
+#: modules/blog/widgets/blog.php:1105 modules/dragon/widgets/dragon.php:710
 #: modules/flogia/widgets/flogia.php:570
-#: modules/general/widgets/general.php:3021
-#: modules/isolate/widgets/isolate.php:2968
+#: modules/general/widgets/general.php:1299
+#: modules/isolate/widgets/isolate.php:1358
 #: modules/multiscroll/widgets/multiscroll.php:1031
 #: modules/sequester/widgets/sequester.php:682
 #: modules/woocommerce/widgets/woocommerce.php:920
 msgid "Width (px)"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:2720 modules/dragon/widgets/dragon.php:737
+#: modules/blog/widgets/blog.php:1132 modules/dragon/widgets/dragon.php:737
 #: modules/flogia/widgets/flogia.php:597
-#: modules/general/widgets/general.php:3048
-#: modules/isolate/widgets/isolate.php:2995
+#: modules/general/widgets/general.php:1326
+#: modules/isolate/widgets/isolate.php:1385
 #: modules/pagepiling/widgets/pagepiling.php:691
 #: modules/sequester/widgets/sequester.php:709
 #: modules/woocommerce/widgets/woocommerce.php:947
@@ -4213,12 +3662,13 @@ msgstr ""
 msgid "Excerpt Spacing"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:2742
-#: modules/crossroad/widgets/crossroad.php:957
+#: modules/blog/widgets/blog.php:1154
+#: modules/crossroad/widgets/crossroad.php:969
 #: modules/dragon/widgets/dragon.php:759
 #: modules/event-calendar/widgets/event-calendar.php:834
-#: modules/general/widgets/general.php:3070
-#: modules/isolate/widgets/isolate.php:3017 modules/knily/widgets/knily.php:771
+#: modules/fortune/widgets/fortune.php:626
+#: modules/general/widgets/general.php:1348
+#: modules/isolate/widgets/isolate.php:1407 modules/knily/widgets/knily.php:771
 #: modules/multiscroll/widgets/multiscroll.php:783
 #: modules/pagepiling/widgets/pagepiling.php:713
 #: modules/prism/widgets/prism.php:733
@@ -4227,14 +3677,25 @@ msgstr ""
 msgid "Button"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3158
+#: modules/blog/widgets/blog.php:1400 modules/custom/widgets/custom.php:1016
+#: modules/fluent/widgets/fluent.php:1296
+#: modules/general/widgets/general.php:1839
+#: modules/general/widgets/general.php:1858
+#: modules/isolate/widgets/isolate.php:1883
+#: modules/pagepiling/widgets/pagepiling.php:785
+#: modules/pagepiling/widgets/pagepiling.php:908
+#: modules/woocommerce/widgets/woocommerce.php:1377
+msgid "Icon Spacing"
+msgstr ""
+
+#: modules/blog/widgets/blog.php:1570
 #: modules/event-calendar/widgets/event-calendar.php:436
 #: modules/fiestar/widgets/fiestar.php:467
 #: modules/flogia/widgets/flogia.php:619 modules/fluent/widgets/fluent.php:820
 #: modules/fluent/widgets/fluent.php:1086 modules/knily/widgets/knily.php:910
 #: modules/marble/widgets/marble.php:460
 #: modules/mercury/widgets/mercury.php:664
-#: modules/pacific/widgets/pacific.php:706 modules/rubix/widgets/rubix.php:832
+#: modules/pacific/widgets/pacific.php:706 modules/rubix/widgets/rubix.php:841
 #: modules/storker/widgets/storker.php:874
 #: modules/vertex/widgets/vertex.php:454
 #: modules/woocommerce/widgets/woocommerce.php:745
@@ -4244,39 +3705,40 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3234
+#: modules/blog/widgets/blog.php:1646
 msgid "Box Shadow"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3302
+#: modules/blog/widgets/blog.php:1714
 msgid "Slide Meta"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3313 modules/knily/widgets/knily.php:1631
+#: modules/blog/widgets/blog.php:1725 modules/knily/widgets/knily.php:1631
 #: modules/knily/widgets/knily.php:1735
 #: modules/storker/widgets/storker.php:1558
 #: modules/storker/widgets/storker.php:1662
 msgid "Width(px)"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3333
+#: modules/blog/widgets/blog.php:1745
 #: modules/remote-arrows/widgets/remote-arrows.php:148
 #: modules/remote-arrows/widgets/remote-arrows.php:182
-#: modules/rubix/widgets/rubix.php:738
+#: modules/rubix/widgets/rubix.php:747
 #: modules/sequester/widgets/sequester.php:823
 #: modules/sequester/widgets/sequester.php:900
 msgid "Icon"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3391 modules/dragon/widgets/dragon.php:1000
-#: modules/general/widgets/general.php:3253
+#: modules/blog/widgets/blog.php:1803 modules/dragon/widgets/dragon.php:1000
+#: modules/fortune/widgets/fortune.php:977
+#: modules/general/widgets/general.php:1531
 #: modules/knily/widgets/knily.php:1603 modules/knily/widgets/knily.php:1714
 #: modules/marble/widgets/marble.php:797
 #: modules/mercury/widgets/mercury.php:909
 #: modules/monster/widgets/monster.php:1299
 #: modules/monster/widgets/monster.php:1402
 #: modules/remote-fraction/widgets/remote-fraction.php:283
-#: modules/rubix/widgets/rubix.php:1083
+#: modules/rubix/widgets/rubix.php:1092
 #: modules/storker/widgets/storker.php:1530
 #: modules/storker/widgets/storker.php:1641 modules/tango/widgets/tango.php:772
 #: modules/tango/widgets/tango.php:875 modules/vertex/widgets/vertex.php:681
@@ -4284,16 +3746,16 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3444 modules/flogia/widgets/flogia.php:749
+#: modules/blog/widgets/blog.php:1856 modules/flogia/widgets/flogia.php:749
 msgid "Featured Post"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3465 modules/blog/widgets/blog.php:3874
+#: modules/blog/widgets/blog.php:1877 modules/blog/widgets/blog.php:2286
 #: modules/woostand/widgets/woostand.php:486
 msgid "Glassmorphism"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3467 modules/blog/widgets/blog.php:3876
+#: modules/blog/widgets/blog.php:1879 modules/blog/widgets/blog.php:2288
 #: modules/woostand/widgets/woostand.php:488
 #, php-format
 msgid ""
@@ -4301,34 +3763,34 @@ msgid ""
 "compatibility so please %1s look here %2s"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3475 modules/blog/widgets/blog.php:3884
+#: modules/blog/widgets/blog.php:1887 modules/blog/widgets/blog.php:2296
 #: modules/woostand/widgets/woostand.php:496
 msgid "Blur Level"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3593 modules/general/widgets/general.php:2936
+#: modules/blog/widgets/blog.php:2005 modules/general/widgets/general.php:1214
 #: modules/knily/widgets/knily.php:1465
 #: modules/multiscroll/widgets/multiscroll.php:260
-#: modules/rubix/widgets/rubix.php:1403
+#: modules/rubix/widgets/rubix.php:1412
 #: modules/storker/widgets/storker.php:1266
 #: modules/storker/widgets/storker.php:1363
 #: modules/wooexpand/widgets/wooexpand.php:1071
 msgid "Title Color"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3621
+#: modules/blog/widgets/blog.php:2033
 msgid "Admin Meta"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3691 modules/blog/widgets/blog.php:3803
+#: modules/blog/widgets/blog.php:2103 modules/blog/widgets/blog.php:2215
 #: modules/event-calendar/widgets/event-calendar.php:1288
 #: modules/flogia/widgets/flogia.php:868 modules/flogia/widgets/flogia.php:910
 #: modules/fluent/widgets/fluent.php:1443
 #: modules/fluent/widgets/fluent.php:1495
-#: modules/general/widgets/general.php:3775
-#: modules/general/widgets/general.php:3946
-#: modules/isolate/widgets/isolate.php:3754
-#: modules/isolate/widgets/isolate.php:3948 modules/mount/widgets/mount.php:876
+#: modules/general/widgets/general.php:2053
+#: modules/general/widgets/general.php:2224
+#: modules/isolate/widgets/isolate.php:2144
+#: modules/isolate/widgets/isolate.php:2338 modules/mount/widgets/mount.php:876
 #: modules/sequester/widgets/sequester.php:1118
 #: modules/sequester/widgets/sequester.php:1240
 #: modules/sniper/widgets/sniper.php:608
@@ -4337,149 +3799,142 @@ msgstr ""
 msgid "Arrows Color"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3745 modules/general/widgets/general.php:3849
-#: modules/general/widgets/general.php:3866
-#: modules/isolate/widgets/isolate.php:3878
+#: modules/blog/widgets/blog.php:2157 modules/general/widgets/general.php:2127
+#: modules/general/widgets/general.php:2144
+#: modules/isolate/widgets/isolate.php:2268
 #: modules/sequester/widgets/sequester.php:1185
 msgid "Active Dot Color"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3763
+#: modules/blog/widgets/blog.php:2175
 msgid "Dot Number Color"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3779 modules/general/widgets/general.php:3898
-#: modules/isolate/widgets/isolate.php:3910
+#: modules/blog/widgets/blog.php:2191 modules/general/widgets/general.php:2176
+#: modules/isolate/widgets/isolate.php:2300
 #: modules/woocommerce/widgets/woocommerce.php:1609
 msgid "Active Number Color"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3855
+#: modules/blog/widgets/blog.php:2267
 #: modules/woostand/widgets/woostand.php:1242
 msgid "Additional"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:3866
+#: modules/blog/widgets/blog.php:2278
 msgid "Meta Content"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:4262 modules/general/widgets/general.php:4286
-#: modules/isolate/widgets/isolate.php:4288
-msgid ""
-"Ops you don't select or enter any content! Add your offcanvas content from "
-"editor."
-msgstr ""
-
-#: modules/blog/widgets/blog.php:4438
+#: modules/blog/widgets/blog.php:2562
 #: modules/pagepiling/widgets/pagepiling.php:363
 msgid "Follow Us"
 msgstr ""
 
-#: modules/blog/widgets/blog.php:4625
+#: modules/blog/widgets/blog.php:2749
 msgid "Written by"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:86
+#: modules/crossroad/widgets/crossroad.php:99
 msgid "Meta Text"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:96
+#: modules/crossroad/widgets/crossroad.php:109
 msgid "Thumbnail"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:110
-#: modules/crossroad/widgets/crossroad.php:700
+#: modules/crossroad/widgets/crossroad.php:123
+#: modules/crossroad/widgets/crossroad.php:712
 #: modules/pacific/widgets/pacific.php:1060
 #: modules/woocircle/widgets/woocircle.php:694
 msgid "Modal"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:117
+#: modules/crossroad/widgets/crossroad.php:130
 msgid "Title (Optional)"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:127
+#: modules/crossroad/widgets/crossroad.php:140
 msgid "Meta Text (Optional)"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:139
+#: modules/crossroad/widgets/crossroad.php:152
 msgid "read more"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:172
+#: modules/crossroad/widgets/crossroad.php:185
 msgid "Image (Optional)"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:189
+#: modules/crossroad/widgets/crossroad.php:202
 msgid "Kanzu"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:190
-#: modules/crossroad/widgets/crossroad.php:196
-#: modules/crossroad/widgets/crossroad.php:202
-#: modules/crossroad/widgets/crossroad.php:208
+#: modules/crossroad/widgets/crossroad.php:203
+#: modules/crossroad/widgets/crossroad.php:209
+#: modules/crossroad/widgets/crossroad.php:215
+#: modules/crossroad/widgets/crossroad.php:221
 msgid "This is meta text here"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:195
+#: modules/crossroad/widgets/crossroad.php:208
 msgid "Juked"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:197
+#: modules/crossroad/widgets/crossroad.php:210
 msgid ""
 "Crossroad Slider is a modern and creative slider that helps you to design a "
 "unique website. Upload your own images, choose from more than 50 animations "
 "and create a stunning slider with Elementor."
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:201
+#: modules/crossroad/widgets/crossroad.php:214
 msgid "Colza"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:203
+#: modules/crossroad/widgets/crossroad.php:216
 msgid ""
 "Moneky slider is a creative slider that helps you to design a modern "
 "website. It has advanced features and many customization options, also it's "
 "packed with beautiful content blocks."
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:207
+#: modules/crossroad/widgets/crossroad.php:220
 msgid "Voxey"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:209
+#: modules/crossroad/widgets/crossroad.php:222
 msgid ""
 "Prime Slider Addons for Elementor - crossroad slider is a creative slider "
 "that helps you to design a modern website without any coding knowledge. It's "
 "unique, responsive and highly customizable."
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:251
+#: modules/crossroad/widgets/crossroad.php:264
 #: modules/fiestar/widgets/fiestar.php:93
 #: modules/monster/widgets/monster.php:83
 #: modules/pacific/widgets/pacific.php:115 modules/tango/widgets/tango.php:83
 msgid "Item Gap"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:322
+#: modules/crossroad/widgets/crossroad.php:335
 msgid "Show Meta Text"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:351
+#: modules/crossroad/widgets/crossroad.php:364
 msgid "Show Number"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:381
+#: modules/crossroad/widgets/crossroad.php:393
 #: modules/monster/widgets/monster.php:423 modules/tango/widgets/tango.php:360
 msgid "Rotate"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:481
+#: modules/crossroad/widgets/crossroad.php:493
 msgid "Title Rotate"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:506
-#: modules/crossroad/widgets/crossroad.php:820
+#: modules/crossroad/widgets/crossroad.php:518
+#: modules/crossroad/widgets/crossroad.php:832
 #: modules/flogia/widgets/flogia.php:712 modules/fluent/widgets/fluent.php:913
 #: modules/knily/widgets/knily.php:682 modules/mercury/widgets/mercury.php:592
 #: modules/pacific/widgets/pacific.php:624
@@ -4488,15 +3943,15 @@ msgstr ""
 msgid "Meta"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:530
-#: modules/crossroad/widgets/crossroad.php:844
+#: modules/crossroad/widgets/crossroad.php:542
+#: modules/crossroad/widgets/crossroad.php:856
 #: modules/event-calendar/widgets/event-calendar.php:972
-#: modules/general/widgets/general.php:2998
-#: modules/isolate/widgets/isolate.php:2842
-#: modules/isolate/widgets/isolate.php:3389
+#: modules/general/widgets/general.php:1276
+#: modules/isolate/widgets/isolate.php:1232
+#: modules/isolate/widgets/isolate.php:1779
 #: modules/multiscroll/widgets/multiscroll.php:943
-#: modules/rubix/widgets/rubix.php:1257 modules/rubix/widgets/rubix.php:1391
-#: modules/rubix/widgets/rubix.php:1456
+#: modules/rubix/widgets/rubix.php:1266 modules/rubix/widgets/rubix.php:1400
+#: modules/rubix/widgets/rubix.php:1465
 #: modules/sequester/widgets/sequester.php:967
 #: modules/wooexpand/widgets/wooexpand.php:831
 #: modules/wooexpand/widgets/wooexpand.php:1001
@@ -4505,52 +3960,53 @@ msgstr ""
 msgid "Line Color"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:569
+#: modules/crossroad/widgets/crossroad.php:581
 #: modules/pieces/widgets/pieces.php:307
 msgid "Number"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:579
+#: modules/crossroad/widgets/crossroad.php:591
 msgid "Stroke Color"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:593
+#: modules/crossroad/widgets/crossroad.php:605
 msgid "Fill Color"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:684
+#: modules/crossroad/widgets/crossroad.php:696
 msgid "Item Image Size"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:717
+#: modules/crossroad/widgets/crossroad.php:729
 msgid "Header Padding"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:967
+#: modules/crossroad/widgets/crossroad.php:979
 msgid "N O R M A L"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:1084
+#: modules/crossroad/widgets/crossroad.php:1096
+#: modules/fortune/widgets/fortune.php:747
 msgid "H O V E R"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:1199
+#: modules/crossroad/widgets/crossroad.php:1211
 msgid "Modal Image Size"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:1215
+#: modules/crossroad/widgets/crossroad.php:1227
 msgid "Cursor"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:1223
+#: modules/crossroad/widgets/crossroad.php:1235
 msgid "Type"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:1227
+#: modules/crossroad/widgets/crossroad.php:1239
 msgid "Dark"
 msgstr ""
 
-#: modules/crossroad/widgets/crossroad.php:1228
+#: modules/crossroad/widgets/crossroad.php:1240
 msgid "White"
 msgstr ""
 
@@ -4605,7 +4061,7 @@ msgstr ""
 
 #: modules/custom/widgets/custom.php:368 modules/custom/widgets/custom.php:460
 #: modules/custom/widgets/custom.php:550 modules/custom/widgets/custom.php:982
-#: modules/general/widgets/general.php:3293
+#: modules/general/widgets/general.php:1571
 #: modules/knily/widgets/knily.php:1348
 #: modules/woolamp/widgets/woolamp.php:1208
 #: modules/woolamp/widgets/woolamp.php:1348
@@ -4637,19 +4093,40 @@ msgstr ""
 msgid "Dots"
 msgstr ""
 
+#: modules/custom/widgets/custom.php:530 modules/custom/widgets/custom.php:999
+#: modules/fiestar/widgets/fiestar.php:133
+#: modules/general/widgets/general.php:1551
+#: modules/knily/widgets/knily.php:1365 modules/marble/widgets/marble.php:107
+#: modules/vertex/widgets/vertex.php:108
+msgid "Vertical Spacing"
+msgstr ""
+
 #: modules/custom/widgets/custom.php:599
-#: modules/isolate/widgets/isolate.php:1507
+#: modules/isolate/widgets/isolate.php:660
 #: modules/sequester/widgets/sequester.php:405
 msgid "Autoplay Interval"
 msgstr ""
 
 #: modules/custom/widgets/custom.php:634
-#: modules/general/widgets/general.php:1555
+#: modules/general/widgets/general.php:655
 msgid "Slider Animations"
 msgstr ""
 
+#: modules/custom/widgets/custom.php:639
+#: modules/general/skins/skin-slide.php:16
+#: modules/general/widgets/general.php:660
+#: modules/mercury/widgets/mercury.php:333
+#: modules/monster/widgets/monster.php:546
+msgid "Slide"
+msgstr ""
+
+#: modules/custom/widgets/custom.php:642
+#: modules/general/widgets/general.php:663
+msgid "Push"
+msgstr ""
+
 #: modules/custom/widgets/custom.php:643
-#: modules/general/widgets/general.php:1564
+#: modules/general/widgets/general.php:664
 msgid "Pull"
 msgstr ""
 
@@ -4672,14 +4149,14 @@ msgstr ""
 
 #: modules/custom/widgets/custom.php:1048
 #: modules/flexure/widgets/flexure.php:294
-#: modules/isolate/widgets/isolate.php:284 modules/knily/widgets/knily.php:1795
+#: modules/isolate/widgets/isolate.php:259 modules/knily/widgets/knily.php:1795
 #: modules/remote-fraction/widgets/remote-fraction.php:88
 #: modules/rubix/widgets/rubix.php:143 modules/storker/widgets/storker.php:1722
 msgid "Top"
 msgstr ""
 
 #: modules/custom/widgets/custom.php:1049
-#: modules/isolate/widgets/isolate.php:288 modules/knily/widgets/knily.php:1803
+#: modules/isolate/widgets/isolate.php:263 modules/knily/widgets/knily.php:1803
 #: modules/pagepiling/widgets/pagepiling.php:446
 #: modules/remote-fraction/widgets/remote-fraction.php:96
 #: modules/rubix/widgets/rubix.php:147 modules/storker/widgets/storker.php:1730
@@ -4694,6 +4171,17 @@ msgstr ""
 #: modules/event-calendar/widgets/event-calendar.php:906
 #: modules/multiscroll/widgets/multiscroll.php:846
 msgid "Advanced Radius"
+msgstr ""
+
+#: modules/custom/widgets/custom.php:1239
+#: modules/event-calendar/widgets/event-calendar.php:914
+#: modules/flogia/widgets/flogia.php:660 modules/fluent/widgets/fluent.php:861
+#: modules/multiscroll/widgets/multiscroll.php:854
+#: modules/pieces/widgets/pieces.php:247 modules/pieces/widgets/pieces.php:331
+#: modules/woostand/widgets/woostand.php:927
+#: modules/woostand/widgets/woostand.php:1056
+#: traits/global-widget-controls.php:91
+msgid "Radius"
 msgstr ""
 
 #: modules/custom/widgets/custom.php:1240
@@ -4725,7 +4213,7 @@ msgstr ""
 #: modules/multiscroll/widgets/multiscroll.php:1124
 #: modules/remote-pagination/widgets/remote-pagination.php:331
 #: modules/remote-thumbs/widgets/remote-thumbs.php:333
-#: modules/rubix/widgets/rubix.php:1427
+#: modules/rubix/widgets/rubix.php:1436
 #: modules/storker/widgets/storker.php:1334
 #: modules/storker/widgets/storker.php:1623
 #: traits/global-widget-controls.php:167
@@ -4775,8 +4263,8 @@ msgid "Text Stroke (Deprecated)"
 msgstr ""
 
 #: modules/dragon/widgets/dragon.php:628
-#: modules/general/widgets/general.php:2893
-#: modules/isolate/widgets/isolate.php:2902 modules/mount/widgets/mount.php:670
+#: modules/general/widgets/general.php:1171
+#: modules/isolate/widgets/isolate.php:1292 modules/mount/widgets/mount.php:670
 #: modules/pagepiling/widgets/pagepiling.php:639
 #: modules/sequester/widgets/sequester.php:630
 #: modules/sniper/widgets/sniper.php:550
@@ -4787,6 +4275,20 @@ msgstr ""
 #: modules/dragon/widgets/dragon.php:892
 #: modules/woocircle/widgets/woocircle.php:366
 msgid "Circle Color"
+msgstr ""
+
+#: modules/dragon/widgets/dragon.php:985
+#: modules/flexure/widgets/flexure.php:427
+#: modules/flexure/widgets/flexure.php:773
+#: modules/fortune/widgets/fortune.php:1137
+#: modules/monster/widgets/monster.php:1388
+#: modules/pacific/widgets/pacific.php:1023
+#: modules/pagepiling/widgets/pagepiling.php:1117
+#: modules/sniper/widgets/sniper.php:464 modules/tango/widgets/tango.php:861
+#: modules/woolamp/widgets/woolamp.php:1318
+#: modules/woostand/widgets/woostand.php:1171
+#: modules/woostand/widgets/woostand.php:1208
+msgid "Active Color"
 msgstr ""
 
 #: modules/dragon/widgets/dragon.php:1014
@@ -4847,7 +4349,7 @@ msgstr ""
 #: modules/fiestar/widgets/fiestar.php:278
 #: modules/marble/widgets/marble.php:261
 #: modules/monster/widgets/monster.php:598
-#: modules/pacific/widgets/pacific.php:427 modules/rubix/widgets/rubix.php:411
+#: modules/pacific/widgets/pacific.php:427 modules/rubix/widgets/rubix.php:420
 #: modules/sniper/widgets/sniper.php:303 modules/tango/widgets/tango.php:499
 #: modules/vertex/widgets/vertex.php:253
 msgid "Slides to Scroll"
@@ -4857,7 +4359,7 @@ msgstr ""
 #: modules/fiestar/widgets/fiestar.php:296
 #: modules/marble/widgets/marble.php:279
 #: modules/monster/widgets/monster.php:616
-#: modules/pacific/widgets/pacific.php:445 modules/rubix/widgets/rubix.php:429
+#: modules/pacific/widgets/pacific.php:445 modules/rubix/widgets/rubix.php:438
 #: modules/sniper/widgets/sniper.php:321 modules/vertex/widgets/vertex.php:271
 msgid "Center Slide"
 msgstr ""
@@ -4866,7 +4368,7 @@ msgstr ""
 #: modules/fiestar/widgets/fiestar.php:297
 #: modules/marble/widgets/marble.php:280
 #: modules/monster/widgets/monster.php:617
-#: modules/pacific/widgets/pacific.php:446 modules/rubix/widgets/rubix.php:430
+#: modules/pacific/widgets/pacific.php:446 modules/rubix/widgets/rubix.php:439
 #: modules/sniper/widgets/sniper.php:322 modules/vertex/widgets/vertex.php:272
 msgid "Use even items from Layout > Columns settings for better preview."
 msgstr ""
@@ -4887,6 +4389,10 @@ msgstr ""
 
 #: modules/event-calendar/widgets/event-calendar.php:156
 msgid "Show Buy Button"
+msgstr ""
+
+#: modules/event-calendar/widgets/event-calendar.php:165
+msgid "Custom Link"
 msgstr ""
 
 #: modules/event-calendar/widgets/event-calendar.php:166
@@ -5122,8 +4628,8 @@ msgstr ""
 #: modules/event-calendar/widgets/event-calendar.php:741
 #: modules/fluent/widgets/fluent.php:1007 modules/knily/widgets/knily.php:277
 #: modules/mercury/widgets/mercury.php:274
-#: modules/pacific/widgets/pacific.php:305 modules/rubix/widgets/rubix.php:298
-#: modules/rubix/widgets/rubix.php:696 modules/storker/widgets/storker.php:278
+#: modules/pacific/widgets/pacific.php:305 modules/rubix/widgets/rubix.php:307
+#: modules/rubix/widgets/rubix.php:705 modules/storker/widgets/storker.php:278
 #: modules/woocircle/widgets/woocircle.php:319
 #: modules/woocommerce/widgets/woocommerce.php:381
 #: modules/wooexpand/widgets/wooexpand.php:429
@@ -5161,6 +4667,16 @@ msgstr ""
 
 #: modules/event-calendar/widgets/event-calendar.php:1151
 msgid "Text Typography"
+msgstr ""
+
+#: modules/event-calendar/widgets/event-calendar.php:1260
+#: modules/flogia/widgets/flogia.php:771
+#: modules/isolate/widgets/isolate.php:1725
+#: modules/isolate/widgets/isolate.php:1765
+#: modules/pagepiling/widgets/pagepiling.php:1067
+#: modules/pieces/widgets/pieces.php:239 modules/pieces/widgets/pieces.php:323
+#: modules/sniper/widgets/sniper.php:394
+msgid "Background Color"
 msgstr ""
 
 #: modules/event-calendar/widgets/event-calendar.php:1274
@@ -5239,7 +4755,7 @@ msgid "Columns"
 msgstr ""
 
 #: modules/fiestar/widgets/fiestar.php:314
-#: modules/marble/widgets/marble.php:297 modules/rubix/widgets/rubix.php:447
+#: modules/marble/widgets/marble.php:297 modules/rubix/widgets/rubix.php:456
 #: modules/sniper/widgets/sniper.php:339 modules/vertex/widgets/vertex.php:289
 msgid "Drag free Mode"
 msgstr ""
@@ -5371,7 +4887,7 @@ msgid "Shadow Color"
 msgstr ""
 
 #: modules/flexure/widgets/flexure.php:748
-#: modules/isolate/widgets/isolate.php:3850
+#: modules/isolate/widgets/isolate.php:2240
 #: modules/monster/widgets/monster.php:1362 modules/mount/widgets/mount.php:906
 #: modules/pacific/widgets/pacific.php:991 modules/tango/widgets/tango.php:835
 #: modules/woostand/widgets/woostand.php:1187
@@ -5424,28 +4940,28 @@ msgstr ""
 
 #: modules/fluent/widgets/fluent.php:233 modules/knily/widgets/knily.php:286
 #: modules/mercury/widgets/mercury.php:283
-#: modules/pacific/widgets/pacific.php:314 modules/rubix/widgets/rubix.php:308
+#: modules/pacific/widgets/pacific.php:314 modules/rubix/widgets/rubix.php:317
 #: modules/storker/widgets/storker.php:287
 msgid "Human Different Time"
 msgstr ""
 
 #: modules/fluent/widgets/fluent.php:244 modules/knily/widgets/knily.php:297
 #: modules/mercury/widgets/mercury.php:294
-#: modules/pacific/widgets/pacific.php:325 modules/rubix/widgets/rubix.php:319
+#: modules/pacific/widgets/pacific.php:325 modules/rubix/widgets/rubix.php:328
 #: modules/storker/widgets/storker.php:298
 msgid "Time Short Format"
 msgstr ""
 
 #: modules/fluent/widgets/fluent.php:245 modules/knily/widgets/knily.php:298
 #: modules/mercury/widgets/mercury.php:295
-#: modules/pacific/widgets/pacific.php:326 modules/rubix/widgets/rubix.php:320
+#: modules/pacific/widgets/pacific.php:326 modules/rubix/widgets/rubix.php:329
 #: modules/storker/widgets/storker.php:299
 msgid "This will work for Hours, Minute and Seconds"
 msgstr ""
 
 #: modules/fluent/widgets/fluent.php:257 modules/knily/widgets/knily.php:310
 #: modules/mercury/widgets/mercury.php:307
-#: modules/pacific/widgets/pacific.php:338 modules/rubix/widgets/rubix.php:332
+#: modules/pacific/widgets/pacific.php:338 modules/rubix/widgets/rubix.php:341
 #: modules/storker/widgets/storker.php:311
 msgid "Show Time"
 msgstr ""
@@ -5463,7 +4979,7 @@ msgid "http://www.vimeo.com//bdthemes/"
 msgstr ""
 
 #: modules/fluent/widgets/fluent.php:620
-#: modules/isolate/widgets/isolate.php:2795
+#: modules/isolate/widgets/isolate.php:1185
 msgid "Left Spacing"
 msgstr ""
 
@@ -5489,6 +5005,10 @@ msgstr ""
 msgid "Item Background"
 msgstr ""
 
+#: modules/fluent/widgets/fluent.php:1312
+msgid "Icon Position"
+msgstr ""
+
 #: modules/fluent/widgets/fluent.php:1399
 msgid "Primary Color"
 msgstr ""
@@ -5501,6 +5021,66 @@ msgstr ""
 msgid "Arrows Spacing"
 msgstr ""
 
+#: modules/fortune/widgets/fortune.php:175
+msgid "Show Fraction"
+msgstr ""
+
+#: modules/fortune/widgets/fortune.php:225
+#: modules/paranoia/widgets/paranoia.php:152
+#: modules/reveal/widgets/reveal.php:73 modules/tango/widgets/tango.php:564
+msgid "Content"
+msgstr ""
+
+#: modules/fortune/widgets/fortune.php:252
+#: modules/pacific/widgets/pacific.php:360
+#: modules/paranoia/widgets/paranoia.php:179
+#: modules/reveal/widgets/reveal.php:100 modules/rubix/widgets/rubix.php:363
+msgid "Readmore Text"
+msgstr ""
+
+#: modules/fortune/widgets/fortune.php:263
+#: modules/paranoia/widgets/paranoia.php:190
+#: modules/reveal/widgets/reveal.php:111
+msgid "Readmore Link"
+msgstr ""
+
+#: modules/fortune/widgets/fortune.php:290
+#: modules/paranoia/widgets/paranoia.php:217
+#: modules/reveal/widgets/reveal.php:138
+msgid "Optional"
+msgstr ""
+
+#: modules/fortune/widgets/fortune.php:817
+#: modules/storker/widgets/storker.php:1166
+#: modules/storker/widgets/storker.php:1278
+#: modules/storker/widgets/storker.php:1375
+msgid "A R R O W S"
+msgstr ""
+
+#: modules/fortune/widgets/fortune.php:1088
+msgid "F R A C T I O N"
+msgstr ""
+
+#: modules/fortune/widgets/fortune.php:1171
+msgid "O F F S E T"
+msgstr ""
+
+#: modules/fortune/widgets/fortune.php:1186
+msgid "Arrows Horizontal Offset"
+msgstr ""
+
+#: modules/fortune/widgets/fortune.php:1200
+msgid "Arrows Vertical Offset"
+msgstr ""
+
+#: modules/fortune/widgets/fortune.php:1214
+msgid "Fraction Horizontal Offset"
+msgstr ""
+
+#: modules/fortune/widgets/fortune.php:1228
+msgid "Fraction Vertical Offset"
+msgstr ""
+
 #: modules/general/skins/skin-crelly.php:16
 msgid "Crelly"
 msgstr ""
@@ -5509,121 +5089,112 @@ msgstr ""
 msgid "Meteor"
 msgstr ""
 
-#: modules/general/widgets/general.php:176
-msgid "Hide Offcanvas Desktop?"
-msgstr ""
-
-#: modules/general/widgets/general.php:244
+#: modules/general/widgets/general.php:188
 msgid "Show Otherview Text"
 msgstr ""
 
-#: modules/general/widgets/general.php:256
+#: modules/general/widgets/general.php:200
 msgid "Alter Button and Excerpt"
 msgstr ""
 
-#: modules/general/widgets/general.php:720
-msgid "Button Alignment"
-msgstr ""
-
-#: modules/general/widgets/general.php:1160
+#: modules/general/widgets/general.php:260
 msgid "Sub title goes here"
 msgstr ""
 
-#: modules/general/widgets/general.php:1241
+#: modules/general/widgets/general.php:341
 msgid "Video"
 msgstr ""
 
-#: modules/general/widgets/general.php:1245
+#: modules/general/widgets/general.php:345
 msgid "Youtube"
 msgstr ""
 
-#: modules/general/widgets/general.php:1285
+#: modules/general/widgets/general.php:385
 msgid "Video Link"
 msgstr ""
 
-#: modules/general/widgets/general.php:1298
+#: modules/general/widgets/general.php:398
 msgid "Youtube Link"
 msgstr ""
 
-#: modules/general/widgets/general.php:1316
-#: modules/isolate/widgets/isolate.php:1237
+#: modules/general/widgets/general.php:416
+#: modules/isolate/widgets/isolate.php:390
 msgid "Slide Item 1"
 msgstr ""
 
-#: modules/general/widgets/general.php:1319
-#: modules/isolate/widgets/isolate.php:1241
+#: modules/general/widgets/general.php:419
+#: modules/isolate/widgets/isolate.php:394
 msgid "Slide Item 2"
 msgstr ""
 
-#: modules/general/widgets/general.php:1322
-#: modules/isolate/widgets/isolate.php:1245
+#: modules/general/widgets/general.php:422
+#: modules/isolate/widgets/isolate.php:398
 msgid "Slide Item 3"
 msgstr ""
 
-#: modules/general/widgets/general.php:1575
-#: modules/isolate/widgets/isolate.php:1542
+#: modules/general/widgets/general.php:675
+#: modules/isolate/widgets/isolate.php:695
 msgid "Parallax Animation"
 msgstr ""
 
-#: modules/general/widgets/general.php:2353
-#: modules/general/widgets/general.php:2970
-#: modules/general/widgets/general.php:3599
-#: modules/isolate/widgets/isolate.php:2664
-msgid "Primary Background"
-msgstr ""
-
-#: modules/general/widgets/general.php:2667
+#: modules/general/widgets/general.php:929
 msgid "Shape Color"
 msgstr ""
 
-#: modules/general/widgets/general.php:2777 modules/mount/widgets/mount.php:540
+#: modules/general/widgets/general.php:1055 modules/mount/widgets/mount.php:540
 msgid "Advanced Style"
 msgstr ""
 
-#: modules/general/widgets/general.php:2950
+#: modules/general/widgets/general.php:1228
 msgid "Top Spacing"
 msgstr ""
 
-#: modules/general/widgets/general.php:2984
+#: modules/general/widgets/general.php:1248
+#: modules/general/widgets/general.php:1877
+#: modules/isolate/widgets/isolate.php:1026
+msgid "Primary Background"
+msgstr ""
+
+#: modules/general/widgets/general.php:1262
 msgid "Style Color"
 msgstr ""
 
-#: modules/general/widgets/general.php:3080
+#: modules/general/widgets/general.php:1358
 msgid "NORMAL"
 msgstr ""
 
-#: modules/general/widgets/general.php:3171
+#: modules/general/widgets/general.php:1449
 msgid "Icon Custom Style"
 msgstr ""
 
-#: modules/general/widgets/general.php:3191
-#: modules/general/widgets/general.php:3389
+#: modules/general/widgets/general.php:1469
+#: modules/general/widgets/general.php:1667
 msgid "Icon Style"
 msgstr ""
 
-#: modules/general/widgets/general.php:3324
+#: modules/general/widgets/general.php:1602
 msgid "HOVER"
 msgstr ""
 
-#: modules/general/widgets/general.php:3346
+#: modules/general/widgets/general.php:1624
 msgid "Custom Background"
 msgstr ""
 
-#: modules/general/widgets/general.php:3833
-#: modules/isolate/widgets/isolate.php:3862
+#: modules/general/widgets/general.php:2111
+#: modules/isolate/widgets/isolate.php:2252
 #: modules/sequester/widgets/sequester.php:1171
 msgid "Dot Color"
 msgstr ""
 
-#: modules/general/widgets/general.php:3883
+#: modules/general/widgets/general.php:2161
 msgid "Number Color"
 msgstr ""
 
-#: modules/general/widgets/general.php:3913
+#: modules/general/widgets/general.php:2191
 msgid "Dots Spacing"
 msgstr ""
 
-#: modules/general/widgets/general.php:4394
+#: modules/general/widgets/general.php:2389
 #: modules/isolate/skins/skin-locate.php:37
 msgid "Share Us"
 msgstr ""
@@ -5636,87 +5207,87 @@ msgstr ""
 msgid "Slice"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:165
+#: modules/isolate/widgets/isolate.php:140
 #: modules/pagepiling/widgets/pagepiling.php:242
 msgid "Show Play Button"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:256
+#: modules/isolate/widgets/isolate.php:231
 #: modules/multiscroll/widgets/multiscroll.php:336
 #: modules/woostand/widgets/woostand.php:204
 msgid "Content Position"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:280
+#: modules/isolate/widgets/isolate.php:255
 msgid "Column Position"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:1217
+#: modules/isolate/widgets/isolate.php:370
 #: modules/pagepiling/widgets/pagepiling.php:151
 msgid "Lightbox Source"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:1267
+#: modules/isolate/widgets/isolate.php:420
 #: modules/sequester/widgets/sequester.php:312
 msgid "Image Match Height"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:1283
+#: modules/isolate/widgets/isolate.php:436
 msgid "Desktop"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:1297
+#: modules/isolate/widgets/isolate.php:450
 msgid "Tablet"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:1311
+#: modules/isolate/widgets/isolate.php:464
 msgid "Mobile"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:1326
+#: modules/isolate/widgets/isolate.php:479
 msgid ""
 "If you turn on this option, then no need to set exact sized image, otherwise "
 "image will set by ratio of its actual size."
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:2622
+#: modules/isolate/widgets/isolate.php:984
 msgid "Primary Background Color"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:2636
+#: modules/isolate/widgets/isolate.php:998
 msgid "Secondary Background Color"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:2678
+#: modules/isolate/widgets/isolate.php:1040
 msgid "Secondary Background"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:2692
+#: modules/isolate/widgets/isolate.php:1054
 msgid "Image Size(%)"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:3194
+#: modules/isolate/widgets/isolate.php:1584
 #: modules/pagepiling/widgets/pagepiling.php:976
 msgid "Lightbox Play Button"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:3210
+#: modules/isolate/widgets/isolate.php:1600
 msgid "Shadow Pulse"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:3211
+#: modules/isolate/widgets/isolate.php:1601
 msgid "Multi Shadow"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:3212
+#: modules/isolate/widgets/isolate.php:1602
 msgid "Line Bounce"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:3223
+#: modules/isolate/widgets/isolate.php:1613
 msgid "Animated Border Color"
 msgstr ""
 
-#: modules/isolate/widgets/isolate.php:3238
+#: modules/isolate/widgets/isolate.php:1628
 msgid "Animated Shadow Color"
 msgstr ""
 
@@ -5725,7 +5296,7 @@ msgstr ""
 #: modules/pacific/widgets/pacific.php:212
 #: modules/pagepiling/widgets/pagepiling.php:415
 #: modules/pieces/widgets/pieces.php:129 modules/reveal/widgets/reveal.php:218
-#: modules/rubix/widgets/rubix.php:214 modules/storker/widgets/storker.php:183
+#: modules/rubix/widgets/rubix.php:223 modules/storker/widgets/storker.php:183
 msgid "Additional Settings"
 msgstr ""
 
@@ -5758,7 +5329,7 @@ msgstr ""
 msgid "Content Margin"
 msgstr ""
 
-#: modules/knily/widgets/knily.php:1232 modules/rubix/widgets/rubix.php:1192
+#: modules/knily/widgets/knily.php:1232 modules/rubix/widgets/rubix.php:1201
 #: modules/storker/widgets/storker.php:1045
 msgid "Thumbs Slider"
 msgstr ""
@@ -5782,7 +5353,7 @@ msgstr ""
 
 #: modules/knily/widgets/knily.php:1402
 #: modules/pacific/widgets/pacific.php:1107
-#: modules/rubix/widgets/rubix.php:1285
+#: modules/rubix/widgets/rubix.php:1294
 #: modules/storker/widgets/storker.php:1137
 msgid "T I T L E"
 msgstr ""
@@ -5855,7 +5426,7 @@ msgstr ""
 msgid "Counter"
 msgstr ""
 
-#: modules/mercury/widgets/mercury.php:112
+#: modules/mercury/widgets/mercury.php:112 modules/rubix/widgets/rubix.php:157
 msgid "Content Reverse"
 msgstr ""
 
@@ -6110,14 +5681,8 @@ msgstr ""
 
 #: modules/pacific/widgets/pacific.php:350
 #: modules/paranoia/widgets/paranoia.php:130
-#: modules/reveal/widgets/reveal.php:294 modules/rubix/widgets/rubix.php:344
+#: modules/reveal/widgets/reveal.php:294 modules/rubix/widgets/rubix.php:353
 msgid "Show Read More"
-msgstr ""
-
-#: modules/pacific/widgets/pacific.php:360
-#: modules/paranoia/widgets/paranoia.php:179
-#: modules/reveal/widgets/reveal.php:100 modules/rubix/widgets/rubix.php:354
-msgid "Readmore Text"
 msgstr ""
 
 #: modules/pacific/widgets/pacific.php:386
@@ -6161,7 +5726,7 @@ msgid "This is a label"
 msgstr ""
 
 #: modules/pagepiling/widgets/pagepiling.php:81
-#: modules/reveal/widgets/reveal.php:567
+#: modules/reveal/widgets/reveal.php:594
 #: modules/sequester/widgets/sequester.php:207
 #: modules/sniper/widgets/sniper.php:185
 msgid "Slide Title"
@@ -6183,19 +5748,8 @@ msgstr ""
 msgid "Social Text"
 msgstr ""
 
-#: modules/paranoia/widgets/paranoia.php:152
-#: modules/reveal/widgets/reveal.php:73 modules/tango/widgets/tango.php:564
-msgid "Content"
-msgstr ""
-
-#: modules/paranoia/widgets/paranoia.php:190
-#: modules/reveal/widgets/reveal.php:111
-msgid "Readmore Link"
-msgstr ""
-
-#: modules/paranoia/widgets/paranoia.php:217
-#: modules/reveal/widgets/reveal.php:138
-msgid "Optional"
+#: modules/pagepiling/widgets/pagepiling.php:481
+msgid "AutoPlay Duration"
 msgstr ""
 
 #: modules/paranoia/widgets/paranoia.php:376
@@ -6407,7 +5961,11 @@ msgstr ""
 msgid "Enter reviewer name"
 msgstr ""
 
-#: modules/reveal/widgets/reveal.php:159 modules/reveal/widgets/reveal.php:875
+#: modules/remote-thumbs/widgets/remote-thumbs.php:109
+msgid "Choose Image"
+msgstr ""
+
+#: modules/reveal/widgets/reveal.php:159 modules/reveal/widgets/reveal.php:904
 msgid "Image Caption"
 msgstr ""
 
@@ -6437,7 +5995,7 @@ msgstr ""
 msgid "Show Header Content"
 msgstr ""
 
-#: modules/reveal/widgets/reveal.php:337 modules/reveal/widgets/reveal.php:919
+#: modules/reveal/widgets/reveal.php:337 modules/reveal/widgets/reveal.php:948
 msgid "Header Content"
 msgstr ""
 
@@ -6471,19 +6029,19 @@ msgstr ""
 msgid "Thumbs Position"
 msgstr ""
 
-#: modules/rubix/widgets/rubix.php:524
+#: modules/rubix/widgets/rubix.php:533
 msgid "Active Line"
 msgstr ""
 
-#: modules/rubix/widgets/rubix.php:1248
+#: modules/rubix/widgets/rubix.php:1257
 msgid "L I N E"
 msgstr ""
 
-#: modules/rubix/widgets/rubix.php:1331
+#: modules/rubix/widgets/rubix.php:1340
 msgid "M E T A"
 msgstr ""
 
-#: modules/rubix/widgets/rubix.php:1414
+#: modules/rubix/widgets/rubix.php:1423
 msgid "Meta Color"
 msgstr ""
 
@@ -6589,12 +6147,6 @@ msgstr ""
 
 #: modules/storker/widgets/storker.php:1077
 msgid "Animated Line Color"
-msgstr ""
-
-#: modules/storker/widgets/storker.php:1166
-#: modules/storker/widgets/storker.php:1278
-#: modules/storker/widgets/storker.php:1375
-msgid "A R R O W S"
 msgstr ""
 
 #: modules/storker/widgets/storker.php:1447
@@ -7163,10 +6715,18 @@ msgstr ""
 msgid "Past Year"
 msgstr ""
 
+#: traits/query-controls/group-query/group-control-query.php:289
+msgid "Before"
+msgstr ""
+
 #: traits/query-controls/group-query/group-control-query.php:291
 msgid ""
 "Setting a ‘Before’ date will show all the posts published until the chosen "
 "date (inclusive)."
+msgstr ""
+
+#: traits/query-controls/group-query/group-control-query.php:302
+msgid "After"
 msgstr ""
 
 #: traits/query-controls/group-query/group-control-query.php:304
