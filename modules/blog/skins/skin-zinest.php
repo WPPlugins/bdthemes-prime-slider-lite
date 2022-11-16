@@ -68,8 +68,8 @@ class Skin_Zinest extends Elementor_Skin_Base
         
         if ( 'yes' == $settings['show_featured_post'] ) {
             ?>
-        <div class="bdt-ps-blog-container bdt-ps-blog-featured bdt-position-bottom">
-          <div class="bdt-child-width-1-3" bdt-grid>
+        <div class="bdt-ps-blog-container bdt-ps-blog-featured bdt-position-bottom bdt-flex bdt-flex-middle">
+          <div class="bdt-child-width-1-3 bdt-grid bdt-grid-medium bdt-flex bdt-flex-middle" bdt-grid>
               <?php 
             global  $post ;
             $wp_query = $this->parent->query_posts();
@@ -80,13 +80,16 @@ class Skin_Zinest extends Elementor_Skin_Base
                 $wp_query->the_post();
                 ?>
                 <div>
-                  <div class="bdt-ps-featured bdt-position-relative bdt-grid bdt-flex bdt-flex-middle">
-                    <!-- <div class="bdt-grid bdt-flex bdt-flex-middle"> -->
+                  <div class="bdt-ps-featured bdt-position-relative bdt-grid-small bdt-flex bdt-flex-middle">
                       <div class="bdt-width-1-1 bdt-width-1-2@m">
                         <div class="bdt-ps-featured-thumbnav">
+                          <a href="<?php 
+                echo  esc_url( get_permalink( $post->ID ) ) ;
+                ?>">
                             <?php 
                 $this->rendar_item_image();
                 ?>
+                          </a>
                         </div>
                       </div>
                       <div class="bdt-width-1-1 bdt-width-1-2@m bdt-visible@m">
@@ -107,7 +110,6 @@ class Skin_Zinest extends Elementor_Skin_Base
                           </div>
                         </div>
                       </div>
-                    <!-- </div> -->
                   </div>
                 </div>
                   <?php 
@@ -150,8 +152,8 @@ class Skin_Zinest extends Elementor_Skin_Base
     public function render_item_content( $post )
     {
         $settings = $this->parent->get_settings_for_display();
-        $parallax_title = 'bdt-slideshow-parallax="y: 80,0,-80; opacity: 1,1,0"';
-        $parallax_text = 'bdt-slideshow-parallax="y: 110,0,-90; opacity: 1,1,0"';
+        $parallax_title = 'data-bdt-slideshow-parallax="y: 80,0,-80; opacity: 1,1,0"';
+        $parallax_text = 'data-bdt-slideshow-parallax="y: 110,0,-90; opacity: 1,1,0"';
         ?>
 
       <div class="bdt-container">
@@ -163,7 +165,7 @@ class Skin_Zinest extends Elementor_Skin_Base
         
         if ( 'yes' == $settings['show_category'] ) {
             ?>
-                  <div class="bdt-ps-category-wrapper" bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0">
+                  <div class="bdt-ps-category-wrapper" data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0">
                       <?php 
             $this->render_category();
             ?>

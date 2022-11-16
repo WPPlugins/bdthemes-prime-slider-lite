@@ -1,7 +1,7 @@
 <?php
-    
+
     namespace PrimeSlider\Modules\Mercury\Widgets;
-    
+
     use Elementor\Controls_Manager;
     use Elementor\Group_Control_Background;
     use Elementor\Group_Control_Border;
@@ -10,42 +10,42 @@
     use Elementor\Group_Control_Typography;
     use Elementor\Group_Control_Text_Shadow;
     use Elementor\Widget_Base;
-    
+
     use PrimeSlider\Traits\Global_Widget_Controls;
     use PrimeSlider\Traits\QueryControls\GroupQuery\Group_Control_Query;
     use PrimeSlider\Utils;
     use WP_Query;
-    
+
     if ( !defined( 'ABSPATH' ) ) {
         exit;
     }
 
 // Exit if accessed directly
-    
+
     class Mercury extends Widget_Base {
         use Group_Control_Query;
 	    use Global_Widget_Controls;
-        
+
         public function get_name() {
             return 'prime-slider-mercury';
         }
-        
+
         public function get_title() {
             return BDTPS . esc_html__( 'Mercury', 'bdthemes-prime-slider' );
         }
-        
+
         public function get_icon() {
             return 'bdt-widget-icon ps-wi-mercury';
         }
-        
+
         public function get_categories() {
             return ['prime-slider'];
         }
-        
+
         public function get_keywords() {
             return ['prime slider', 'slider', 'mercury', 'prime', 'blog', 'post', 'news'];
         }
-        
+
         public function get_style_depends() {
             return ['ps-mercury'];
         }
@@ -53,13 +53,13 @@
         public function get_script_depends() {
             return ['ps-mercury'];
         }
-        
+
         // public function get_custom_help_url() {
         //     return 'https://youtu.be/G32YlydUcHg';
         // }
-        
+
         protected function register_controls() {
-            
+
             $this->start_controls_section(
                 'section_content_layout',
                 [
@@ -140,7 +140,7 @@
                     ],
                 ]
             );
-            
+
             $this->add_group_control(
                 Group_Control_Image_Size::get_type(),
                 [
@@ -160,17 +160,9 @@
 			        'tab' => Controls_Manager::TAB_CONTENT,
 		        ]
 	        );
-            
+
 	        $this->register_query_builder_controls();
 
-	        $this->update_control(
-		        'is_replaced_deprecated_query',
-		        [
-			        'type'      => Controls_Manager::HIDDEN,
-			        'default'   => 'yes',
-		        ]
-	        );
-            	
 	        $this->end_controls_section();
 
             $this->start_controls_section(
@@ -179,7 +171,7 @@
                     'label' => esc_html__( 'Additional Settings', 'bdthemes-prime-slider' ),
                 ]
             );
-            
+
             $this->add_control(
                 'show_title',
                 [
@@ -189,7 +181,7 @@
                     'separator' => 'before'
                 ]
             );
-            
+
             $this->add_control(
                 'title_tags',
                 [
@@ -202,7 +194,7 @@
                     ],
                 ]
             );
-            
+
             $this->add_control(
                 'show_excerpt',
                 [
@@ -212,7 +204,7 @@
                     'separator' => 'before'
                 ]
             );
-            
+
             $this->add_control(
                 'excerpt_length',
                 [
@@ -225,7 +217,7 @@
                     ],
                 ]
             );
-            
+
             $this->add_control(
                 'strip_shortcode',
                 [
@@ -237,7 +229,7 @@
                     ],
                 ]
             );
-            
+
             $this->add_control(
                 'show_category',
                 [
@@ -257,7 +249,7 @@
                     'separator' => 'before'
                 ]
             );
-            
+
             $this->add_control(
                 'meta_separator',
                 [
@@ -267,7 +259,7 @@
                     'label_block' => false,
                 ]
             );
-      
+
             $this->add_control(
 				'show_date',
 				[
@@ -276,7 +268,7 @@
 					'default'   => 'yes',
 				]
 			);
-			
+
 			$this->add_control(
 				'human_diff_time',
 				[
@@ -287,7 +279,7 @@
 					]
 				]
 			);
-			
+
 			$this->add_control(
 				'human_diff_time_short',
 				[
@@ -300,7 +292,7 @@
 					]
 				]
 			);
-			
+
 			$this->add_control(
 				'show_time',
 				[
@@ -334,17 +326,17 @@
                     ],
                 ]
             );
-    
+
             $this->add_control(
                 'autoplay',
                 [
                     'label'   => __('Autoplay', 'bdthemes-prime-slider'),
                     'type'    => Controls_Manager::SWITCHER,
                     'default' => 'yes',
-    
+
                 ]
             );
-    
+
             $this->add_control(
                 'autoplay_speed',
                 [
@@ -356,7 +348,7 @@
                     ],
                 ]
             );
-    
+
             $this->add_control(
                 'pauseonhover',
                 [
@@ -364,7 +356,7 @@
                     'type'  => Controls_Manager::SWITCHER,
                 ]
             );
-    
+
             $this->add_control(
                 'grab_cursor',
                 [
@@ -372,17 +364,17 @@
                     'type'    => Controls_Manager::SWITCHER,
                 ]
             );
-    
+
             $this->add_control(
                 'loop',
                 [
                     'label'   => __('Loop', 'bdthemes-prime-slider'),
                     'type'    => Controls_Manager::SWITCHER,
                     'default' => 'yes',
-    
+
                 ]
             );
-    
+
             $this->add_control(
                 'speed',
                 [
@@ -400,7 +392,7 @@
                     ],
                 ]
             );
-    
+
             $this->add_control(
                 'observer',
                 [
@@ -409,7 +401,7 @@
                     'type'        => Controls_Manager::SWITCHER,
                 ]
             );
-    
+
             $this->add_control(
                 'show_navigation',
                 [
@@ -463,7 +455,7 @@
                     ],
                 ]
             );
-            
+
             $this->add_control(
                 'title_color',
                 [
@@ -474,7 +466,7 @@
                     ],
                 ]
             );
-    
+
             $this->add_control(
                 'title_hover_color',
                 [
@@ -485,7 +477,7 @@
                     ],
                 ]
             );
-    
+
             $this->add_responsive_control(
                 'title_spacing',
                 [
@@ -502,7 +494,7 @@
                     ],
                 ]
             );
-    
+
             $this->add_group_control(
                 Group_Control_Typography::get_type(),
                 [
@@ -511,7 +503,7 @@
                     'selector'  => '{{WRAPPER}} .bdt-mercury-slider .bdt-content-slider .bdt-title',
                 ]
             );
-    
+
             $this->add_group_control(
                 Group_Control_Text_Shadow::get_type(),
                 [
@@ -520,10 +512,10 @@
                     'selector' => '{{WRAPPER}} .bdt-mercury-slider .bdt-content-slider .bdt-title a',
                 ]
             );
-    
+
             $this->end_controls_section();
-    
-            
+
+
             $this->start_controls_section(
             	'section_style_text',
             	[
@@ -534,7 +526,7 @@
             		],
             	]
             );
-    
+
             $this->add_control(
             	'text_color',
             	[
@@ -545,7 +537,7 @@
             		],
             	]
             );
-    
+
             $this->add_responsive_control(
             	'text_margin',
             	[
@@ -557,7 +549,7 @@
             		],
             	]
             );
-    
+
             $this->add_responsive_control(
             	'text_width',
             	[
@@ -574,7 +566,7 @@
             		],
             	]
             );
-    
+
             $this->add_group_control(
             	Group_Control_Typography::get_type(),
             	[
@@ -583,9 +575,9 @@
             		'selector'  => '{{WRAPPER}} .bdt-mercury-slider .bdt-content-slider .bdt-desc',
             	]
             );
-    
+
             $this->end_controls_section();
-    
+
             $this->start_controls_section(
                 'section_style_meta',
                 [
@@ -606,7 +598,7 @@
                     ],
                 ]
             );
-            
+
             $this->add_control(
                 'meta_color',
                 [
@@ -617,7 +609,7 @@
                     ],
                 ]
             );
-            
+
             $this->add_control(
                 'meta_hover_color',
                 [
@@ -645,7 +637,7 @@
                     ],
                 ]
             );
-            
+
             $this->add_group_control(
                 Group_Control_Typography::get_type(),
                 [
@@ -654,7 +646,7 @@
                     'selector' => '{{WRAPPER}} .bdt-mercury-slider .bdt-content-slider .bdt-meta',
                 ]
             );
-            
+
             $this->end_controls_section();
 
 
@@ -668,7 +660,7 @@
 					],
 				]
 			);
-			
+
 			$this->add_responsive_control(
 				'category_bottom_spacing',
 				[
@@ -685,16 +677,16 @@
 					],
 				]
 			);
-			
+
 			$this->start_controls_tabs( 'tabs_category_style' );
-			
+
 			$this->start_controls_tab(
 				'tab_category_normal',
 				[
 					'label' => esc_html__( 'Normal', 'bdthemes-prime-slider' ),
 				]
 			);
-			
+
 			$this->add_control(
 				'category_color',
 				[
@@ -705,7 +697,7 @@
 					],
 				]
 			);
-			
+
 			$this->add_group_control(
 				Group_Control_Background::get_type(),
 				[
@@ -713,7 +705,7 @@
 					'selector' => '{{WRAPPER}} .bdt-mercury-slider .bdt-content-slider .bdt-category a',
 				]
 			);
-			
+
             $this->add_group_control(
 				Group_Control_Border::get_type(),
 				[
@@ -739,7 +731,7 @@
 					'selector'       => '{{WRAPPER}} .bdt-mercury-slider .bdt-content-slider .bdt-category a',
 				]
 			);
-			
+
 			$this->add_responsive_control(
 				'category_border_radius',
 				[
@@ -751,7 +743,7 @@
 					],
 				]
 			);
-			
+
 			$this->add_responsive_control(
 				'category_padding',
 				[
@@ -763,7 +755,7 @@
 					],
 				]
 			);
-			
+
 			$this->add_responsive_control(
 				'category_space_between',
 				[
@@ -780,7 +772,7 @@
 					],
 				]
 			);
-			
+
 			$this->add_group_control(
 				Group_Control_Box_Shadow::get_type(),
 				[
@@ -788,7 +780,7 @@
 					'selector' => '{{WRAPPER}} .bdt-mercury-slider .bdt-content-slider .bdt-category a',
 				]
 			);
-			
+
 			$this->add_group_control(
 				Group_Control_Typography::get_type(),
 				[
@@ -797,16 +789,16 @@
 					'selector' => '{{WRAPPER}} .bdt-mercury-slider .bdt-content-slider .bdt-category a',
 				]
 			);
-			
+
 			$this->end_controls_tab();
-			
+
 			$this->start_controls_tab(
 				'tab_category_hover',
 				[
 					'label'     => esc_html__( 'Hover', 'bdthemes-prime-slider' ),
 				]
 			);
-			
+
 			$this->add_control(
 				'category_hover_color',
 				[
@@ -817,7 +809,7 @@
 					],
 				]
 			);
-			
+
 			$this->add_group_control(
 				Group_Control_Background::get_type(),
 				[
@@ -825,7 +817,7 @@
 					'selector' => '{{WRAPPER}} .bdt-mercury-slider .bdt-content-slider .bdt-category a:hover',
 				]
 			);
-			
+
 			$this->add_control(
 				'category_hover_border_color',
 				[
@@ -839,13 +831,13 @@
 					],
 				]
 			);
-			
+
 			$this->end_controls_tab();
-			
+
 			$this->end_controls_tabs();
-			
+
 			$this->end_controls_section();
-    
+
             //Navigation Css
             $this->start_controls_section(
                 'section_style_navigation',
@@ -856,14 +848,14 @@
             );
 
             $this->start_controls_tabs( 'tabs_navigation_arrows_style' );
-			
+
 			$this->start_controls_tab(
 				'tabs_nav_arrows_normal',
 				[
 					'label'     => __( 'Normal', 'bdthemes-prime-slider' ),
 				]
 			);
-			
+
 			$this->add_control(
 				'arrows_color',
 				[
@@ -882,7 +874,7 @@
 					'selector' => '{{WRAPPER}} .bdt-mercury-slider .bdt-image-slider .bdt-navigation-wrap .bdt-button-next, {{WRAPPER}} .bdt-mercury-slider .bdt-image-slider .bdt-navigation-wrap .bdt-button-prev',
 				]
 			);
-			
+
 			$this->add_group_control(
 				Group_Control_Border::get_type(),
 				[
@@ -890,7 +882,7 @@
 					'selector' => '{{WRAPPER}} .bdt-mercury-slider .bdt-image-slider .bdt-navigation-wrap .bdt-button-next, {{WRAPPER}} .bdt-mercury-slider .bdt-image-slider .bdt-navigation-wrap .bdt-button-prev',
 				]
 			);
-			
+
 			$this->add_responsive_control(
 				'arrows_border_radius',
 				[
@@ -902,7 +894,7 @@
 					],
 				]
 			);
-			
+
 			$this->add_responsive_control(
 				'arrows_size',
                 [
@@ -925,7 +917,7 @@
 					],
 				]
 			);
-			
+
 			$this->add_group_control(
 				Group_Control_Box_Shadow::get_type(),
 				[
@@ -933,7 +925,7 @@
 					'selector' => '{{WRAPPER}} .bdt-mercury-slider .bdt-image-slider .bdt-navigation-wrap .bdt-button-next, {{WRAPPER}} .bdt-mercury-slider .bdt-image-slider .bdt-navigation-wrap .bdt-button-prev',
 				]
 			);
-			
+
 			$this->add_group_control(
 				Group_Control_Typography::get_type(),
 				[
@@ -942,7 +934,7 @@
 					'selector' => '{{WRAPPER}} .bdt-mercury-slider .bdt-image-slider .bdt-navigation-wrap .bdt-button-next, {{WRAPPER}} .bdt-mercury-slider .bdt-image-slider .bdt-navigation-wrap .bdt-button-prev',
 				]
 			);
-            
+
 			$this->end_controls_tab();
 
 			$this->start_controls_tab(
@@ -970,7 +962,7 @@
 					'selector' => '{{WRAPPER}} .bdt-mercury-slider .bdt-image-slider .bdt-navigation-wrap .bdt-button-next:hover, {{WRAPPER}} .bdt-mercury-slider .bdt-image-slider .bdt-navigation-wrap .bdt-button-prev:hover',
 				]
 			);
-			
+
 			$this->add_control(
 				'arrows_hover_border_color',
 				[
@@ -998,28 +990,28 @@
 			$this->end_controls_tabs();
 
             $this->end_controls_section();
-  
-  
+
+
         }
-        
+
         public function query_posts() {
 		    $settings = $this->get_settings();
-		
+
             $args = [];
-    
+
             if ( $settings['posts_limit'] ) {
                 $args['posts_per_page'] = $settings['posts_limit'];
                 $args['paged']          = max( 1, get_query_var( 'paged' ), get_query_var( 'page' ) );
             }
-        
+
             $default = $this->getGroupControlQueryArgs();
             $args = array_merge( $default, $args );
-        
+
             $query = new WP_Query( $args );
-        
+
             return $query;
 	    }
-        
+
         public function render_image($image_id, $size) {
             $placeholder_image_src = Utils::get_placeholder_image_src();
 
@@ -1052,7 +1044,7 @@
                     </a>
                 </' . esc_html($settings['title_tags']) . '>';
         }
-        
+
         public function render_excerpt($excerpt_length) {
 
             if (!$this->get_settings('show_excerpt')) {
@@ -1071,14 +1063,14 @@
             </div>
             <?php
         }
-        
+
         public function render_category() {
             if ( !$this->get_settings( 'show_category' ) ) {
                 return;
             }
 
             ?>
-            <div class="bdt-category" data-swiper-parallax="-300" data-swiper-parallax-duration="600"> 
+            <div class="bdt-category" data-swiper-parallax="-300" data-swiper-parallax-duration="600">
                 <?php echo get_the_category_list( ' ' ); ?>
 		    </div>
             <?php
@@ -1086,12 +1078,12 @@
 
         public function render_date() {
             $settings = $this->get_settings_for_display();
-            
-            
+
+
             if ( ! $this->get_settings( 'show_date' ) ) {
                 return;
             }
-            
+
             ?>
             <div class="bdt-flex bdt-flex-middle">
                 <div class="bdt-date">
@@ -1112,12 +1104,12 @@
                 </div>
                 <?php endif; ?>
             </div>
-            
+
             <?php
         }
-    
+
         public function render_author() {
-                
+
             if ( ! $this->get_settings( 'show_author' ) ) {
                 return;
             }
@@ -1130,7 +1122,7 @@
             </div>
             <?php
         }
-    
+
         public function render_button() {
             $settings   = $this->get_settings_for_display();
             if ( ! $this->get_settings( 'show_button' ) ) {
@@ -1147,11 +1139,11 @@
             </div>
             <?php
         }
-        
+
         protected function render_header() {
             $settings   = $this->get_settings_for_display();
             $id         = 'bdt-prime-slider-' . $this->get_id();
-    
+
             $this->add_render_attribute( 'prime-slider-mercury', 'id', $id );
             $this->add_render_attribute( 'prime-slider-mercury', 'class', [ 'bdt-mercury-slider', 'elementor-swiper' ] );
 
@@ -1189,7 +1181,7 @@
                     ]
                 ]
             );
-    
+
             ?>
             <div <?php $this->print_render_attribute_string( 'prime-slider-mercury' ); ?>>
                 <div class="swiper-container bdt-image-slider">
@@ -1258,7 +1250,7 @@
                     <?php $this->render_image(get_post_thumbnail_id($post_id), $image_size); ?>
                 </div>
             </div>
-            
+
             <?php
         }
 
@@ -1269,7 +1261,7 @@
             if ( !$wp_query->found_posts ) {
                 return;
             }
-            
+
             ?>
 
                 <?php

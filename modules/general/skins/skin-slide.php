@@ -151,14 +151,14 @@ class Skin_Slide extends Elementor_Skin_Base
             '',
             true
         );
-        $parallax_sub_title = 'bdt-slideshow-parallax="x: 50,0,-10; opacity: 1,1,0"';
-        $parallax_title = 'bdt-slideshow-parallax="x: 100,0,-20; opacity: 1,1,0"';
-        $parallax_excerpt = 'bdt-slideshow-parallax="y: 50,0,-10; opacity: 1,1,0"';
+        $parallax_sub_title = 'data-bdt-slideshow-parallax="x: 50,0,-10; opacity: 1,1,0"';
+        $parallax_title = 'data-bdt-slideshow-parallax="x: 100,0,-20; opacity: 1,1,0"';
+        $parallax_excerpt = 'data-bdt-slideshow-parallax="y: 50,0,-10; opacity: 1,1,0"';
         ?>
 
         <div class="bdt-ps-content-wrapper bdt-position-z-index bdt-position-large">
             
-            <div class="bdt-slide-shape" bdt-slideshow-parallax="Y: -100,0,100; opacity: 1,1,0"></div>
+            <div class="bdt-slide-shape" data-bdt-slideshow-parallax="Y: -100,0,100; opacity: 1,1,0"></div>
             <div class="bdt-prime-slider-wrapper">
                 <div class="bdt-prime-slider-content">
                     <div class="bdt-prime-slider-desc">
@@ -247,7 +247,7 @@ class Skin_Slide extends Elementor_Skin_Base
         
         ?>
             
-            <div class="bdt-prime-slider-arrow-button" bdt-slideshow-parallax="x: 100,0,-50; opacity: 1,1,0">
+            <div class="bdt-prime-slider-arrow-button" data-bdt-slideshow-parallax="x: 100,0,-50; opacity: 1,1,0">
                <?php 
         $this->parent->render_button( $slide_content );
         ?>

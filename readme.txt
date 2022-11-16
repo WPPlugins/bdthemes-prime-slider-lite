@@ -1,15 +1,15 @@
-=== Prime Slider - Addons For Elementor ===
+=== Prime Slider - Addons For Elementor (Revolution of a slider, Hero Slider, Media Slider, Drag Drop Slider, Video Slider, Product Slider, Ecommerce Slider) ===
 Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, sohanurrahman, rakibulpk, muhammadasik, freemius
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
-Tested up to: 6.0.1
+Tested up to: 6.0.3
 Requires PHP: 5.6.42
-Stable tag: 3.1.0
+Stable tag: 3.1.3
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.7.4
+Elementor tested up to: 3.7.8
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -69,8 +69,6 @@ In search of an all-in-one plugin for creating a slider for a WordPress website?
 0. **[Multiscroll](https://primeslider.pro/demo/multiscroll/)** - Creative WordPress sliders like Multiscroll can turn your average website into a super dynamic hero page that changes with cursor scrollings and makes the slider occupy the whole canvas for a broad user-interactive layout
 0. **[Pacific](https://primeslider.pro/demo/pacific/)** - Pacific is a minimalistic slider widget for WordPress that offers a dramatic post background layout with a category, title, meta, read more button, and seamless navigation systems. The interface is similar to accordion's and is best for a quick blog walkthrough.
 0. **[Pagepiling](https://primeslider.pro/demo/pagepiling/)** - The combination of a minimalistic background graphics and sleek slider scrolling effect, just like a paper flip, makes Pagepilling a one-of-a-kind slider for WordPress websites. It's easy, fun, and fast page slider widget.
-0. **[Paranoia](https://primeslider.pro/demo/paranoia/)** - Up for an eccentric post layout for your blogging website? The Paranoia slider widget is a totally unique concept for blogs with a fun and interesting post layout animation to boost your user experience. See the demo
-0. **[Pieces](https://primeslider.pro/demo/pieces/)** - Ready for the futuristic slider for your blog site? Grab Pieces slider and bend the rules of graphics and animation into a fun and super amazing slider interface.
 0. **[Rubix](https://primeslider.pro/demo/rubix/)** - Rubix is a unique slider widget brought to you by Prime Slider that is designed to deliver content with a modded layout interface to maximize user experience with a fresh new innovative design and animations for WordPress websites
 0. **[Sequester](https://primeslider.pro/demo/sequester/)** - Squester is another minimalistic slider for WordPress that was intended to increase your brand value, social engagement, and promote products with customizable animated navigations, mega heading, button social share, and more
 0. **[Slide - Skin](https://primeslider.pro/demo/general-skin-slide/)** -  The Slide skin of General Base is the best slider for making an accent hero page focused on your business identity tincture. With a minimalistic design and creative shade design, the slider is made perfect for any website
@@ -106,6 +104,8 @@ More free widgets & extensions are coming soon...
 0. **[Knily](https://primeslider.pro/demo/knily/)** - Knily slider is a full-width slider widget, packed with a wide base display and floating thumb tabs. This slider can occupy your hero section to show your most treasured post with style. See the demo
 0. **[Marble](https://primeslider.pro/demo/marble/)** - Marble base slider is a unique and tricky slider widget that presents your posts resembling a horizontal timeline. The whole slider can be customized to perfectly fit as a featured section on your site. See the demo
 0. **[Monster](https://primeslider.pro/demo/monster/)** - The Monster slider comes with a coverflow carousel layout by default. It has a minimalistic content delivery with a full-width section coverage. Best for featuring products or posts. See the demo
+0. **[Paranoia](https://primeslider.pro/demo/paranoia/)** - Up for an eccentric post layout for your blogging website? The Paranoia slider widget is a totally unique concept for blogs with a fun and interesting post layout animation to boost your user experience. See the demo
+0. **[Pieces](https://primeslider.pro/demo/pieces/)** - Ready for the futuristic slider for your blog site? Grab Pieces slider and bend the rules of graphics and animation into a fun and super amazing slider interface.
 0. **[Prism](https://primeslider.pro/demo/prism/)** - The Prism slider presents a dignified post layout having a pristine background graphic and centered item image to drag the focus of your visitors on your product into your WordPress website. Make your website go viral with the awesome Prism slider widget for WordPress.
 0. **[Reveal](https://primeslider.pro/demo/reveal/)** - The Reveal slider has been developed to deliver content with active reveal transitions to pique user interest and boost your overall user engagement. The slider interface packs a lot of animation properties but easier to operate
 0. **[Remote Arrows](https://primeslider.pro/demo/remote-arrows/)** - You can use remote arrows to transfer the slider span control away from any WordPress slider and switch the navigation controls remotely. It's a widget that lets you separate the navigation from sliders and present it in a different way to the users.
@@ -179,13 +179,29 @@ Visit [BdThemes](https://bdthemes.com/) to learn about our services, Elementor p
 == Installation ==
  
 This section describes how to install the plugin and get it working.
- 
+
 e.g.
- 
+
 1. Upload `plugin-name.php` to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
- 
+
 == Changelog ==
+
+= 3.1.3 [20th October 2022] =
+
+* Added: Link Target fixed in Tango widget (Thanks to Alper)
+* Added: Elementor flexbox container conflict issue fixed
+
+= 3.1.2 [13th October 2022] =
+
+* Added: Item Wrapper Link option added in Fiestar widget
+* Added: Feature post spacing option added in Flogia widget
+
+= 3.1.1 [19th September 2022] =
+
+* Added: Text hide on responsive, content position options added in Fortune widget
+* Fixed: Woocircle not working issue fixed
+* Removed: Old Query controls removed (v2.0.0 new query controls added and old query controls deprecated)
 
 = 3.1.0 [7th September 2022] =
 
@@ -196,7 +212,7 @@ e.g.
 = 3.0.1 [5th September 2022] =
 
 * Added: Content Reverse option added in Rubix widget
-* Added: Viewport Height option added in Blog widget (Thanks to Eemad)
+* Added: Viewport Height option added in Blog widget (Thanks to Emad)
 * Added: Autoplay option added in Pagepiling widget (Thanks to Richard Jansma)
 * Fixed: Link URL issue fixed in Crossroad widget (Thanks to Joshua Slot)
 * Fixed: Script error issue fixed in Reveal widget (Thanks to Yeasir Jamal)
@@ -270,6 +286,7 @@ e.g.
 * Added: Arrows padding, margin option added in Isolate Widget
 * Added: Pagination typography option added in Flexure Widget
 * Added: Background Image Custom Size Option added in Astoria, Blog, Dragon, Event Calendar, Flexure, Flogia, Fluent, General, Mount, Pagepiling, Paranoia, Reveal, Storker, Woocommerce, Woostand, Wooexpand Widgets
+* Deprecated: Menu option Deprecated in general, blog, isolate widgets
 
 = 2.7.1 =
 
@@ -650,13 +667,21 @@ e.g.
 
 == Screenshots ==
 
-1. Slider Example 1.
-2. Slider Example 2.
-3. Slider Example 3.
-4. Slider Example 4.
-5. Slider Example 5.
-6. Slider Example 6.
-7. Slider Example 7.
-8. Slider Example 8.
-9. Slider Example 9.
+01. Prime Slider Intro
+02. Best features in prime slider
+03. Widget demo of prime slider
+04. General Slider demo
+05. Slider Example 5.
+06. Slider Example 6.
+07. Slider Example 7.
+08. Slider Example 8.
+09. Slider Example 9.
 10. Slider Example 10.
+11. Slider Example 11.
+12. Slider Example 12.
+13. Slider Example 13.
+14. Slider Example 14.
+15. Prime Slider features
+16. Prime Slider features
+17. Prime Slider features
+18. Check our others popular plugins

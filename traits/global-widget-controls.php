@@ -276,7 +276,7 @@
 			$this->add_control(
 				'background_image_toggle',
 				[
-					'label' => __('Background Image Settings', 'bdthemes-element-pack') . BDTPS_NC,
+					'label' => __('Background Image Settings', 'bdthemes-element-pack') . BDTPS_PC,
 					'type' => Controls_Manager::POPOVER_TOGGLE,
 					'label_off' => __('None', 'bdthemes-element-pack'),
 					'label_on' => __('Custom', 'bdthemes-element-pack'),

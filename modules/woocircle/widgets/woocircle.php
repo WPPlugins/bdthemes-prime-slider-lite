@@ -19,43 +19,35 @@ use WP_Query;
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
-class Woocircle extends Widget_Base
-{
+class Woocircle extends Widget_Base {
 	use Group_Control_Query;
 	use Global_Widget_Controls;
 
-	public function get_name()
-	{
+	public function get_name() {
 		return 'prime-slider-woocircle';
 	}
 
-	public function get_title()
-	{
+	public function get_title() {
 		return BDTPS . esc_html__('Woocircle', 'bdthemes-prime-slider');
 	}
 
-	public function get_icon()
-	{
+	public function get_icon() {
 		return 'bdt-widget-icon ps-wi-woocircle';
 	}
 
-	public function get_categories()
-	{
+	public function get_categories() {
 		return ['prime-slider'];
 	}
 
-	public function get_keywords()
-	{
+	public function get_keywords() {
 		return ['prime slider', 'slider', 'woocircle', 'prime', 'wc slider', 'woocommerce'];
 	}
 
-	public function get_style_depends()
-	{
+	public function get_style_depends() {
 		return ['ps-woocircle'];
 	}
 
-	public function get_script_depends()
-	{
+	public function get_script_depends() {
 		return ['classie', 'dynamics', 'ps-woocircle'];
 	}
 
@@ -63,8 +55,7 @@ class Woocircle extends Widget_Base
 	// 	return 'https://youtu.be/cBhYGPhiye4';
 	// }
 
-	protected function register_controls()
-	{
+	protected function register_controls() {
 
 		$this->start_controls_section(
 			'section_content_layout',
@@ -173,11 +164,10 @@ class Woocircle extends Widget_Base
 		$this->end_controls_section();
 
 
-		//New Query Builder Settings
 		$this->start_controls_section(
 			'section_post_query_builder',
 			[
-				'label' => esc_html__('Query', 'bdthemes-prime-slider') . BDTPS_NC,
+				'label' => esc_html__('Query', 'bdthemes-prime-slider'),
 				'tab' => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -194,9 +184,6 @@ class Woocircle extends Widget_Base
 					'manual_selection'   => esc_html__('Manual Selection', 'bdthemes-prime-slider'),
 					'current_query'      => esc_html__('Current Query', 'bdthemes-prime-slider'),
 					'_related_post_type' => esc_html__('Related', 'bdthemes-prime-slider'),
-				],
-				'condition' => [
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -206,137 +193,8 @@ class Woocircle extends Widget_Base
 				'label'     => esc_html__('Limit', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 3,
-				'condition' => [
-					'is_replaced_deprecated_query' => 'yes',
-				]
 			]
 		);
-		$this->end_controls_section();
-
-		$this->start_controls_section(
-			'section_content_query',
-			[
-				'label' => __('Query (Deprecated)', 'bdthemes-prime-slider'),
-				'condition' => [
-					'is_replaced_deprecated_query!' => 'yes'
-				]
-			]
-		);
-
-		$this->add_control(
-			'source',
-			[
-				'label'   => _x('Source', 'Posts Query Control', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
-					''        => __('Show All', 'bdthemes-prime-slider'),
-					'by_name' => __('Manual Selection', 'bdthemes-prime-slider'),
-				],
-				'label_block' => true,
-			]
-		);
-
-
-		$product_categories = get_terms('product_cat');
-
-		$options = [];
-		foreach ($product_categories as $category) {
-			$options[$category->slug] = $category->name;
-		}
-
-		$this->add_control(
-			'product_categories',
-			[
-				'label'       => __('Categories', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::SELECT2,
-				'options'     => $options,
-				'default'     => [],
-				'label_block' => true,
-				'multiple'    => true,
-				'condition'   => [
-					'source'    => 'by_name',
-				],
-			]
-		);
-
-		$this->add_control(
-			'exclude_products',
-			[
-				'label'       => esc_html__('Exclude Product(s)', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::TEXT,
-				'placeholder'     => 'product_id',
-				'label_block' => true,
-				'description' => __('Write product id here, if you want to exclude multiple products so use comma as separator. Such as 1 , 2', ''),
-			]
-		);
-
-		$this->add_control(
-			'posts',
-			[
-				'label'   => __('Product Limit', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 3,
-			]
-		);
-
-		$this->add_control(
-			'show_product_type',
-			[
-				'label'   => esc_html__('Show Product', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'all',
-				'options' => [
-					'all'      => esc_html__('All Products', 'bdthemes-prime-slider'),
-					'onsale'   => esc_html__('On Sale', 'bdthemes-prime-slider'),
-					'featured' => esc_html__('Featured', 'bdthemes-prime-slider'),
-				],
-			]
-		);
-
-		$this->add_control(
-			'hide_free',
-			[
-				'label'   => esc_html__('Hide Free', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-			]
-		);
-
-		$this->add_control(
-			'hide_out_stock',
-			[
-				'label'   => esc_html__('Hide Out of Stock', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-			]
-		);
-
-		$this->add_control(
-			'orderby',
-			[
-				'label'   => esc_html__('Order by', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'date',
-				'options' => [
-					'date'  => esc_html__('Date', 'bdthemes-prime-slider'),
-					'price' => esc_html__('Price', 'bdthemes-prime-slider'),
-					'sales' => esc_html__('Sales', 'bdthemes-prime-slider'),
-					'rand'  => esc_html__('Random', 'bdthemes-prime-slider'),
-				],
-			]
-		);
-
-		$this->add_control(
-			'order',
-			[
-				'label'   => esc_html__('Order', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'DESC',
-				'options' => [
-					'DESC' => esc_html__('Descending', 'bdthemes-prime-slider'),
-					'ASC'  => esc_html__('Ascending', 'bdthemes-prime-slider'),
-				],
-			]
-		);
-
 		$this->end_controls_section();
 
 		//Style Start
@@ -709,7 +567,7 @@ class Woocircle extends Widget_Base
 			[
 				'label' => esc_html__('Max Width', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
-				'size_units' => [ 'px', '%' ],
+				'size_units' => ['px', '%'],
 				'default' => [
 					'unit' => '%',
 				],
@@ -1370,102 +1228,13 @@ class Woocircle extends Widget_Base
 		$this->end_controls_section();
 	}
 
-	public function render_query()
-	{
-		$settings = $this->get_settings_for_display();
+	public function render_query() {
 		$default = $this->getGroupControlQueryArgs();
-		$exclude_products = ($settings['exclude_products']) ? explode(',', $settings['exclude_products']) : [];
-
-		$query_args = array(
-			'post_type'           => 'product',
-			'post_status'         => 'publish',
-			'ignore_sticky_posts' => 1,
-			'posts_per_page'      => $settings['posts'],
-			'no_found_rows'       => true,
-			'meta_query'          => [],
-			'tax_query'           => ['relation' => 'AND'],
-			'order'               => $settings['order'],
-			'post__not_in'        => $exclude_products,
-		);
-
-		$product_visibility_term_ids = wc_get_product_visibility_term_ids();
-
-		if ('by_name' === $settings['source'] and !empty($settings['product_categories'])) {
-			$query_args['tax_query'][] = array(
-				'taxonomy' => 'product_cat',
-				'field'    => 'slug',
-				'terms'    => $settings['product_categories'],
-				'post__not_in'        => $exclude_products,
-			);
-		}
-
-		if ('yes' == $settings['hide_free']) {
-			$query_args['meta_query'][] = array(
-				'key'     => '_price',
-				'value'   => 0,
-				'compare' => '>',
-				'type'    => 'DECIMAL',
-			);
-		}
-
-		if ('yes' == $settings['hide_out_stock']) {
-			$query_args['tax_query'][] = array(
-				array(
-					'taxonomy' => 'product_visibility',
-					'field'    => 'term_taxonomy_id',
-					'terms'    => $product_visibility_term_ids['outofstock'],
-					'operator' => 'NOT IN',
-				),
-			); // WPCS: slow query ok.
-		}
-
-		switch ($settings['show_product_type']) {
-			case 'featured':
-				$query_args['tax_query'][] = array(
-					'taxonomy' => 'product_visibility',
-					'field'    => 'term_taxonomy_id',
-					'terms'    => $product_visibility_term_ids['featured'],
-				);
-				break;
-			case 'onsale':
-				$product_ids_on_sale    = wc_get_product_ids_on_sale();
-				$product_ids_on_sale[]  = 0;
-				$query_args['post__in'] = $product_ids_on_sale;
-				break;
-		}
-
-		switch ($settings['orderby']) {
-			case 'price':
-				$query_args['meta_key'] = '_price'; // WPCS: slow query ok.
-				$query_args['orderby']  = 'meta_value_num';
-				break;
-			case 'rand':
-				$query_args['orderby'] = 'rand';
-				break;
-			case 'sales':
-				$query_args['meta_key'] = 'total_sales'; // WPCS: slow query ok.
-				$query_args['orderby']  = 'meta_value_num';
-				break;
-			default:
-				$query_args['orderby'] = 'date';
-		}
-
-		if (
-			isset($settings['is_replaced_deprecated_query']) &&
-			$settings['is_replaced_deprecated_query'] == 'yes'
-		) {
-			$wp_query = new WP_Query($default);
-		} else {
-
-			$wp_query = new WP_Query($query_args);
-		}
-
+		$wp_query = new WP_Query($default);
 		return $wp_query;
 	}
 
-	public function render_header()
-	{
-		$settings = $this->get_settings_for_display();
+	public function render_header() {
 		$id         = 'bdt-elastic-slider-' . $this->get_id();
 
 		$this->add_render_attribute('slider', 'class', 'bdt-elastic-slider');
@@ -1493,8 +1262,7 @@ class Woocircle extends Widget_Base
 				<?php
 			}
 
-			public function render_footer()
-			{
+			public function render_footer() {
 				?>
 					<button class="bdt-elastic-action bdt-elastic-action--close" aria-label="Close">
 						<i class="eicon-close"></i>
@@ -1505,8 +1273,7 @@ class Woocircle extends Widget_Base
 	<?php
 			}
 
-			public function render_item_content()
-			{
+			public function render_item_content() {
 				$settings = $this->get_settings_for_display();
 
 				$placeholder_image_src = Utils::get_placeholder_image_src();
@@ -1578,12 +1345,10 @@ class Woocircle extends Widget_Base
 <?php
 			}
 
-			public function render_slides_loop()
-			{
+			public function render_slides_loop() {
 
 				$wp_query = $this->render_query();
 				while ($wp_query->have_posts()) : $wp_query->the_post();
-					global $product;
 
 					$this->render_item_content();
 
@@ -1591,8 +1356,7 @@ class Woocircle extends Widget_Base
 				wp_reset_postdata();
 			}
 
-			public function render()
-			{
+			public function render() {
 				$this->render_header();
 				$this->render_slides_loop();
 				$this->render_footer();

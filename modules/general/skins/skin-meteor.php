@@ -143,7 +143,7 @@ class Skin_Meteor extends Elementor_Skin_Base
             
             if ( $slide['excerpt'] && 'yes' == $settings['show_excerpt'] ) {
                 ?>
-                                        <div class="bdt-slider-excerpt bdt-column-1-2" bdt-slideshow-parallax="y: 300,0,-100; opacity: 1,1,0">
+                                        <div class="bdt-slider-excerpt bdt-column-1-2" data-bdt-slideshow-parallax="y: 300,0,-100; opacity: 1,1,0">
                                             <?php 
                 echo  wp_kses_post( $slide['excerpt'] ) ;
                 ?>
@@ -188,9 +188,9 @@ class Skin_Meteor extends Elementor_Skin_Base
             '',
             true
         );
-        $parallax_sub_title = 'bdt-slideshow-parallax="x: 300,0,-100; opacity: 1,1,0"';
-        $parallax_title = 'bdt-slideshow-parallax="x: 500,0,-100; opacity: 1,1,0"';
-        $parallax_excerpt = 'bdt-slideshow-parallax="y: 200,0,-100; opacity: 1,1,0"';
+        $parallax_sub_title = 'data-bdt-slideshow-parallax="x: 300,0,-100; opacity: 1,1,0"';
+        $parallax_title = 'data-bdt-slideshow-parallax="x: 500,0,-100; opacity: 1,1,0"';
+        $parallax_excerpt = 'data-bdt-slideshow-parallax="y: 200,0,-100; opacity: 1,1,0"';
         ?>
         <div class="bdt-prime-slider-container">
             <div class="bdt-slideshow-content-wrapper bdt-position-z-index">
@@ -256,7 +256,7 @@ class Skin_Meteor extends Elementor_Skin_Base
         
         ?>
 
-                            <div bdt-slideshow-parallax="x: 700,0,-100; opacity: 1,1,0">
+                            <div data-bdt-slideshow-parallax="x: 700,0,-100; opacity: 1,1,0">
 
                                 <?php 
         $this->parent->render_button( $slide_content );

@@ -173,9 +173,9 @@ class Skin_Slice extends Elementor_Skin_Base
 
 
                 <div class="bdt-flex bdt-position-bottom">
-                    <div class="bdt-width-1-1 bdt-width-1-2@s">
+                    <div class="bdt-width-1-1">
                         <div class="bdt-grid">
-                            <div class="bdt-width-5-6 bdt-width-2-3@s">
+                            <div class="bdt-width-1-1">
                                 <div class="bdt-slide-text-btn-area">
                                 <?php 
         $slide_index = 1;
@@ -323,8 +323,8 @@ class Skin_Slice extends Elementor_Skin_Base
         $parallax_sub_title = $parallax_title = '';
         
         if ( $settings['animation_parallax'] == 'yes' ) {
-            $parallax_sub_title = 'bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
-            $parallax_title = ' bdt-slideshow-parallax="y: 75,0,-75; opacity: 1,1,0"';
+            $parallax_sub_title = 'data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
+            $parallax_title = ' data-bdt-slideshow-parallax="y: 75,0,-75; opacity: 1,1,0"';
         }
         
         ?>

@@ -63,10 +63,15 @@ class Elysium extends Widget_Base {
 			[
 				'label' => esc_html__('Slider Height', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
+				'size_units' => ['px', 'vh'],
 				'range' => [
 					'px' => [
 						'min' => 50,
 						'max' => 1024,
+					],
+					'vh' => [
+						'min' => 10,
+						'max' => 100,
 					],
 				],
 				'selectors' => [
@@ -816,7 +821,6 @@ class Elysium extends Widget_Base {
 							"speed"          => $settings["speed"]["size"],
 							"pauseOnHover"   => ("yes" == $settings["pauseonhover"]) ? true : false,
 							"slidesPerView"  => isset($settings["columns_mobile"]) ? (int)$settings["columns_mobile"] : 1,
-							"slidesPerGroup" => isset($settings["slides_to_scroll_mobile"]) ? (int)$settings["slides_to_scroll_mobile"] : 1,
 							"spaceBetween"   => !empty($settings["item_gap_mobile"]["size"]) ? (int)$settings["item_gap_mobile"]["size"] : 0,
 							"centeredSlides" => ($settings["centered_slides"] === "yes") ? true : true,
 							"grabCursor"     => ($settings["grab_cursor"] === "yes") ? true : false,
@@ -827,18 +831,13 @@ class Elysium extends Widget_Base {
 							"initialSlide" => 2,
 							"breakpoints" => [
 								"768" => [
-									"slidesPerView" => 1.5,
-									"spaceBetween" => 60,
-								],
-								"1024" => [
-									"slidesPerView" => 2,
+									"slidesPerView" => 1.8,
 									"spaceBetween" => 100,
 								],
-
-								"1440" => [
+								"1024" => [
 									"slidesPerView" => 1.8,
-									"spaceBetween" => 300,
-								]
+									"spaceBetween" => 200,
+								],
 							],
 								
 

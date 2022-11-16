@@ -59,7 +59,7 @@ class Prime_Slider_Admin_Feeds {
 	 * Prime Slider dashboard overview fetch remote data
 	 */
 	public function bdthemes_prime_slider_get_feeds_remote_data() {
-		$source      = wp_remote_get('https://bdthemes.com/wp-json/bdthemes/v1/product-feed/?product_category=prime-slider');
+		$source      = wp_remote_get('https://dashboard.bdthemes.io/wp-json/bdthemes/v1/product-feed/?product_category=prime-slider');
 		$reponse_raw = wp_remote_retrieve_body($source);
 		$reponse     = json_decode($reponse_raw);
 

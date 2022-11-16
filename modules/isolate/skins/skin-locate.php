@@ -198,10 +198,10 @@ class Skin_Locate extends Elementor_Skin_Base
         $parallax_button = $parallax_sub_title = $parallax_title = $parallax_inner_excerpt = $parallax_excerpt = '';
         
         if ( $settings['animation_parallax'] == 'yes' ) {
-            $parallax_sub_title = 'bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
-            $parallax_title = ' bdt-slideshow-parallax="y: 75,0,-75; opacity: 1,1,0"';
-            $parallax_excerpt = 'bdt-slideshow-parallax="y: 100,0,-80; opacity: 1,1,0"';
-            $parallax_button = 'bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0"';
+            $parallax_sub_title = 'data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
+            $parallax_title = ' data-bdt-slideshow-parallax="y: 75,0,-75; opacity: 1,1,0"';
+            $parallax_excerpt = 'data-bdt-slideshow-parallax="y: 100,0,-80; opacity: 1,1,0"';
+            $parallax_button = 'data-bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0"';
         }
         
         ?>

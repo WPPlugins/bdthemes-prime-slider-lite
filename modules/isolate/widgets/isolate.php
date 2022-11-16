@@ -311,17 +311,17 @@ class Isolate extends Widget_Base
             'type'        => Controls_Manager::REPEATER,
             'fields'      => $repeater->get_controls(),
             'default'     => [ [
-            'title' => esc_html__( 'Slide Item 1', 'bdthemes-prime-slider' ),
+            'title' => esc_html__( 'Massive', 'bdthemes-prime-slider' ),
             'image' => [
             'url' => BDTPS_ASSETS_URL . 'images/gallery/img-4.svg',
         ],
         ], [
-            'title' => esc_html__( 'Slide Item 2', 'bdthemes-prime-slider' ),
+            'title' => esc_html__( 'Vibrant', 'bdthemes-prime-slider' ),
             'image' => [
             'url' => BDTPS_ASSETS_URL . 'images/gallery/img-5.svg',
         ],
         ], [
-            'title' => esc_html__( 'Slide Item 3', 'bdthemes-prime-slider' ),
+            'title' => esc_html__( 'Wallow', 'bdthemes-prime-slider' ),
             'image' => [
             'url' => BDTPS_ASSETS_URL . 'images/gallery/img-6.svg',
         ],
@@ -1946,10 +1946,10 @@ class Isolate extends Widget_Base
         $parallax_button = $parallax_sub_title = $parallax_title = $parallax_inner_excerpt = $parallax_excerpt = '';
         
         if ( $settings['animation_parallax'] == 'yes' ) {
-            $parallax_sub_title = 'bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
-            $parallax_title = 'bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
-            $parallax_excerpt = 'bdt-slideshow-parallax="y: 100,0,-80; opacity: 1,1,0"';
-            $parallax_button = 'bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0"';
+            $parallax_sub_title = 'data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
+            $parallax_title = 'data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
+            $parallax_excerpt = 'data-bdt-slideshow-parallax="y: 100,0,-80; opacity: 1,1,0"';
+            $parallax_button = 'data-bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0"';
         }
         
         ?>

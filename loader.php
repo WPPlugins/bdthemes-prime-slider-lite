@@ -208,7 +208,7 @@ class Prime_Slider_Loader
                 true
             );
         }
-        if ( prime_slider_is_widget_enabled( 'knily' ) or prime_slider_is_widget_enabled( 'woolamp' ) ) {
+        if ( prime_slider_is_widget_enabled( 'knily' ) or prime_slider_is_third_party_enabled( 'woolamp' ) ) {
             wp_register_script(
                 'goodshare',
                 BDTPS_ASSETS_URL . 'vendor/js/goodshare.min.js',
@@ -218,7 +218,7 @@ class Prime_Slider_Loader
             );
         }
         
-        if ( prime_slider_is_widget_enabled( 'woocircle' ) ) {
+        if ( prime_slider_is_third_party_enabled( 'woocircle' ) ) {
             wp_register_script(
                 'classie',
                 BDTPS_ASSETS_URL . 'vendor/js/classie.min.js',

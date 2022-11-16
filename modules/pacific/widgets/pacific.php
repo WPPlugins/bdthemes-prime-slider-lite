@@ -23,44 +23,36 @@ if (!defined('ABSPATH')) {
 
 // Exit if accessed directly
 
-class Pacific extends Widget_Base
-{
-	
+class Pacific extends Widget_Base {
+
 	use Group_Control_Query;
 	use Global_Widget_Controls;
 
-	public function get_name()
-	{
+	public function get_name() {
 		return 'prime-slider-pacific';
 	}
 
-	public function get_title()
-	{
+	public function get_title() {
 		return BDTPS . esc_html__('Pacific', 'bdthemes-prime-slider');
 	}
 
-	public function get_icon()
-	{
+	public function get_icon() {
 		return 'bdt-widget-icon ps-wi-pacific';
 	}
 
-	public function get_categories()
-	{
+	public function get_categories() {
 		return ['prime-slider'];
 	}
 
-	public function get_keywords()
-	{
+	public function get_keywords() {
 		return ['prime slider', 'slider', 'pacific', 'prime', 'blog', 'post', 'news'];
 	}
 
-	public function get_style_depends()
-	{
+	public function get_style_depends() {
 		return ['prime-slider-font', 'ps-pacific'];
 	}
 
-	public function get_script_depends()
-	{
+	public function get_script_depends() {
 		return ['ps-pacific'];
 	}
 
@@ -195,14 +187,6 @@ class Pacific extends Widget_Base
 		);
 
 		$this->register_query_builder_controls();
-
-		$this->update_control(
-			'is_replaced_deprecated_query',
-			[
-				'type'      => Controls_Manager::HIDDEN,
-				'default'   => 'yes',
-			]
-		);
 
 		$this->end_controls_section();
 
@@ -1092,7 +1076,7 @@ class Pacific extends Widget_Base
 			]
 		);
 
-		 $this->add_group_control(
+		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			[
 				'name'     => 'item_background',
@@ -1233,8 +1217,7 @@ class Pacific extends Widget_Base
 
 	}
 
-	public function query_posts()
-	{
+	public function query_posts() {
 		$settings = $this->get_settings();
 
 		$args = [];
@@ -1252,8 +1235,7 @@ class Pacific extends Widget_Base
 		return $query;
 	}
 
-	public function render_image($image_id, $size)
-	{
+	public function render_image($image_id, $size) {
 		$placeholder_image_src = Utils::get_placeholder_image_src();
 
 		$image_src = wp_get_attachment_image_src($image_id, $size);
@@ -1269,8 +1251,7 @@ class Pacific extends Widget_Base
 	<?php
 	}
 
-	public function render_image_thumb($image_id, $size)
-	{
+	public function render_image_thumb($image_id, $size) {
 		$placeholder_image_src = Utils::get_placeholder_image_src();
 
 		$image_src = wp_get_attachment_image_src($image_id, $size);
@@ -1287,8 +1268,7 @@ class Pacific extends Widget_Base
 	<?php
 	}
 
-	public function render_title()
-	{
+	public function render_title() {
 		$settings = $this->get_settings_for_display();
 
 		if (!$this->get_settings('show_title')) {
@@ -1307,8 +1287,7 @@ class Pacific extends Widget_Base
                 </' . esc_html($settings['title_tags']) . '>';
 	}
 
-	public function render_title_modal()
-	{
+	public function render_title_modal() {
 		$settings = $this->get_settings_for_display();
 
 		if (!$this->get_settings('modal_show_title')) {
@@ -1325,8 +1304,7 @@ class Pacific extends Widget_Base
                 </' . esc_html($settings['title_tags']) . '>';
 	}
 
-	public function render_excerpt($excerpt_length)
-	{
+	public function render_excerpt($excerpt_length) {
 
 		if (!$this->get_settings('show_excerpt')) {
 			return;
@@ -1345,8 +1323,7 @@ class Pacific extends Widget_Base
 	<?php
 	}
 
-	public function render_category()
-	{
+	public function render_category() {
 		if (!$this->get_settings('show_category')) {
 			return;
 		}
@@ -1359,8 +1336,7 @@ class Pacific extends Widget_Base
 	}
 
 
-	public function render_date()
-	{
+	public function render_date() {
 		$settings = $this->get_settings_for_display();
 
 
@@ -1389,8 +1365,7 @@ class Pacific extends Widget_Base
 	<?php
 	}
 
-	public function render_author()
-	{
+	public function render_author() {
 
 		if (!$this->get_settings('show_author')) {
 			return;
@@ -1405,8 +1380,7 @@ class Pacific extends Widget_Base
 	<?php
 	}
 
-	protected function render_header()
-	{
+	protected function render_header() {
 		$settings   = $this->get_settings_for_display();
 		$id         = 'bdt-pacific-slider-' . $this->get_id();
 
@@ -1425,8 +1399,8 @@ class Pacific extends Widget_Base
 						wp_json_encode(array_filter([
 							"id" => '#' . $id,
 							"showPagination" 		=> $settings['show_pagination'] == 'yes' ? true : false,
-							]))
-						],
+						]))
+					],
 					'data-settings' => [
 						wp_json_encode(array_filter([
 							"autoplay"              => ("yes" == $settings["autoplay"]) ? ["delay" => $settings["autoplay_speed"]] : false,
@@ -1473,7 +1447,7 @@ class Pacific extends Widget_Base
 
 
 
-		
+
 		$layout_style = 'bdt-slider-style-' . $settings['layout_style'];
 	?>
 		<div <?php $this->print_render_attribute_string('carousel'); ?>>
@@ -1482,8 +1456,7 @@ class Pacific extends Widget_Base
 				<?php
 			}
 
-			function render_navigation()
-			{
+			function render_navigation() {
 				$settings             = $this->get_settings_for_display();
 				?>
 					<div class="bdt-navigation-wrap bdt-position-bottom-left">
@@ -1499,10 +1472,9 @@ class Pacific extends Widget_Base
 				<?php
 			}
 
-			function render_pagination()
-			{
+			function render_pagination() {
 				$settings = $this->get_settings_for_display();
-				if($settings['show_pagination'] !='yes'){
+				if ($settings['show_pagination'] != 'yes') {
 					return;
 				}
 
@@ -1514,8 +1486,7 @@ class Pacific extends Widget_Base
 			}
 
 
-			function render_arrows_fraction()
-			{
+			function render_arrows_fraction() {
 				$settings             = $this->get_settings_for_display();
 				$hide_arrow_on_mobile = $settings['hide_arrow_on_mobile'] ? 'bdt-visible@m' : '';
 
@@ -1546,8 +1517,7 @@ class Pacific extends Widget_Base
 				<?php
 			}
 
-			function render_footer()
-			{
+			function render_footer() {
 				$settings = $this->get_settings_for_display();
 
 
@@ -1563,8 +1533,7 @@ class Pacific extends Widget_Base
 	<?php
 			}
 
-			public function render_slider_item($post_id, $image_size, $excerpt_length)
-			{
+			public function render_slider_item($post_id, $image_size, $excerpt_length) {
 
 				$settings = $this->get_settings_for_display();
 
@@ -1621,8 +1590,7 @@ class Pacific extends Widget_Base
 	<?php
 			}
 
-			public function render()
-			{
+			public function render() {
 				$settings = $this->get_settings_for_display();
 
 				$wp_query = $this->query_posts();

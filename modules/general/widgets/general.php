@@ -132,7 +132,7 @@ class General extends Widget_Base
             'default' => 'yes',
         ] );
         $this->add_control( 'title_html_tag', [
-            'label'     => __( 'Title HTML Tag', 'bdthemes-element-pack' ),
+            'label'     => __( 'Title HTML Tag', 'bdthemes-element-pack' ) . BDTPS_PC,
             'type'      => Controls_Manager::SELECT,
             'default'   => 'h1',
             'options'   => prime_slider_title_tags(),
@@ -146,7 +146,7 @@ class General extends Widget_Base
             'default' => 'yes',
         ] );
         $this->add_control( 'show_excerpt', [
-            'label'   => esc_html__( 'Show Excerpt', 'bdthemes-prime-slider' ),
+            'label'   => esc_html__( 'Show Excerpt', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
@@ -159,7 +159,7 @@ class General extends Widget_Base
         ],
         ] );
         $this->add_control( 'alter_btn_excerpt', [
-            'label' => esc_html__( 'Alter Button and Excerpt', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'label' => esc_html__( 'Alter Button and Excerpt', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
             'type'  => Controls_Manager::SWITCHER,
         ] );
         $this->add_control( 'show_social_icon', [
@@ -185,15 +185,29 @@ class General extends Widget_Base
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
+        $this->add_group_control( Group_Control_Image_Size::get_type(), [
+            'name'         => 'thumbnail_size',
+            'label'        => esc_html__( 'Image Size', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'exclude'      => [ 'custom' ],
+            'default'      => 'full',
+            'prefix_class' => 'bdt-prime-slider-thumbnail-size-',
+            'separator'    => 'before',
+        ] );
+        //Global background settings Controls
+        $this->register_background_settings( '.bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' );
         $this->end_controls_section();
         $this->start_controls_section( 'section_content_sliders', [
             'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
         ] );
         $repeater = new Repeater();
+        $repeater->start_controls_tabs( 'tabs_slider_items' );
+        $repeater->start_controls_tab( 'tab_slider_content', [
+            'label' => esc_html__( 'Content', 'bdthemes-prime-slider' ),
+        ] );
         $repeater->add_control( 'sub_title', [
             'label'       => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
             'type'        => Controls_Manager::TEXT,
-            'default'     => esc_html__( 'Sub title goes here', 'bdthemes-prime-slider' ),
+            'default'     => esc_html__( 'Explore', 'bdthemes-prime-slider' ),
             'label_block' => true,
             'dynamic'     => [
             'active' => true,
@@ -205,20 +219,6 @@ class General extends Widget_Base
             'label_block' => true,
             'dynamic'     => [
             'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'title_link', [
-            'label'         => esc_html__( 'Title Link', 'bdthemes-prime-slider' ),
-            'type'          => Controls_Manager::URL,
-            'default'       => [
-            'url' => '',
-        ],
-            'show_external' => false,
-            'dynamic'       => [
-            'active' => true,
-        ],
-            'condition'     => [
-            'title!' => '',
         ],
         ] );
         $repeater->add_control( 'slide_button_text', [
@@ -238,15 +238,6 @@ class General extends Widget_Base
         ],
             'condition' => [
             'slide_button_text!' => '',
-        ],
-        ] );
-        $repeater->add_control( 'excerpt', [
-            'label'       => esc_html__( 'Excerpt', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::WYSIWYG,
-            'default'     => esc_html__( 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem, totam rem aperiam, eaque ipsa quae ab illo inventore et quasi architecto beatae vitae dicta sunt explicabo.', 'bdthemes-prime-slider' ),
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
         ],
         ] );
         $repeater->add_control( 'background', [
@@ -319,29 +310,48 @@ class General extends Widget_Base
             'active' => true,
         ],
         ] );
+        $repeater->end_controls_tab();
+        $repeater->start_controls_tab( 'tab_slider_Optional', [
+            'label' => esc_html__( 'Optional', 'bdthemes-prime-slider' ),
+        ] );
+        $repeater->add_control( 'title_link', [
+            'label'         => esc_html__( 'Title Link', 'bdthemes-prime-slider' ) . BDTPS_PC,
+            'type'          => Controls_Manager::URL,
+            'default'       => [
+            'url' => '',
+        ],
+            'show_external' => false,
+            'dynamic'       => [
+            'active' => true,
+        ],
+            'condition'     => [
+            'title!' => '',
+        ],
+        ] );
+        $repeater->add_control( 'excerpt', [
+            'label'       => esc_html__( 'Excerpt', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::WYSIWYG,
+            'default'     => esc_html__( 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem, totam rem aperiam, eaque ipsa quae ab illo inventore et quasi architecto beatae vitae dicta sunt explicabo.', 'bdthemes-prime-slider' ),
+            'label_block' => true,
+            'dynamic'     => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->end_controls_tab();
+        $repeater->end_controls_tabs();
         $this->add_control( 'slides', [
             'label'       => esc_html__( 'Slider Items', 'bdthemes-prime-slider' ),
             'type'        => Controls_Manager::REPEATER,
             'fields'      => $repeater->get_controls(),
             'default'     => [ [
-            'title' => esc_html__( 'Slide Item 1', 'bdthemes-prime-slider' ),
+            'title' => esc_html__( 'Massive', 'bdthemes-prime-slider' ),
         ], [
-            'title' => esc_html__( 'Slide Item 2', 'bdthemes-prime-slider' ),
+            'title' => esc_html__( 'Vibrant', 'bdthemes-prime-slider' ),
         ], [
-            'title' => esc_html__( 'Slide Item 3', 'bdthemes-prime-slider' ),
+            'title' => esc_html__( 'Wallow', 'bdthemes-prime-slider' ),
         ] ],
             'title_field' => '{{{ title }}}',
         ] );
-        $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'         => 'thumbnail_size',
-            'label'        => esc_html__( 'Image Size', 'bdthemes-prime-slider' ) . BDTPS_NC,
-            'exclude'      => [ 'custom' ],
-            'default'      => 'full',
-            'prefix_class' => 'bdt-prime-slider-thumbnail-size-',
-            'separator'    => 'before',
-        ] );
-        //Global background settings Controls
-        $this->register_background_settings( '.bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' );
         $this->end_controls_section();
         $this->start_controls_section( 'section_content_social_link', [
             'label'     => __( 'Social Icon', 'bdthemes-prime-slider' ),
@@ -417,7 +427,7 @@ class General extends Widget_Base
         ],
         ] );
         $this->add_control( 'offset', [
-            'label' => esc_html__( 'Offset', 'bdthemes-prime-slider' ),
+            'label' => esc_html__( 'Offset', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'  => Controls_Manager::SLIDER,
             'range' => [
             'px' => [
@@ -428,7 +438,7 @@ class General extends Widget_Base
         ],
         ] );
         $this->add_control( 'scroll_button_text', [
-            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ),
+            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'        => Controls_Manager::TEXT,
             'dynamic'     => [
             'active' => true,
@@ -500,6 +510,15 @@ class General extends Widget_Base
             'type'      => Controls_Manager::SWITCHER,
             'default'   => 'yes',
             'separator' => 'before',
+            'condition' => [
+            'animation_status' => '',
+        ],
+        ] );
+        $this->add_control( 'animation_status', [
+            'label'     => esc_html__( 'Advanced Animation', 'bdthemes-element-pack' ) . BDTPS_PC,
+            'type'      => Controls_Manager::SWITCHER,
+            'separator' => 'before',
+            'classes'   => BDTPS_IS_PC,
         ] );
         $this->add_control( 'kenburns_animation', [
             'label'     => esc_html__( 'Kenburns Animation', 'bdthemes-prime-slider' ),
@@ -507,7 +526,7 @@ class General extends Widget_Base
             'separator' => 'before',
         ] );
         $this->add_control( 'kenburns_reverse', [
-            'label'     => esc_html__( 'Kenburn Reverse', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Kenburn Reverse', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'      => Controls_Manager::SWITCHER,
             'condition' => [
             'kenburns_animation' => 'yes',
@@ -520,7 +539,7 @@ class General extends Widget_Base
             'tab'   => Controls_Manager::TAB_STYLE,
         ] );
         $this->add_control( 'overlay', [
-            'label'   => esc_html__( 'Overlay', 'bdthemes-prime-slider' ),
+            'label'   => esc_html__( 'Overlay', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'    => Controls_Manager::SELECT,
             'default' => 'none',
             'options' => [
@@ -648,8 +667,11 @@ class General extends Widget_Base
         ],
         ] );
         $this->add_control( 'title_advanced_style', [
-            'label' => esc_html__( 'Advanced Style', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
+            'label'     => esc_html__( 'Advanced Style', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'condition' => [
+            'animation_status' => '',
+        ],
         ] );
         $this->add_group_control( Group_Control_Background::get_type(), [
             'name'      => 'title_background',
@@ -657,6 +679,7 @@ class General extends Widget_Base
             'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag',
             'condition' => [
             'title_advanced_style' => 'yes',
+            'animation_status'     => '',
         ],
         ] );
         $this->add_group_control( Group_Control_Text_Shadow::get_type(), [
@@ -665,6 +688,7 @@ class General extends Widget_Base
             'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag',
             'condition' => [
             'title_advanced_style' => 'yes',
+            'animation_status'     => '',
         ],
         ] );
         $this->add_group_control( Group_Control_Border::get_type(), [
@@ -672,6 +696,7 @@ class General extends Widget_Base
             'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag',
             'condition' => [
             'title_advanced_style' => 'yes',
+            'animation_status'     => '',
         ],
         ] );
         $this->add_responsive_control( 'title_border_radius', [
@@ -683,6 +708,7 @@ class General extends Widget_Base
         ],
             'condition'  => [
             'title_advanced_style' => 'yes',
+            'animation_status'     => '',
         ],
         ] );
         $this->add_group_control( Group_Control_Box_Shadow::get_type(), [
@@ -690,6 +716,7 @@ class General extends Widget_Base
             'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag',
             'condition' => [
             'title_advanced_style' => 'yes',
+            'animation_status'     => '',
         ],
         ] );
         $this->add_responsive_control( 'title_text_padding', [
@@ -701,6 +728,7 @@ class General extends Widget_Base
         ],
             'condition'  => [
             'title_advanced_style' => 'yes',
+            'animation_status'     => '',
         ],
         ] );
         $this->end_controls_tab();
@@ -1891,11 +1919,11 @@ class General extends Widget_Base
         $parallax_button = $parallax_sub_title = $parallax_title = $parallax_inner_excerpt = $parallax_excerpt = '';
         
         if ( $settings['animation_parallax'] == 'yes' ) {
-            $parallax_sub_title = 'bdt-slideshow-parallax="x: 50,0,-10; opacity: 1,1,0"';
-            $parallax_title = 'bdt-slideshow-parallax="x: 100,0,-20; opacity: 1,1,0"';
-            $parallax_inner_excerpt = 'bdt-slideshow-parallax="x: 120,0,-30; opacity: 1,1,0"';
-            $parallax_excerpt = 'bdt-slideshow-parallax="y: 50,0,-10; opacity: 1,1,0"';
-            $parallax_button = 'bdt-slideshow-parallax="x: 150,0,-30; opacity: 1,1,0"';
+            $parallax_sub_title = 'data-bdt-slideshow-parallax="x: 50,0,-10; opacity: 1,1,0"';
+            $parallax_title = 'data-bdt-slideshow-parallax="x: 100,0,-20; opacity: 1,1,0"';
+            $parallax_inner_excerpt = 'data-bdt-slideshow-parallax="x: 120,0,-30; opacity: 1,1,0"';
+            $parallax_excerpt = 'data-bdt-slideshow-parallax="y: 50,0,-10; opacity: 1,1,0"';
+            $parallax_button = 'data-bdt-slideshow-parallax="x: 150,0,-30; opacity: 1,1,0"';
         }
         
         $this->add_render_attribute( 'slide_content_animate', 'class', 'bdt-prime-slider-content' );

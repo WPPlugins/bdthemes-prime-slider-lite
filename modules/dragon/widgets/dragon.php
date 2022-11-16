@@ -1204,7 +1204,7 @@ class dragon extends Widget_Base {
 
 					<?php if ($slide_content['sub_title'] && ('yes' == $settings['show_sub_title'])) : ?>
 						<div class="bdt-sub-title">
-							<<?php echo Utils::get_valid_html_tag($settings['sub_title_html_tag']); ?> class="bdt-sub-title-inner" bdt-slideshow-parallax="x: 100,-100; opacity: 1,1,0">
+							<<?php echo Utils::get_valid_html_tag($settings['sub_title_html_tag']); ?> class="bdt-sub-title-inner" data-bdt-slideshow-parallax="x: 100,-100; opacity: 1,1,0">
 								<?php echo wp_kses_post($slide_content['sub_title']); ?>
 							</<?php echo Utils::get_valid_html_tag($settings['sub_title_html_tag']); ?>>
 						</div>
@@ -1212,7 +1212,7 @@ class dragon extends Widget_Base {
 
 					<?php if ($slide_content['title'] && ('yes' == $settings['show_title'])) : ?>
 						<div class="bdt-main-title">
-							<<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?> class="bdt-title-tag"  bdt-slideshow-parallax="x: 200,-200; opacity: 1,1,0">
+							<<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?> class="bdt-title-tag"  data-bdt-slideshow-parallax="x: 200,-200; opacity: 1,1,0">
 								<?php if ('' !== $slide_content['title_link']['url']) : ?>
 									<a href="<?php echo esc_url($slide_content['title_link']['url']); ?>">
 									<?php endif; ?>
@@ -1225,12 +1225,12 @@ class dragon extends Widget_Base {
 					<?php endif; ?>
 
 					<?php if ($slide_content['excerpt'] && ('yes' == $settings['show_excerpt'])) : ?>
-						<div class="bdt-slider-excerpt" bdt-slideshow-parallax="x: 300,-300; opacity: 1,1,0">
+						<div class="bdt-slider-excerpt" data-bdt-slideshow-parallax="x: 300,-300; opacity: 1,1,0">
 							<?php echo wp_kses_post($slide_content['excerpt']); ?>
 						</div>
 					<?php endif; ?>
 
-					<div bdt-slideshow-parallax="x: 400,-400; opacity: 1,1,0">
+					<div data-bdt-slideshow-parallax="x: 400,-400; opacity: 1,1,0">
 						<?php $this->render_button($slide_content); ?>
 					</div>
 						

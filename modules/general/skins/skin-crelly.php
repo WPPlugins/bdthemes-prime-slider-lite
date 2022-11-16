@@ -141,9 +141,9 @@ class Skin_Crelly extends Elementor_Skin_Base
             '',
             true
         );
-        $parallax_sub_title = 'bdt-slideshow-parallax="x: 300,0,-100; opacity: 1,1,0"';
-        $parallax_title = 'bdt-slideshow-parallax="x: 500,0,-100; opacity: 1,1,0"';
-        $parallax_excerpt = 'bdt-slideshow-parallax="y: 200,0,-100; opacity: 1,1,0"';
+        $parallax_sub_title = 'data-bdt-slideshow-parallax="x: 300,0,-100; opacity: 1,1,0"';
+        $parallax_title = 'data-bdt-slideshow-parallax="x: 500,0,-100; opacity: 1,1,0"';
+        $parallax_excerpt = 'data-bdt-slideshow-parallax="y: 200,0,-100; opacity: 1,1,0"';
         ?>
 
         <div class="bdt-container">
@@ -237,7 +237,7 @@ class Skin_Crelly extends Elementor_Skin_Base
             echo  wp_kses_post( $slide_content['excerpt'] ) ;
             ?>
                         </div>
-                        <div bdt-slideshow-parallax="y: 200,0,-100; opacity: 1,1,0">
+                        <div data-bdt-slideshow-parallax="y: 200,0,-100; opacity: 1,1,0">
                             <?php 
             $this->parent->render_button( $slide_content );
             ?>

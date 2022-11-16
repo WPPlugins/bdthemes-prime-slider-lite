@@ -1,3 +1,35 @@
+## 3.1.3 [20th October 2022]
+
+### Fixed
+
+- Link Target fixed in Tango widget (Thanks to Alper)
+- Elementor flexbox container conflict issue fixed
+
+## 3.1.2 [13th October 2022]
+
+### Added
+
+- Item Wrapper Link option added in Fiestar widget
+- Feature post spacing option added in Flogia widget
+
+### Updated
+
+- Title text Stroke updated in Blog widget
+
+## 3.1.1 [19th September 2022]
+
+### Added
+
+- Text hide on responsive, content position options added in Fortune widget
+
+### Fixed
+
+- Woocircle not working issue fixed
+
+### Removed
+
+- Old Query controls removed (v2.0.0 new query controls added and old query controls deprecated)
+
 ## 3.1.0 [7th September 2022]
 
 ### Added
@@ -14,7 +46,7 @@
 ### Added
 
 - Content Reverse option added in Rubix widget
-- Viewport Height option added in Blog widget (Thanks to Eemad)
+- Viewport Height option added in Blog widget (Thanks to Emad)
 - Autoplay option added in Pagepiling widget (Thanks to Richard Jansma)
 
 ### Fixed
@@ -131,6 +163,10 @@
 - Arrows padding, margin option added in Isolate Widget
 - Pagination typography option added in Flexure Widget
 - Background Image Custom Size Option added in Astoria, Blog, Dragon, Event Calendar, Flexure, Flogia, Fluent, General, Mount, Pagepiling, Paranoia, Reveal, Storker, Woocommerce, Woostand, Wooexpand Widgets
+
+### Deprecated
+
+- Menu option Deprecated in general, blog, isolate widgets
 
 ## 2.7.1 [8th March 2022]
 

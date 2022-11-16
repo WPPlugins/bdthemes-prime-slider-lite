@@ -266,11 +266,10 @@ class Woolamp extends Widget_Base {
 
 		$this->end_controls_section();
 
-		//New Query Builder Settings
 		$this->start_controls_section(
 			'section_post_query_builder',
 			[
-				'label' => esc_html__('Query', 'bdthemes-prime-slider') . BDTPS_NC,
+				'label' => esc_html__('Query', 'bdthemes-prime-slider'),
 				'tab' => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -288,9 +287,6 @@ class Woolamp extends Widget_Base {
 					'current_query'      => esc_html__('Current Query', 'bdthemes-prime-slider'),
 					'_related_post_type' => esc_html__('Related', 'bdthemes-prime-slider'),
 				],
-				'condition' => [
-					'is_replaced_deprecated_query' => 'yes',
-				]
 			]
 		);
 		$this->update_control(
@@ -299,137 +295,8 @@ class Woolamp extends Widget_Base {
 				'label'     => esc_html__('Limit', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 3,
-				'condition' => [
-					'is_replaced_deprecated_query' => 'yes',
-				]
 			]
 		);
-		$this->end_controls_section();
-
-		$this->start_controls_section(
-			'section_content_query',
-			[
-				'label' => __('Query (Deprecated)', 'bdthemes-prime-slider'),
-				'condition' => [
-					'is_replaced_deprecated_query!' => 'yes'
-				]
-			]
-		);
-
-		$this->add_control(
-			'source',
-			[
-				'label'   => _x('Source', 'Posts Query Control', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SELECT,
-				'options' => [
-					''        => __('Show All', 'bdthemes-prime-slider'),
-					'by_name' => __('Manual Selection', 'bdthemes-prime-slider'),
-				],
-				'label_block' => true,
-			]
-		);
-
-
-		$product_categories = get_terms('product_cat');
-
-		$options = [];
-		foreach ($product_categories as $category) {
-			$options[$category->slug] = $category->name;
-		}
-
-		$this->add_control(
-			'product_categories',
-			[
-				'label'       => __('Categories', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::SELECT2,
-				'options'     => $options,
-				'default'     => [],
-				'label_block' => true,
-				'multiple'    => true,
-				'condition'   => [
-					'source'    => 'by_name',
-				],
-			]
-		);
-
-		$this->add_control(
-			'exclude_products',
-			[
-				'label'       => esc_html__('Exclude Product(s)', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::TEXT,
-				'placeholder'     => 'product_id',
-				'label_block' => true,
-				'description' => __('Write product id here, if you want to exclude multiple products so use comma as separator. Such as 1 , 2', ''),
-			]
-		);
-
-		$this->add_control(
-			'posts',
-			[
-				'label'   => __('Product Limit', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::NUMBER,
-				'default' => 3,
-			]
-		);
-
-		$this->add_control(
-			'show_product_type',
-			[
-				'label'   => esc_html__('Show Product', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'all',
-				'options' => [
-					'all'      => esc_html__('All Products', 'bdthemes-prime-slider'),
-					'onsale'   => esc_html__('On Sale', 'bdthemes-prime-slider'),
-					'featured' => esc_html__('Featured', 'bdthemes-prime-slider'),
-				],
-			]
-		);
-
-		$this->add_control(
-			'hide_free',
-			[
-				'label'   => esc_html__('Hide Free', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-			]
-		);
-
-		$this->add_control(
-			'hide_out_stock',
-			[
-				'label'   => esc_html__('Hide Out of Stock', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-			]
-		);
-
-		$this->add_control(
-			'orderby',
-			[
-				'label'   => esc_html__('Order by', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'date',
-				'options' => [
-					'date'  => esc_html__('Date', 'bdthemes-prime-slider'),
-					'price' => esc_html__('Price', 'bdthemes-prime-slider'),
-					'sales' => esc_html__('Sales', 'bdthemes-prime-slider'),
-					'rand'  => esc_html__('Random', 'bdthemes-prime-slider'),
-				],
-			]
-		);
-
-		$this->add_control(
-			'order',
-			[
-				'label'   => esc_html__('Order', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'DESC',
-				'options' => [
-					'DESC' => esc_html__('Descending', 'bdthemes-prime-slider'),
-					'ASC'  => esc_html__('Ascending', 'bdthemes-prime-slider'),
-				],
-			]
-		);
-
 		$this->end_controls_section();
 
 		$this->start_controls_section(
@@ -1357,94 +1224,8 @@ class Woolamp extends Widget_Base {
 	}
 
 	public function render_query() {
-		$settings = $this->get_settings_for_display();
 		$default = $this->getGroupControlQueryArgs();
-		$exclude_products = ($settings['exclude_products']) ? explode(',', $settings['exclude_products']) : [];
-
-		$query_args = array(
-			'post_type'           => 'product',
-			'post_status'         => 'publish',
-			'ignore_sticky_posts' => 1,
-			'posts_per_page'      => $settings['posts'],
-			'no_found_rows'       => true,
-			'meta_query'          => [],
-			'tax_query'           => ['relation' => 'AND'],
-			'order'               => $settings['order'],
-			'post__not_in'        => $exclude_products,
-		);
-
-		$product_visibility_term_ids = wc_get_product_visibility_term_ids();
-
-		if ('by_name' === $settings['source'] and !empty($settings['product_categories'])) {
-			$query_args['tax_query'][] = array(
-				'taxonomy' => 'product_cat',
-				'field'    => 'slug',
-				'terms'    => $settings['product_categories'],
-				'post__not_in'        => $exclude_products,
-			);
-		}
-
-		if ('yes' == $settings['hide_free']) {
-			$query_args['meta_query'][] = array(
-				'key'     => '_price',
-				'value'   => 0,
-				'compare' => '>',
-				'type'    => 'DECIMAL',
-			);
-		}
-
-		if ('yes' == $settings['hide_out_stock']) {
-			$query_args['tax_query'][] = array(
-				array(
-					'taxonomy' => 'product_visibility',
-					'field'    => 'term_taxonomy_id',
-					'terms'    => $product_visibility_term_ids['outofstock'],
-					'operator' => 'NOT IN',
-				),
-			); // WPCS: slow query ok.
-		}
-
-		switch ($settings['show_product_type']) {
-			case 'featured':
-				$query_args['tax_query'][] = array(
-					'taxonomy' => 'product_visibility',
-					'field'    => 'term_taxonomy_id',
-					'terms'    => $product_visibility_term_ids['featured'],
-				);
-				break;
-			case 'onsale':
-				$product_ids_on_sale    = wc_get_product_ids_on_sale();
-				$product_ids_on_sale[]  = 0;
-				$query_args['post__in'] = $product_ids_on_sale;
-				break;
-		}
-
-		switch ($settings['orderby']) {
-			case 'price':
-				$query_args['meta_key'] = '_price'; // WPCS: slow query ok.
-				$query_args['orderby']  = 'meta_value_num';
-				break;
-			case 'rand':
-				$query_args['orderby'] = 'rand';
-				break;
-			case 'sales':
-				$query_args['meta_key'] = 'total_sales'; // WPCS: slow query ok.
-				$query_args['orderby']  = 'meta_value_num';
-				break;
-			default:
-				$query_args['orderby'] = 'date';
-		}
-
-		if (
-			isset($settings['is_replaced_deprecated_query']) &&
-			$settings['is_replaced_deprecated_query'] == 'yes'
-		) {
-			$wp_query = new WP_Query($default);
-		} else {
-
-			$wp_query = new WP_Query($query_args);
-		}
-
+		$wp_query = new WP_Query($default);
 		return $wp_query;
 	}
 
@@ -1572,13 +1353,13 @@ class Woolamp extends Widget_Base {
 			<div class="bdt-ps-content-inner">
 
 				<?php if ($settings['show_category']) : ?>
-					<div class="bdt-ps-category" bdt-slideshow-parallax="y: 50,0,-110; opacity: 1,1,0">
+					<div class="bdt-ps-category" data-bdt-slideshow-parallax="y: 50,0,-110; opacity: 1,1,0">
 						<?php echo wc_get_product_category_list(get_the_ID(), ' '); ?>
 					</div>
 				<?php endif; ?>
 
 				<?php if ($settings['show_title']) : ?>
-					<<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?> class="bdt-ps-title" bdt-slideshow-parallax="y: 70,0,-100; opacity: 1,1,0">
+					<<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?> class="bdt-ps-title" data-bdt-slideshow-parallax="y: 70,0,-100; opacity: 1,1,0">
 						<a href="<?php the_permalink(); ?>">
 							<?php the_title(); ?>
 						</a>
@@ -1586,17 +1367,17 @@ class Woolamp extends Widget_Base {
 				<?php endif; ?>
 
 				<?php if ($settings['show_excerpt']) : ?>
-					<div class="bdt-ps-text" bdt-slideshow-parallax="y: 90,0,-90; opacity: 1,1,0"><?php the_excerpt(); ?></div>
+					<div class="bdt-ps-text" data-bdt-slideshow-parallax="y: 90,0,-90; opacity: 1,1,0"><?php the_excerpt(); ?></div>
 				<?php endif; ?>
 
 				<?php if ($settings['show_price']) : ?>
-					<div class="bdt-ps-price" bdt-slideshow-parallax="y: 100,0,-70; opacity: 1,1,0">
+					<div class="bdt-ps-price" data-bdt-slideshow-parallax="y: 100,0,-70; opacity: 1,1,0">
 						<span class="wae-product-price"><?php woocommerce_template_single_price(); ?></span>
 					</div>
 				<?php endif; ?>
 
 				<?php if ($settings['show_cart']) : ?>
-					<div class="bdt-ps-add-to-cart-btn" bdt-slideshow-parallax="y: 110,0,-50; opacity: 1,1,0">
+					<div class="bdt-ps-add-to-cart-btn" data-bdt-slideshow-parallax="y: 110,0,-50; opacity: 1,1,0">
 						<?php if ($settings['show_cart']) : ?>
 							<div class="bdt-ps-add-to-cart">
 								<?php woocommerce_template_single_add_to_cart(); ?>
@@ -1616,7 +1397,6 @@ class Woolamp extends Widget_Base {
 					$wp_query = $this->render_query();
 
 					while ($wp_query->have_posts()) : $wp_query->the_post();
-						global $product;
 
 						$placeholder_image_src = Utils::get_placeholder_image_src();
 						$image_src = Group_Control_Image_Size::get_attachment_image_src(get_post_thumbnail_id(), 'thumbnail_size', $settings);

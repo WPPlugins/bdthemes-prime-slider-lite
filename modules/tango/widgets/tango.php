@@ -1086,7 +1086,16 @@ class Tango extends Widget_Base {
 						<?php if ($slide['title'] && ('yes' == $settings['show_title'])) : ?>
 								<<?php echo Utils::get_valid_html_tag($settings['title_html_tag']); ?> class="bdt-title">
 									<?php if ('' !== $slide['title_link']['url']) : ?>
-										<a href="<?php echo esc_url($slide['title_link']['url']); ?>">
+
+										<?php
+											if(!empty($slide['title_link']['is_external'])){
+												$target = 'target="_blank"';
+											} else {
+												$target = '';
+											}
+											?>
+
+										<a href="<?php echo esc_url($slide['title_link']['url']); ?>" <?php echo wp_kses_post($target); ?>>
 										<?php endif; ?>
 										<?php echo prime_slider_first_word($slide['title']); ?>
 										<?php if ('' !== $slide['title_link']['url']) : ?>

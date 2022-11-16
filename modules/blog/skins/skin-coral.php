@@ -282,8 +282,8 @@ class Skin_Coral extends Elementor_Skin_Base
     public function render_item_content( $post )
     {
         $settings = $this->parent->get_settings_for_display();
-        $parallax_title = 'bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
-        $parallax_text = 'bdt-slideshow-parallax="y: 60,0,-50; opacity: 1,1,0"';
+        $parallax_title = 'data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
+        $parallax_text = 'data-bdt-slideshow-parallax="y: 60,0,-50; opacity: 1,1,0"';
         ?>
 
       <div class="bdt-slideshow-content-wrapper">
@@ -292,7 +292,7 @@ class Skin_Coral extends Elementor_Skin_Base
             <div class="bdt-prime-slider-desc" bdt-grid>
               <div class="bdt-width-1-1 bdt-width-2-3@s">
 
-                <div bdt-slideshow-parallax="y: 20,0,-20; opacity: 1,1,0">
+                <div data-bdt-slideshow-parallax="y: 20,0,-20; opacity: 1,1,0">
                   <?php 
         $this->parent->render_category();
         ?>
@@ -334,13 +334,13 @@ class Skin_Coral extends Elementor_Skin_Base
         ?>
               </div>
 
-              <!-- <div bdt-slideshow-parallax="y: 80,0,-60; opacity: 1,1,0"> -->
+              <!-- <div data-bdt-slideshow-parallax="y: 80,0,-60; opacity: 1,1,0"> -->
                 <?php 
         $this->parent->render_meta();
         ?>
               <!-- </div> -->
 
-              <div bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0">
+              <div data-bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0">
                   <?php 
         $this->parent->render_button( $post );
         ?>

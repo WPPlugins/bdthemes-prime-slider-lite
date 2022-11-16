@@ -14,24 +14,12 @@ trait Group_Control_Query {
 	public function register_query_builder_controls() {
 
 		$this->add_control(
-			'is_replaced_deprecated_query',
-			[
-				'label'   => esc_html__('Replaced Deprecated Query?', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'no',
-			]
-		);
-
-		$this->add_control(
 			'posts_source',
 			[
 				'label'     => __('Source', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::SELECT,
 				'options'   => $this->getGroupControlQueryPostTypes(),
 				'default'   => 'post',
-				'condition' => [
-					'is_replaced_deprecated_query' => 'yes',
-				]
 			]
 		);
 
@@ -41,9 +29,7 @@ trait Group_Control_Query {
 				'label'     => esc_html__('Limit', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 5,
-				'condition' => [
-					'is_replaced_deprecated_query' => 'yes',
-				]
+
 			]
 		);
 
@@ -59,7 +45,6 @@ trait Group_Control_Query {
 				],
 				'condition'   => [
 					'posts_source'                 => 'manual_selection',
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -69,7 +54,6 @@ trait Group_Control_Query {
 			[
 				'condition' => [
 					'posts_source!'                => ['manual_selection', 'current_query'],
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -80,7 +64,6 @@ trait Group_Control_Query {
 				'label'     => __('Include', 'bdthemes-prime-slider'),
 				'condition' => [
 					'posts_source!'                => ['manual_selection', 'current_query'],
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -156,7 +139,7 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_exclude_by',
 			[
-				'label'       => __('Exclude By', 'bdthemes-prime-slider'),
+				'label'       => __('Exclude By', 'bdthemes-prime-slider') . BDTPS_PC,
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'label_block' => true,
@@ -240,7 +223,6 @@ trait Group_Control_Query {
 				'type'      => Controls_Manager::DIVIDER,
 				'condition' => [
 					'posts_source!'                => 'current_query',
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -257,7 +239,6 @@ trait Group_Control_Query {
 				],
 				'condition' => [
 					'posts_source'                => 'product',
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -278,7 +259,6 @@ trait Group_Control_Query {
 				],
 				'condition' => [
 					'posts_source!'                => 'current_query',
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -326,7 +306,6 @@ trait Group_Control_Query {
 				],
 				'condition' => [
 					'posts_source!'                => ['current_query', 'product'],
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -349,7 +328,6 @@ trait Group_Control_Query {
 				],
 				'condition' => [
 					'posts_source'                => 'product',
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -366,7 +344,6 @@ trait Group_Control_Query {
 				],
 				'condition' => [
 					'posts_source!'                => 'current_query',
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -377,7 +354,6 @@ trait Group_Control_Query {
 				'type'    => Controls_Manager::SWITCHER,
 				'condition' => [
 					'posts_source' => 'product',
-					'is_replaced_deprecated_query' => 'yes'
 				]
 			]
 		);
@@ -388,7 +364,6 @@ trait Group_Control_Query {
 				'type'    => Controls_Manager::SWITCHER,
 				'condition' => [
 					'posts_source' => 'product',
-					'is_replaced_deprecated_query' => 'yes'
 				]
 			]
 		);
@@ -401,7 +376,6 @@ trait Group_Control_Query {
 				'default'      => 'yes',
 				'condition'    => [
 					'posts_source'                 => ['post'],
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -415,7 +389,6 @@ trait Group_Control_Query {
 				'return_value' => 'yes',
 				'condition'    => [
 					'posts_source!'                => 'current_query',
-					'is_replaced_deprecated_query' => 'yes',
 				]
 			]
 		);
@@ -423,13 +396,10 @@ trait Group_Control_Query {
 		$this->add_control(
 			'query_id',
 			[
-				'label'       => __('Query ID', 'bdthemes-prime-slider'),
+				'label'       => __('Query ID', 'bdthemes-prime-slider') . BDTPS_PC,
 				'description' => __('Give your Query a custom unique id to allow server side filtering', 'bdthemes-prime-slider'),
 				'type'        => Controls_Manager::TEXT,
 				'separator'   => 'before',
-				'condition'   => [
-					'is_replaced_deprecated_query' => 'yes',
-				]
 			]
 		);
 	}
