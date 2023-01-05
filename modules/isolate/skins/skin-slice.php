@@ -30,7 +30,7 @@ class Skin_Slice extends Elementor_Skin_Base
             <?php 
         if ( $settings['show_navigation_arrows'] ) {
             ?>
-            <div class="bdt-navigation-arrows">
+            <div class="bdt-navigation-arrows reveal-muted">
                 <a class="bdt-prime-slider-previous" href="#" bdt-slideshow-item="previous"><i class="ps-wi-arrow-left-5"></i></a>
     
                 <a class="bdt-prime-slider-next" href="#" bdt-slideshow-item="next"><i class="ps-wi-arrow-right-5"></i></a>
@@ -54,7 +54,7 @@ class Skin_Slice extends Elementor_Skin_Base
         if ( $settings['show_navigation_dots'] ) {
             ?>
 
-            <ul class="bdt-ps-dotnav">
+            <ul class="bdt-ps-dotnav reveal-muted">
                 <?php 
             $slide_index = 1;
             foreach ( $settings['slides'] as $slide ) {
@@ -110,7 +110,7 @@ class Skin_Slice extends Elementor_Skin_Base
         
         if ( 'yes' == $settings['show_play_button'] ) {
             ?>
-                <div class="bdt-position-bottom-right bdt-position-z-index bdt-visible@s">
+                <div class="bdt-position-bottom-right bdt-position-z-index bdt-visible@s reveal-muted">
                     <div class="bdt-slide-thumbnav-img bdt-height-small">
                         <?php 
             $slide_index = 1;
@@ -172,7 +172,7 @@ class Skin_Slice extends Elementor_Skin_Base
         ?>
 
 
-                <div class="bdt-flex bdt-position-bottom">
+                <div class="bdt-flex bdt-position-bottom reveal-muted">
                     <div class="bdt-width-1-1">
                         <div class="bdt-grid">
                             <div class="bdt-width-1-1">
@@ -237,7 +237,7 @@ class Skin_Slice extends Elementor_Skin_Base
         if ( '' == $settings['show_social_icon'] ) {
             return;
         }
-        $this->parent->add_render_attribute( 'social-icon', 'class', 'bdt-prime-slider-social-icon' );
+        $this->parent->add_render_attribute( 'social-icon', 'class', 'bdt-prime-slider-social-icon reveal-muted' );
         $this->parent->add_render_attribute( 'social-icon', 'class', $class );
         ?>
 
@@ -338,7 +338,7 @@ class Skin_Slice extends Elementor_Skin_Base
         if ( $slide_content['title'] && 'yes' == $settings['show_title'] ) {
             ?>
                         <div class="bdt-main-title">
-                            <h4 class="bdt-ps-sub-title" <?php 
+                            <h4 class="bdt-ps-sub-title" data-reveal="reveal-active" <?php 
             echo  $parallax_sub_title ;
             ?>>
                                 <?php 
@@ -348,7 +348,7 @@ class Skin_Slice extends Elementor_Skin_Base
                             <<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?> 
-                            class="bdt-title-tag"  <?php 
+                            class="bdt-title-tag" data-reveal="reveal-active"  <?php 
             echo  $parallax_title ;
             ?>>
                                 <?php 
@@ -406,7 +406,7 @@ class Skin_Slice extends Elementor_Skin_Base
             ?>
                 </div>
                 <div class="bdt-width-1-1 bdt-width-1-2@s">
-                    <div class="bdt-position-relative bdt-text-center bdt-slide-overlay">
+                    <div class="bdt-position-relative bdt-text-center bdt-slide-overlay" data-reveal="reveal-active">
                         <?php 
             
             if ( 'yes' == $settings['kenburns_animation'] ) {

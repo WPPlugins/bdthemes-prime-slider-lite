@@ -123,7 +123,7 @@ class Woocircle extends Widget_Base {
 		$this->add_control(
 			'title_html_tag',
 			[
-				'label'   => __('Title HTML Tag', 'bdthemes-prime-slider'),
+				'label'   => __('Title HTML Tag', 'bdthemes-prime-slider') . BDTPS_PC,
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h1',
 				'options' => prime_slider_title_tags(),

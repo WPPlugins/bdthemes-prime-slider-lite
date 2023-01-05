@@ -38,9 +38,14 @@ class PrimeSlider_Admin_Settings {
             add_action('admin_menu', [$this, 'admin_menu'], 201);
         }
 
-        if ( ! Tracker::is_allow_track() ) {
-		    add_action('admin_notices', [$this, 'allow_tracker_activate_notice'], 10, 3);
-		}
+
+        if (!Tracker::is_allow_track() && (isset($_GET['page']) && 'prime_slider_options' != $_GET['page'])) {
+            add_action('admin_notices', [$this, 'allow_tracker_activate_notice'], 10, 3);
+        }
+
+        if (isset($_GET['page']) && 'prime_slider_options' == $_GET['page']) {
+            add_action('admin_notices', [$this, 'allow_tracker_dashboard_notice'], 10, 3);
+        }
 
         /**
          * Mini-Cart issue fixed
@@ -1074,6 +1079,27 @@ class PrimeSlider_Admin_Settings {
                 'type'             => 'warning',
                 'dismissible'      => true,
                 'dismissible-time' => MONTH_IN_SECONDS * 2,
+                'message'          => __('Please activate <strong>Usage Data Sharing</strong> features from Elementor, otherwise Widgets Analytics will not work. Please activate the settings from <strong>Elementor > Settings > General Tab >  Usage Data Sharing.</strong> Thank you.', 'bdthemes-prime-slider'),
+            ]
+        );
+    }
+
+    /**
+     * 
+     * Allow Tracker deactivated warning only in Element Pack Dashboard
+     * If Allow Tracker disable in elementor then this notice will be show
+     *
+     * @access public
+     */
+
+    public function allow_tracker_dashboard_notice() {
+
+        Notices::add_notice(
+            [
+                'id'               => 'ep-allow-tracker-dashboard',
+                'type'             => 'warning',
+                'dismissible'      => true,
+                'dismissible-time' => WEEK_IN_SECONDS,
                 'message'          => __('Please activate <strong>Usage Data Sharing</strong> features from Elementor, otherwise Widgets Analytics will not work. Please activate the settings from <strong>Elementor > Settings > General Tab >  Usage Data Sharing.</strong> Thank you.', 'bdthemes-prime-slider'),
             ]
         );

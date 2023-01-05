@@ -1,15 +1,15 @@
 === Prime Slider - Addons For Elementor (Revolution of a slider, Hero Slider, Media Slider, Drag Drop Slider, Video Slider, Product Slider, Ecommerce Slider) ===
-Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, sohanurrahman, rakibulpk, muhammadasik, freemius
+Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, sohanurrahman, rakibulpk, muhammadasik
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
-Tested up to: 6.0.3
+Tested up to: 6.1.1
 Requires PHP: 5.6.42
-Stable tag: 3.1.3
+Stable tag: 3.2.0
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.7.8
+Elementor tested up to: 3.8.1
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -186,6 +186,16 @@ e.g.
 2. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+= 3.2.0 [16th November 2022] =
+
+* Added: Reveal Effects Feature added
+* Added: Advanced animation option added
+* Added: Viewport height option added
+* Fixed: Columns control error fixed in Flexure Widget
+* Fixed: Link not working issue fixed in Pieces widget
+* Fixed: Z-index issue fixed in Woocircle widget
+* Fixed: Data sharing notice issue fixed (Thanks to Mark)
 
 = 3.1.3 [20th October 2022] =
 

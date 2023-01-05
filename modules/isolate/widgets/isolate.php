@@ -15,6 +15,7 @@ use  PrimeSlider\Utils ;
 use  Elementor\Repeater ;
 use  Elementor\Icons_Manager ;
 use  PrimeSlider\Prime_Slider_Loader ;
+use  PrimeSlider\Traits\Global_Widget_Controls ;
 use  PrimeSlider\Modules\Isolate\Skins ;
 if ( !defined( 'ABSPATH' ) ) {
     exit;
@@ -22,6 +23,7 @@ if ( !defined( 'ABSPATH' ) ) {
 // Exit if accessed directly
 class Isolate extends Widget_Base
 {
+    use  Global_Widget_Controls ;
     public function get_name()
     {
         return 'prime-slider-isolate';
@@ -59,7 +61,14 @@ class Isolate extends Widget_Base
     
     public function get_script_depends()
     {
-        return [];
+        $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
+        
+        if ( 'on' === $reveal_effects ) {
+            return [];
+        } else {
+            return [];
+        }
+    
     }
     
     public function get_custom_help_url()
@@ -75,6 +84,7 @@ class Isolate extends Widget_Base
     
     protected function register_controls()
     {
+        $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
         $this->start_controls_section( 'section_content_layout', [
             'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),
         ] );
@@ -83,21 +93,51 @@ class Isolate extends Widget_Base
             'type'        => Controls_Manager::IMAGE_DIMENSIONS,
             'description' => 'Slider ratio to width and height, such as 16:9',
             'separator'   => 'before',
+            'condition'   => [
+            'enable_height!' => 'yes',
+        ],
         ] );
         $this->add_control( 'slider_min_height', [
-            'label' => esc_html__( 'Minimum Height', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SLIDER,
-            'range' => [
+            'label'     => esc_html__( 'Minimum Height', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SLIDER,
+            'range'     => [
             'px' => [
             'min' => 50,
             'max' => 1024,
         ],
         ],
+            'condition' => [
+            'enable_height!' => 'yes',
+        ],
+        ] );
+        $this->add_control( 'enable_height', [
+            'label'   => esc_html__( 'Enable Viewport Height', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
+            'type'    => Controls_Manager::SWITCHER,
+            'classes' => BDTPS_IS_PC,
+        ] );
+        $this->add_control( 'viewport_height', [
+            'label'      => esc_html__( 'Height', 'bdthemes-prime-slider' ),
+            'type'       => Controls_Manager::SLIDER,
+            'size_units' => [ 'vh' ],
+            'range'      => [
+            'vh' => [
+            'min' => 0,
+            'max' => 100,
+        ],
+        ],
+            'default'    => [
+            'unit' => 'vh',
+            'size' => 70,
+        ],
+            'condition'  => [
+            'enable_height' => 'yes',
+        ],
         ] );
         $this->add_control( 'show_title', [
-            'label'   => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
+            'label'     => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'separator' => 'before',
         ] );
         $this->add_control( 'show_sub_title', [
             'label'   => esc_html__( 'Show Sub Title', 'bdthemes-prime-slider' ),
@@ -179,7 +219,7 @@ class Isolate extends Widget_Base
         ],
         ] );
         $this->add_control( 'content_position', [
-            'label'     => esc_html__( 'Content Position', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Content Position', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'      => Controls_Manager::CHOOSE,
             'options'   => [
             'inherit'     => [
@@ -199,7 +239,7 @@ class Isolate extends Widget_Base
             'separator' => 'before',
         ] );
         $this->add_control( 'content_column_position', [
-            'label'     => esc_html__( 'Column Position', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Column Position', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'      => Controls_Manager::CHOOSE,
             'options'   => [
             'column'         => [
@@ -217,126 +257,15 @@ class Isolate extends Widget_Base
             '_skin!' => [ 'locate', 'slice' ],
         ],
         ] );
-        $this->end_controls_section();
-        $this->start_controls_section( 'section_content_sliders', [
-            'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
-        ] );
-        $repeater = new Repeater();
-        $repeater->add_control( 'sub_title', [
-            'label'       => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'title', [
-            'label'       => esc_html__( 'Title', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'title_link', [
-            'label'         => esc_html__( 'Title Link', 'bdthemes-prime-slider' ),
-            'type'          => Controls_Manager::URL,
-            'default'       => [
-            'url' => '',
-        ],
-            'show_external' => false,
-            'dynamic'       => [
-            'active' => true,
-        ],
-            'condition'     => [
-            'title!' => '',
-        ],
-        ] );
-        $repeater->add_control( 'slide_button_text', [
-            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'default'     => esc_html__( 'Details', 'bdthemes-prime-slider' ),
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'button_link', [
-            'label'     => esc_html__( 'Button Link', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::URL,
-            'default'   => [
-            'url' => '',
-        ],
-            'dynamic'   => [
-            'active' => true,
-        ],
-            'condition' => [
-            'title!' => '',
-        ],
-        ] );
-        $repeater->add_control( 'excerpt', [
-            'label'       => esc_html__( 'Excerpt', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::WYSIWYG,
-            'default'     => esc_html__( 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem, totam rem aperiam, eaque ipsa quae ab illo inventore et quasi architecto beatae vitae dicta sunt explicabo.', 'bdthemes-prime-slider' ),
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'image', [
-            'label'   => esc_html__( 'Image', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::MEDIA,
-            'default' => [
-            'url' => Utils::get_placeholder_image_src(),
-        ],
-            'dynamic' => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'lightbox_link', [
-            'label'         => __( 'Lightbox Source', 'bdthemes-prime-slider' ),
-            'type'          => Controls_Manager::URL,
-            'show_external' => false,
-            'default'       => [
-            'url' => 'https://www.youtube.com/watch?v=YE7VzlLtp-4',
-        ],
-            'placeholder'   => 'https://youtube.com/watch?v=xyzxyz',
-            'label_block'   => true,
-            'dynamic'       => [
-            'active' => true,
-        ],
-        ] );
-        $this->add_control( 'slides', [
-            'label'       => esc_html__( 'Slider Items', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::REPEATER,
-            'fields'      => $repeater->get_controls(),
-            'default'     => [ [
-            'title' => esc_html__( 'Massive', 'bdthemes-prime-slider' ),
-            'image' => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-4.svg',
-        ],
-        ], [
-            'title' => esc_html__( 'Vibrant', 'bdthemes-prime-slider' ),
-            'image' => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-5.svg',
-        ],
-        ], [
-            'title' => esc_html__( 'Wallow', 'bdthemes-prime-slider' ),
-            'image' => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-6.svg',
-        ],
-        ] ],
-            'title_field' => '{{{ title }}}',
-        ] );
         $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'         => 'thumbnail_size',
-            'label'        => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
-            'exclude'      => [ 'custom' ],
-            'default'      => 'full',
-            'prefix_class' => 'bdt-custom-gallery--thumbnail-size-',
+            'name'      => 'thumbnail_size',
+            'label'     => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
+            'exclude'   => [ 'custom' ],
+            'default'   => 'full',
+            'separator' => 'before',
         ] );
         $this->add_control( 'image_offset_toggle', [
-            'label'        => __( 'Image Match Height', 'bdthemes-element-pack' ) . BDTPS_NC,
+            'label'        => __( 'Image Match Height', 'bdthemes-element-pack' ) . BDTPS_NC . BDTPS_PC,
             'type'         => Controls_Manager::POPOVER_TOGGLE,
             'label_off'    => __( 'None', 'bdthemes-element-pack' ),
             'label_on'     => __( 'Custom', 'bdthemes-element-pack' ),
@@ -385,6 +314,127 @@ class Isolate extends Widget_Base
         ],
         ] );
         $this->end_popover();
+        $this->end_controls_section();
+        $this->start_controls_section( 'section_content_sliders', [
+            'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
+        ] );
+        $repeater = new Repeater();
+        $repeater->start_controls_tabs( 'tabs_slider_item_content' );
+        $repeater->start_controls_tab( 'tab_slider_content', [
+            'label' => __( 'Content', 'bdthemes-prime-slider' ),
+        ] );
+        $repeater->add_control( 'title', [
+            'label'       => esc_html__( 'Title', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::TEXT,
+            'label_block' => true,
+            'dynamic'     => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->add_control( 'slide_button_text', [
+            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::TEXT,
+            'default'     => esc_html__( 'Details', 'bdthemes-prime-slider' ),
+            'label_block' => true,
+            'dynamic'     => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->add_control( 'button_link', [
+            'label'     => esc_html__( 'Button Link', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::URL,
+            'default'   => [
+            'url' => '',
+        ],
+            'dynamic'   => [
+            'active' => true,
+        ],
+            'condition' => [
+            'title!' => '',
+        ],
+        ] );
+        $repeater->add_control( 'image', [
+            'label'   => esc_html__( 'Image', 'bdthemes-prime-slider' ),
+            'type'    => Controls_Manager::MEDIA,
+            'default' => [
+            'url' => Utils::get_placeholder_image_src(),
+        ],
+            'dynamic' => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->add_control( 'lightbox_link', [
+            'label'         => __( 'Lightbox Source', 'bdthemes-prime-slider' ),
+            'type'          => Controls_Manager::URL,
+            'show_external' => false,
+            'default'       => [
+            'url' => 'https://www.youtube.com/watch?v=YE7VzlLtp-4',
+        ],
+            'placeholder'   => 'https://youtube.com/watch?v=xyzxyz',
+            'label_block'   => true,
+            'dynamic'       => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->end_controls_tab();
+        $repeater->start_controls_tab( 'tab_slider_optional', [
+            'label' => __( 'Optional', 'bdthemes-prime-slider' ),
+        ] );
+        $repeater->add_control( 'sub_title', [
+            'label'       => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::TEXT,
+            'label_block' => true,
+            'dynamic'     => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->add_control( 'title_link', [
+            'label'         => esc_html__( 'Title Link', 'bdthemes-prime-slider' ) . BDTPS_PC,
+            'type'          => Controls_Manager::URL,
+            'default'       => [
+            'url' => '',
+        ],
+            'show_external' => false,
+            'dynamic'       => [
+            'active' => true,
+        ],
+            'condition'     => [
+            'title!' => '',
+        ],
+        ] );
+        $repeater->add_control( 'excerpt', [
+            'label'       => esc_html__( 'Excerpt', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::WYSIWYG,
+            'default'     => esc_html__( 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem, totam rem aperiam, eaque ipsa quae ab illo inventore et quasi architecto beatae vitae dicta sunt explicabo.', 'bdthemes-prime-slider' ),
+            'label_block' => true,
+            'dynamic'     => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->end_controls_tab();
+        $repeater->end_controls_tabs();
+        $this->add_control( 'slides', [
+            'label'       => esc_html__( 'Slider Items', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::REPEATER,
+            'fields'      => $repeater->get_controls(),
+            'default'     => [ [
+            'title' => esc_html__( 'Massive', 'bdthemes-prime-slider' ),
+            'image' => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-4.svg',
+        ],
+        ], [
+            'title' => esc_html__( 'Vibrant', 'bdthemes-prime-slider' ),
+            'image' => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-5.svg',
+        ],
+        ], [
+            'title' => esc_html__( 'Wallow', 'bdthemes-prime-slider' ),
+            'image' => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-6.svg',
+        ],
+        ] ],
+            'title_field' => '{{{ title }}}',
+        ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_content_social_link', [
             'label'     => __( 'Social Icon', 'bdthemes-prime-slider' ),
@@ -454,7 +504,7 @@ class Isolate extends Widget_Base
         ],
         ] );
         $this->add_control( 'offset', [
-            'label' => esc_html__( 'Offset', 'bdthemes-prime-slider' ),
+            'label' => esc_html__( 'Offset', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'  => Controls_Manager::SLIDER,
             'range' => [
             'px' => [
@@ -465,7 +515,7 @@ class Isolate extends Widget_Base
         ],
         ] );
         $this->add_control( 'scroll_button_text', [
-            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ),
+            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'        => Controls_Manager::TEXT,
             'dynamic'     => [
             'active' => true,
@@ -481,7 +531,7 @@ class Isolate extends Widget_Base
         ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_content_animation', [
-            'label' => esc_html__( 'Animation', 'bdthemes-prime-slider' ),
+            'label' => esc_html__( 'Slider Settings', 'bdthemes-prime-slider' ),
         ] );
         $this->add_control( 'finite', [
             'label'   => esc_html__( 'Loop', 'bdthemes-prime-slider' ),
@@ -528,36 +578,27 @@ class Isolate extends Widget_Base
             'type'      => Controls_Manager::SWITCHER,
         ] );
         $this->add_control( 'kenburns_reverse', [
-            'label'     => esc_html__( 'Kenburn Reverse', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Kenburn Reverse', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'      => Controls_Manager::SWITCHER,
             'condition' => [
             'kenburns_animation' => 'yes',
         ],
         ] );
-        $this->add_control( 'show_logo_animation', [
-            'label'     => esc_html__( 'Show Logo Animation', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-            'condition' => [
-            'show_logo' => 'yes',
-        ],
+        $this->end_controls_section();
+        /**
+         * Reveal Effects
+         */
+        if ( 'on' === $reveal_effects ) {
+            $this->register_reveal_effects();
+        }
+        $this->start_controls_section( 'section_advanced_animation', [
+            'label' => esc_html__( 'Advanced Animation', 'bdthemes-prime-slider' ),
+            'tab'   => Controls_Manager::TAB_CONTENT,
         ] );
-        $this->add_control( 'show_menu_animation', [
-            'label'     => esc_html__( 'Show Menu Animation', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            'show_menu' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_offcanvas_animation', [
-            'label'     => esc_html__( 'Show Offcanvas Animation', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            'show_offcanvas' => 'yes',
-        ],
+        $this->add_control( 'animation_status', [
+            'label'   => esc_html__( 'Advanced Animation', 'bdthemes-element-pack' ) . BDTPS_PC,
+            'type'    => Controls_Manager::SWITCHER,
+            'classes' => BDTPS_IS_PC,
         ] );
         $this->end_controls_section();
         //Style Start
@@ -566,7 +607,7 @@ class Isolate extends Widget_Base
             'tab'   => Controls_Manager::TAB_STYLE,
         ] );
         $this->add_control( 'overlay', [
-            'label'     => esc_html__( 'Overlay', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Overlay', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'      => Controls_Manager::SELECT,
             'default'   => 'none',
             'options'   => [
@@ -764,7 +805,7 @@ class Isolate extends Widget_Base
         ],
         ] );
         $this->add_control( 'first_word_style', [
-            'label' => esc_html__( 'First Word Style', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'label' => esc_html__( 'First Word Style', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
             'type'  => Controls_Manager::SWITCHER,
         ] );
         $this->add_control( 'first_word_text_color', [
@@ -1609,13 +1650,29 @@ class Isolate extends Widget_Base
         $this->add_render_attribute( 'slider', 'class', 'bdt-prime-slider-skin-' . $skin_name );
         $this->add_render_attribute( 'slider', 'class', 'content-position-' . $settings['content_position'] );
         $this->add_render_attribute( 'slider', 'class', 'content-position-' . $settings['content_column_position'] );
-        $ratio = ( $settings['slider_size_ratio']['width'] && $settings['slider_size_ratio']['height'] ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:9' );
+        /**
+         * Reveal Effects
+         */
+        $this->reveal_effects_attr();
+        //Viewport Height
+        $ratio = ( !empty($settings['slider_size_ratio']['width']) && !empty($settings['slider_size_ratio']['height']) ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:9' );
+        if ( isset( $settings["viewport_height"]["size"] ) && 'vh' == $settings['viewport_height']['unit'] ) {
+            $ratio = false;
+        }
+        $this->add_render_attribute( 'slideshow-items', 'class', 'bdt-slideshow-items' );
+        if ( isset( $settings["viewport_height"]["size"] ) && $ratio == false ) {
+            $this->add_render_attribute( [
+                'slideshow-items' => [
+                'style' => 'min-height:' . $settings["viewport_height"]["size"] . 'vh',
+            ],
+            ] );
+        }
         $this->add_render_attribute( [
             'slideshow' => [
             'bdt-slideshow' => [ wp_json_encode( [
             "animation"         => 'fade',
             "ratio"             => $ratio,
-            "min-height"        => ( $settings["slider_min_height"]["size"] ? $settings["slider_min_height"]["size"] : 595 ),
+            'min-height'        => ( !empty($settings['slider_min_height']['size']) && $ratio !== false ? $settings['slider_min_height']['size'] : (( $ratio !== false ? 600 : false )) ),
             "autoplay"          => ( $settings["autoplay"] ? true : false ),
             "autoplay-interval" => $settings["autoplay_interval"],
             "pause-on-hover"    => ( "yes" === $settings["pause_on_hover"] ? true : false ),
@@ -1628,18 +1685,20 @@ class Isolate extends Widget_Base
         $this->adv_anim();
         $this->add_render_attribute( 'slideshow', 'id', 'bdt-' . $this->get_id() );
         ?>
-			<div class="bdt-prime-slider">
+		<div class="bdt-prime-slider">
 
-				<div <?php 
+			<div <?php 
         $this->print_render_attribute_string( 'slider' );
-        ?> >
+        ?>>
 
 				<div class="bdt-position-relative bdt-visible-toggle" <?php 
         $this->print_render_attribute_string( 'slideshow' );
         ?>>
 
-					<ul class="bdt-slideshow-items">
-		<?php 
+					<ul <?php 
+        $this->print_render_attribute_string( 'slideshow-items' );
+        ?>>
+					<?php 
     }
     
     public function render_navigation_arrows()
@@ -1647,25 +1706,25 @@ class Isolate extends Widget_Base
         $settings = $this->get_settings_for_display();
         ?>
 
-            <?php 
+						<?php 
         if ( $settings['show_navigation_arrows'] ) {
             ?>
-            <div class="bdt-flex bdt-flex-column bdt-navigation-arrows">
-                <div class="bdt-width-expand@s">
-                </div>
-                <div class="bdt-width-1-1 bdt-width-1-2@s">
-                    <a class="bdt-prime-slider-previous" href="#" bdt-slideshow-item="previous"><i class="ps-wi-arrow-left-5"></i></a>
-        
-                    <a class="bdt-prime-slider-next" href="#" bdt-slideshow-item="next"><i class="ps-wi-arrow-right-5"></i></a>
-                </div>
-            </div>
+							<div class="bdt-flex bdt-flex-column bdt-navigation-arrows reveal-muted">
+								<div class="bdt-width-expand@s">
+								</div>
+								<div class="bdt-width-1-1 bdt-width-1-2@s">
+									<a class="bdt-prime-slider-previous" href="#" bdt-slideshow-item="previous"><i class="ps-wi-arrow-left-5"></i></a>
 
-        
-			<?php 
+									<a class="bdt-prime-slider-next" href="#" bdt-slideshow-item="next"><i class="ps-wi-arrow-right-5"></i></a>
+								</div>
+							</div>
+
+
+						<?php 
         }
         ?>
 
-		<?php 
+					<?php 
     }
     
     public function render_navigation_dots()
@@ -1673,38 +1732,38 @@ class Isolate extends Widget_Base
         $settings = $this->get_settings_for_display();
         ?>
 
-        <?php 
+						<?php 
         if ( $settings['show_navigation_dots'] ) {
             ?>
 
-            <ul class="bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical bdt-margin-medium-right bdt-position-center-right"></ul>
+							<ul class="bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical bdt-margin-medium-right bdt-position-center-right reveal-muted"></ul>
 
-        <?php 
+						<?php 
         }
         ?>
 
-        <?php 
+					<?php 
     }
     
     public function render_footer()
     {
         ?>
 
-                </ul>
+					</ul>
 
-                <?php 
+					<?php 
         $this->render_navigation_arrows();
         ?>
-                <?php 
+					<?php 
         $this->render_navigation_dots();
         ?>
-				
-            </div>
-			<?php 
+
+				</div>
+				<?php 
         $this->render_scroll_button();
         ?>
-		</div>
-        <?php 
+			</div>
+		<?php 
     }
     
     public function render_scroll_button_text()
@@ -1716,7 +1775,7 @@ class Isolate extends Widget_Base
         $this->print_render_attribute_string( 'content-wrapper' );
         ?>>
 				<span class="bdt-scroll-icon">
-                    <span class="ps-wi-arrow-down-4"></span>
+					<span class="ps-wi-arrow-down-4"></span>
 				</span>
 			</span>
 		<?php 
@@ -1725,7 +1784,7 @@ class Isolate extends Widget_Base
     public function render_scroll_button()
     {
         $settings = $this->get_settings_for_display();
-        $this->add_render_attribute( 'bdt-scroll-down', 'class', [ 'bdt-scroll-down' ] );
+        $this->add_render_attribute( 'bdt-scroll-down', 'class', [ 'bdt-scroll-down reveal-muted' ] );
         if ( '' == $settings['show_scroll_button'] ) {
             return;
         }
@@ -1770,7 +1829,7 @@ class Isolate extends Widget_Base
         
         ?>
 
-		<img src="<?php 
+			<img src="<?php 
         echo  esc_url( $image_src ) ;
         ?>" alt="<?php 
         echo  esc_html( $alt ) ;
@@ -1823,16 +1882,16 @@ class Isolate extends Widget_Base
         
         ?>
 
-		<?php 
+			<?php 
         
         if ( $content['slide_button_text'] && 'yes' == $settings['show_button_text'] ) {
             ?>
 
-			<a <?php 
+				<a <?php 
             $this->print_render_attribute_string( 'slider-button' );
             ?>>
 
-				<?php 
+					<?php 
             $this->add_render_attribute(
                 [
                 'content-wrapper' => [
@@ -1847,21 +1906,24 @@ class Isolate extends Widget_Base
                 true
             );
             ?>
-				<span <?php 
+					<span <?php 
             $this->print_render_attribute_string( 'content-wrapper' );
             ?>>
 
-					<span <?php 
+						<span <?php 
             $this->print_render_attribute_string( 'text' );
             ?>><?php 
             echo  wp_kses( $content['slide_button_text'], prime_slider_allow_tags( 'title' ) ) ;
-            ?><span class="bdt-slide-btn-icon"><svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="arrow-right"><polyline fill="none" stroke="#000" points="10 5 15 9.5 10 14"></polyline><line fill="none" stroke="#000" x1="4" y1="9.5" x2="15" y2="9.5"></line></svg></span></span>
+            ?><span class="bdt-slide-btn-icon"><svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="arrow-right">
+									<polyline fill="none" stroke="#000" points="10 5 15 9.5 10 14"></polyline>
+									<line fill="none" stroke="#000" x1="4" y1="9.5" x2="15" y2="9.5"></line>
+								</svg></span></span>
 
-				</span>
+					</span>
 
 
-			</a>
-		<?php 
+				</a>
+			<?php 
         }
     
     }
@@ -1897,46 +1959,46 @@ class Isolate extends Widget_Base
             $this->add_render_attribute(
                 'lightbox',
                 'class',
-                'bdt-slide-play-button bdt-position-center bdt-shadow-pulse',
+                'bdt-slide-play-button bdt-position-center bdt-shadow-pulse reveal-muted',
                 true
             );
         } elseif ( 'line-bounce' == $settings['fancy_animation'] ) {
             $this->add_render_attribute(
                 'lightbox',
                 'class',
-                'bdt-slide-play-button bdt-position-center bdt-line-bounce',
+                'bdt-slide-play-button bdt-position-center bdt-line-bounce reveal-muted',
                 true
             );
         } elseif ( 'multi-shadow' == $settings['fancy_animation'] ) {
             $this->add_render_attribute(
                 'lightbox',
                 'class',
-                'bdt-slide-play-button bdt-position-center bdt-multi-shadow',
+                'bdt-slide-play-button bdt-position-center bdt-multi-shadow reveal-muted',
                 true
             );
         } else {
             $this->add_render_attribute(
                 'lightbox',
                 'class',
-                'bdt-slide-play-button bdt-position-center',
+                'bdt-slide-play-button bdt-position-center reveal-muted',
                 true
             );
         }
         
         ?>
-		<div <?php 
+			<div <?php 
         $this->print_render_attribute_string( 'lightbox' );
-        ?>>			
+        ?>>
 
-			<a <?php 
+				<a <?php 
         $this->print_render_attribute_string( 'lightbox-content' );
         ?>>
-				<span>
-					<i class="fa-fw fas fa-play" aria-hidden="true"></i>
-				</span>
-			</a>
+					<span>
+						<i class="fa-fw fas fa-play" aria-hidden="true"></i>
+					</span>
+				</a>
 
-		</div>     
+			</div>
 		<?php 
     }
     
@@ -1953,100 +2015,100 @@ class Isolate extends Widget_Base
         }
         
         ?>
-            <div class="bdt-slideshow-content-wrapper">
-                <div class="bdt-prime-slider-wrapper">
-                    <div class="bdt-prime-slider-content">
-                        <div class="bdt-prime-slider-desc">
+			<div class="bdt-slideshow-content-wrapper">
+				<div class="bdt-prime-slider-wrapper">
+					<div class="bdt-prime-slider-content">
+						<div class="bdt-prime-slider-desc">
 
 							<?php 
         
         if ( $slide_content['sub_title'] && 'yes' == $settings['show_sub_title'] ) {
             ?>
-                                <div class="bdt-sub-title bdt-ps-sub-title">
-                                    <h4 <?php 
+								<div class="bdt-sub-title bdt-ps-sub-title">
+									<h4 data-reveal="reveal-active" <?php 
             echo  $parallax_sub_title ;
             ?>>
-                                        <?php 
+										<?php 
             echo  wp_kses_post( $slide_content['sub_title'] ) ;
             ?>
-                                    </h4>
-                                </div>
-                            <?php 
+									</h4>
+								</div>
+							<?php 
         }
         
         ?>
 
-                            <?php 
+							<?php 
         
         if ( $slide_content['title'] && 'yes' == $settings['show_title'] ) {
             ?>
-                                <div class="bdt-main-title">
-                                    <<?php 
+								<div class="bdt-main-title">
+									<<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
-            ?> class="bdt-title-tag"  <?php 
+            ?> class="bdt-title-tag" data-reveal="reveal-active" <?php 
             echo  $parallax_title ;
             ?>>
-                                        <?php 
+										<?php 
             
             if ( '' !== $slide_content['title_link']['url'] ) {
                 ?>
-                                            <a href="<?php 
+											<a href="<?php 
                 echo  esc_url( $slide_content['title_link']['url'] ) ;
                 ?>">
-                                            <?php 
+											<?php 
             }
             
             ?>
-                                            <?php 
+											<?php 
             echo  prime_slider_first_word( $slide_content['title'] ) ;
             ?>
-                                            <?php 
+											<?php 
             if ( '' !== $slide_content['title_link']['url'] ) {
                 ?>
-                                            </a>
-                                        <?php 
+											</a>
+										<?php 
             }
             ?>
-                                    </<?php 
+									</<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?>>
-                                </div>
-                            <?php 
+								</div>
+							<?php 
         }
         
         ?>
 
-                            <?php 
+							<?php 
         
         if ( $slide_content['excerpt'] && 'yes' == $settings['show_excerpt'] ) {
             ?>
-                                <div class="bdt-slider-excerpt" <?php 
+								<div class="bdt-slider-excerpt" data-reveal="reveal-active" <?php 
             echo  $parallax_excerpt ;
             ?>>
-                                    <?php 
+									<?php 
             echo  wp_kses_post( $slide_content['excerpt'] ) ;
             ?>
-                                </div>
-                            <?php 
+								</div>
+							<?php 
         }
         
         ?>
 
-                            <div <?php 
+							<div class="bdt-isolate-btn" data-reveal="reveal-active" <?php 
         echo  $parallax_button ;
         ?>>
-                                <?php 
+								<?php 
         $this->render_button( $slide_content );
         ?>
 							</div>
-							
-                        </div>
 
-                    </div>
-                </div>
-            </div>
+						</div>
 
-        <?php 
+					</div>
+				</div>
+			</div>
+
+			<?php 
     }
     
     public function render_slides_loop()
@@ -2056,62 +2118,62 @@ class Isolate extends Widget_Base
         foreach ( $settings['slides'] as $slide ) {
             ?>
 
-            <li class="bdt-slideshow-item bdt-flex bdt-flex-<?php 
+				<li class="bdt-slideshow-item bdt-flex bdt-flex-<?php 
             echo  esc_attr( $settings['content_column_position'] ) ;
             ?> bdt-flex-middle elementor-repeater-item-<?php 
             echo  esc_attr( $slide['_id'] ) ;
             ?> ">
-                <div class="bdt-width-1-1 bdt-width-1-2@s">
-                    <?php 
+					<div class="bdt-width-1-1 bdt-width-1-2@s">
+						<?php 
             $this->render_item_content( $slide );
             ?>
-                </div>
-                <div class="bdt-width-1-1 bdt-width-1-2@s bdt-match-height">
-                    <div class="bdt-position-relative bdt-slide-overlay">
-                        <?php 
+					</div>
+					<div class="bdt-width-1-1 bdt-width-1-2@s bdt-match-height">
+						<div class="bdt-position-relative bdt-slide-overlay" data-reveal="reveal-active">
+							<?php 
             
             if ( 'yes' == $settings['kenburns_animation'] ) {
                 ?>
-                            <div class="bdt-position-cover bdt-animation-kenburns<?php 
+								<div class="bdt-position-cover bdt-animation-kenburns<?php 
                 echo  esc_attr( $kenburns_reverse ) ;
                 ?> bdt-transform-origin-center-left">
-                            <?php 
+								<?php 
             }
             
             ?>
-        
-                                <?php 
+
+								<?php 
             $this->rendar_item_image( $slide, $slide['title'] );
             ?>
-        
-                            <?php 
+
+								<?php 
             if ( 'yes' == $settings['kenburns_animation'] ) {
                 ?>
-                            </div>
-                        <?php 
+								</div>
+							<?php 
             }
             ?>
-        
-                        <?php 
+
+							<?php 
             
             if ( 'none' !== $settings['overlay'] ) {
                 $blend_type = ( 'blend' == $settings['overlay'] ? ' bdt-blend-' . $settings['blend_type'] : '' );
                 ?>
-                            <div class="bdt-overlay-default bdt-position-cover<?php 
+								<div class="bdt-overlay-default bdt-position-cover<?php 
                 echo  esc_attr( $blend_type ) ;
                 ?>"></div>
-                        <?php 
+							<?php 
             }
             
             ?>
-                    </div>
-				</div>
-				<?php 
+						</div>
+					</div>
+					<?php 
             $this->render_play_button( $slide );
             ?>
-            </li>
+				</li>
 
-        <?php 
+	<?php 
         }
     }
     

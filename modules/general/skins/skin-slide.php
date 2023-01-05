@@ -29,7 +29,7 @@ class Skin_Slide extends Elementor_Skin_Base
         if ( $settings['show_navigation_arrows'] ) {
             ?>
 
-                <div class="bdt-navigation-arrows bdt-position-center-right">
+                <div class="bdt-navigation-arrows bdt-position-center-right reveal-muted">
                     <a class="bdt-prime-slider-previous" href="#" bdt-slidenav-previous bdt-slideshow-item="previous"></a>
     
                     <a class="bdt-prime-slider-next" href="#" bdt-slidenav-next bdt-slideshow-item="next"></a>
@@ -47,13 +47,29 @@ class Skin_Slide extends Elementor_Skin_Base
     {
         $settings = $this->parent->get_settings_for_display();
         $this->parent->add_render_attribute( 'slider', 'class', 'bdt-prime-slider-skin-' . $skin_name );
-        $ratio = ( $settings['slider_size_ratio']['width'] && $settings['slider_size_ratio']['height'] ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:9' );
+        /**
+         * Reveal Effects
+         */
+        $this->parent->reveal_effects_attr();
+        //Viewport Height
+        $ratio = ( !empty($settings['slider_size_ratio']['width']) && !empty($settings['slider_size_ratio']['height']) ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:9' );
+        if ( isset( $settings["viewport_height"]["size"] ) && 'vh' == $settings['viewport_height']['unit'] ) {
+            $ratio = false;
+        }
+        $this->parent->add_render_attribute( 'slideshow-items', 'class', 'bdt-slideshow-items' );
+        if ( isset( $settings["viewport_height"]["size"] ) && $ratio == false ) {
+            $this->parent->add_render_attribute( [
+                'slideshow-items' => [
+                'style' => 'min-height:' . $settings["viewport_height"]["size"] . 'vh',
+            ],
+            ] );
+        }
         $this->parent->add_render_attribute( [
             'slideshow' => [
             'bdt-slideshow' => [ wp_json_encode( [
             "animation"         => 'fade',
             "ratio"             => $ratio,
-            "min-height"        => ( $settings["slider_min_height"]["size"] ? $settings["slider_min_height"]["size"] : 380 ),
+            'min-height'        => ( !empty($settings['slider_min_height']['size']) && $ratio !== false ? $settings['slider_min_height']['size'] : (( $ratio !== false ? 380 : false )) ),
             "autoplay"          => ( $settings["autoplay"] ? true : false ),
             "autoplay-interval" => $settings["autoplay_interval"],
             "pause-on-hover"    => ( "yes" === $settings["pause_on_hover"] ? true : false ),
@@ -87,7 +103,7 @@ class Skin_Slide extends Elementor_Skin_Base
         if ( $settings['show_navigation_dots'] ) {
             ?>
 
-                <ul class="bdt-dotnav bdt-dotnav-vertical bdt-margin-bottom-100 bdt-margin-left-100 bdt-position-bottom-left bdt-text-center">
+                <ul class="bdt-dotnav bdt-dotnav-vertical bdt-margin-bottom-100 bdt-margin-left-100 bdt-position-bottom-left bdt-text-center reveal-muted">
 
                     <?php 
             $slide_index = 1;
@@ -169,7 +185,7 @@ class Skin_Slide extends Elementor_Skin_Base
             ?>
                             <div class="bdt-main-title" <?php 
             echo  $parallax_title ;
-            ?>>
+            ?> data-reveal="reveal-active">
                                 <<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?> class="bdt-title-tag">
@@ -210,7 +226,7 @@ class Skin_Slide extends Elementor_Skin_Base
                             <div class="bdt-sub-title bdt-ps-sub-title">
                                 <h4 <?php 
             echo  $parallax_sub_title ;
-            ?>>
+            ?> data-reveal="reveal-active">
                                 <?php 
             echo  wp_kses_post( $slide_content['sub_title'] ) ;
             ?>
@@ -235,7 +251,7 @@ class Skin_Slide extends Elementor_Skin_Base
             ?>
                 <div class="bdt-slider-excerpt" <?php 
             echo  $parallax_excerpt ;
-            ?>>
+            ?> data-reveal="reveal-active">
                     
                     <?php 
             echo  wp_kses_post( $slide_content['excerpt'] ) ;

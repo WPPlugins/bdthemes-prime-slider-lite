@@ -1,3 +1,18 @@
+## 3.2.0 [16th November 2022]
+
+### Added
+
+- Reveal Effects Feature added
+- Advanced animation option added
+- Viewport height option added
+
+### Fixed
+
+- Columns control error fixed in Flexure Widget
+- Link not working issue fixed in Pieces widget
+- Z-index issue fixed in Woocircle widget
+- Data sharing notice issue fixed (Thanks to Mark)
+
 ## 3.1.3 [20th October 2022]
 
 ### Fixed

@@ -178,6 +178,7 @@ class Prime_Slider_Loader
      */
     public function register_site_scripts()
     {
+        $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
         $suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
         //TODO more attractive animation
         //Thirdparty widgets
@@ -251,6 +252,24 @@ class Prime_Slider_Loader
             null,
             true
         );
+        
+        if ( 'on' === $reveal_effects ) {
+            wp_register_script(
+                'anime',
+                BDTPS_ASSETS_URL . 'vendor/js/anime.min.js',
+                [ 'jquery', 'elementor-frontend' ],
+                BDTPS_VER,
+                true
+            );
+            wp_register_script(
+                'revealFx',
+                BDTPS_ASSETS_URL . 'vendor/js/RevealFx.min.js',
+                [ 'jquery', 'elementor-frontend' ],
+                BDTPS_VER,
+                true
+            );
+        }
+    
     }
     
     public function register_site_styles()
@@ -356,6 +375,17 @@ class Prime_Slider_Loader
         );
     }
     
+    public function enqueue_admin_scripts()
+    {
+        wp_enqueue_script(
+            'ps-notice-js',
+            BDTPS_ADMIN_URL . 'assets/js/ps-notice.js',
+            [ 'jquery' ],
+            BDTPS_VER,
+            true
+        );
+    }
+    
     /**
      * initialize the category
      * @return [type] [description]
@@ -383,6 +413,8 @@ class Prime_Slider_Loader
         add_action( 'elementor/frontend/after_register_styles', [ $this, 'enqueue_site_styles' ] );
         add_action( 'elementor/editor/before_enqueue_scripts', [ $this, 'enqueue_editor_scripts' ] );
         add_action( 'elementor/frontend/before_enqueue_scripts', [ $this, 'enqueue_site_scripts' ] );
+        // load WordPress dashboard scripts
+        add_action( 'admin_init', [ $this, 'enqueue_admin_scripts' ] );
     }
     
     /**

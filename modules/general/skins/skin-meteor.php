@@ -31,7 +31,7 @@ class Skin_Meteor extends Elementor_Skin_Base
         if ( $settings['show_navigation_dots'] ) {
             ?>
 
-            <ul class="bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical bdt-margin-large-right bdt-position-center-right"></ul>
+            <ul class="bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical bdt-margin-large-right bdt-position-center-right reveal-muted"></ul>
 
         <?php 
         }
@@ -143,7 +143,7 @@ class Skin_Meteor extends Elementor_Skin_Base
             
             if ( $slide['excerpt'] && 'yes' == $settings['show_excerpt'] ) {
                 ?>
-                                        <div class="bdt-slider-excerpt bdt-column-1-2" data-bdt-slideshow-parallax="y: 300,0,-100; opacity: 1,1,0">
+                                        <div class="bdt-slider-excerpt bdt-column-1-2" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 300,0,-100; opacity: 1,1,0">
                                             <?php 
                 echo  wp_kses_post( $slide['excerpt'] ) ;
                 ?>
@@ -205,7 +205,7 @@ class Skin_Meteor extends Elementor_Skin_Base
                                 <div class="bdt-sub-title bdt-ps-sub-title">
                                     <h4 <?php 
             echo  $parallax_sub_title ;
-            ?>>
+            ?> data-reveal="reveal-active">
                                         <?php 
             echo  wp_kses_post( $slide_content['sub_title'] ) ;
             ?>
@@ -222,7 +222,7 @@ class Skin_Meteor extends Elementor_Skin_Base
             ?>
                                 <div class="bdt-main-title"  <?php 
             echo  $parallax_title ;
-            ?>>
+            ?> data-reveal="reveal-active">
                                     <<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?> class="bdt-title-tag">

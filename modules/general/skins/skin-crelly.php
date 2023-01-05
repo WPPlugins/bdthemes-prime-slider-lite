@@ -30,7 +30,7 @@ class Skin_Crelly extends Elementor_Skin_Base
         if ( $settings['show_navigation_arrows'] ) {
             ?>
 
-                <div class="bdt-navigation-arrows bdt-position-bottom-left bdt-margin-large-bottom">
+                <div class="bdt-navigation-arrows bdt-position-bottom-left bdt-margin-large-bottom reveal-muted">
                     <a class="bdt-prime-slider-previous" href="#" bdt-slidenav-previous bdt-slideshow-item="previous" ></a>
         
                     <a class="bdt-prime-slider-next" href="#" bdt-slidenav-next bdt-slideshow-item="next"></a>
@@ -91,7 +91,7 @@ class Skin_Crelly extends Elementor_Skin_Base
         if ( $settings['show_navigation_dots'] ) {
             ?>
 
-                <ul class="bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical bdt-position-center-left"></ul>
+                <ul class="bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical bdt-position-center-left reveal-muted"></ul>
 
             <?php 
         }
@@ -160,7 +160,7 @@ class Skin_Crelly extends Elementor_Skin_Base
                                 <div class="bdt-sub-title bdt-text-left bdt-ps-sub-title">
                                     <h4 <?php 
             echo  $parallax_sub_title ;
-            ?>>
+            ?> data-reveal="reveal-active">
                                     <?php 
             echo  wp_kses_post( $slide_content['sub_title'] ) ;
             ?>
@@ -177,7 +177,7 @@ class Skin_Crelly extends Elementor_Skin_Base
             ?>
                                 <div class="bdt-main-title bdt-text-left"  <?php 
             echo  $parallax_title ;
-            ?>>
+            ?> data-reveal="reveal-active">
                                     <<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?> class="bdt-title-tag">
@@ -225,19 +225,19 @@ class Skin_Crelly extends Elementor_Skin_Base
             
             if ( $settings['show_otherview'] == 'yes' ) {
                 ?>
-                        <h3><?php 
+                        <h3 data-reveal="reveal-active"><?php 
                 echo  esc_html( 'Overview', 'bdthemes-prime-slider' ) ;
                 ?></h3>
                         <?php 
             }
             
             ?>
-                        <div class="bdt-slider-excerpt">
+                        <div class="bdt-slider-excerpt" data-reveal="reveal-active">
                             <?php 
             echo  wp_kses_post( $slide_content['excerpt'] ) ;
             ?>
                         </div>
-                        <div data-bdt-slideshow-parallax="y: 200,0,-100; opacity: 1,1,0">
+                        <div class="bdt-crelly-btn" data-bdt-slideshow-parallax="y: 200,0,-100; opacity: 1,1,0">
                             <?php 
             $this->parent->render_button( $slide_content );
             ?>

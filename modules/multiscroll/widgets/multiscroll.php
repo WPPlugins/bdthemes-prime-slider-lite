@@ -333,7 +333,7 @@ class Multiscroll extends Widget_Base {
 		$this->add_control(
             'content_position',
             [
-                'label'   => __( 'Content Position', 'bdthemes-prime-slider' ),
+                'label'   => __( 'Content Position', 'bdthemes-prime-slider' ) . BDTPS_PC,
 				'type'    => Controls_Manager::CHOOSE,
 				'default' => 'center',
 				'options'   => [
@@ -357,7 +357,7 @@ class Multiscroll extends Widget_Base {
 		$this->add_responsive_control(
             'content_max_width',
             [
-                'label' => __( 'Content Max Width', 'bdthemes-prime-slider' ),
+                'label' => __( 'Content Max Width', 'bdthemes-prime-slider' ) . BDTPS_PC,
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range' => [
@@ -430,7 +430,7 @@ class Multiscroll extends Widget_Base {
 		$this->add_control(
 			'show_description',
 			[
-				'label'   => esc_html__( 'Show Description', 'bdthemes-prime-slider' ),
+				'label'   => esc_html__( 'Show Test', 'bdthemes-prime-slider' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 			]
@@ -448,7 +448,7 @@ class Multiscroll extends Widget_Base {
 		$this->add_control(
             'button_position',
             [
-                'label'   => __( 'Button Position', 'bdthemes-prime-slider' ),
+                'label'   => __( 'Button Position', 'bdthemes-prime-slider' ) . BDTPS_PC,
                 'type' 	  => Controls_Manager::SELECT,
 				'default' => 'right',
                 'options' => [
@@ -473,7 +473,7 @@ class Multiscroll extends Widget_Base {
 		$this->add_control(
 			'title_html_tag',
 			[
-				'label'   => __( 'Title HTML Tag', 'bdthemes-prime-slider' ),
+				'label'   => __( 'Title HTML Tag', 'bdthemes-prime-slider' ) . BDTPS_PC,
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h1',
 				'options' => prime_slider_title_tags(),
@@ -523,7 +523,7 @@ class Multiscroll extends Widget_Base {
 		$this->add_control(
             'navigationPosition',
             [
-                'label'   => __( 'Navigation Position', 'bdthemes-prime-slider' ),
+                'label'   => __( 'Navigation Position', 'bdthemes-prime-slider' ) . BDTPS_PC,
                 'type' 	  => Controls_Manager::SELECT,
 				'default' => 'right',
                 'options' => [
@@ -737,7 +737,7 @@ class Multiscroll extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_description',
 			[
-				'label'     => esc_html__( 'Description', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Text', 'bdthemes-prime-slider' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'show_description' => [ 'yes' ],

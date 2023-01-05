@@ -102,7 +102,7 @@ class Sniper extends Widget_Base {
 		$this->add_control(
 			'show_navigation_arrows',
 			[
-				'label'   => esc_html__('Show Arrows', 'bdthemes-prime-slider'),
+				'label'   => esc_html__('Show Arrows', 'bdthemes-prime-slider') . BDTPS_PC,
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 			]
@@ -120,7 +120,7 @@ class Sniper extends Widget_Base {
 		$this->add_control(
 			'title_html_tag',
 			[
-				'label'   => __( 'Title HTML Tag', 'bdthemes-element-pack' ),
+				'label'   => __( 'Title HTML Tag', 'bdthemes-element-pack' ) . BDTPS_PC,
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h1',
 				'options' => prime_slider_title_tags(),
@@ -154,6 +154,17 @@ class Sniper extends Widget_Base {
                 ],
             ]
         );
+
+		$this->add_group_control(
+			Group_Control_Image_Size::get_type(),
+			[
+				'name'         => 'thumbnail_size',
+				'label'        => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
+				'exclude'      => [ 'custom' ],
+				'default'      => 'full',
+				'prefix_class' => 'bdt-custom-gallery--thumbnail-size-',
+			]
+		);
 		
 		$this->end_controls_section();
 
@@ -243,17 +254,6 @@ class Sniper extends Widget_Base {
 					],
 				],
 				'title_field' => '{{{ title }}}',
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Image_Size::get_type(),
-			[
-				'name'         => 'thumbnail_size',
-				'label'        => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
-				'exclude'      => [ 'custom' ],
-				'default'      => 'full',
-				'prefix_class' => 'bdt-custom-gallery--thumbnail-size-',
 			]
 		);
 
@@ -461,7 +461,7 @@ class Sniper extends Widget_Base {
 		$this->add_control(
 			'title_active_color',
 			[
-				'label'     => esc_html__('Active Color', 'bdthemes-prime-slider'),
+				'label'     => esc_html__('Active Color', 'bdthemes-prime-slider') . BDTPS_PC,
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-sniper-slider .swiper-slide-active .bdt-title, {{WRAPPER}} .bdt-sniper-slider .swiper-slide-active .bdt-title a' => 'color: {{VALUE}};',
@@ -489,7 +489,7 @@ class Sniper extends Widget_Base {
 		$this->add_control(
             'first_word_title_active_color',
             [
-                'label'     => esc_html__('First Word Active Color', 'bdthemes-prime-slider') . BDTPS_NC,
+                'label'     => esc_html__('First Word Active Color', 'bdthemes-prime-slider') . BDTPS_NC . BDTPS_PC,
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-sniper-slider .swiper-slide-active .bdt-title .frist-word' => 'color: {{VALUE}};',
@@ -569,7 +569,7 @@ class Sniper extends Widget_Base {
 		$this->start_controls_tab(
 			'slider_grid_line_style',
 			[
-				'label' 	=> __('Grid Line', 'bdthemes-prime-slider'),
+				'label' 	=> __('Grid Line', 'bdthemes-prime-slider') . BDTPS_PC,
 				'condition' => [
 					'show_sub_title' => ['yes'],
 				],

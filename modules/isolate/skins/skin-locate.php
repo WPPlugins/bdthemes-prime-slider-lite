@@ -27,7 +27,7 @@ class Skin_Locate extends Elementor_Skin_Base
         if ( '' == $settings['show_social_icon'] ) {
             return;
         }
-        $this->parent->add_render_attribute( 'social-icon', 'class', 'bdt-prime-slider-social-icon' );
+        $this->parent->add_render_attribute( 'social-icon', 'class', 'bdt-prime-slider-social-icon reveal-muted' );
         $this->parent->add_render_attribute( 'social-icon', 'class', $class );
         ?>
 
@@ -83,7 +83,7 @@ class Skin_Locate extends Elementor_Skin_Base
         if ( $settings['show_navigation_arrows'] ) {
             ?>
 
-                <div class="bdt-navigation-arrows">
+                <div class="bdt-navigation-arrows reveal-muted">
                     <div id="<?php 
             echo  esc_attr( $id ) ;
             ?>_nav">
@@ -123,7 +123,7 @@ class Skin_Locate extends Elementor_Skin_Base
         if ( $settings['show_navigation_dots'] ) {
             ?>
 
-            <ul class="bdt-ps-dotnav bdt-position-bottom-right">
+            <ul class="bdt-ps-dotnav bdt-position-bottom-right reveal-muted">
                 <?php 
             $slide_index = 1;
             foreach ( $settings['slides'] as $slide ) {
@@ -215,7 +215,7 @@ class Skin_Locate extends Elementor_Skin_Base
         if ( $slide_content['sub_title'] && 'yes' == $settings['show_sub_title'] ) {
             ?>
                                 <div class="bdt-sub-title bdt-ps-sub-title">
-                                    <h4 <?php 
+                                    <h4 data-reveal="reveal-active" <?php 
             echo  $parallax_sub_title ;
             ?>>
                                         <?php 
@@ -236,7 +236,7 @@ class Skin_Locate extends Elementor_Skin_Base
                                     <<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?> 
-                                    class="bdt-title-tag" <?php 
+                                    class="bdt-title-tag" data-reveal="reveal-active" <?php 
             echo  $parallax_title ;
             ?>>
                                         <?php 
@@ -273,7 +273,7 @@ class Skin_Locate extends Elementor_Skin_Base
         
         if ( $slide_content['excerpt'] && 'yes' == $settings['show_excerpt'] ) {
             ?>
-                                <div class="bdt-slider-excerpt" <?php 
+                                <div class="bdt-slider-excerpt" data-reveal="reveal-active" <?php 
             echo  $parallax_excerpt ;
             ?>>
                                     <?php 
@@ -285,7 +285,7 @@ class Skin_Locate extends Elementor_Skin_Base
         
         ?>
 
-                            <div <?php 
+                            <div class="bdt-isolate-btn" data-reveal="reveal-active" <?php 
         echo  $parallax_button ;
         ?>>
                                 <?php 
@@ -314,7 +314,7 @@ class Skin_Locate extends Elementor_Skin_Base
             ?>">
                 <div class="bdt-width-1-1 bdt-width-1-2@s">
 
-                    <div class="bdt-position-relative bdt-slide-overlay">
+                    <div class="bdt-position-relative bdt-slide-overlay" data-reveal="reveal-active">
                         <?php 
             
             if ( 'yes' == $settings['kenburns_animation'] ) {

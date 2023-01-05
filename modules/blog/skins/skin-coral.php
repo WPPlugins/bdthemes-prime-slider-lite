@@ -29,7 +29,7 @@ class Skin_Coral extends Elementor_Skin_Base
         <?php 
         if ( $settings['show_navigation_arrows'] ) {
             ?>
-        <div class="bdt-navigation-arrows bdt-position-center-right">
+        <div class="bdt-navigation-arrows bdt-position-center-right reveal-muted">
           <a class="bdt-prime-slider-previous" href="#" bdt-slidenav-previous bdt-slideshow-item="previous"></a>
           <a class="bdt-prime-slider-next" href="#" bdt-slidenav-next bdt-slideshow-item="next"></a>
         </div>
@@ -37,7 +37,7 @@ class Skin_Coral extends Elementor_Skin_Base
         }
         ?>
 
-      <div class="bdt-ps-thumbnav">
+      <div class="bdt-ps-thumbnav reveal-muted">
 
           <?php 
         $total_slide = 1;
@@ -96,13 +96,13 @@ class Skin_Coral extends Elementor_Skin_Base
         if ( $settings['show_navigation_dots'] ) {
             ?>
 
-        <ul class="bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical bdt-position-center-left"></ul>
+        <ul class="bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical bdt-position-center-left reveal-muted"></ul>
 
         <?php 
         }
         ?>
 
-      <ul class="bdt-ps-dotnav bdt-position-center-right">
+      <ul class="bdt-ps-dotnav bdt-position-center-right reveal-muted">
           <?php 
         $slide_index = 1;
         $wp_query = $this->parent->query_posts();
@@ -182,7 +182,7 @@ class Skin_Coral extends Elementor_Skin_Base
     public function render_scroll_button()
     {
         $settings = $this->parent->get_settings_for_display();
-        $this->parent->add_render_attribute( 'bdt-scroll-down', 'class', [ 'bdt-scroll-down' ] );
+        $this->parent->add_render_attribute( 'bdt-scroll-down', 'class', [ 'bdt-scroll-down reveal-muted' ] );
         if ( '' == $settings['show_scroll_button'] ) {
             return;
         }
@@ -302,7 +302,7 @@ class Skin_Coral extends Elementor_Skin_Base
         
         if ( 'yes' == $settings['show_title'] ) {
             ?>
-                <div class="bdt-main-title">
+                <div class="bdt-main-title" data-reveal="reveal-active">
                   <<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?> class="bdt-title-tag" <?php 
@@ -340,7 +340,7 @@ class Skin_Coral extends Elementor_Skin_Base
         ?>
               <!-- </div> -->
 
-              <div data-bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0">
+              <div class="bdt-coral-btn" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0">
                   <?php 
         $this->parent->render_button( $post );
         ?>

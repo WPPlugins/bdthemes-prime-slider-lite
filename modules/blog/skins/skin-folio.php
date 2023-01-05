@@ -24,11 +24,11 @@ class Skin_Folio extends Elementor_Skin_Base
     public function render_category()
     {
         ?>
-    <span class="bdt-ps-category">
-      <span><?php 
+    <div class="bdt-ps-category" data-reveal="reveal-active">
+      <?php 
         echo  get_the_category_list( ', ' ) ;
-        ?></span>
-    </span>
+        ?>
+  </div>
   <?php 
     }
     
@@ -40,7 +40,7 @@ class Skin_Folio extends Elementor_Skin_Base
     </ul>
     </div>
 
-    <div class="bdt-ps-meta-content bdt-position-bottom bdt-flex bdt-flex-between bdt-flex-middle">
+    <div class="bdt-ps-meta-content bdt-position-bottom bdt-flex bdt-flex-between bdt-flex-middle reveal-muted">
       <?php 
         
         if ( 'yes' == $settings['show_meta'] ) {
@@ -192,7 +192,7 @@ class Skin_Folio extends Elementor_Skin_Base
         
         if ( 'yes' == $settings['show_title'] ) {
             ?>
-              <div class="bdt-main-title">
+              <div class="bdt-main-title" data-reveal="reveal-active">
                 <<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?> class="bdt-title-tag" <?php 
@@ -210,20 +210,19 @@ class Skin_Folio extends Elementor_Skin_Base
                 </<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?>>
-
-                <div <?php 
-            echo  $parallax_text ;
-            ?>>
-                  <?php 
-            $this->parent->render_excerpt();
-            ?>
-                </div>
-
+                
               </div>
-            <?php 
+              <?php 
         }
         
         ?>
+              <div <?php 
+        echo  $parallax_text ;
+        ?>>
+                <?php 
+        $this->parent->render_excerpt();
+        ?>
+              </div>
 
           </div>
         </div>

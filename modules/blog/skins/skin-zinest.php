@@ -2,9 +2,9 @@
 
 namespace PrimeSlider\Modules\Blog\Skins;
 
-use  PrimeSlider\Utils ;
 use  Elementor\Group_Control_Image_Size ;
 use  Elementor\Skin_Base as Elementor_Skin_Base ;
+use  PrimeSlider\Utils ;
 if ( !defined( 'ABSPATH' ) ) {
     exit;
 }
@@ -24,12 +24,12 @@ class Skin_Zinest extends Elementor_Skin_Base
     public function render_category()
     {
         ?>
-      <span class="bdt-ps-category">
-			<span><?php 
+        <div class="bdt-ps-category" data-reveal="reveal-active">
+            <?php 
         echo  get_the_category_list( ', ' ) ;
-        ?></span>
-		</span>
-        <?php 
+        ?>
+        </div>
+    <?php 
     }
     
     public function render_navigation_arrows()
@@ -40,15 +40,15 @@ class Skin_Zinest extends Elementor_Skin_Base
         <?php 
         if ( $settings['show_navigation_arrows'] ) {
             ?>
-        <div class="bdt-navigation-arrows bdt-position-bottom-right">
-          <a class="bdt-prime-slider-previous" href="#" bdt-slidenav-previous bdt-slideshow-item="previous"></a>
-          <a class="bdt-prime-slider-next" href="#" bdt-slidenav-next bdt-slideshow-item="next"></a>
-        </div>
+            <div class="bdt-navigation-arrows bdt-position-bottom-right reveal-muted">
+                <a class="bdt-prime-slider-previous" href="#" bdt-slidenav-previous bdt-slideshow-item="previous"></a>
+                <a class="bdt-prime-slider-next" href="#" bdt-slidenav-next bdt-slideshow-item="next"></a>
+            </div>
         <?php 
         }
         ?>
 
-        <?php 
+    <?php 
     }
     
     public function render_footer()
@@ -56,21 +56,21 @@ class Skin_Zinest extends Elementor_Skin_Base
         $settings = $this->parent->get_settings_for_display();
         ?>
 
-      </ul>
+        </ul>
 
         <?php 
         $this->render_navigation_arrows();
         ?>
 
-      </div>
+        </div>
 
         <?php 
         
         if ( 'yes' == $settings['show_featured_post'] ) {
             ?>
-        <div class="bdt-ps-blog-container bdt-ps-blog-featured bdt-position-bottom bdt-flex bdt-flex-middle">
-          <div class="bdt-child-width-1-3 bdt-grid bdt-grid-medium bdt-flex bdt-flex-middle" bdt-grid>
-              <?php 
+            <div class="bdt-ps-blog-container bdt-ps-blog-featured bdt-position-bottom bdt-flex bdt-flex-middle reveal-muted">
+                <div class="bdt-child-width-1-3 bdt-grid bdt-grid-medium bdt-flex bdt-flex-middle" bdt-grid>
+                    <?php 
             global  $post ;
             $wp_query = $this->parent->query_posts();
             if ( !$wp_query->found_posts ) {
@@ -79,52 +79,52 @@ class Skin_Zinest extends Elementor_Skin_Base
             while ( $wp_query->have_posts() ) {
                 $wp_query->the_post();
                 ?>
-                <div>
-                  <div class="bdt-ps-featured bdt-position-relative bdt-grid-small bdt-flex bdt-flex-middle">
-                      <div class="bdt-width-1-1 bdt-width-1-2@m">
-                        <div class="bdt-ps-featured-thumbnav">
-                          <a href="<?php 
+                        <div>
+                            <div class="bdt-ps-featured bdt-position-relative bdt-grid-small bdt-flex bdt-flex-middle">
+                                <div class="bdt-width-1-1 bdt-width-1-2@m">
+                                    <div class="bdt-ps-featured-thumbnav">
+                                        <a href="<?php 
                 echo  esc_url( get_permalink( $post->ID ) ) ;
                 ?>">
-                            <?php 
+                                            <?php 
                 $this->rendar_item_image();
                 ?>
-                          </a>
-                        </div>
-                      </div>
-                      <div class="bdt-width-1-1 bdt-width-1-2@m bdt-visible@m">
-                        <div class="bdt-ps-content">
-                          <div class="bdt-ps-title">
-                            <a href="<?php 
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="bdt-width-1-1 bdt-width-1-2@m bdt-visible@m">
+                                    <div class="bdt-ps-content">
+                                        <div class="bdt-ps-title">
+                                            <a href="<?php 
                 echo  esc_url( get_permalink( $post->ID ) ) ;
                 ?>">
-                                <?php 
+                                                <?php 
                 echo  prime_slider_first_word( get_the_title() ) ;
                 ?>
-                            </a>
-                          </div>
-                          <div class="bdt-ps-desc">
-                              <?php 
+                                            </a>
+                                        </div>
+                                        <div class="bdt-ps-desc">
+                                            <?php 
                 $this->parent->render_excerpt();
                 ?>
-                          </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                      </div>
-                  </div>
-                </div>
-                  <?php 
+                    <?php 
             }
             wp_reset_postdata();
             ?>
-          </div>
-        </div>
+                </div>
+            </div>
         <?php 
         }
         
         ?>
 
-      </div>
-        <?php 
+        </div>
+    <?php 
     }
     
     public function rendar_item_image()
@@ -140,13 +140,13 @@ class Skin_Zinest extends Elementor_Skin_Base
         
         ?>
 
-      <img src="<?php 
+        <img src="<?php 
         echo  esc_url( $image_src ) ;
         ?>" alt="<?php 
         echo  get_the_title() ;
         ?>">
 
-        <?php 
+    <?php 
     }
     
     public function render_item_content( $post )
@@ -156,69 +156,69 @@ class Skin_Zinest extends Elementor_Skin_Base
         $parallax_text = 'data-bdt-slideshow-parallax="y: 110,0,-90; opacity: 1,1,0"';
         ?>
 
-      <div class="bdt-container">
-        <div class="bdt-prime-slider-wrapper">
-          <div class="bdt-prime-slider-content">
-            <div class="bdt-prime-slider-desc">
+        <div class="bdt-container">
+            <div class="bdt-prime-slider-wrapper">
+                <div class="bdt-prime-slider-content">
+                    <div class="bdt-prime-slider-desc">
 
-                <?php 
+                        <?php 
         
         if ( 'yes' == $settings['show_category'] ) {
             ?>
-                  <div class="bdt-ps-category-wrapper" data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0">
-                      <?php 
+                            <div class="bdt-ps-category-wrapper" data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0">
+                                <?php 
             $this->render_category();
             ?>
-                  </div>
-                <?php 
+                            </div>
+                        <?php 
         }
         
         ?>
 
-                <?php 
+                        <?php 
         
         if ( 'yes' == $settings['show_title'] ) {
             ?>
-              <div class="bdt-main-title">
-                <<?php 
+                            <div class="bdt-main-title" data-reveal="reveal-active">
+                                <<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?> class="bdt-title-tag" <?php 
             echo  $parallax_title ;
             ?>>
 
-                <a href="<?php 
+                                    <a href="<?php 
             echo  esc_url( get_permalink( $post->ID ) ) ;
             ?>">
-                    <?php 
+                                        <?php 
             echo  prime_slider_first_word( get_the_title() ) ;
             ?>
-                </a>
+                                    </a>
 
-              </<?php 
+                                </<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?>>
-            </div>
-              <?php 
+                            </div>
+                        <?php 
         }
         
         ?>
 
-              <?php 
+                        <?php 
         
         if ( 'yes' == $settings['show_meta'] ) {
             ?>
-                <?php 
+                            <?php 
             $this->parent->render_meta();
             ?>
-              <?php 
+                        <?php 
         }
         
         ?>
 
-          </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-      </div>
 
         <?php 
     }
@@ -248,60 +248,59 @@ class Skin_Zinest extends Elementor_Skin_Base
             
             ?>
 
-          <li class="bdt-slideshow-item bdt-flex bdt-flex-middle elementor-repeater-item-<?php 
+            <li class="bdt-slideshow-item bdt-flex bdt-flex-middle elementor-repeater-item-<?php 
             echo  get_the_ID() ;
             ?>">
 
-              <?php 
+                <?php 
             
             if ( 'yes' == $settings['kenburns_animation'] ) {
                 ?>
-            <div
-                class="bdt-position-cover bdt-animation-kenburns<?php 
+                    <div class="bdt-position-cover bdt-animation-kenburns<?php 
                 echo  esc_attr( $kenburns_reverse ) ;
                 ?> bdt-transform-origin-center-left">
-                <?php 
+                    <?php 
             }
             
             ?>
 
-                <div class="bdt-ps-slide-img" style="background-image: url('<?php 
+                    <div class="bdt-ps-slide-img" style="background-image: url('<?php 
             echo  esc_url( $image_final_src ) ;
             ?>')"></div>
 
-                <?php 
+                    <?php 
             if ( 'yes' == $settings['kenburns_animation'] ) {
                 ?>
-            </div>
-          <?php 
+                    </div>
+                <?php 
             }
             ?>
 
-              <?php 
+                <?php 
             
             if ( 'none' !== $settings['overlay'] ) {
                 $blend_type = ( 'blend' == $settings['overlay'] ? ' bdt-blend-' . $settings['blend_type'] : '' );
                 ?>
-                <div class="bdt-overlay-default bdt-position-cover<?php 
+                    <div class="bdt-overlay-default bdt-position-cover<?php 
                 echo  esc_attr( $blend_type ) ;
                 ?>"></div>
-              <?php 
+                <?php 
             }
             
             ?>
 
-              <?php 
+                <?php 
             $this->render_item_content( $post );
             ?>
 
-              <?php 
+                <?php 
             $slide_index++;
             ?>
 
-          </li>
+            </li>
 
 
-            <?php 
+<?php 
         }
         wp_reset_postdata();
     }

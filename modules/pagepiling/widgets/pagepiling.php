@@ -8,6 +8,7 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Image_Size;
+use Elementor\Group_Control_Text_Stroke;
 use PrimeSlider\Utils;
 use Elementor\Repeater;
 
@@ -87,7 +88,7 @@ class Pagepiling extends Widget_Base {
 		$repeater->add_control(
 			'title_link',
 			[
-				'label'         => esc_html__('Title Link', 'bdthemes-prime-slider'),
+				'label'         => esc_html__('Title Link', 'bdthemes-prime-slider') . BDTPS_PC,
 				'type'          => Controls_Manager::URL,
 				'default'       => ['url' => ''],
 				'show_external' => false,
@@ -187,8 +188,7 @@ class Pagepiling extends Widget_Base {
 			]
 		);
 
-		//Global background settings Controls
-        $this->register_background_settings('.bdt-pagepiling-slider .pp-section');
+		
 
 		$this->end_controls_section();
 
@@ -257,7 +257,7 @@ class Pagepiling extends Widget_Base {
 		$this->add_control(
 			'title_html_tag',
 			[
-				'label'   => __( 'Title HTML Tag', 'bdthemes-element-pack' ),
+				'label'   => __( 'Title HTML Tag', 'bdthemes-element-pack' ) . BDTPS_PC,
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'h1',
 				'options' => prime_slider_title_tags(),
@@ -277,6 +277,9 @@ class Pagepiling extends Widget_Base {
 				'prefix_class' => 'bdt-pagepiling-slider--thumbnail-size-',
 			]
 		);
+
+		//Global background settings Controls
+        $this->register_background_settings('.bdt-pagepiling-slider .pp-section');
 
 		$this->add_responsive_control(
             'content_max_width',
@@ -299,7 +302,7 @@ class Pagepiling extends Widget_Base {
 		$this->add_responsive_control(
             'content_min_height',
             [
-                'label' => __( 'Minimum Height', 'bdthemes-element-pack' ),
+                'label' => __( 'Height', 'bdthemes-element-pack' ),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range' => [
@@ -358,7 +361,7 @@ class Pagepiling extends Widget_Base {
 		$this->add_control(
 			'social_main_title',
 			[
-				'label'   => __('Social Text', 'bdthemes-prime-slider'),
+				'label'   => __('Social Text', 'bdthemes-prime-slider') . BDTPS_PC,
 				'type'    => Controls_Manager::TEXT,
 				'default' => __('Follow Us', 'bdthemes-prime-slider'),
 			]
@@ -438,7 +441,7 @@ class Pagepiling extends Widget_Base {
 		$this->add_control(
             'navigation_position',
             [
-                'label'   => __( 'Navigation Position', 'bdthemes-element-pack' ),
+                'label'   => __( 'Navigation Position', 'bdthemes-element-pack' ) . BDTPS_PC,
                 'type' 	  => Controls_Manager::SELECT,
 				'default' => 'left',
                 'options' => [
@@ -469,7 +472,7 @@ class Pagepiling extends Widget_Base {
 		$this->add_control(
 			'autoplay',
 			[
-				'label'   => esc_html__( 'Autoplay', 'bdthemes-element-pack' ) . BDTPS_NC,
+				'label'   => esc_html__( 'Autoplay', 'bdthemes-element-pack' ) . BDTPS_NC . BDTPS_PC,
 				'type'    => Controls_Manager::SWITCHER,
 				'render_type' => 'template',
 			]
@@ -520,17 +523,17 @@ class Pagepiling extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'show_text_stroke',
-			[
-				'label'   => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_NC,
-				'type'    => Controls_Manager::SWITCHER,
-				'prefix_class' => 'bdt-text-stroke--',
-				'condition' => [
-					'show_title' => ['yes'],
-				],
-			]
-		);
+		// $this->add_control(
+		// 	'show_text_stroke',
+		// 	[
+		// 		'label'   => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_NC,
+		// 		'type'    => Controls_Manager::SWITCHER,
+		// 		'prefix_class' => 'bdt-text-stroke--',
+		// 		'condition' => [
+		// 			'show_title' => ['yes'],
+		// 		],
+		// 	]
+		// );
 
 		$this->add_control(
 			'title_color',
@@ -538,7 +541,7 @@ class Pagepiling extends Widget_Base {
 				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-main-title .bdt-title-tag' => 'color: {{VALUE}}; -webkit-text-stroke-color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-main-title .bdt-title-tag' => 'color: {{VALUE}};',
 				],
 				'condition' => [
 					'show_title' => ['yes'],
@@ -552,7 +555,7 @@ class Pagepiling extends Widget_Base {
                 'label'     => esc_html__('First Word Color', 'bdthemes-prime-slider') . BDTPS_NC,
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-main-title .bdt-title-tag .frist-word' => 'color: {{VALUE}}; -webkit-text-stroke-color: {{VALUE}};',
+                    '{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-main-title .bdt-title-tag .frist-word' => 'color: {{VALUE}};',
                 ],
                 'condition' => [
 					'show_title' => ['yes'],
@@ -566,6 +569,25 @@ class Pagepiling extends Widget_Base {
 				'name' => 'text_shadow',
 				'label' => __( 'Text Shadow', 'plugin-domain' ) . BDTPS_NC,
 				'selector' => '{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-title-tag',
+				'condition' => [
+					'show_title' => ['yes'],
+				],
+			]
+		);
+
+		$this->add_group_control(
+			Group_Control_Text_Stroke::get_type(),
+			[
+				'name' => 'title_text_stroke',
+				'selector' => '{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-main-title .bdt-title-tag',
+				'fields_options' => [
+                    'text_stroke_type' => [
+                        'label' => esc_html__( 'Text Stroke', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
+                    ],
+                ],
+				'condition' => [
+					'show_title' => ['yes'],
+				],
 			]
 		);
 
@@ -1125,7 +1147,7 @@ class Pagepiling extends Widget_Base {
 		$this->add_responsive_control(
 			'slide_navigation_width',
 			[
-				'label' => esc_html__('Width', 'bdthemes-prime-slider'),
+				'label' => esc_html__('Width', 'bdthemes-prime-slider') . BDTPS_PC,
 				'type'  => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
@@ -1141,7 +1163,7 @@ class Pagepiling extends Widget_Base {
 		$this->add_responsive_control(
 			'slide_navigation_height',
 			[
-				'label' => esc_html__('Height', 'bdthemes-prime-slider'),
+				'label' => esc_html__('Height', 'bdthemes-prime-slider') . BDTPS_PC,
 				'type'  => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
