@@ -5,11 +5,11 @@ Tags: elementor, prime slider, modern slider, slider addons, elementor addons, d
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 5.6.42
-Stable tag: 3.2.0
+Stable tag: 3.3.0
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.8.1
+Elementor tested up to: 3.9.2
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -98,6 +98,7 @@ More free widgets & extensions are coming soon...
 0. **[Avatar](https://primeslider.pro/demo/avatar/)** - The Avatar Slider widget makes it possible to build creative image slider with a breath-taking interface that shows how your sliders can surpass the norm. Get your hands on a truly game changer slider widget for WordPress and take your website to the next level.
 0. **[Crossroad](https://primeslider.pro/demo/crossroad/)** - Looking for something fun? The Crossroad Slider widget is the craziest looking slider you will ever find owned by the Prime Slider plugin. Now you can display slider posts in a marveled way using a totally new concept of art. See the demo
 0. **[Custom](https://primeslider.pro/demo/custom/)** - You can make any design by this slider. Create your template then select in the custom slider that's it.
+0. **[Escape](https://primeslider.pro/demo/escape/)** - The kind of minimalistic slider that presents a nice collaboration of image and text with a fragment of the next slide on the line. The overhead navigation controls make the interface standout among others.
 0. **[Flexure](https://primeslider.pro/demo/flexure/)** - Flexure is a full-width slider widget with an eye-catchy background synchronization. It has a tab-like layout that changes the background images by simply hovering over the titles. See the demo
 0. **[Fluent](https://primeslider.pro/demo/fluent/)** - You can make brand new blogging slider with this widget. it's support post query so you can show your post by query.
 0. **[Fortune](https://primeslider.pro/demo/fortune/)** - 
@@ -107,6 +108,7 @@ More free widgets & extensions are coming soon...
 0. **[Paranoia](https://primeslider.pro/demo/paranoia/)** - Up for an eccentric post layout for your blogging website? The Paranoia slider widget is a totally unique concept for blogs with a fun and interesting post layout animation to boost your user experience. See the demo
 0. **[Pieces](https://primeslider.pro/demo/pieces/)** - Ready for the futuristic slider for your blog site? Grab Pieces slider and bend the rules of graphics and animation into a fun and super amazing slider interface.
 0. **[Prism](https://primeslider.pro/demo/prism/)** - The Prism slider presents a dignified post layout having a pristine background graphic and centered item image to drag the focus of your visitors on your product into your WordPress website. Make your website go viral with the awesome Prism slider widget for WordPress.
+0. **[Coddle](https://primeslider.pro/demo/coddle/)** - 
 0. **[Reveal](https://primeslider.pro/demo/reveal/)** - The Reveal slider has been developed to deliver content with active reveal transitions to pique user interest and boost your overall user engagement. The slider interface packs a lot of animation properties but easier to operate
 0. **[Remote Arrows](https://primeslider.pro/demo/remote-arrows/)** - You can use remote arrows to transfer the slider span control away from any WordPress slider and switch the navigation controls remotely. It's a widget that lets you separate the navigation from sliders and present it in a different way to the users.
 0. **[Remote Fraction](https://primeslider.pro/demo/remote-fraction/)** - The Fraction navigation is a trend in web design. With Remote Fraction widget, you can easily attach the fraction feature to any slider regardless of the slider's placement or distance with the widget. Useful for making bold interfaces. 
@@ -186,6 +188,19 @@ e.g.
 2. Activate the plugin through the 'Plugins' menu in WordPress
 
 == Changelog ==
+
+
+= 3.4.0 [17th January 2023] =
+
+* Added: Coddle widget added
+* Fixed: Elementor v3.10.0 compatibility issue fixed
+
+= 3.3.0 [5th January 2023] =
+
+* Added: Escape widget added
+* Added: Hide Title Count Text option added in Flexure widget
+* Added: Social Share Us switcher added in General Slider widget (Thanks to Sasa Ristic)
+* Fixed: Text active color issue fixed in Sniper widget
 
 = 3.2.0 [16th November 2022] =
 

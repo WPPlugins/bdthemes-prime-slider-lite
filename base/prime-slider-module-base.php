@@ -1,9 +1,10 @@
 <?php
+
 namespace PrimeSlider\Base;
 
 use PrimeSlider\Prime_Slider_Loader;
 
-if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 abstract class Prime_Slider_Module_Base {
 
@@ -30,7 +31,7 @@ abstract class Prime_Slider_Module_Base {
 	 */
 	public function __clone() {
 		// Cloning instances of the class is forbidden
-		_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'bdthemes-prime-slider' ), '1.0.0' );
+		_doing_it_wrong(__FUNCTION__, esc_html__('Cheatin&#8217; huh?', 'bdthemes-prime-slider'), '1.0.0');
 	}
 
 	/**
@@ -41,7 +42,7 @@ abstract class Prime_Slider_Module_Base {
 	 */
 	public function __wakeup() {
 		// Unserializing instances of the class is forbidden
-		_doing_it_wrong( __FUNCTION__, esc_html__( 'Cheatin&#8217; huh?', 'bdthemes-prime-slider' ), '1.0.0' );
+		_doing_it_wrong(__FUNCTION__, esc_html__('Cheatin&#8217; huh?', 'bdthemes-prime-slider'), '1.0.0');
 	}
 
 	public static function is_active() {
@@ -56,11 +57,11 @@ abstract class Prime_Slider_Module_Base {
 	 * @return static
 	 */
 	public static function instance() {
-		if ( empty( static::$_instances[ static::class_name() ] ) ) {
-			static::$_instances[ static::class_name() ] = new static();
+		if (empty(static::$_instances[static::class_name()])) {
+			static::$_instances[static::class_name()] = new static();
 		}
 
-		return static::$_instances[ static::class_name() ];
+		return static::$_instances[static::class_name()];
 	}
 
 	abstract public function get_name();
@@ -74,31 +75,29 @@ abstract class Prime_Slider_Module_Base {
 	}
 
 	public function __construct() {
-		$this->reflection = new \ReflectionClass( $this );
+		$this->reflection = new \ReflectionClass($this);
 
-		add_action( 'elementor/widgets/widgets_registered', [ $this, 'init_widgets' ] );
+		add_action('elementor/widgets/register', [$this, 'init_widgets']);
 	}
 
 	public function init_widgets() {
 		$widget_manager = Prime_Slider_Loader::elementor()->widgets_manager;
 
-		foreach ( $this->get_widgets() as $widget ) {
+		foreach ($this->get_widgets() as $widget) {
 			$class_name = $this->reflection->getNamespaceName() . '\Widgets\\' . $widget;
-			$widget_manager->register_widget_type( new $class_name() );
+			$widget_manager->register(new $class_name());
 		}
 	}
 
-	public function add_component( $id, $instance ) {
-		$this->components[ $id ] = $instance;
+	public function add_component($id, $instance) {
+		$this->components[$id] = $instance;
 	}
 
-	public function get_component( $id ) {
-		if ( isset( $this->components[ $id ] ) ) {
-			return $this->components[ $id ];
+	public function get_component($id) {
+		if (isset($this->components[$id])) {
+			return $this->components[$id];
 		}
 
 		return false;
 	}
 }
-
-

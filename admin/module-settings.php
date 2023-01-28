@@ -54,6 +54,17 @@ class ModuleService {
                 ],
 
                 [
+                    'name'         => 'coddle',
+                    'label'        => esc_html__('Coddle', 'bdthemes-prime-slider'),
+                    'type'         => 'checkbox',
+                    'default'      => "off",
+                    'widget_type'  => 'pro',
+                    'content_type' => 'static new',
+                    'demo_url'     => 'https://primeslider.pro/demo/coddle/',
+                    'video_url'    => '',
+                ],
+
+                [
                     'name'         => 'crossroad',
                     'label'        => esc_html__('Crossroad', 'bdthemes-prime-slider'),
                     'type'         => 'checkbox',
@@ -106,6 +117,17 @@ class ModuleService {
                     'widget_type'  => 'free',
                     'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/elysium/',
+                    'video_url'    => '',
+                ],
+
+                [
+                    'name'         => 'escape',
+                    'label'        => esc_html__('Escape', 'bdthemes-prime-slider'),
+                    'type'         => 'checkbox',
+                    'default'      => "off",
+                    'widget_type'  => 'pro',
+                    'content_type' => 'static new',
+                    'demo_url'     => 'https://primeslider.pro/demo/escape/',
                     'video_url'    => '',
                 ],
 

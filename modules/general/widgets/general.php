@@ -221,6 +221,14 @@ class General extends Widget_Base
             '_skin' => '',
         ],
         ] );
+        $this->add_control( 'show_share_us', [
+            'label'     => esc_html__( 'Show Share Us', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'condition' => [
+            '_skin' => [ 'crelly' ],
+        ],
+        ] );
         $this->add_control( 'show_social_icon', [
             'label'     => esc_html__( 'Show Social Icon', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::SWITCHER,
@@ -1702,9 +1710,17 @@ class General extends Widget_Base
         
         if ( $label ) {
             ?>
-				<h3><?php 
-            esc_html_e( 'Share Us', 'bdthemes-prime-slider' );
-            ?></h3>
+				<?php 
+            
+            if ( '' !== $settings['show_share_us'] ) {
+                ?>
+					<h3><?php 
+                esc_html_e( 'Share Us', 'bdthemes-prime-slider' );
+                ?></h3>
+				<?php 
+            }
+            
+            ?>
 			<?php 
         }
         
@@ -1899,7 +1915,7 @@ class General extends Widget_Base
     {
         $match = [];
         $id = ( preg_match( '%(?:youtube(?:-nocookie)?\\.com/(?:[^/]+/.+/|(?:v|e(?:mbed)?)/|.*[?&]v=)|youtu\\.be/)([^"&?/ ]{11})%i', $link['youtube_link'], $match ) ? $match[1] : false );
-        $url = '//www.youtube.com/embed/' . $id . '?autoplay=1&amp;controls=0&amp;showinfo=0&amp;rel=0&amp;loop=1&amp;modestbranding=1&amp;wmode=transparent&amp;playsinline=1&playlist=' . $id;
+        $url = '//www.youtube.com/embed/' . $id . '?autoplay=1&amp;mute=1&amp;controls=0&amp;showinfo=0&amp;rel=0&amp;loop=1&amp;modestbranding=1&amp;wmode=transparent&amp;playsinline=1&playlist=' . $id;
         ?>
 		<iframe src="<?php 
         echo  esc_url( $url ) ;

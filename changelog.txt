@@ -1,3 +1,25 @@
+## 3.4.0 [17th January 2023]
+
+### Added
+
+- Coddle widget added
+
+### Fixed
+
+- Elementor v3.10.0 compatibility issue fixed
+
+## 3.3.0 [5th January 2023]
+
+### Added
+
+- Escape widget added
+- Hide Title Count Text option added in Flexure widget
+- Social Share Us switcher added in General Slider widget (Thanks to Sasa Ristic)  
+
+### Fixed
+
+- Text active color issue fixed in Sniper widget
+
 ## 3.2.0 [16th November 2022]
 
 ### Added
