@@ -56,14 +56,13 @@ class Skin_Folio extends Elementor_Skin_Base
                 ?>
             </div>
             <div class="bdt-meta-author">
-              <span class="bdt-author bdt-text-capitalize"><?php 
+              <span class="bdt-author bdt-text-capitalize">
+                <strong><?php 
                 esc_html_e( 'Written by&nbsp;', 'bdthemes-prime-slider' );
+                ?></strong><br>
+                <?php 
                 echo  esc_attr( get_the_author() ) ;
-                ?> </span><br>
-              <span><?php 
-                esc_html_e( 'On&nbsp;', 'bdthemes-prime-slider' );
-                echo  get_the_date() ;
-                ?></span>
+                ?> </span>
             </div>
           </div>
         <?php 
@@ -84,9 +83,9 @@ class Skin_Folio extends Elementor_Skin_Base
               </div>
               <div class="bdt-meta-text">
                 <span>
-                  <?php 
+                  <strong><?php 
                 esc_html_e( 'Published on', 'bdthemes-prime-slider' );
-                ?> <br> <?php 
+                ?></strong><br> <?php 
                 echo  get_the_date() ;
                 ?>
                 </span>
@@ -111,9 +110,9 @@ class Skin_Folio extends Elementor_Skin_Base
               </div>
               <div class="bdt-meta-text">
                 <span>
-                  <?php 
+                  <strong><?php 
                 esc_html_e( 'Comments By', 'bdthemes-prime-slider' );
-                ?><br>
+                ?></strong><br>
                   <?php 
                 echo  get_comments_number() ;
                 ?>

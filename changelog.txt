@@ -1,3 +1,13 @@
+## 3.4.1 [28th January 2023]
+
+### Added
+
+- Blog widget skin design improved and some new control added
+
+### Fixed
+
+- Pacific widget some minor issue fixed
+
 ## 3.4.0 [17th January 2023]
 
 ### Added

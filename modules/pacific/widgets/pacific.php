@@ -883,13 +883,13 @@ class Pacific extends Widget_Base
         $this->add_render_attribute(
             'slider-title',
             'data-swiper-parallax',
-            '-200',
+            '-300',
             true
         );
         $this->add_render_attribute(
             'slider-title',
             'data-swiper-parallax-duration',
-            '800',
+            '700',
             true
         );
         $titleClass = $this->get_render_attribute_string( 'slider-title' );
@@ -1250,7 +1250,7 @@ class Pacific extends Widget_Base
         
         ?>
 
-				<div class="bdt-button-wrap"  data-swiper-parallax="-100" data-swiper-parallax-duration="1000">
+				<div class="bdt-button-wrap"  data-swiper-parallax="-300" data-swiper-parallax-duration="900">
 					<?php 
         
         if ( $settings['show_read_more'] ) {
@@ -1261,7 +1261,7 @@ class Pacific extends Widget_Base
 							<span class="bdt-btn-text"><?php 
             echo  esc_html__( $settings['read_more_text'] ) ;
             ?></span>
-							<span class="bdt-icon eicon-plus"></span>
+							<span class="bdt-readmore-icon eicon-plus"></span>
 						</a>
 					<?php 
         }

@@ -5,11 +5,11 @@ Tags: elementor, prime slider, modern slider, slider addons, elementor addons, d
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 5.6.42
-Stable tag: 3.3.0
+Stable tag: 3.4.1
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.9.2
+Elementor tested up to: 3.10.1
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -108,7 +108,7 @@ More free widgets & extensions are coming soon...
 0. **[Paranoia](https://primeslider.pro/demo/paranoia/)** - Up for an eccentric post layout for your blogging website? The Paranoia slider widget is a totally unique concept for blogs with a fun and interesting post layout animation to boost your user experience. See the demo
 0. **[Pieces](https://primeslider.pro/demo/pieces/)** - Ready for the futuristic slider for your blog site? Grab Pieces slider and bend the rules of graphics and animation into a fun and super amazing slider interface.
 0. **[Prism](https://primeslider.pro/demo/prism/)** - The Prism slider presents a dignified post layout having a pristine background graphic and centered item image to drag the focus of your visitors on your product into your WordPress website. Make your website go viral with the awesome Prism slider widget for WordPress.
-0. **[Coddle](https://primeslider.pro/demo/coddle/)** - 
+0. **[Coddle](https://primeslider.pro/demo/coddle/)** - Your visitors will fall in love with the Coddle slider as it presents a full-width interface while having eye pleasing background synchronization, text to image alignment, animated text and slides, and an innovative navigation bar. Use it and make your landing page more awesome.
 0. **[Reveal](https://primeslider.pro/demo/reveal/)** - The Reveal slider has been developed to deliver content with active reveal transitions to pique user interest and boost your overall user engagement. The slider interface packs a lot of animation properties but easier to operate
 0. **[Remote Arrows](https://primeslider.pro/demo/remote-arrows/)** - You can use remote arrows to transfer the slider span control away from any WordPress slider and switch the navigation controls remotely. It's a widget that lets you separate the navigation from sliders and present it in a different way to the users.
 0. **[Remote Fraction](https://primeslider.pro/demo/remote-fraction/)** - The Fraction navigation is a trend in web design. With Remote Fraction widget, you can easily attach the fraction feature to any slider regardless of the slider's placement or distance with the widget. Useful for making bold interfaces. 
@@ -189,6 +189,11 @@ e.g.
 
 == Changelog ==
 
+
+= 3.4.1 [28th January 2023] =
+
+* Added: Blog widget skin design improved and some new control added
+* Fixed: Pacific widget some minor issue fixed
 
 = 3.4.0 [17th January 2023] =
 

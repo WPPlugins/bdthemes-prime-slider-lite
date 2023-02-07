@@ -188,6 +188,7 @@ class Blog extends Widget_Base
             'condition' => [
             '_skin!' => [ 'zinest', 'folio' ],
         ],
+            'separator' => 'before',
         ] );
         $this->add_control( 'button_text', [
             'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ) . BDTPS_PC,
@@ -206,6 +207,7 @@ class Blog extends Widget_Base
             'condition' => [
             '_skin!' => 'zinest',
         ],
+            'separator' => 'before',
         ] );
         $this->add_control( 'show_scroll_button', [
             'label'     => esc_html__( 'Show Scroll Button', 'bdthemes-prime-slider' ),
@@ -672,6 +674,10 @@ class Blog extends Widget_Base
             'selectors'      => [
             '{{WRAPPER}} .bdt-prime-slider .bdt-blog-text' => 'max-width: {{SIZE}}{{UNIT}};',
         ],
+            'condition'      => [
+            'show_excerpt' => 'yes',
+            '_skin!'       => 'zinest',
+        ],
         ] );
         $this->add_responsive_control( 'prime_slider_excerpt_spacing', [
             'label'     => esc_html__( 'Excerpt Spacing', 'bdthemes-prime-slider' ),
@@ -686,7 +692,8 @@ class Blog extends Widget_Base
             '{{WRAPPER}} .bdt-prime-slider .bdt-blog-text' => 'padding-bottom: {{SIZE}}{{UNIT}};',
         ],
             'condition' => [
-            'show_excerpt' => [ 'yes' ],
+            'show_excerpt' => 'yes',
+            '_skin!'       => 'zinest',
         ],
         ] );
         $this->end_controls_tab();
@@ -1041,7 +1048,7 @@ class Blog extends Widget_Base
         $this->end_controls_tabs();
         $this->end_controls_section();
         $this->start_controls_section( 'section_style_meta', [
-            'label'     => esc_html__( 'Slide Meta', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Meta', 'bdthemes-prime-slider' ),
             'tab'       => Controls_Manager::TAB_STYLE,
             'condition' => [
             'show_meta' => 'yes',
@@ -1063,10 +1070,9 @@ class Blog extends Widget_Base
             '_skin!' => 'folio',
         ],
         ] );
-        $this->add_control( 'meta_icon_heading', [
-            'label'     => __( 'Icon', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HEADING,
-            'separator' => 'before',
+        $this->start_controls_tabs( 'meta_style_tabs' );
+        $this->start_controls_tab( 'meta_style_icon', [
+            'label' => __( 'Icon', 'bdthemes-prime-slider' ),
         ] );
         $this->add_control( 'meta_icon_color', [
             'label'     => __( 'Color', 'bdthemes-prime-slider' ),
@@ -1111,10 +1117,9 @@ class Blog extends Widget_Base
             '{{WRAPPER}} .bdt-prime-slider .bdt-ps-meta .bdt-meta-icon' => 'margin-right: {{SIZE}}{{UNIT}};',
         ],
         ] );
-        $this->add_control( 'meta_text_heading', [
-            'label'     => __( 'Text', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::HEADING,
-            'separator' => 'before',
+        $this->end_controls_tab();
+        $this->start_controls_tab( 'meta_style_text', [
+            'label' => __( 'Text', 'bdthemes-prime-slider' ),
         ] );
         $this->add_control( 'meta_text_color', [
             'label'     => __( 'Color', 'bdthemes-prime-slider' ),
@@ -1128,9 +1133,11 @@ class Blog extends Widget_Base
             'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ) . BDTPS_NC,
             'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-meta .bdt-meta-text *',
         ] );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
         $this->end_controls_section();
         $this->start_controls_section( 'section_style_featured_post', [
-            'label'     => esc_html__( 'Featured Post', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Featured Post (Thumbs)', 'bdthemes-prime-slider' ),
             'tab'       => Controls_Manager::TAB_STYLE,
             'condition' => [
             'show_featured_post' => 'yes',
@@ -1248,7 +1255,7 @@ class Blog extends Widget_Base
             'label'     => __( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider-skin-folio .bdt-prime-slider-meta span' => 'color: {{VALUE}}',
+            '{{WRAPPER}} .bdt-prime-slider-skin-folio .bdt-prime-slider-meta *' => 'color: {{VALUE}}',
         ],
         ] );
         $this->end_controls_section();
@@ -1840,9 +1847,10 @@ class Blog extends Widget_Base
                 ?>
                                 </div>
                                 <div class="bdt-meta-text">
-                                    <span class="bdt-author bdt-text-capitalize"><?php 
+                                    <span class="bdt-author bdt-text-capitalize">
+                                        <strong><?php 
                 esc_html_e( 'Written by', 'bdthemes-prime-slider' );
-                ?><br>
+                ?></strong>
                                         <a href="<?php 
                 echo  get_author_posts_url( get_the_author_meta( 'ID' ) ) ;
                 ?>"><?php 
@@ -1868,9 +1876,10 @@ class Blog extends Widget_Base
                                 </div>
                                 <div class="bdt-meta-text">
                                     <span>
-                                        <?php 
+                                        <strong><?php 
                 esc_html_e( 'Published on', 'bdthemes-prime-slider' );
-                ?> <br> <?php 
+                ?></strong>
+                                        <?php 
                 echo  get_the_date() ;
                 ?>
                                     </span>
@@ -1893,9 +1902,9 @@ class Blog extends Widget_Base
                                 </div>
                                 <div class="bdt-meta-text">
                                     <span>
-                                        <?php 
+                                        <strong><?php 
                 esc_html_e( 'Comments By', 'bdthemes-prime-slider' );
-                ?><br>
+                ?></strong>
                                         <?php 
                 echo  get_comments_number() ;
                 ?>
