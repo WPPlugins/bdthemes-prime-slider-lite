@@ -67,9 +67,11 @@ class Elysium extends Widget_Base
     
     }
     
-    // public function get_custom_help_url() {
-    // 	return 'https://youtu.be/BH-0sfptHeQ';
-    // }
+    public function get_custom_help_url()
+    {
+        return 'https://youtu.be/S3c1G6AFGi0';
+    }
+    
     protected function register_controls()
     {
         $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
@@ -760,26 +762,29 @@ class Elysium extends Widget_Base
 		<?php 
     }
     
-    public function rendar_item_image( $item, $alt = '' )
+    public function rendar_item_image( $slide )
     {
         $settings = $this->get_settings_for_display();
-        $image_src = Group_Control_Image_Size::get_attachment_image_src( $item['image']['id'], 'thumbnail_size', $settings );
+        ?>
+		<div class="bdt-image-wrap">
+			<?php 
+        $thumb_url = Group_Control_Image_Size::get_attachment_image_src( $slide['image']['id'], 'thumbnail_size', $settings );
         
-        if ( $image_src ) {
-            $image_final_src = $image_src;
-        } elseif ( $item['image']['url'] ) {
-            $image_final_src = $item['image']['url'];
+        if ( !$thumb_url ) {
+            printf( '<img src="%1$s" alt="%2$s" class="bdt-img">', $slide['image']['url'], esc_html( $slide['title'] ) );
         } else {
-            return;
+            print wp_get_attachment_image(
+                $slide['image']['id'],
+                $settings['thumbnail_size_size'],
+                false,
+                [
+                'class' => 'bdt-img',
+                'alt'   => esc_html( $slide['title'] ),
+            ]
+            );
         }
         
         ?>
-		<div class="bdt-image-wrap">
-			<img class="bdt-img" src="<?php 
-        echo  esc_url( $image_final_src ) ;
-        ?>" alt="<?php 
-        echo  esc_html( $alt ) ;
-        ?>">
 		</div>
 		<?php 
     }
@@ -804,7 +809,7 @@ class Elysium extends Widget_Base
 
             <div class="bdt-item swiper-slide">
 					<?php 
-            $this->rendar_item_image( $slide, $slide['title'] );
+            $this->rendar_item_image( $slide );
             ?>
 
 					<div class="bdt-content">

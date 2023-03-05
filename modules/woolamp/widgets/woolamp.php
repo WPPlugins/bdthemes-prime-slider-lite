@@ -30,7 +30,7 @@ class Woolamp extends Widget_Base
     
     public function get_title()
     {
-        return BDTPS . esc_html__( 'Woolamp', 'bdthemes-prime-slider' );
+        return BDTPS . esc_html__( 'WooLamp', 'bdthemes-prime-slider' );
     }
     
     public function get_icon()

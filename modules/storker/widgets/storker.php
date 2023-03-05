@@ -1423,7 +1423,7 @@ class Storker extends Widget_Base
         <div <?php 
         $this->print_render_attribute_string( 'prime-slider-storker' );
         ?>>
-            <div class="swiper-container">
+            <div class="swiper-container swiper">
                 <div class="swiper-wrapper">
                 <?php 
     }
@@ -1567,7 +1567,7 @@ class Storker extends Widget_Base
         }
         $this->render_footer();
         ?>
-            <div thumbsSlider="" class="swiper-container bdt-storker-thumbs reveal-muted">
+            <div thumbsSlider="" class="swiper-container swiper bdt-storker-thumbs reveal-muted">
                 <div class="swiper-wrapper">
                     <?php 
         while ( $wp_query->have_posts() ) {

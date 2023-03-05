@@ -1,15 +1,15 @@
 === Prime Slider - Addons For Elementor (Revolution of a slider, Hero Slider, Media Slider, Drag Drop Slider, Video Slider, Product Slider, Ecommerce Slider) ===
-Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, sohanurrahman, rakibulpk, muhammadasik
+Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, sohanurrahman, rakibulpk, muhammadasik, freemius
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 5.6.42
-Stable tag: 3.4.1
+Stable tag: 3.5.3
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.10.1
+Elementor tested up to: 3.11.1
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -101,7 +101,7 @@ More free widgets & extensions are coming soon...
 0. **[Escape](https://primeslider.pro/demo/escape/)** - The kind of minimalistic slider that presents a nice collaboration of image and text with a fragment of the next slide on the line. The overhead navigation controls make the interface standout among others.
 0. **[Flexure](https://primeslider.pro/demo/flexure/)** - Flexure is a full-width slider widget with an eye-catchy background synchronization. It has a tab-like layout that changes the background images by simply hovering over the titles. See the demo
 0. **[Fluent](https://primeslider.pro/demo/fluent/)** - You can make brand new blogging slider with this widget. it's support post query so you can show your post by query.
-0. **[Fortune](https://primeslider.pro/demo/fortune/)** - 
+0. **[Fortune](https://primeslider.pro/demo/fortune/)** - Do you need more than a slider to create a better expression of your website? The Fortune slider widget is exactly what you want to get. This is a WordPress slider that combines the essence of art and creativity to display content more vibrantly as well as let your visitors enjoy navigating your posts, products, and information you are serving.
 0. **[Knily](https://primeslider.pro/demo/knily/)** - Knily slider is a full-width slider widget, packed with a wide base display and floating thumb tabs. This slider can occupy your hero section to show your most treasured post with style. See the demo
 0. **[Marble](https://primeslider.pro/demo/marble/)** - Marble base slider is a unique and tricky slider widget that presents your posts resembling a horizontal timeline. The whole slider can be customized to perfectly fit as a featured section on your site. See the demo
 0. **[Monster](https://primeslider.pro/demo/monster/)** - The Monster slider comes with a coverflow carousel layout by default. It has a minimalistic content delivery with a full-width section coverage. Best for featuring products or posts. See the demo
@@ -114,6 +114,7 @@ More free widgets & extensions are coming soon...
 0. **[Remote Fraction](https://primeslider.pro/demo/remote-fraction/)** - The Fraction navigation is a trend in web design. With Remote Fraction widget, you can easily attach the fraction feature to any slider regardless of the slider's placement or distance with the widget. Useful for making bold interfaces. 
 0. **[Remote Pagination](https://primeslider.pro/demo/remote-pagination/)** - The pagination feature displays the number of posts remained in the query. With the Remote Pagination widget, you can display those numbers by simply taking over the controls from any sliders on your webpage.
 0. **[Remote Thumbs](https://primeslider.pro/demo/remote-thumbs/)** - Thumb galleries make a slider more fun to use and easy to see what's coming next. The remote thumb widget helps you link a thumb gallery to any sliders on your page by overriding the slider controls. Suitable for making galleries more interactive.
+0. **[Woo HotSpot](https://primeslider.pro/demo/woohotspot/)** - Make your product more detailed with Woo HotSpot. by this widget now you can mark many parts of one single image. It is much helpful for woocommerce store specially who sells custom products.
 
 == Pro Version 3rd Party Widgets 🔥 ==
 
@@ -187,8 +188,32 @@ e.g.
 1. Upload `plugin-name.php` to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 
+https://youtu.be/XjFiW5rFrac
+
+
 == Changelog ==
 
+= 3.5.3 [20th February 2023] =
+
+* Added: Isolate, skin slice, skin locate, Blog, skin folio, Fluent icon color issue fixed
+* Added: Lazy loading compatibility added in avatar, elysium, Escape, Fortune, Isolate, Monster, Sniper, Tango, Coddle, Fiestar, Knily, Marble, Mercury, Pacific, Rubix, Vertex widgets
+
+= 3.5.2 [16th February 2023] =
+
+* Added: Swiper Library v8.4.5 compatibility added
+
+= 3.5.1 [14th February 2023] =
+
+* Added: Woo HotSpot widget slider feature added (Pro)
+* Added: Shape color added in coddle widget
+* Fixed: Coddle widget lightbox issue fixed
+
+= 3.5.0 [7th February 2023] =
+
+* Added: Woohotspot widget added (Pro)
+* Added: Featured post query option added in Blog skin zinest widget
+* Added: Social icon & scroll down horizontal spacing option added in general widget
+* Fixed: General widget social color issue fixed
 
 = 3.4.1 [28th January 2023] =
 

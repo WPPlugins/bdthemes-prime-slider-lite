@@ -691,24 +691,25 @@ class Mercury extends Widget_Base
         return $query;
     }
     
-    public function render_image( $image_id, $size )
+    public function render_image( $post_id, $size )
     {
         $placeholder_image_src = Utils::get_placeholder_image_src();
-        $image_src = wp_get_attachment_image_src( $image_id, $size );
+        $image_src = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), $size );
         
         if ( !$image_src ) {
-            $image_src = $placeholder_image_src;
+            printf( '<img src="%1$s" alt="%2$s" class="bdt-img swiper-lazy">', $placeholder_image_src, esc_html( get_the_title() ) );
         } else {
-            $image_src = $image_src[0];
+            print wp_get_attachment_image(
+                get_post_thumbnail_id(),
+                $size,
+                false,
+                [
+                'class' => 'bdt-img swiper-lazy',
+                'alt'   => esc_html( get_the_title() ),
+            ]
+            );
         }
-        
-        ?>
-            <img class="bdt-img swiper-lazy" src="<?php 
-        echo  esc_url( $image_src ) ;
-        ?>" alt="<?php 
-        echo  esc_attr( get_the_title() ) ;
-        ?>">
-            <?php 
+    
     }
     
     public function render_title()
@@ -920,7 +921,7 @@ class Mercury extends Widget_Base
             <div <?php 
         $this->print_render_attribute_string( 'prime-slider-mercury' );
         ?>>
-                <div class="swiper-container bdt-image-slider">
+                <div class="swiper-container swiper bdt-image-slider">
                     <div class="swiper-wrapper">
             <?php 
     }
@@ -1026,7 +1027,7 @@ class Mercury extends Widget_Base
         ?>>
                 <div class="bdt-img-wrap" data-reveal="reveal-active">
                     <?php 
-        $this->render_image( get_post_thumbnail_id( $post_id ), $image_size );
+        $this->render_image( $post_id, $image_size );
         ?>
                 </div>
             </div>
@@ -1052,7 +1053,7 @@ class Mercury extends Widget_Base
         }
         $this->render_footer();
         ?>
-                <div thumbsSlider="" class="swiper-container bdt-content-slider">
+                <div thumbsSlider="" class="swiper-container swiper bdt-content-slider">
                     <div class="swiper-wrapper">
                         <?php 
         while ( $wp_query->have_posts() ) {

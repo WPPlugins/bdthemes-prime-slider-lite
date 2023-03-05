@@ -28,7 +28,7 @@ class Woocircle extends Widget_Base {
 	}
 
 	public function get_title() {
-		return BDTPS . esc_html__('Woocircle', 'bdthemes-prime-slider');
+		return BDTPS . esc_html__('WooCircle', 'bdthemes-prime-slider');
 	}
 
 	public function get_icon() {

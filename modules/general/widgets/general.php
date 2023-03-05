@@ -1283,7 +1283,7 @@ class General extends Widget_Base
         ],
         ] );
         $this->add_responsive_control( 'social_icon_spacing', [
-            'label'     => esc_html__( 'Icon Spacing', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Icon Space Between', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::SLIDER,
             'range'     => [
             'px' => [
@@ -1298,7 +1298,7 @@ class General extends Widget_Base
         ],
         ] );
         $this->add_responsive_control( 'skin_social_icon_spacing', [
-            'label'     => esc_html__( 'Icon Spacing', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Icon Space Between', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::SLIDER,
             'range'     => [
             'px' => [
@@ -1310,6 +1310,22 @@ class General extends Widget_Base
         ],
             'condition' => [
             '_skin' => [ 'crelly', 'meteor' ],
+        ],
+        ] );
+        $this->add_responsive_control( 'social_icon_left_spacing', [
+            'label'     => esc_html__( 'Horizontal Spacing', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SLIDER,
+            'range'     => [
+            'px' => [
+            'min' => 0,
+            'max' => 300,
+        ],
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon' => 'left: {{SIZE}}{{UNIT}};',
+        ],
+            'condition' => [
+            '_skin' => '',
         ],
         ] );
         $this->add_control( 'social_background_color', [
@@ -1382,6 +1398,22 @@ class General extends Widget_Base
             'name'     => 'scroll_button_typography',
             'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
             'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down span',
+        ] );
+        $this->add_responsive_control( 'scroll_down_spacing', [
+            'label'     => esc_html__( 'Horizontal Spacing', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SLIDER,
+            'range'     => [
+            'px' => [
+            'min' => 0,
+            'max' => 300,
+        ],
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down' => 'right: {{SIZE}}{{UNIT}};',
+        ],
+            'condition' => [
+            '_skin' => '',
+        ],
         ] );
         $this->end_controls_tab();
         $this->start_controls_tab( 'tab_scroll_button_hover', [
@@ -1461,6 +1493,14 @@ class General extends Widget_Base
             '_skin!'                 => [ 'meteor' ],
         ],
         ] );
+        $this->add_control( 'dot_heading', [
+            'label'     => __( 'D O T S', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::HEADING,
+            'condition' => [
+            'show_navigation_dots' => [ 'yes' ],
+        ],
+            'separator' => 'before',
+        ] );
         $this->add_control( 'dot_color', [
             'label'     => __( 'Dot Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
@@ -1471,7 +1511,6 @@ class General extends Widget_Base
             'show_navigation_dots' => [ 'yes' ],
             '_skin!'               => [ 'meteor', 'crelly' ],
         ],
-            'separator' => 'before',
         ] );
         $this->add_control( 'active_dot_color', [
             'label'     => __( 'Active Dot Color', 'bdthemes-prime-slider' ),
@@ -1521,7 +1560,7 @@ class General extends Widget_Base
         ],
         ] );
         $this->add_responsive_control( 'navigation_dots_spacing', [
-            'label'     => __( 'Dots Spacing', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'label'     => __( 'Dots Space Between', 'bdthemes-prime-slider' ) . BDTPS_NC,
             'type'      => Controls_Manager::SLIDER,
             'range'     => [
             'px' => [
@@ -1531,6 +1570,40 @@ class General extends Widget_Base
         ],
             'selectors' => [
             '{{WRAPPER}} .bdt-prime-slider-skin-general .bdt-slideshow-nav li' => 'margin-right: {{SIZE}}px;',
+        ],
+            'condition' => [
+            'show_navigation_dots' => [ 'yes' ],
+            '_skin'                => '',
+        ],
+        ] );
+        $this->add_responsive_control( 'navigation_dots_h_spacing', [
+            'label'     => __( 'Dots Horizontal Spacing', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SLIDER,
+            'range'     => [
+            'px' => [
+            'min' => 0,
+            'max' => 300,
+        ],
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-nav' => 'left: {{SIZE}}px;',
+        ],
+            'condition' => [
+            'show_navigation_dots' => [ 'yes' ],
+            '_skin'                => '',
+        ],
+        ] );
+        $this->add_responsive_control( 'navigation_dots_v_spacing', [
+            'label'     => __( 'Dots Vertical Spacing', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SLIDER,
+            'range'     => [
+            'px' => [
+            'min' => 0,
+            'max' => 300,
+        ],
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-nav' => 'margin-bottom: {{SIZE}}px;',
         ],
             'condition' => [
             'show_navigation_dots' => [ 'yes' ],

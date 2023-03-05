@@ -328,7 +328,7 @@ class Skin_Locate extends Elementor_Skin_Base
             ?>
         
                                 <?php 
-            $this->parent->rendar_item_image( $slide, $slide['title'] );
+            $this->parent->rendar_item_image( $slide );
             ?>
         
                             <?php 

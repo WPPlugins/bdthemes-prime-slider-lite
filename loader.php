@@ -294,7 +294,7 @@ class Prime_Slider_Loader
             'bdt-uikit',
             BDTPS_ASSETS_URL . 'css/bdt-uikit' . $direction_suffix . '.css',
             [],
-            '3.2'
+            '3.15.1'
         );
         wp_enqueue_style(
             'prime-slider-site',
@@ -321,7 +321,7 @@ class Prime_Slider_Loader
             'bdt-uikit',
             BDTPS_ASSETS_URL . 'js/bdt-uikit.min.js',
             [ 'jquery' ],
-            '3.2'
+            '3.15.1'
         );
         wp_enqueue_script(
             'prime-slider-site',

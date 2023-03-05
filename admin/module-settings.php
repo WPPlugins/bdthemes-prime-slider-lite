@@ -37,9 +37,9 @@ class ModuleService {
                     'type'         => 'checkbox',
                     'default'      => "off",
                     'widget_type'  => 'pro',
-                    'content_type' => 'static new',
+                    'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/avatar/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/qmNOWgzTt_Q',
                 ],
 
                 [
@@ -61,7 +61,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'static new',
                     'demo_url'     => 'https://primeslider.pro/demo/coddle/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/mgT1NMMBEFA',
                 ],
 
                 [
@@ -117,7 +117,7 @@ class ModuleService {
                     'widget_type'  => 'free',
                     'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/elysium/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/S3c1G6AFGi0',
                 ],
 
                 [
@@ -128,7 +128,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'static new',
                     'demo_url'     => 'https://primeslider.pro/demo/escape/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/WTqtALRdhDc',
                 ],
 
                 [
@@ -181,7 +181,7 @@ class ModuleService {
                     'type'         => 'checkbox',
                     'default'      => "off",
                     'widget_type'  => 'pro',
-                    'content_type' => 'static new',
+                    'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/fortune/',
                     'video_url'    => '',
                 ],
@@ -346,7 +346,7 @@ class ModuleService {
                     'type'         => 'checkbox',
                     'default'      => "off",
                     'widget_type'  => 'pro',
-                    'content_type' => 'others new',
+                    'content_type' => 'others',
                     'demo_url'     => 'https://primeslider.pro/demo/remote-arrows/',
                     'video_url'    => '',
                 ],
@@ -357,7 +357,7 @@ class ModuleService {
                     'type'         => 'checkbox',
                     'default'      => "off",
                     'widget_type'  => 'pro',
-                    'content_type' => 'others new',
+                    'content_type' => 'others',
                     'demo_url'     => 'https://primeslider.pro/demo/remote-fraction/',
                     'video_url'    => '',
                 ],
@@ -368,7 +368,7 @@ class ModuleService {
                     'type'         => 'checkbox',
                     'default'      => "off",
                     'widget_type'  => 'pro',
-                    'content_type' => 'others new',
+                    'content_type' => 'others',
                     'demo_url'     => 'https://primeslider.pro/demo/remote-pagination/',
                     'video_url'    => '',
                 ],
@@ -379,7 +379,7 @@ class ModuleService {
                     'type'         => 'checkbox',
                     'default'      => "off",
                     'widget_type'  => 'pro',
-                    'content_type' => 'others new',
+                    'content_type' => 'others',
                     'demo_url'     => 'https://primeslider.pro/demo/remote-thumbs/',
                     'video_url'    => '',
                 ],
@@ -446,7 +446,7 @@ class ModuleService {
                     'type'         => 'checkbox',
                     'default'      => "off",
                     'widget_type'  => 'free',
-                    'content_type' => 'static new',
+                    'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/sniper/',
                     'video_url'    => '',
                 ],
@@ -468,7 +468,7 @@ class ModuleService {
                     'type'         => 'checkbox',
                     'default'      => "off",
                     'widget_type'  => 'free',
-                    'content_type' => 'static new',
+                    'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/tango/',
                     'video_url'    => '',
                 ],
@@ -493,6 +493,16 @@ class ModuleService {
                     'content_type' => 'post carousel',
                     'demo_url'     => 'https://primeslider.pro/demo/vertex/',
                     'video_url'    => 'https://youtu.be/ktEB9YdU8A8',
+                ],
+                [
+                    'name'         => 'woohotspot',
+                    'label'        => esc_html__('Woo HotSpot', 'bdthemes-prime-slider'),
+                    'type'         => 'checkbox',
+                    'default'      => "off",
+                    'widget_type'  => 'pro',
+                    'content_type' => 'ecommerce new',
+                    'demo_url'     => 'https://primeslider.pro/demo/woohotspot/',
+                    'video_url'    => '',
                 ],
             ]
         ];
@@ -525,7 +535,7 @@ class ModuleService {
 
         $settings_fields['prime_slider_third_party_widget'][]  = [
             'name'         => 'woocircle',
-            'label'        => esc_html__('Woocircle', 'bdthemes-prime-slider'),
+            'label'        => esc_html__('WooCircle', 'bdthemes-prime-slider'),
             'type'         => 'checkbox',
             'default'      => "off",
             'widget_type'  => 'free',
@@ -538,7 +548,7 @@ class ModuleService {
 
         $settings_fields['prime_slider_third_party_widget'][]  = [
             'name'         => 'wooexpand',
-            'label'        => esc_html__('Wooexpand', 'bdthemes-prime-slider'),
+            'label'        => esc_html__('WooExpand', 'bdthemes-prime-slider'),
             'type'         => 'checkbox',
             'default'      => "on",
             'widget_type'  => 'pro',
@@ -551,7 +561,7 @@ class ModuleService {
 
         $settings_fields['prime_slider_third_party_widget'][]  = [
             'name'         => 'woolamp',
-            'label'        => esc_html__('Woolamp', 'bdthemes-prime-slider'),
+            'label'        => esc_html__('WooLamp', 'bdthemes-prime-slider'),
             'type'         => 'checkbox',
             'default'      => "on",
             'widget_type'  => 'free',

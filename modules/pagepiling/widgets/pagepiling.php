@@ -41,7 +41,7 @@ class Pagepiling extends Widget_Base {
 	}
 
 	public function get_style_depends() {
-		return [ 'ps-pagepiling' ];
+		return [ 'elementor-icons-fa-solid', 'elementor-icons-fa-brands', 'ps-pagepiling' ];
 	}
 
 	public function get_script_depends() {
@@ -1018,7 +1018,7 @@ class Pagepiling extends Widget_Base {
 				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-slide-play-button a' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-slide-play-button a svg' => 'fill: {{VALUE}};',
 				],
 			]
 		);
@@ -1078,7 +1078,7 @@ class Pagepiling extends Widget_Base {
 				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-slide-play-button a:hover' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-slide-play-button a:hover svg' => 'fill: {{VALUE}};',
 				],
 			]
 		);
@@ -1309,9 +1309,7 @@ class Pagepiling extends Widget_Base {
 		<div <?php $this->print_render_attribute_string( 'lightbox' ); ?>>			
 
 			<a <?php $this->print_render_attribute_string( 'lightbox-content' ); ?>>
-				<span>
-					<i class="fa-fw fas fa-play" aria-hidden="true"></i>
-				</span>
+				<svg aria-hidden="true" class="" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"></path></svg>
 			</a>
 
 		</div>     

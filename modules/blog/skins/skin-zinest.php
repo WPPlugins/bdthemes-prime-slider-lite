@@ -71,8 +71,19 @@ class Skin_Zinest extends Elementor_Skin_Base
             <div class="bdt-ps-blog-container bdt-ps-blog-featured bdt-position-bottom bdt-flex bdt-flex-middle reveal-muted">
                 <div class="bdt-child-width-1-3 bdt-grid bdt-grid-medium bdt-flex bdt-flex-middle" bdt-grid>
                     <?php 
-            global  $post ;
-            $wp_query = $this->parent->query_posts();
+            $selected_ids = $this->parent->get_settings_for_display( 'featured_item_posts_selected_ids' );
+            $selected_ids = wp_parse_id_list( $selected_ids );
+            $args['post_type'] = 'any';
+            if ( !empty($selected_ids) ) {
+                $args['post__in'] = $selected_ids;
+            }
+            $defaults = [
+                'numberposts'      => 3,
+                'orderby'          => 'date',
+                'order'            => 'DESC',
+                'suppress_filters' => true,
+            ];
+            $wp_query = new \WP_Query( $args, $defaults );
             if ( !$wp_query->found_posts ) {
                 return;
             }
@@ -84,7 +95,7 @@ class Skin_Zinest extends Elementor_Skin_Base
                                 <div class="bdt-width-1-1 bdt-width-1-2@m">
                                     <div class="bdt-ps-featured-thumbnav">
                                         <a href="<?php 
-                echo  esc_url( get_permalink( $post->ID ) ) ;
+                echo  esc_url( get_permalink( get_the_ID() ) ) ;
                 ?>">
                                             <?php 
                 $this->rendar_item_image();
@@ -96,7 +107,7 @@ class Skin_Zinest extends Elementor_Skin_Base
                                     <div class="bdt-ps-content">
                                         <div class="bdt-ps-title">
                                             <a href="<?php 
-                echo  esc_url( get_permalink( $post->ID ) ) ;
+                echo  esc_url( get_permalink( get_the_ID() ) ) ;
                 ?>">
                                                 <?php 
                 echo  prime_slider_first_word( get_the_title() ) ;
@@ -132,7 +143,7 @@ class Skin_Zinest extends Elementor_Skin_Base
         $placeholder_image_src = Utils::get_placeholder_image_src();
         $image_src = wp_get_attachment_image_src( get_post_thumbnail_id(), 'medium' );
         
-        if ( $image_src[0] ) {
+        if ( isset( $image_src[0] ) ) {
             $image_src = $image_src[0];
         } else {
             $image_src = $placeholder_image_src;

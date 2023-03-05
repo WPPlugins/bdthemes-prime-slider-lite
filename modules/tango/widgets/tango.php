@@ -32,7 +32,7 @@ class Tango extends Widget_Base
     
     public function get_icon()
     {
-        return 'bdt-widget-icon ps-wi-tango bdt-new';
+        return 'bdt-widget-icon ps-wi-tango';
     }
     
     public function get_categories()
@@ -833,41 +833,25 @@ class Tango extends Widget_Base
 		<?php 
     }
     
-    public function rendar_item_image( $item, $alt = '' )
+    public function rendar_item_image( $slide )
     {
         $settings = $this->get_settings_for_display();
-        $image_src = Group_Control_Image_Size::get_attachment_image_src( $item['image']['id'], 'thumbnail_size', $settings );
+        $thumb_url = Group_Control_Image_Size::get_attachment_image_src( $slide['image']['id'], 'thumbnail_size', $settings );
         
-        if ( $image_src ) {
-            $image_final_src = $image_src;
-        } elseif ( $item['image']['url'] ) {
-            $image_final_src = $item['image']['url'];
+        if ( !$thumb_url ) {
+            printf( '<img src="%1$s" alt="%2$s" class="bdt-img">', $slide['image']['url'], esc_html( $slide['title'] ) );
         } else {
-            return;
+            print wp_get_attachment_image(
+                $slide['image']['id'],
+                $settings['thumbnail_size_size'],
+                false,
+                [
+                'class' => 'bdt-img',
+                'alt'   => esc_html( $slide['title'] ),
+            ]
+            );
         }
-        
-        // if ($settings['show_lightbox'] == 'yes') {
-        // 	$this->add_render_attribute(
-        // 		[
-        // 			'lightbox-settings' => [
-        // 				'class' => ['bdt-lightbox-img'],
-        // 				'data-elementor-open-lightbox' => 'no',
-        // 				'data-caption'                 => $item['title'],
-        // 				'href'                         => esc_url($image_final_src)
-        // 			]
-        // 		],
-        // 		'',
-        // 		'',
-        // 		true
-        // 	);
-        // }
-        ?>
-		<img class="bdt-img" src="<?php 
-        echo  esc_url( $image_final_src ) ;
-        ?>" alt="<?php 
-        echo  esc_html( $alt ) ;
-        ?>">
-		<?php 
+    
     }
     
     public function render_slides_loop()
@@ -879,7 +863,7 @@ class Tango extends Widget_Base
             <div class="swiper-slide bdt-item">
 					<div class="bdt-image-wrap">
 						<?php 
-            $this->rendar_item_image( $slide, $slide['title'] );
+            $this->rendar_item_image( $slide );
             ?>
 
 					</div>

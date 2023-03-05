@@ -535,24 +535,25 @@ class Vertex extends Widget_Base
         return $query;
     }
     
-    public function render_image( $image_id, $size )
+    public function render_image( $post_id, $size )
     {
         $placeholder_image_src = Utils::get_placeholder_image_src();
-        $image_src = wp_get_attachment_image_src( $image_id, $size );
+        $image_src = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), $size );
         
         if ( !$image_src ) {
-            $image_src = $placeholder_image_src;
+            printf( '<img src="%1$s" alt="%2$s" class="bdt-img swiper-lazy">', $placeholder_image_src, esc_html( get_the_title() ) );
         } else {
-            $image_src = $image_src[0];
+            print wp_get_attachment_image(
+                get_post_thumbnail_id(),
+                $size,
+                false,
+                [
+                'class' => 'bdt-img swiper-lazy',
+                'alt'   => esc_html( get_the_title() ),
+            ]
+            );
         }
-        
-        ?>
-        <img class="bdt-img swiper-lazy" src="<?php 
-        echo  esc_url( $image_src ) ;
-        ?>" alt="<?php 
-        echo  esc_attr( get_the_title() ) ;
-        ?>">
-    <?php 
+    
     }
     
     public function render_title()
@@ -670,7 +671,7 @@ class Vertex extends Widget_Base
         <div <?php 
         $this->print_render_attribute_string( 'prime-slider-vertex' );
         ?>>
-            <div class="swiper-container">
+            <div class="swiper-container swiper">
                 <div class="swiper-wrapper">
                 <?php 
     }
@@ -711,7 +712,7 @@ class Vertex extends Widget_Base
         ?>>
             <div class="bdt-img-wrap reveal-muted">
                 <?php 
-        $this->render_image( get_post_thumbnail_id( $post_id ), $image_size );
+        $this->render_image( $post_id, $image_size );
         ?>
             </div>
             <div class="bdt-content">

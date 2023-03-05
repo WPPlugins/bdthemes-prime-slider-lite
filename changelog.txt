@@ -1,3 +1,39 @@
+## 3.5.3 [20th February 2023]
+
+### Added
+
+- Lazy loading compatibility added in avatar, elysium, Escape, Fortune, Isolate, Monster, Sniper, Tango, Coddle, Fiestar, Knily, Marble, Mercury, Pacific, Rubix, Vertex widgets
+- Isolate, skin slice, skin locate, Blog, skin folio, Fluent icon color issue fixed
+
+## 3.5.2 [16th February 2023]
+
+### Added
+
+- Swiper Library v8.4.5 compatibility added
+
+## 3.5.1 [14th February 2023]
+
+### Added
+
+- Woo HotSpot widget slider feature added
+- Shape color added in coddle widget
+
+### Fixed
+
+- Coddle widget lightbox issue fixed
+
+## 3.5.0 [7th February 2023]
+
+### Added
+
+- Woo HotSpot widget added
+- Featured post query option added in Blog skin zinest widget
+- Social icon & scroll down horizontal spacing option added in general widget
+
+### Fixed
+
+- General widget social color issue fixed
+
 ## 3.4.1 [28th January 2023]
 
 ### Added

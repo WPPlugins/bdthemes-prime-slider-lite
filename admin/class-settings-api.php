@@ -884,19 +884,13 @@ if ( !class_exists( 'PrimeSlider_Settings_API' ) ) {
                                             <button class="bdt-button bdt-button-default" type="button">Filter By</button>
                                             <div bdt-dropdown="animation: bdt-animation-slide-top-small; duration: 300">
                                                 <ul class="bdt-nav bdt-subnav-pill bdt-dropdown-nav ps-widget-filter ps-widget-content-type">
+                                                    <li class="ps-widget-new" bdt-filter-control="filter: [data-content-type*='new']; group: data-widget-type"><a href="#">New</a></li>
                                                     <li class="ps-widget-static" bdt-filter-control="filter: [data-content-type*='static']; group: data-widget-type"><a href="#">Static</a></li>
                                                     <li class="ps-widget-custom" bdt-filter-control="filter: [data-content-type*='custom']; group: data-widget-type"><a href="#">Custom</a></li>
                                                     <li class="ps-widget-carousel" bdt-filter-control="filter: [data-content-type*='carousel']; group: data-widget-type"><a href="#">Carousel</a></li>
-                                                    <li class="ps-widget-others" bdt-filter-control="filter: [data-content-type*='others']; group: data-widget-type"><a href="#">Others</a></li>
                                                     <li class="ps-widget-post" bdt-filter-control="filter: [data-content-type*='post']; group: data-widget-type"><a href="#">Post</a></li>
-                                                    <?php 
-                        if ( $form['id'] == 'prime_slider_third_party_widget' ) {
-                            ?>
-                                                        <li class="ps-widget-ecommerce" bdt-filter-control="filter: [data-content-type*='ecommerce']; group: data-widget-type"><a href="#">eCommerce</a></li>
-                                                    <?php 
-                        }
-                        ?>
-                                                    <li class="ps-widget-new" bdt-filter-control="filter: [data-content-type*='new']; group: data-widget-type"><a href="#">New</a></li>
+                                                    <li class="ps-widget-ecommerce" bdt-filter-control="filter: [data-content-type*='ecommerce']; group: data-widget-type"><a href="#">eCommerce</a></li>
+                                                    <li class="ps-widget-others" bdt-filter-control="filter: [data-content-type*='others']; group: data-widget-type"><a href="#">Others</a></li>
             
                                                 </ul>
                                             </div>
