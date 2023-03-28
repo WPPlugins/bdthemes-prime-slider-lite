@@ -644,7 +644,7 @@ class Isolate extends Widget_Base
         ],
         ] );
         $this->add_control( 'slider_background_color', [
-            'label'     => esc_html__( 'Primary Background Color', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Content / Primary Background Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
             '{{WRAPPER}} .bdt-prime-slider-skin-locate, {{WRAPPER}} .bdt-prime-slider-skin-isolate, {{WRAPPER}} .bdt-prime-slider-skin-locate .bdt-prime-slider-desc' => 'background: {{VALUE}};',

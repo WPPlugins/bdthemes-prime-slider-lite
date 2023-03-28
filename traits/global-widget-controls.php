@@ -294,23 +294,26 @@ trait Global_Widget_Controls
         ],
             'render_type' => 'ui',
         ] );
-        $this->add_responsive_control( 'background_image_attachment', [
-            'label'       => _x( 'Attachment', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SELECT,
-            'default'     => '',
-            'options'     => [
-            ''       => _x( 'Default', 'bdthemes-prime-slider' ),
-            'scroll' => _x( 'Scroll', 'bdthemes-prime-slider' ),
-            'fixed'  => _x( 'Fixed', 'bdthemes-prime-slider' ),
-        ],
-            'selectors'   => [
-            '{{WRAPPER}} ' . $class_name . '' => 'background-attachment: {{VALUE}};',
-        ],
-            'condition'   => [
-            'background_image_toggle' => 'yes',
-        ],
-            'render_type' => 'ui',
-        ] );
+        // $this->add_responsive_control(
+        // 	'background_image_attachment',
+        // 	[
+        // 		'label'   => _x('Attachment', 'bdthemes-prime-slider'),
+        // 		'type'    => Controls_Manager::SELECT,
+        // 		'default' => '',
+        // 		'options' => [
+        // 			''       => _x('Default', 'bdthemes-prime-slider'),
+        // 			'scroll' => _x('Scroll', 'bdthemes-prime-slider'),
+        // 			'fixed'  => _x('Fixed', 'bdthemes-prime-slider'),
+        // 		],
+        // 		'selectors' => [
+        // 			'{{WRAPPER}} ' . $class_name . '' => 'background-attachment: {{VALUE}};',
+        // 		],
+        // 		'condition' => [
+        // 			'background_image_toggle' => 'yes'
+        // 		],
+        // 		'render_type' => 'ui',
+        // 	]
+        // );
         $this->add_responsive_control( 'background_image_repeat', [
             'label'       => _x( 'Repeat', 'bdthemes-prime-slider' ),
             'type'        => Controls_Manager::SELECT,

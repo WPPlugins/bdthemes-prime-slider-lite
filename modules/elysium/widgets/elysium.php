@@ -10,6 +10,7 @@ use  Elementor\Group_Control_Background ;
 use  Elementor\Group_Control_Text_Stroke ;
 use  Elementor\Group_Control_Image_Size ;
 use  Elementor\Group_Control_Text_Shadow ;
+use  Elementor\Group_Control_Css_Filter ;
 use  Elementor\Repeater ;
 use  PrimeSlider\Utils ;
 use  PrimeSlider\Traits\Global_Widget_Controls ;
@@ -110,9 +111,10 @@ class Elysium extends Widget_Base
         ],
         ] );
         $this->add_control( 'show_title', [
-            'label'   => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
+            'label'     => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'separator' => 'before',
         ] );
         $this->add_control( 'title_html_tag', [
             'label'     => __( 'Title HTML Tag', 'bdthemes-prime-slider' ) . BDTPS_PC,
@@ -124,9 +126,10 @@ class Elysium extends Widget_Base
         ],
         ] );
         $this->add_control( 'show_text', [
-            'label'   => esc_html__( 'Show Text', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
+            'label'     => esc_html__( 'Show Text', 'bdthemes-prime-slider' ) . BDTPS_PC,
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'separator' => 'before',
         ] );
         $this->add_control( 'show_navigation_arrows', [
             'label'   => esc_html__( 'Show Navigation', 'bdthemes-prime-slider' ) . BDTPS_PC,
@@ -158,6 +161,7 @@ class Elysium extends Widget_Base
             'selectors' => [
             '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-content' => 'text-align: {{VALUE}};',
         ],
+            'separator' => 'before',
         ] );
         $this->add_group_control( Group_Control_Image_Size::get_type(), [
             'name'         => 'thumbnail_size',
@@ -171,6 +175,10 @@ class Elysium extends Widget_Base
             'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
         ] );
         $repeater = new Repeater();
+        $repeater->start_controls_tabs( 'tabs_slider_item_content' );
+        $repeater->start_controls_tab( 'tab_slider_content', [
+            'label' => __( 'Content', 'bdthemes-prime-slider' ),
+        ] );
         $repeater->add_control( 'title', [
             'label'       => esc_html__( 'Title', 'bdthemes-prime-slider' ),
             'type'        => Controls_Manager::TEXT,
@@ -178,6 +186,20 @@ class Elysium extends Widget_Base
             'dynamic'     => [
             'active' => true,
         ],
+        ] );
+        $repeater->add_control( 'image', [
+            'label'   => esc_html__( 'Image', 'bdthemes-prime-slider' ),
+            'type'    => Controls_Manager::MEDIA,
+            'default' => [
+            'url' => Utils::get_placeholder_image_src(),
+        ],
+            'dynamic' => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->end_controls_tab();
+        $repeater->start_controls_tab( 'tab_slider_optional', [
+            'label' => __( 'Optional', 'bdthemes-prime-slider' ),
         ] );
         $repeater->add_control( 'title_link', [
             'label'         => esc_html__( 'Title Link', 'bdthemes-prime-slider' ),
@@ -201,16 +223,8 @@ class Elysium extends Widget_Base
             'active' => true,
         ],
         ] );
-        $repeater->add_control( 'image', [
-            'label'   => esc_html__( 'Image', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::MEDIA,
-            'default' => [
-            'url' => Utils::get_placeholder_image_src(),
-        ],
-            'dynamic' => [
-            'active' => true,
-        ],
-        ] );
+        $repeater->end_controls_tab();
+        $repeater->end_controls_tabs();
         $this->add_control( 'slides', [
             'label'       => esc_html__( 'Slider Items', 'bdthemes-prime-slider' ),
             'type'        => Controls_Manager::REPEATER,
@@ -329,14 +343,21 @@ class Elysium extends Widget_Base
             'tab'   => Controls_Manager::TAB_STYLE,
         ] );
         $this->add_group_control( Group_Control_Background::get_type(), [
-            'name'     => 'overlay_background',
-            'label'    => esc_html__( 'Overlay', 'bdthemes-prime-slider' ),
-            'types'    => [ 'classic', 'classic' ],
-            'selector' => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-item.swiper-slide-active .bdt-image-wrap::before',
+            'name'           => 'overlay_background',
+            'label'          => esc_html__( 'Background', 'bdthemes-prime-slider' ),
+            'types'          => [ 'classic', 'gradient' ],
+            'exclude'        => [ 'image' ],
+            'selector'       => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-item.swiper-slide-active .bdt-image-wrap::before',
+            'fields_options' => [
+            'background' => [
+            'label' => esc_html__( 'Overlay Color', 'bdthemes-prime-slider' ),
+        ],
+        ],
         ] );
         $this->add_group_control( Group_Control_Border::get_type(), [
-            'name'     => 'image_border',
-            'selector' => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-image-wrap',
+            'name'      => 'image_border',
+            'selector'  => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-image-wrap',
+            'separator' => 'before',
         ] );
         $this->add_responsive_control( 'image_border_radius', [
             'label'      => __( 'Border Radius', 'bdthemes-prime-slider' ),
@@ -345,6 +366,10 @@ class Elysium extends Widget_Base
             'selectors'  => [
             '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-image-wrap' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
         ],
+        ] );
+        $this->add_group_control( Group_Control_Css_Filter::get_type(), [
+            'name'     => 'custom_css_filters',
+            'selector' => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-image-wrap .bdt-img',
         ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_style_title', [
@@ -367,6 +392,14 @@ class Elysium extends Widget_Base
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
             '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-item.swiper-slide-active .bdt-title-wrap .bdt-title:hover, {{WRAPPER}} .bdt-prime-slider-elysium .bdt-item.swiper-slide-active .bdt-title-wrap .bdt-title a:hover' => 'color: {{VALUE}};',
+        ],
+        ] );
+        $this->add_responsive_control( 'title_padding', [
+            'label'      => __( 'Padding', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'       => Controls_Manager::DIMENSIONS,
+            'size_units' => [ 'px', '%', 'em' ],
+            'selectors'  => [
+            '{{WRAPPER}} {{WRAPPER}} .bdt-prime-slider-elysium .bdt-title-wrap .bdt-title' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
         ],
         ] );
         $this->add_responsive_control( 'title_margin', [

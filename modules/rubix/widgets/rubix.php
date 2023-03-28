@@ -1215,8 +1215,8 @@ class Rubix extends Widget_Base
             "loop"           => ( $settings["loop"] == "yes" ? true : false ),
             "speed"          => $settings["speed"]["size"],
             "pauseOnHover"   => ( "yes" == $settings["pauseonhover"] ? true : false ),
-            "slidesPerView"  => (int) $settings["columns_mobile"],
-            "slidesPerGroup" => (int) $settings["slides_to_scroll_mobile"],
+            "slidesPerView"  => ( isset( $settings["columns_mobile"] ) ? (int) $settings["columns_mobile"] : 1 ),
+            "slidesPerGroup" => ( isset( $settings["slides_to_scroll_mobile"] ) ? (int) $settings["slides_to_scroll_mobile"] : 1 ),
             "spaceBetween"   => 0,
             "loopedSlides"   => 4,
             "centeredSlides" => ( $settings["centered_slides"] === "yes" ? true : false ),
@@ -1228,12 +1228,12 @@ class Rubix extends Widget_Base
             "observeParents" => ( $settings["observer"] ? true : false ),
             "breakpoints"    => [
             (int) $viewport_md => [
-            "slidesPerView"  => (int) $settings["columns_tablet"],
-            "slidesPerGroup" => (int) $settings["slides_to_scroll_tablet"],
+            "slidesPerView"  => ( isset( $settings["columns_tablet"] ) ? (int) $settings["columns_tablet"] : 1 ),
+            "slidesPerGroup" => ( isset( $settings["slides_to_scroll_tablet"] ) ? (int) $settings["slides_to_scroll_tablet"] : 1 ),
         ],
             (int) $viewport_lg => [
-            "slidesPerView"  => (int) $settings["columns"],
-            "slidesPerGroup" => (int) $settings["slides_to_scroll"],
+            "slidesPerView"  => ( isset( $settings["columns"] ) ? (int) $settings["columns"] : 2 ),
+            "slidesPerGroup" => ( isset( $settings["slides_to_scroll"] ) ? (int) $settings["slides_to_scroll"] : 1 ),
         ],
         ],
             "navigation"     => [

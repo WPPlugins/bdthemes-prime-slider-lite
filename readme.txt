@@ -5,11 +5,11 @@ Tags: elementor, prime slider, modern slider, slider addons, elementor addons, d
 Requires at least: 5.0.0
 Tested up to: 6.1.1
 Requires PHP: 5.6.42
-Stable tag: 3.5.3
+Stable tag: 3.5.6
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.11.1
+Elementor tested up to: 3.11.5
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -192,6 +192,22 @@ https://youtu.be/XjFiW5rFrac
 
 
 == Changelog ==
+
+= 3.5.6 [20th March 2023] =
+
+* Fixed: Title target link issue fixed in General widget
+* Fixed: Freemius fatal error issue fixed
+
+= 3.5.5 [14th March 2023] =
+
+* Added: Thumbs hide responsive option added in flogia widget
+* Fixed: Warning eror fixed in Rubix Slider
+
+= 3.5.4 [5th March 2023] =
+
+* Fixed: General skin crelly widget icon color issue fixed
+* Fixed: Overflow hidden issue fixed in elysium widget
+* Fixed: Avatar navigation & thumbs not showing issue fixed
 
 = 3.5.3 [20th February 2023] =
 

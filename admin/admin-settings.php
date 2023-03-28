@@ -650,7 +650,7 @@ class PrimeSlider_Admin_Settings {
                         <p style="max-width: 520px;">Are you in need of a feature that’s not available in our plugin?
                             Feel free to do a feature request from here,</p>
                         <a class="bdt-button bdt-btn-grey bdt-margin-small-top" target="_blank" rel=""
-                           href="https://primeslider.pro/make-a-suggestion/">Request Feature</a>
+                           href="https://feedback.bdthemes.com/b/6vr2250l/feature-requests/">Request Feature</a>
                     </div>
                 </div>
 

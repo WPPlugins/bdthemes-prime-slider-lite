@@ -2,12 +2,12 @@
 
 namespace PrimeSlider\Modules\Flogia\Widgets;
 
-use  Elementor\Widget_Base ;
 use  Elementor\Controls_Manager ;
-use  Elementor\Group_Control_Typography ;
 use  Elementor\Group_Control_Border ;
 use  Elementor\Group_Control_Image_Size ;
 use  Elementor\Group_Control_Text_Stroke ;
+use  Elementor\Group_Control_Typography ;
+use  Elementor\Widget_Base ;
 use  PrimeSlider\Traits\Global_Widget_Controls ;
 use  PrimeSlider\Traits\QueryControls\GroupQuery\Group_Control_Query ;
 use  PrimeSlider\Utils ;
@@ -205,9 +205,25 @@ class Flogia extends Widget_Base
         ],
         ] );
         $this->add_control( 'show_thumbnav', [
-            'label'   => esc_html__( 'Show Thumbnav', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
+            'label'     => esc_html__( 'Show Thumbnav', 'bdthemes-prime-slider' ) . BDTPS_PC,
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'separator' => 'before',
+        ] );
+        $this->add_control( 'thumbs_hide_on', [
+            'label'              => __( 'Thumbs Hide On', 'bdthemes-element-pack' ) . BDTPS_NC,
+            'type'               => Controls_Manager::SELECT2,
+            'multiple'           => true,
+            'label_block'        => false,
+            'options'            => [
+            'desktop' => __( 'Desktop', 'bdthemes-element-pack' ),
+            'tablet'  => __( 'Tablet', 'bdthemes-element-pack' ),
+            'mobile'  => __( 'Mobile', 'bdthemes-element-pack' ),
+        ],
+            'frontend_available' => true,
+            'condition'          => [
+            'show_thumbnav' => 'yes',
+        ],
         ] );
         $this->add_control( 'show_navigation_arrows_dots', [
             'label'   => esc_html__( 'Show Navigation Arrows/Dots', 'bdthemes-prime-slider' ),
@@ -234,6 +250,7 @@ class Flogia extends Widget_Base
             'selectors' => [
             '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content' => 'text-align: {{VALUE}};',
         ],
+            'separator' => 'before',
         ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_post_query_builder', [
@@ -1013,6 +1030,20 @@ class Flogia extends Widget_Base
     public function render_thumbnav()
     {
         $settings = $this->get_settings_for_display();
+        $thumbs_hide_on_setup = '';
+        if ( !empty($settings['thumbs_hide_on']) ) {
+            foreach ( $settings['thumbs_hide_on'] as $element ) {
+                if ( $element == 'desktop' ) {
+                    $thumbs_hide_on_setup .= ' bdt-desktop';
+                }
+                if ( $element == 'tablet' ) {
+                    $thumbs_hide_on_setup .= ' bdt-tablet';
+                }
+                if ( $element == 'mobile' ) {
+                    $thumbs_hide_on_setup .= ' bdt-mobile';
+                }
+            }
+        }
         ?>
 
                         <?php 
@@ -1021,7 +1052,9 @@ class Flogia extends Widget_Base
             ?>
                             <div class="reveal-muted bdt-thumb-wrapper bdt-position-bottom-<?php 
             echo  esc_attr( $settings['featured_post_alignment'] ) ;
-            ?> bdt-position-large">
+            ?> bdt-position-large <?php 
+            echo  $thumbs_hide_on_setup ;
+            ?>">
                                 <ul class="bdt-slider-items bdt-child-width-1-2 bdt-child-width-1-3@s bdt-child-width-1-4@m bdt-child-width-1-5@l bdt-child-width-expand@xl  bdt-grid">
                                     <?php 
             $slide_index = 1;
@@ -1298,10 +1331,10 @@ class Flogia extends Widget_Base
             if ( 'none' !== $settings['overlay'] ) {
                 $blend_type = ( 'blend' == $settings['overlay'] ? ' bdt-blend-' . $settings['blend_type'] : '' );
                 ?>
-                        <div class="bdt-overlay-default bdt-position-cover<?php 
+	                        <div class="bdt-overlay-default bdt-position-cover<?php 
                 echo  esc_attr( $blend_type ) ;
                 ?>"></div>
-                    <?php 
+	                    <?php 
             }
             
             ?>

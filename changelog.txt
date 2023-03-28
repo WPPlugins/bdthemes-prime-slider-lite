@@ -1,3 +1,28 @@
+## 3.5.6 [20th March 2023]
+
+### Fixed
+
+- Title target link issue fixed in General widget
+- Freemius fatal error issue fixed
+
+## 3.5.5 [14th March 2023]
+
+### Added
+
+- Thumbs hide responsive option added in flogia widget
+
+### Fixed
+
+- Warning eror fixed in Rubix Slider
+
+## 3.5.4 [5th March 2023]
+
+### Fixed
+
+- General skin crelly widget icon color issue fixed
+- Overflow hidden issue fixed in elysium widget
+- Avatar navigation & thumbs not showing issue fixed
+
 ## 3.5.3 [20th February 2023]
 
 ### Added
