@@ -72,9 +72,11 @@ class Fiestar extends Widget_Base
     
     }
     
-    // public function get_custom_help_url() {
-    //     return 'https://youtu.be/G32YlydUcHg';
-    // }
+    public function get_custom_help_url()
+    {
+        return 'https://youtu.be/8neRnv80lMU';
+    }
+    
     protected function register_controls()
     {
         $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );

@@ -140,7 +140,9 @@ class Skin_Slice extends Elementor_Skin_Base
                         <div class="bdt-skin-slice-play-btn">
                             <?php 
             $slide_index = 1;
+            $index = 0;
             foreach ( $settings['slides'] as $slide ) {
+                $index += 1;
                 ?>
                                 <div class="slice-play-btn" bdt-slideshow-item="<?php 
                 echo  $slide_index - 1 ;
@@ -154,7 +156,7 @@ class Skin_Slice extends Elementor_Skin_Base
                 ?>">
 
                                     <?php 
-                $this->render_play_button( $slide );
+                $this->parent->render_play_button( $slide, $index );
                 ?>
 
                                 </div>
@@ -267,53 +269,6 @@ class Skin_Slice extends Elementor_Skin_Base
         ?>
 			</div>
 
-		<?php 
-    }
-    
-    protected function render_play_button( $slide )
-    {
-        $settings = $this->parent->get_settings_for_display();
-        $id = $this->parent->get_id();
-        if ( '' == $settings['show_play_button'] ) {
-            return;
-        }
-        // remove global lightbox
-        $this->parent->add_render_attribute(
-            'lightbox-content',
-            'data-elementor-open-lightbox',
-            'no',
-            true
-        );
-        $this->parent->add_render_attribute(
-            'lightbox-content',
-            'href',
-            $slide['lightbox_link']['url'],
-            true
-        );
-        $this->parent->add_render_attribute(
-            'lightbox',
-            'class',
-            'bdt-slide-play-button bdt-position-bottom-right',
-            true
-        );
-        $this->parent->add_render_attribute(
-            'lightbox',
-            'bdt-lightbox',
-            'video-autoplay: true;',
-            true
-        );
-        ?>     
-		<div <?php 
-        $this->parent->print_render_attribute_string( 'lightbox' );
-        ?>>			
-
-			<a <?php 
-        $this->parent->print_render_attribute_string( 'lightbox-content' );
-        ?>>
-                <svg aria-hidden="true" focusable="false" data-prefix="fal" data-icon="play" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="svg-inline--fa fa-play fa-w-14 fa-2x"><path fill="currentColor" d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6zm-16.2 55.1l-352 208C45.6 483.9 32 476.6 32 464V47.9c0-16.3 16.4-18.4 24.1-13.8l352 208.1c10.5 6.2 10.5 21.4.1 27.6z" class=""></path></svg>
-			</a>
-
-		</div>     
 		<?php 
     }
     

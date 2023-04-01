@@ -37,7 +37,7 @@
                 slidesPerView: 2,
                 initialSlide: 0,
                 keyboardControl: true,
-                mousewheel: true,
+                mousewheel: ($settings.mousewheel) ? $settings.mousewheel : false,
                 lazyLoading: true,
                 preventClicks: false,
                 preventClicksPropagation: false,

@@ -51,9 +51,9 @@ class Woocircle extends Widget_Base {
 		return ['classie', 'dynamics', 'ps-woocircle'];
 	}
 
-	// public function get_custom_help_url() {
-	// 	return 'https://youtu.be/cBhYGPhiye4';
-	// }
+	public function get_custom_help_url() {
+		return 'https://youtu.be/nJUtQ28kb4A';
+	}
 
 	protected function register_controls() {
 

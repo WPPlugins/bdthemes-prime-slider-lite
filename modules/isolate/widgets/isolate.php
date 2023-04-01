@@ -359,15 +359,59 @@ class Isolate extends Widget_Base
         $repeater->add_control( 'image', [
             'label'   => esc_html__( 'Image', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::MEDIA,
-            'default' => [
-            'url' => Utils::get_placeholder_image_src(),
-        ],
             'dynamic' => [
+            'active' => true,
+        ],
+            'default' => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/item-' . rand( 1, 3 ) . '.svg',
+        ],
+        ] );
+        // $repeater->add_control(
+        //     'lightbox_link',
+        //     [
+        //         'label' => __('Lightbox Source', 'bdthemes-prime-slider'),
+        //         'type' => Controls_Manager::URL,
+        //         'show_external' => false,
+        //         'default' => [
+        //             'url' => 'https://www.youtube.com/watch?v=YE7VzlLtp-4',
+        //         ],
+        //         'placeholder' => 'https://youtube.com/watch?v=xyzxyz',
+        //         'label_block' => true,
+        //         'dynamic' => ['active' => true],
+        //     ]
+        // );
+        $repeater->add_control( 'image_link_type', [
+            'label'       => esc_html__( 'Lightbox/Link', 'bdthemes-element-pack' ),
+            'type'        => Controls_Manager::SELECT,
+            'default'     => 'youtube',
+            'label_block' => true,
+            'options'     => [
+            ''           => esc_html__( 'Selected Image', 'bdthemes-element-pack' ),
+            'website'    => esc_html__( 'Website', 'bdthemes-element-pack' ),
+            'video'      => esc_html__( 'Video', 'bdthemes-element-pack' ),
+            'youtube'    => esc_html__( 'YouTube', 'bdthemes-element-pack' ),
+            'vimeo'      => esc_html__( 'Vimeo', 'bdthemes-element-pack' ),
+            'google-map' => esc_html__( 'Google Map', 'bdthemes-element-pack' ),
+        ],
+        ] );
+        $repeater->add_control( 'image_link_video', [
+            'label'         => __( 'Video Source', 'bdthemes-element-pack' ),
+            'type'          => Controls_Manager::URL,
+            'show_external' => false,
+            'default'       => [
+            'url' => '//clips.vorwaerts-gmbh.de/big_buck_bunny.mp4',
+        ],
+            'placeholder'   => '//example.com/video.mp4',
+            'label_block'   => true,
+            'condition'     => [
+            'image_link_type' => 'video',
+        ],
+            'dynamic'       => [
             'active' => true,
         ],
         ] );
         $repeater->add_control( 'lightbox_link', [
-            'label'         => __( 'Lightbox Source', 'bdthemes-prime-slider' ),
+            'label'         => __( 'YouTube Source', 'bdthemes-element-pack' ),
             'type'          => Controls_Manager::URL,
             'show_external' => false,
             'default'       => [
@@ -375,6 +419,53 @@ class Isolate extends Widget_Base
         ],
             'placeholder'   => 'https://youtube.com/watch?v=xyzxyz',
             'label_block'   => true,
+            'condition'     => [
+            'image_link_type' => 'youtube',
+        ],
+            'dynamic'       => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->add_control( 'image_link_vimeo', [
+            'label'         => __( 'Vimeo Source', 'bdthemes-element-pack' ),
+            'type'          => Controls_Manager::URL,
+            'show_external' => false,
+            'default'       => [
+            'url' => 'https://vimeo.com/1084537',
+        ],
+            'placeholder'   => 'https://vimeo.com/123123',
+            'label_block'   => true,
+            'condition'     => [
+            'image_link_type' => 'vimeo',
+        ],
+            'dynamic'       => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->add_control( 'image_link_google_map', [
+            'label'         => __( 'Goggle Map Embed URL', 'bdthemes-element-pack' ),
+            'type'          => Controls_Manager::URL,
+            'show_external' => false,
+            'default'       => [
+            'url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4740.819266853735!2d9.99008871708242!3d53.550454675412404!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x3f9d24afe84a0263!2sRathaus!5e0!3m2!1sde!2sde!4v1499675200938',
+        ],
+            'placeholder'   => '//google.com/maps/embed?pb',
+            'label_block'   => true,
+            'condition'     => [
+            'image_link_type' => 'google-map',
+        ],
+            'dynamic'       => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->add_control( 'image_link_website', [
+            'name'          => 'image_link_website',
+            'label'         => esc_html__( 'Custom Link', 'bdthemes-element-pack' ),
+            'type'          => Controls_Manager::URL,
+            'show_external' => false,
+            'condition'     => [
+            'image_link_type' => 'website',
+        ],
             'dynamic'       => [
             'active' => true,
         ],
@@ -1653,6 +1744,7 @@ class Isolate extends Widget_Base
         $this->add_render_attribute( 'slider', 'class', 'bdt-prime-slider-skin-' . $skin_name );
         $this->add_render_attribute( 'slider', 'class', 'content-position-' . $settings['content_position'] );
         $this->add_render_attribute( 'slider', 'class', 'content-position-' . $settings['content_column_position'] );
+        $this->add_render_attribute( 'slider', 'data-bdt-lightbox', 'toggle: .bdt-slide-play-button>a; animation: slide; video-autoplay: true;' );
         /**
          * Reveal Effects
          */
@@ -1927,7 +2019,7 @@ class Isolate extends Widget_Base
     
     }
     
-    protected function render_play_button( $slide )
+    public function render_play_button( $slide, $index )
     {
         $settings = $this->get_settings_for_display();
         $id = $this->get_id();
@@ -1935,24 +2027,43 @@ class Isolate extends Widget_Base
             return;
         }
         // remove global lightbox
+        $image_url = wp_get_attachment_image_src( $slide['image']['id'], 'full' );
         $this->add_render_attribute(
-            'lightbox-content',
+            'lightbox-content-' . $index,
             'data-elementor-open-lightbox',
             'no',
             true
         );
-        $this->add_render_attribute(
-            'lightbox-content',
-            'href',
-            $slide['lightbox_link']['url'],
-            true
-        );
-        $this->add_render_attribute(
-            'lightbox',
-            'bdt-lightbox',
-            'video-autoplay: true;',
-            true
-        );
+        
+        if ( $slide['image_link_type'] ) {
+            
+            if ( 'google-map' == $slide['image_link_type'] and '' != $slide['image_link_google_map'] ) {
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'href', $slide['image_link_google_map']['url'] );
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'data-type', 'iframe' );
+            } elseif ( 'video' == $slide['image_link_type'] and '' != $slide['image_link_video'] ) {
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'href', $slide['image_link_video']['url'] );
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'data-type', 'video' );
+            } elseif ( 'youtube' == $slide['image_link_type'] and '' != $slide['lightbox_link'] ) {
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'href', $slide['lightbox_link']['url'] );
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'data-type', false );
+            } elseif ( 'vimeo' == $slide['image_link_type'] and '' != $slide['image_link_vimeo'] ) {
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'href', $slide['image_link_vimeo']['url'] );
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'data-type', false );
+            } else {
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'href', $slide['image_link_website']['url'] );
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'data-type', 'iframe' );
+            }
+        
+        } else {
+            
+            if ( !$image_url ) {
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'href', $slide['image']['url'] );
+            } else {
+                $this->add_render_attribute( 'lightbox-content-' . $index, 'href', $image_url[0] );
+            }
+        
+        }
+        
         
         if ( 'shadow-pulse' == $settings['fancy_animation'] ) {
             $this->add_render_attribute(
@@ -1990,7 +2101,7 @@ class Isolate extends Widget_Base
         ?>>
 
 				<a <?php 
-        $this->print_render_attribute_string( 'lightbox-content' );
+        $this->print_render_attribute_string( 'lightbox-content-' . $index );
         ?>>
 					<svg aria-hidden="true" class="" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M424.4 214.7L72.4 6.6C43.8-10.3 0 6.1 0 47.9V464c0 37.5 40.7 60.1 72.4 41.3l352-208c31.4-18.5 31.5-64.1 0-82.6z"></path></svg>
 				</a>
@@ -2112,9 +2223,11 @@ class Isolate extends Widget_Base
     {
         $settings = $this->get_settings_for_display();
         $kenburns_reverse = ( $settings['kenburns_reverse'] ? ' bdt-animation-reverse' : '' );
+        $index = 0;
         foreach ( $settings['slides'] as $slide ) {
+            $index += 1;
             ?>
-
+         
 				<li class="bdt-slideshow-item bdt-flex bdt-flex-<?php 
             echo  esc_attr( $settings['content_column_position'] ) ;
             ?> bdt-flex-middle elementor-repeater-item-<?php 
@@ -2166,7 +2279,7 @@ class Isolate extends Widget_Base
 						</div>
 					</div>
 					<?php 
-            $this->render_play_button( $slide );
+            $this->render_play_button( $slide, $index );
             ?>
 				</li>
 

@@ -1,3 +1,21 @@
+## 3.6.1 [30th March 2023]
+
+### Added
+
+- WordPress v6.2.0 compatibility added
+- Navigation style opacity added in paranoia widget
+
+## 3.6.0 [28th March 2023]
+
+### Added
+
+- Lightbox source option added in isolate widget
+- Mousewheel on/off option added in sniper widget
+
+### Fixed
+
+- Lightbox play button icon color issue fixed in isolate widget skin slice
+
 ## 3.5.6 [20th March 2023]
 
 ### Fixed

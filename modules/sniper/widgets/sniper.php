@@ -351,6 +351,14 @@ class Sniper extends Widget_Base {
 			]
 		);
 
+		$this->add_control(
+			'mousewheel',
+			[
+				'label'   => __( 'Mousewheel', 'bdthemes-prime-slider' ) . BDTPS_NC,
+				'type'    => Controls_Manager::SWITCHER,
+				'default' => 'yes',		
+			]
+		);
 
 		$this->add_control(
 			'speed',
@@ -738,17 +746,13 @@ class Sniper extends Widget_Base {
 							"fadeEffect"     => ['crossFade' => true],
 							"lazy"           => true,
 							"parallax"       => true,
-							"mousewheel"       => true,
 							"grabCursor"     => ($settings["grab_cursor"] === "yes") ? true : false,
 							"pauseOnHover"   => ("yes" == $settings["pauseonhover"]) ? true : false,
 							"slidesPerView"  => 1,
 							"loopedSlides"   => 4,
 							"observer"       => ($settings["observer"]) ? true : false,
 							"observeParents" => ($settings["observer"]) ? true : false,
-							// "pagination" => [
-							// 	"el"             => "#" . $id . " .bdt-pagination",
-							// 	"clickable"      => "true",
-							// ],
+							"mousewheel" => ($settings["mousewheel"]) ? true : false,
 							"scrollbar" => [
 								"el"             => "#" . $id . " .swiper-scrollbar",
 							],

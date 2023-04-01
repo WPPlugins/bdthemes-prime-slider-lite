@@ -139,7 +139,7 @@ class ModuleService {
                     'widget_type'  => 'free',
                     'content_type' => 'post carousel',
                     'demo_url'     => 'https://primeslider.pro/demo/fiestar/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/8neRnv80lMU',
                 ],
 
                 [
@@ -304,7 +304,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/paranoia/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/n_OEl4wkuJE',
                 ],
 
                 [
@@ -315,7 +315,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/pieces/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/031PlTfbYJs',
                 ],
 
                 [
@@ -502,7 +502,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'ecommerce new',
                     'demo_url'     => 'https://primeslider.pro/demo/woohotspot/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/vuYYnjSogqU',
                 ],
             ]
         ];
@@ -543,7 +543,7 @@ class ModuleService {
             'plugin_name'  => 'woocommerce',
             'plugin_path'  => 'woocommerce/woocommerce.php',
             'demo_url'     => 'https://primeslider.pro/demo/woocircle/',
-            'video_url'    => '',
+            'video_url'    => 'https://youtu.be/nJUtQ28kb4A',
         ];
 
         $settings_fields['prime_slider_third_party_widget'][]  = [

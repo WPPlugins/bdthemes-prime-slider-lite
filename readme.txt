@@ -3,13 +3,13 @@ Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, soha
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
-Tested up to: 6.1.1
+Tested up to: 6.2.0
 Requires PHP: 5.6.42
-Stable tag: 3.5.6
+Stable tag: 3.6.1
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.11.5
+Elementor tested up to: 3.12.0
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -180,7 +180,7 @@ Visit [BdThemes](https://bdthemes.com/) to learn about our services, Elementor p
 
 
 == Installation ==
- 
+
 This section describes how to install the plugin and get it working.
 
 e.g.
@@ -192,6 +192,17 @@ https://youtu.be/XjFiW5rFrac
 
 
 == Changelog ==
+
+= 3.6.1 [30th March 2023] =
+
+* Added: WordPress v6.2.0 compatibility added
+* Added: Navigation style opacity added in paranoia widget
+
+= 3.6.0 [28th March 2023] =
+
+* Added: Lightbox source option added in isolate widget
+* Added: Mousewheel on/off option added in sniper widget
+* Fixed: Lightbox play button icon color issue fixed in isolate widget skin slice
 
 = 3.5.6 [20th March 2023] =
 
