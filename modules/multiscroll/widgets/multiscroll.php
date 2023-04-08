@@ -511,6 +511,8 @@ class Multiscroll extends Widget_Base {
 			]
 		);
 
+		
+
 		$this->add_control(
 			'navigation',
 			[
@@ -558,6 +560,15 @@ class Multiscroll extends Widget_Base {
 			'css3',
 			[
 				'label'   => esc_html__( 'Easing Effect', 'bdthemes-prime-slider' ),
+				'type'    => Controls_Manager::SWITCHER,
+			]
+		);
+
+		$this->add_control(
+			'autoplay',
+			[
+				'label'   => esc_html__( 'Autoplay', 'bdthemes-prime-slider' ) . BDTPS_NC,
+				'description'   => esc_html__( 'Make sue you set loopBottom: true.', 'bdthemes-prime-slider' ),
 				'type'    => Controls_Manager::SWITCHER,
 			]
 		);
@@ -1538,6 +1549,7 @@ class Multiscroll extends Widget_Base {
 							"navigationPosition" => $settings["navigationPosition"],
 							"loopBottom"         => ("yes" == $settings["loopBottom"]) ? true : false,
 							"loopTop"            => ("yes" == $settings["loopTop"]) ? true : false,
+							"autoplay"           => ("yes" == $settings["autoplay"]) ? true : false,
 							"css3"               => ("yes" == $settings["css3"]) ? false : true,
 				        ]))
 					]

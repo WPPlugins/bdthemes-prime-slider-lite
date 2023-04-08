@@ -30,6 +30,14 @@
 
         });
 
+        if($settings.autoplay === true) {
+            function scrollMe() {
+                $.fn.multiscroll.moveSectionDown(); 
+            }
+            setInterval(scrollMe, 5000);
+        }
+   
+
     };
 
 
