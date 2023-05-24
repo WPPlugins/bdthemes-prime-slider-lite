@@ -44,7 +44,7 @@ class Woocircle extends Widget_Base {
 	}
 
 	public function get_style_depends() {
-		return ['ps-woocircle'];
+		return ['ps-woocircle', 'prime-slider-font'];
 	}
 
 	public function get_script_depends() {
@@ -1265,7 +1265,7 @@ class Woocircle extends Widget_Base {
 			public function render_footer() {
 				?>
 					<button class="bdt-elastic-action bdt-elastic-action--close" aria-label="Close">
-						<i class="eicon-close"></i>
+						<i class="ps-wi-close"></i>
 					</button>
 				</div>
 			</div>
@@ -1307,7 +1307,7 @@ class Woocircle extends Widget_Base {
 
 					<img class="bdt-elastic-img bdt-elastic-img-small" src="<?php echo esc_url($image_final_src); ?>" alt="<?php echo get_the_title(); ?>">
 
-					<button class="bdt-elastic-action bdt-elastic-action--open" aria-label="View details"><i class="eicon-plus"></i></button>
+					<button class="bdt-elastic-action bdt-elastic-action--open" aria-label="View details"><i class="ps-wi-plus"></i></button>
 				</div>
 			</div>
 			<div class="bdt-elastic-modal-wrap">

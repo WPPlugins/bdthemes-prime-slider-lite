@@ -183,7 +183,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/fortune/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/9MgVFXb3vD8',
                 ],
 
                 [
@@ -227,7 +227,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'post carousel',
                     'demo_url'     => 'https://primeslider.pro/demo/marble/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/gdBqzj1jUzs',
                 ],
 
                 [
@@ -238,7 +238,7 @@ class ModuleService {
                     'widget_type'  => 'free',
                     'content_type' => 'post',
                     'demo_url'     => 'https://primeslider.pro/demo/mercury/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/4Dk1ysRtGWk',
                 ],
 
                 [
@@ -348,7 +348,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'others',
                     'demo_url'     => 'https://primeslider.pro/demo/remote-arrows/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/Lm_B9VaWDXA',
                 ],
 
                 [
@@ -359,7 +359,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'others',
                     'demo_url'     => 'https://primeslider.pro/demo/remote-fraction/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/c5mgJB2jTGw',
                 ],
 
                 [
@@ -370,7 +370,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'others',
                     'demo_url'     => 'https://primeslider.pro/demo/remote-pagination/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/Bp-6mMJIE74',
                 ],
 
                 [
@@ -470,7 +470,7 @@ class ModuleService {
                     'widget_type'  => 'free',
                     'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/tango/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/OdXH9cSgdz4',
                 ],
 
                 // [

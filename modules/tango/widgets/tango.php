@@ -67,9 +67,11 @@ class Tango extends Widget_Base
     
     }
     
-    // public function get_custom_help_url() {
-    // 	return 'https://youtu.be/BH-0sfptHeQ';
-    // }
+    public function get_custom_help_url()
+    {
+        return 'https://youtu.be/OdXH9cSgdz4';
+    }
+    
     protected function register_controls()
     {
         $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );

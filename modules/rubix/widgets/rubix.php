@@ -57,7 +57,7 @@ class Rubix extends Widget_Base
     
     public function get_style_depends()
     {
-        return [ 'ps-rubix' ];
+        return [ 'ps-rubix', 'prime-slider-font' ];
     }
     
     public function get_script_depends()
@@ -534,24 +534,24 @@ class Rubix extends Widget_Base
             'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.eicon-calendar' => 'color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.ps-wi-calendar' => 'color: {{VALUE}};',
         ],
         ] );
         $this->add_group_control( Group_Control_Background::get_type(), [
             'name'     => 'date_icon_background',
-            'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.eicon-calendar',
+            'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.ps-wi-calendar',
         ] );
         $this->add_group_control( Group_Control_Border::get_type(), [
             'name'     => 'date_icon_border',
             'label'    => __( 'Border', 'bdthemes-prime-slider' ),
-            'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.eicon-calendar',
+            'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.ps-wi-calendar',
         ] );
         $this->add_responsive_control( 'date_icon_border_radius', [
             'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
             'type'       => Controls_Manager::DIMENSIONS,
             'size_units' => [ 'px', '%' ],
             'selectors'  => [
-            '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.eicon-calendar' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+            '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.ps-wi-calendar' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
         ],
         ] );
         $this->add_responsive_control( 'date_icon_padding', [
@@ -559,7 +559,7 @@ class Rubix extends Widget_Base
             'type'       => Controls_Manager::DIMENSIONS,
             'size_units' => [ 'px', 'em', '%' ],
             'selectors'  => [
-            '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.eicon-calendar' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+            '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.ps-wi-calendar' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
         ],
         ] );
         $this->add_responsive_control( 'date_icon_margin', [
@@ -567,17 +567,17 @@ class Rubix extends Widget_Base
             'type'       => Controls_Manager::DIMENSIONS,
             'size_units' => [ 'px', 'em', '%' ],
             'selectors'  => [
-            '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.eicon-calendar' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+            '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.ps-wi-calendar' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
         ],
         ] );
         $this->add_group_control( Group_Control_Typography::get_type(), [
             'name'     => 'date_icon_typography',
             'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
-            'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.eicon-calendar',
+            'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.ps-wi-calendar',
         ] );
         $this->add_group_control( Group_Control_Box_Shadow::get_type(), [
             'name'     => 'date_icon_shadow',
-            'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.eicon-calendar',
+            'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.ps-wi-calendar',
         ] );
         $this->end_controls_tab();
         $this->end_controls_tabs();
@@ -832,7 +832,7 @@ class Rubix extends Widget_Base
         ],
         ] );
         $this->add_control( 'thumb_line_heading', [
-            'label'     => esc_html__( 'L I N E', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'LINE', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::HEADING,
             'separator' => 'before',
         ] );
@@ -857,7 +857,7 @@ class Rubix extends Widget_Base
         ],
         ] );
         $this->add_control( 'thumb_title_heading', [
-            'label'     => esc_html__( 'T I T L E', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'TITLE', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::HEADING,
             'separator' => 'before',
         ] );
@@ -887,7 +887,7 @@ class Rubix extends Widget_Base
             'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-title',
         ] );
         $this->add_control( 'thumb_meta_heading', [
-            'label'     => esc_html__( 'M E T A', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'META', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::HEADING,
             'separator' => 'before',
         ] );
@@ -1105,7 +1105,7 @@ class Rubix extends Widget_Base
         ?>
         <div class="bdt-date-time">
             <div class="bdt-date">
-                <i class="eicon-calendar" aria-hidden="true"></i>
+                <i class="ps-wi-calendar" aria-hidden="true"></i>
                 <span>
                     <?php 
         
@@ -1124,7 +1124,7 @@ class Rubix extends Widget_Base
         if ( $settings['show_time'] ) {
             ?>
                 <div class="bdt-post-time">
-                    <i class="eicon-clock-o" aria-hidden="true"></i>
+                    <i class="ps-wi-clock-o" aria-hidden="true"></i>
                     <?php 
             echo  get_the_time() ;
             ?>
@@ -1145,7 +1145,7 @@ class Rubix extends Widget_Base
         }
         ?>
         <div class="bdt-author bdt-flex">
-            <i class="eicon-user-circle-o" aria-hidden="true"></i>
+            <i class="ps-wi-user-circle-o" aria-hidden="true"></i>
             <a href="javascript:void(0);">
                 <?php 
         echo  get_the_author() ;
@@ -1170,7 +1170,7 @@ class Rubix extends Widget_Base
                     <span><?php 
         echo  esc_html( $settings['button_text'] ) ;
         ?></span>
-                    <i class="eicon-arrow-right"></i>
+                    <i class="ps-wi-arrow-right"></i>
                 </a>
             </div>
         </div>
@@ -1331,7 +1331,7 @@ class Rubix extends Widget_Base
                             <a data-reveal="reveal-active" href="<?php 
             echo  esc_url( get_permalink() ) ;
             ?>">
-                                <i class="eicon-link"></i>
+                                <i class="ps-wi-link"></i>
                                 <span><?php 
             echo  esc_html__( $settings['read_more_text'] ) ;
             ?></span>

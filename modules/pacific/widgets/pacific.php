@@ -964,7 +964,7 @@ class Pacific extends Widget_Base
         }
         ?>
 		<div class="bdt-date">
-			<i class="eicon-calendar" aria-hidden="true"></i>
+			<i class="ps-wi-calendar" aria-hidden="true"></i>
 			<span>
 				<?php 
         
@@ -982,7 +982,7 @@ class Pacific extends Widget_Base
         if ( $settings['show_time'] ) {
             ?>
 			<div class="bdt-post-time">
-				<i class="eicon-clock-o" aria-hidden="true"></i>
+				<i class="ps-wi-clock-o" aria-hidden="true"></i>
 				<?php 
             echo  get_the_time() ;
             ?>
@@ -1002,7 +1002,7 @@ class Pacific extends Widget_Base
         }
         ?>
 		<div class="bdt-author-wrap">
-			<i class="eicon-user-circle-o" aria-hidden="true"></i>
+			<i class="ps-wi-user-circle-o" aria-hidden="true"></i>
 			<a href="<?php 
         echo  get_author_posts_url( get_the_author_meta( 'ID' ) ) ;
         ?>">

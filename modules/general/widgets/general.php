@@ -201,6 +201,15 @@ class General extends Widget_Base
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
+        // show button icon control
+        $this->add_control( 'show_button_icon', [
+            'label'     => esc_html__( 'Show Button Icon', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'condition' => [
+            'show_button_text' => 'yes',
+        ],
+        ] );
         $this->add_control( 'show_excerpt', [
             'label'   => esc_html__( 'Show Excerpt', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'    => Controls_Manager::SWITCHER,
@@ -2082,15 +2091,23 @@ class General extends Widget_Base
 				<span <?php 
             $this->print_render_attribute_string( 'content-wrapper' );
             ?>>
-
+					
 					<span <?php 
             $this->print_render_attribute_string( 'text' );
             ?>><?php 
             echo  wp_kses( $content['slide_button_text'], prime_slider_allow_tags( 'title' ) ) ;
-            ?><span class="bdt-slide-btn-icon"><svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="arrow-right">
+            ?>
+						<?php 
+            if ( $settings['show_button_icon'] ) {
+                ?>
+						<span class="bdt-slide-btn-icon"><svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="arrow-right">
 								<polyline fill="none" stroke="#000" points="10 5 15 9.5 10 14"></polyline>
 								<line fill="none" stroke="#000" x1="4" y1="9.5" x2="15" y2="9.5"></line>
-							</svg></span></span>
+						</svg></span>
+						<?php 
+            }
+            ?>
+					</span>
 
 				</span>
 

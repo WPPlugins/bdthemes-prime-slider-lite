@@ -71,7 +71,7 @@ class Skin_Coral extends Elementor_Skin_Base
             ) ;
             ?>">
                 <?php 
-            $this->rendar_thumb_image();
+            $this->rendar_item_image();
             ?>
                 <?php 
             $slide_index++;
@@ -233,26 +233,6 @@ class Skin_Coral extends Elementor_Skin_Base
         $this->render_scroll_button();
         ?>
       </div>
-        <?php 
-    }
-    
-    public function rendar_thumb_image( $size = 'thumbnail' )
-    {
-        $placeholder_image_src = Utils::get_placeholder_image_src();
-        $image_src = wp_get_attachment_image_src( get_post_thumbnail_id(), $size );
-        
-        if ( $image_src[0] ) {
-            $image_src = $image_src[0];
-        } else {
-            $image_src = $placeholder_image_src;
-        }
-        
-        ?>
-
-        <div class="bdt-ps-slide-img" style="background-image: url('<?php 
-        echo  esc_url( $image_src ) ;
-        ?>')"></div>
-
         <?php 
     }
     

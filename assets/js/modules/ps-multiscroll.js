@@ -1,15 +1,20 @@
-(function($, elementor) {
+(function ($, elementor) {
 
     'use strict';
 
-    var widgetMultiscroll = function($scope, $) {
+    var widgetMultiscroll = function ($scope, $) {
 
-        var $multiscroll = $scope.find('.bdt-mltiscroll-slider');
+        var $multiscroll = $scope.find('.bdt-mltiscroll-slider'),
+            editMode = Boolean(elementorFrontend.isEditMode());
 
         if (!$multiscroll.length) {
             return;
         }
         var $settings = $multiscroll.data('settings');
+
+        if ($settings.autoplay === true && !editMode) {
+            $settings.loopBottom = true;
+        }
 
         $($multiscroll).multiscroll({
             verticalCentered: true,
@@ -26,22 +31,22 @@
             normalScrollElements: null,
             scrollOverflowOptions: null,
             keyboardScrolling: true,
-            touchSensitivity: 5,
-
+            touchSensitivity: 5
         });
 
-        if($settings.autoplay === true) {
-            function scrollMe() {
-                $.fn.multiscroll.moveSectionDown(); 
-            }
-            setInterval(scrollMe, 5000);
+        var autoPlaySpeed = ($settings.autoplay === true) ? ($settings.autoplay_speed || 5000) : 5000;
+
+        function scrollMe() {
+            $.fn.multiscroll.moveSectionDown();
         }
-   
+        if ($settings.autoplay === true && !editMode) {
+            setInterval(scrollMe, autoPlaySpeed);
+        }
 
     };
 
 
-    jQuery(window).on('elementor/frontend/init', function() {
+    jQuery(window).on('elementor/frontend/init', function () {
         elementorFrontend.hooks.addAction('frontend/element_ready/prime-slider-multiscroll.default', widgetMultiscroll);
     });
 

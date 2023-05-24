@@ -57,7 +57,7 @@ class Fiestar extends Widget_Base
     
     public function get_style_depends()
     {
-        return [ 'ps-fiestar' ];
+        return [ 'ps-fiestar', 'prime-slider-font' ];
     }
     
     public function get_script_depends()
@@ -763,10 +763,10 @@ class Fiestar extends Widget_Base
 
                 <div class="bdt-navigation-wrap reveal-muted">
                     <div class="bdt-navigation-prev">
-                        <i class="eicon-arrow-left"></i>
+                        <i class="ps-wi-arrow-left"></i>
                     </div>
                     <div class="bdt-navigation-next">
-                        <i class="eicon-arrow-right"></i>
+                        <i class="ps-wi-arrow-right"></i>
                     </div>
                 </div>
 

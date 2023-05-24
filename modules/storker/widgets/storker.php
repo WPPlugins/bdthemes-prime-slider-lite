@@ -57,7 +57,7 @@ class Storker extends Widget_Base
     
     public function get_style_depends()
     {
-        return [ 'ps-storker' ];
+        return [ 'ps-storker', 'prime-slider-font' ];
     }
     
     public function get_script_depends()
@@ -1306,7 +1306,7 @@ class Storker extends Widget_Base
         if ( $settings['show_time'] ) {
             ?>
                 <div class="bdt-post-time">
-                    <i class="eicon-clock-o" aria-hidden="true"></i>
+                    <i class="ps-wi-clock-o" aria-hidden="true"></i>
                     <?php 
             echo  get_the_time() ;
             ?>
@@ -1355,7 +1355,8 @@ class Storker extends Widget_Base
                 <span><?php 
         echo  esc_html( $settings['button_text'] ) ;
         ?></span>
-                <i class="eicon-arrow-right"></i>
+                <!-- <i class="ps-wi-arrow-right"></i> -->
+                <i class="ps-wi-arrow-right-8" aria-hidden="true"></i>
             </a>
         </div>
     <?php 
@@ -1471,7 +1472,8 @@ class Storker extends Widget_Base
                 <a href="<?php 
         echo  esc_url( get_permalink() ) ;
         ?>">
-                    <i class="eicon-arrow-right"></i>
+                    <!-- <i class="ps-wi-arrow-right"></i> -->
+                    <i class="ps-wi-arrow-right-8" aria-hidden="true"></i>
                 </a>
             </div>
         </div>

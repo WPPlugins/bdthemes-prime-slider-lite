@@ -1,3 +1,23 @@
+## 3.6.5 [20th April 2023]
+
+### Fixed
+
+- Shape Color option not showing issue fixed in Astoria widget (pro)
+
+## 3.6.4 [15th April 2023]
+
+### Fixed
+
+- Frontend eicon not showing issue fixed
+- Skin coral error issue fixed in Blog widget
+
+## 3.6.3 [8th April 2023]
+
+### Added
+
+- Button icon show/hide option added in general widget
+- Autoplay Speed option added in multiscroll widget
+
 ## 3.6.2 [1st April 2023]
 
 ### Added

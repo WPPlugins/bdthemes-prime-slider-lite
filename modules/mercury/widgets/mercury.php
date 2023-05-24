@@ -57,7 +57,7 @@ class Mercury extends Widget_Base
     
     public function get_style_depends()
     {
-        return [ 'ps-mercury' ];
+        return [ 'ps-mercury', 'prime-slider-font' ];
     }
     
     public function get_script_depends()
@@ -72,9 +72,11 @@ class Mercury extends Widget_Base
     
     }
     
-    // public function get_custom_help_url() {
-    //     return 'https://youtu.be/G32YlydUcHg';
-    // }
+    public function get_custom_help_url()
+    {
+        return 'https://youtu.be/4Dk1ysRtGWk';
+    }
+    
     protected function register_controls()
     {
         $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
@@ -782,7 +784,7 @@ class Mercury extends Widget_Base
         ?>
             <div class="bdt-flex bdt-flex-middle">
                 <div class="bdt-date">
-                   <i class="eicon-calendar" aria-hidden="true"></i>
+                   <i class="ps-wi-calendar" aria-hidden="true"></i>
                    <span>
                       <?php 
         
@@ -801,7 +803,7 @@ class Mercury extends Widget_Base
         if ( $settings['show_time'] ) {
             ?>
                 <div class="bdt-post-time">
-                    <i class="eicon-clock-o" aria-hidden="true"></i>
+                    <i class="ps-wi-clock-o" aria-hidden="true"></i>
                     <?php 
             echo  get_the_time() ;
             ?>
@@ -851,7 +853,7 @@ class Mercury extends Widget_Base
                         <span><?php 
         echo  esc_html( $settings['button_text'] ) ;
         ?></span>
-                        <i class="eicon-arrow-right"></i>
+                        <i class="ps-wi-arrow-right"></i>
                     </a>
                 </div>
             </div>
@@ -936,10 +938,10 @@ class Mercury extends Widget_Base
             ?>
                     <div class="bdt-navigation-wrap reveal-muted">
                         <div class="bdt-button-next">
-                            <i class="eicon-arrow-right"></i>
+                            <i class="ps-wi-arrow-right"></i>
                         </div>
                         <div class="bdt-button-prev">
-                            <i class="eicon-arrow-left"></i>
+                            <i class="ps-wi-arrow-left"></i>
                         </div>
                     </div>
                     <?php 

@@ -5,11 +5,11 @@ Tags: elementor, prime slider, modern slider, slider addons, elementor addons, d
 Requires at least: 5.0.0
 Tested up to: 6.2.0
 Requires PHP: 5.6.42
-Stable tag: 3.6.2
+Stable tag: 3.6.5
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.12.0
+Elementor tested up to: 3.12.1
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -192,6 +192,20 @@ https://youtu.be/XjFiW5rFrac
 
 
 == Changelog ==
+
+= 3.6.5 [20th April 2023] =
+
+* Fixed: Shape Color option not showing issue fixed in Astoria widget (pro)
+
+= 3.6.4 [15th April 2023] =
+
+* Fixed: Frontend eicon not showing issue fixed
+* Fixed: Skin coral error issue fixed in Blog widget
+
+= 3.6.3 [8th April 2023] =
+
+* Added: Button icon show/hide option added in general widget
+* Added: Autoplay Speed option added in multiscroll widget
 
 = 3.6.2 [1st April 2023] =
 
