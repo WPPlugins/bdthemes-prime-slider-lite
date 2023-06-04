@@ -31,7 +31,7 @@ abstract class Prime_Slider_Module_Base {
 	 */
 	public function __clone() {
 		// Cloning instances of the class is forbidden
-		_doing_it_wrong(__FUNCTION__, esc_html__('Cheatin&#8217; huh?', 'bdthemes-prime-slider-lite'), '1.0.0');
+		_doing_it_wrong(__FUNCTION__, esc_html__('Cheatin&#8217; huh?', 'bdthemes-prime-slider'), '1.0.0');
 	}
 
 	/**
@@ -42,7 +42,7 @@ abstract class Prime_Slider_Module_Base {
 	 */
 	public function __wakeup() {
 		// Unserializing instances of the class is forbidden
-		_doing_it_wrong(__FUNCTION__, esc_html__('Cheatin&#8217; huh?', 'bdthemes-prime-slider-lite'), '1.0.0');
+		_doing_it_wrong(__FUNCTION__, esc_html__('Cheatin&#8217; huh?', 'bdthemes-prime-slider'), '1.0.0');
 	}
 
 	public static function is_active() {
@@ -67,7 +67,7 @@ abstract class Prime_Slider_Module_Base {
 	abstract public function get_name();
 
 	public function get_assets_url() {
-		return BDTPS_CORE_MODULES_URL . $this->get_name() . '/assets/';
+		return BDTPS_MODULES_URL . $this->get_name() . '/assets/';
 	}
 
 	public function get_widgets() {

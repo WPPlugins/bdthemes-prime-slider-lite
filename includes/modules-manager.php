@@ -15,7 +15,7 @@ final class Manager {
 
         ModuleService::get_widget_settings(function ($settings) {
             $core_widgets        = $settings['settings_fields']['prime_slider_active_modules'];
-            // $extensions          = $settings['settings_fields']['prime_slider_elementor_extend'];
+            //$extensions          = $settings['settings_fields']['prime_slider_elementor_extend'];
             $third_party_widgets = $settings['settings_fields']['prime_slider_third_party_widget'];
 
             /**
@@ -27,9 +27,9 @@ final class Manager {
                 }
             }
 
-            /**
-             * Extension
-             */
+            // /**
+            //  * Extension
+            //  */
             // foreach ( $extensions as $extension ) {
             //     if ( prime_slider_is_extend_enabled($extension['name']) ) {
             //         $this->load_module_instance($extension);
@@ -56,7 +56,7 @@ final class Manager {
 
 
         $direction = is_rtl() ? '.rtl' : '';
-        $suffix    = '.min';
+        $suffix    = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
 
         $module_id  = $module['name'];
         $class_name = str_replace('-', ' ', $module_id);
@@ -65,18 +65,13 @@ final class Manager {
 
         
         if ( !prime_slider_is_preview() ) {
-            // Every widget declares its `bdtps-<module>` handle, and Elementor enqueues
-            // a page's widget handles before the head prints. The module files depend
-            // on UIkit and the site helper, so those load exactly on the pages that
-            // use a Prime Slider widget (see prime_slider_module_asset_depends()).
-
             // register widgets css
-            if ( ModuleService::has_module_style($module_id, BDTPS_CORE_MODULES_PATH) ) {
-                wp_register_style('bdtps-' . $module_id, BDTPS_CORE_URL . 'assets/css/ps-' . $module_id . $direction . '.css', prime_slider_module_asset_depends('css', $module_id), BDTPS_CORE_VER);
+            if ( ModuleService::has_module_style($module_id) ) {
+                wp_register_style('ps-' . $module_id, BDTPS_URL . 'assets/css/ps-' . $module_id . $direction . '.css', [], BDTPS_VER);
             }
             // register widget JS
-            if ( ModuleService::has_module_script($module_id, BDTPS_CORE_MODULES_PATH) ) {
-                wp_register_script('bdtps-' . $module_id, BDTPS_CORE_URL . 'assets/js/modules/ps-' . $module_id . $suffix . '.js', prime_slider_module_asset_depends('js', $module_id), BDTPS_CORE_VER, true);
+            if ( ModuleService::has_module_script($module_id) ) {
+                wp_register_script('ps-' . $module_id, BDTPS_URL . 'assets/js/modules/ps-' . $module_id . $suffix . '.js', ['jquery', 'bdt-uikit', 'elementor-frontend'], BDTPS_VER, true);
             }
         }
         

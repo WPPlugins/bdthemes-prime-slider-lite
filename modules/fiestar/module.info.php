@@ -2,7 +2,7 @@
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
 return [
-	'title'              => esc_html__( 'Fiestar', 'bdthemes-prime-slider-lite' ),
+	'title'              => esc_html__( 'Fiestar', 'bdthemes-prime-slider' ),
 	'required'           => true,
 	'default_activation' => true,
 	'has_style'          => true,
