@@ -5,11 +5,11 @@ Tags: elementor, prime slider, modern slider, slider addons, elementor addons, d
 Requires at least: 5.0.0
 Tested up to: 6.2.2
 Requires PHP: 5.6.42
-Stable tag: 3.6.6
+Stable tag: 3.7.1
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.13.2
+Elementor tested up to: 3.13.4
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -115,6 +115,7 @@ More free widgets & extensions are coming soon...
 0. **[Remote Pagination](https://primeslider.pro/demo/remote-pagination/)** - The pagination feature displays the number of posts remained in the query. With the Remote Pagination widget, you can display those numbers by simply taking over the controls from any sliders on your webpage.
 0. **[Remote Thumbs](https://primeslider.pro/demo/remote-thumbs/)** - Thumb galleries make a slider more fun to use and easy to see what's coming next. The remote thumb widget helps you link a thumb gallery to any sliders on your page by overriding the slider controls. Suitable for making galleries more interactive.
 0. **[Woo HotSpot](https://primeslider.pro/demo/woohotspot/)** - Make your product more detailed with Woo HotSpot. by this widget now you can mark many parts of one single image. It is much helpful for woocommerce store specially who sells custom products.
+0. **[Titanic](https://primeslider.pro/demo/titanic/)** - The Titanic widget is designed to captivate your audience's attention with its dynamic and visually striking features. With easy-to-use controls and a user-friendly interface, you can effortlessly craft breathtaking slides that leave a lasting impression.
 
 == Pro Version 3rd Party Widgets 🔥 ==
 
@@ -192,6 +193,16 @@ https://youtu.be/XjFiW5rFrac
 
 
 == Changelog ==
+
+= 3.7.1 [6th June 2023] =
+
+* Fixed: Thumbs error issue fixed in flogia widget
+* Fixed: ID duplicator issue fixed in titanic widget
+
+= 3.7.0 [4th June 2023] =
+
+* Added: Titanic widget added (Pro)
+* Fixed: Missing div issue fixed in all skin of General Slider widget (Thanks to Ramises Von Salanatin)
 
 = 3.6.6 [24th May 2023] =
 

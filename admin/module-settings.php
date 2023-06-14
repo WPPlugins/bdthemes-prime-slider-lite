@@ -282,7 +282,7 @@ class ModuleService {
                     'widget_type'  => 'free',
                     'content_type' => 'post',
                     'demo_url'     => 'https://primeslider.pro/demo/pacific/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/H0X7qTvts9E',
                 ],
 
                 [
@@ -381,7 +381,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'others',
                     'demo_url'     => 'https://primeslider.pro/demo/remote-thumbs/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/QW1EX2h6Fhw',
                 ],
 
                 //     [
@@ -448,7 +448,7 @@ class ModuleService {
                     'widget_type'  => 'free',
                     'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/sniper/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/KZstgwk-pog',
                 ],
 
                 [
@@ -471,6 +471,17 @@ class ModuleService {
                     'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/tango/',
                     'video_url'    => 'https://youtu.be/OdXH9cSgdz4',
+                ],
+
+                [
+                    'name'         => 'titanic',
+                    'label'        => esc_html__('Titanic', 'bdthemes-prime-slider'),
+                    'type'         => 'checkbox',
+                    'default'      => "off",
+                    'widget_type'  => 'pro',
+                    'content_type' => 'static new',
+                    'demo_url'     => 'https://primeslider.pro/demo/titanic/',
+                    'video_url'    => '',
                 ],
 
                 // [

@@ -68,19 +68,19 @@ class Skin_Meteor extends Elementor_Skin_Base
         $this->render_navigation_dots();
         ?>
 
-                <div class="bdt-prime-slider-footer-content bdt-height-small bdt-flex-middle bdt-position-bottom-right" bdt-grid>
-                    <div class="bdt-width-1-6">
-                        <?php 
+                    <div class="bdt-prime-slider-footer-content bdt-height-small bdt-flex-middle bdt-position-bottom-right" bdt-grid>
+                        <div class="bdt-width-1-6">
+                            <?php 
         $this->parent->render_scroll_button();
         ?>
-                    </div>
-                    <div class="bdt-width-1-6">
-                        <div class="bdt-slide-thumbnav-img bdt-height-small">
-                            <?php 
+                        </div>
+                        <div class="bdt-width-1-6">
+                            <div class="bdt-slide-thumbnav-img bdt-height-small">
+                                <?php 
         $slide_index = 1;
         foreach ( $settings['slides'] as $slide ) {
             ?>
-                                <li bdt-slideshow-item="<?php 
+                                    <li bdt-slideshow-item="<?php 
             echo  ( $slide_index - 2 == -1 ? $this->total_slides - 2 : $slide_index - 2 ) ;
             ?>" data-label="<?php 
             echo  str_pad(
@@ -91,44 +91,44 @@ class Skin_Meteor extends Elementor_Skin_Base
             ) ;
             ?>">
 
-                                    <?php 
+                                        <?php 
             
             if ( $slide['background'] == 'image' && $slide['image'] ) {
                 ?>
-                                        <?php 
+                                            <?php 
                 $this->rendar_item_image( $slide, $slide['title'] );
                 ?>
-                                    <?php 
+                                        <?php 
             } elseif ( $slide['background'] == 'video' && $slide['video_link'] ) {
                 ?>
-                                        <?php 
+                                            <?php 
                 $this->parent->rendar_item_video( $slide );
                 ?>
-                                    <?php 
+                                        <?php 
             } elseif ( $slide['background'] == 'youtube' && $slide['youtube_link'] ) {
                 ?>
-                                        <?php 
+                                            <?php 
                 $this->parent->rendar_item_youtube( $slide );
                 ?>
-                                    <?php 
+                                        <?php 
             }
             
             ?>
 
-                                </li>
-                            <?php 
+                                    </li>
+                                <?php 
             $slide_index++;
         }
         ?>
+                            </div>
                         </div>
-                    </div>
-                    <div class="bdt-width-expand bdt-social-background bdt-height-small">
-                        <ul class="bdt-ps-meta">
-                            <?php 
+                        <div class="bdt-width-expand bdt-social-background bdt-height-small">
+                            <ul class="bdt-ps-meta">
+                                <?php 
         $slide_index = 1;
         foreach ( $settings['slides'] as $slide ) {
             ?>
-                                <li bdt-slideshow-item="<?php 
+                                    <li bdt-slideshow-item="<?php 
             echo  $slide_index - 1 ;
             ?>" data-label="<?php 
             echo  str_pad(
@@ -139,35 +139,36 @@ class Skin_Meteor extends Elementor_Skin_Base
             ) ;
             ?>">
 
-                                    <?php 
+                                        <?php 
             
             if ( $slide['excerpt'] && 'yes' == $settings['show_excerpt'] ) {
                 ?>
-                                        <div class="bdt-slider-excerpt bdt-column-1-2" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 300,0,-100; opacity: 1,1,0">
-                                            <?php 
+                                            <div class="bdt-slider-excerpt bdt-column-1-2" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 300,0,-100; opacity: 1,1,0">
+                                                <?php 
                 echo  wp_kses_post( $slide['excerpt'] ) ;
                 ?>
-                                        </div>
-                                    <?php 
+                                            </div>
+                                        <?php 
             }
             
             ?>
 
-                                </li>
-                            <?php 
+                                    </li>
+                                <?php 
             $slide_index++;
         }
         ?>
 
-                        </ul>
-                    </div>
-                    <div class="bdt-width-1-6 bdt-flex bdt-flex-middle bdt-flex-center bdt-height-small  bdt-social-bg-color bdt-padding-remove">
-                        <?php 
+                            </ul>
+                        </div>
+                        <div class="bdt-width-1-6 bdt-flex bdt-flex-middle bdt-flex-center bdt-height-small  bdt-social-bg-color bdt-padding-remove">
+                            <?php 
         $this->parent->render_social_link( 'top' );
         ?>
+                        </div>
                     </div>
-                </div>
 
+                </div>
             </div>
         </div>
         <?php 

@@ -1656,6 +1656,7 @@ class Blog extends Widget_Base
         $this->render_scroll_button();
         ?>
             </div>
+            </div>
         <?php 
     }
     

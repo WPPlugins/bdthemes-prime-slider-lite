@@ -1386,6 +1386,7 @@ class Woocommerce extends Widget_Base
         ?>
 
 			</div>
+			</div>
 		<?php 
     }
     

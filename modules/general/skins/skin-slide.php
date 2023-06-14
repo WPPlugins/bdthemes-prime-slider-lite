@@ -138,15 +138,16 @@ class Skin_Slide extends Elementor_Skin_Base
     {
         ?>
                 
-            </ul>
-                
-                <?php 
+                </ul>
+                    
+                    <?php 
         $this->render_navigation_arrows();
         ?>
-                <?php 
+                    <?php 
         $this->render_navigation_dots();
         ?>
 
+                </div>
             </div>
         </div>
         <?php 

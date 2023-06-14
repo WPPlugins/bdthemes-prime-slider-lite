@@ -1116,6 +1116,7 @@ class Flogia extends Widget_Base
                 </div>
 
             </div>
+            </div>
         <?php 
     }
     
@@ -1144,19 +1145,22 @@ class Flogia extends Widget_Base
     
     public function rendar_thumb_image()
     {
+        $settings = $this->get_settings_for_display();
         $placeholder_image_src = Utils::get_placeholder_image_src();
-        $image_src = wp_get_attachment_image_src( get_post_thumbnail_id(), 'medium' );
+        $image_src = Group_Control_Image_Size::get_attachment_image_src( get_post_thumbnail_id(), 'thumbnail_size', $settings );
         
-        if ( $image_src[0] ) {
-            $image_src = $image_src[0];
+        if ( $image_src ) {
+            $image_final_src = $image_src;
+        } elseif ( $placeholder_image_src ) {
+            $image_final_src = $placeholder_image_src;
         } else {
-            $image_src = $placeholder_image_src;
+            return;
         }
         
         ?>
 
             <img src="<?php 
-        echo  esc_url( $image_src ) ;
+        echo  esc_url( $image_final_src ) ;
         ?>" alt="<?php 
         echo  get_the_title() ;
         ?>">

@@ -1,3 +1,20 @@
+## 3.7.1 [6th June 2023]
+
+### Fixed
+
+- Thumbs error issue fixed in flogia widget
+- ID duplicator issue fixed in titanic widget
+
+## 3.7.0 [4th June 2023]
+
+### Added
+
+- Titanic widget added (Pro)
+
+### Fixed
+
+- Missing div issue fixed in all skin of General Slider widget (Thanks to Ramises Von Salanatin)
+
 ## 3.6.6 [24th May 2023]
 
 ### Fixed

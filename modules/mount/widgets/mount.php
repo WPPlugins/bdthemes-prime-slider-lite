@@ -1026,6 +1026,7 @@ class Mount extends Widget_Base
         $this->render_social_link();
         ?>
 		</div>
+		</div>
         <?php 
     }
     

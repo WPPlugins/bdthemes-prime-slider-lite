@@ -113,8 +113,9 @@ class Skin_Crelly extends Elementor_Skin_Base
         $this->render_navigation_dots();
         ?>
 
-            </div>
-            <?php 
+                </div>
+                
+                <?php 
         $this->parent->render_social_link( 'top', true, [
             'bdt-flex',
             'bdt-flex-middle',
@@ -122,6 +123,7 @@ class Skin_Crelly extends Elementor_Skin_Base
             'bdt-position-bottom-right'
         ] );
         ?>
+            </div>
         </div>
         <?php 
     }

@@ -993,16 +993,17 @@ class dragon extends Widget_Base
     {
         ?>
 
-                </ul>
+					</ul>
 
-                <?php 
+					<?php 
         $this->render_navigation_dots();
         ?>
-				
-            </div>
-			<?php 
+					
+				</div>
+				<?php 
         $this->render_social_link();
         ?>
+			</div>
 		</div>
         <?php 
     }

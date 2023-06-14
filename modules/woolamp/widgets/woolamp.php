@@ -1099,6 +1099,7 @@ class Woolamp extends Widget_Base
         $this->render_social_share();
         ?>
 			</div>
+			</div>
 		<?php 
     }
     
