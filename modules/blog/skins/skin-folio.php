@@ -222,6 +222,19 @@ class Skin_Folio extends Elementor_Skin_Base
         $this->parent->render_excerpt();
         ?>
               </div>
+              <?php 
+        
+        if ( 'yes' == $settings['show_button_text'] ) {
+            ?>
+              <div class="bdt-ps-blog-btn" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0">
+                  <?php 
+            $this->parent->render_button( $post );
+            ?>
+              </div>
+              <?php 
+        }
+        
+        ?>
 
           </div>
         </div>

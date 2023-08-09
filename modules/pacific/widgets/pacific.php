@@ -11,6 +11,7 @@ use  Elementor\Group_Control_Typography ;
 use  Elementor\Group_Control_Text_Shadow ;
 use  Elementor\Group_Control_Css_Filter ;
 use  Elementor\Widget_Base ;
+use  Elementor\Plugin ;
 use  PrimeSlider\Traits\Global_Widget_Controls ;
 use  PrimeSlider\Traits\QueryControls\GroupQuery\Group_Control_Query ;
 use  PrimeSlider\Utils ;
@@ -1090,6 +1091,8 @@ class Pacific extends Widget_Base
         ],
         ] );
         $layout_style = 'bdt-slider-style-' . $settings['layout_style'];
+        $swiper_class = ( Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container' );
+        $this->add_render_attribute( 'swiper', 'class', 'swiper-pacific ' . $swiper_class . ' ' . $layout_style );
         ?>
 		<div <?php 
         $this->print_render_attribute_string( 'slider' );
@@ -1097,9 +1100,9 @@ class Pacific extends Widget_Base
 		<div <?php 
         $this->print_render_attribute_string( 'carousel' );
         ?>>
-			<div class="swiper-container <?php 
-        echo  $layout_style ;
-        ?>">
+			<div <?php 
+        $this->print_render_attribute_string( 'swiper' );
+        ?>>
 				<div class="swiper-wrapper">
 				<?php 
     }

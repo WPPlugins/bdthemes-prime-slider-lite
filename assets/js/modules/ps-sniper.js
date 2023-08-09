@@ -8,7 +8,7 @@
         if (!$sniper.length) {
             return;
         }
-        var $sniperContainer = $sniper.find('.swiper-container.bdt-main-slider'),
+        var $sniperContainer = $sniper.find('.bdt-main-slider'),
             $settings = $sniper.data('settings');
 
         const Swiper = elementorFrontend.utils.swiper;

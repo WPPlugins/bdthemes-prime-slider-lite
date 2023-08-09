@@ -187,7 +187,7 @@ class Blog extends Widget_Base
             'type'      => Controls_Manager::SWITCHER,
             'default'   => 'yes',
             'condition' => [
-            '_skin!' => [ 'zinest', 'folio' ],
+            '_skin!' => [ 'zinest' ],
         ],
             'separator' => 'before',
         ] );
@@ -198,7 +198,7 @@ class Blog extends Widget_Base
             'default'     => esc_html__( 'Read More', 'bdthemes-prime-slider' ),
             'label_block' => false,
             'condition'   => [
-            '_skin!' => [ 'zinest', 'folio' ],
+            '_skin!' => [ 'zinest' ],
         ],
         ] );
         $this->add_control( 'show_social_icon', [
@@ -783,6 +783,17 @@ class Blog extends Widget_Base
             'size_units' => [ 'px', 'em', '%' ],
             'selectors'  => [
             '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+        ],
+            'condition'  => [
+            '_skin!' => 'zinest',
+        ],
+        ] );
+        $this->add_responsive_control( 'slide_button_text_margin', [
+            'label'      => __( 'Margin', 'bdthemes-prime-slider' ),
+            'type'       => Controls_Manager::DIMENSIONS,
+            'size_units' => [ 'px', 'em', '%' ],
+            'selectors'  => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
         ],
             'condition'  => [
             '_skin!' => 'zinest',
@@ -1656,8 +1667,8 @@ class Blog extends Widget_Base
         $this->render_scroll_button();
         ?>
             </div>
-            </div>
-        <?php 
+        </div>
+    <?php 
     }
     
     public function render_social_link( $position = 'left', $label = false, $class = array() )
@@ -1670,45 +1681,45 @@ class Blog extends Widget_Base
         $this->add_render_attribute( 'social-icon', 'class', $class );
         ?>
 
-            <div <?php 
+        <div <?php 
         $this->print_render_attribute_string( 'social-icon' );
         ?>>
 
-                <?php 
+            <?php 
         
         if ( $label ) {
             ?>
-                    <h3><?php 
+                <h3><?php 
             esc_html_e( 'Follow Us', 'bdthemes-prime-slider' );
             ?></h3>
-                <?php 
+            <?php 
         }
         
         ?>
 
-                <?php 
+            <?php 
         foreach ( $settings['social_link_list'] as $link ) {
             $tooltip = ( 'yes' == $settings['social_icon_tooltip'] ? ' title="' . esc_attr( $link['social_link_title'] ) . '" bdt-tooltip="pos: ' . $position . '"' : '' );
             ?>
 
-                    <a href="<?php 
+                <a href="<?php 
             echo  esc_url( $link['social_link'] ) ;
             ?>" target="_blank" <?php 
             echo  wp_kses_post( $tooltip ) ;
             ?>>
-                        <?php 
+                    <?php 
             Icons_Manager::render_icon( $link['social_icon'], [
                 'aria-hidden' => 'true',
                 'class'       => 'fa-fw',
             ] );
             ?>
-                    </a>
-                <?php 
+                </a>
+            <?php 
         }
         ?>
-            </div>
+        </div>
 
-        <?php 
+    <?php 
     }
     
     public function render_scroll_button_text()
@@ -1717,41 +1728,41 @@ class Blog extends Widget_Base
         $this->add_render_attribute( 'content-wrapper', 'class', 'bdt-scroll-down-content-wrapper' );
         $this->add_render_attribute( 'text', 'class', 'bdt-scroll-down-text' );
         ?>
-            <span bdt-scrollspy="cls: bdt-animation-slide-right; repeat: true" <?php 
+        <span bdt-scrollspy="cls: bdt-animation-slide-right; repeat: true" <?php 
         $this->print_render_attribute_string( 'content-wrapper' );
         ?>>
-                <span class="bdt-scroll-icon">
-                    <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
+            <span class="bdt-scroll-icon">
+                <svg version="1.1" id="Capa_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 64 64" style="enable-background:new 0 0 64 64;" xml:space="preserve">
+                    <g>
                         <g>
-                            <g>
-                                <polygon points="31,0 31,60.586 23.707,53.293 22.293,54.854 31.293,64 32.707,64 41.707,54.854 40.293,53.366 33,60.586 33,0 " />
-                            </g>
+                            <polygon points="31,0 31,60.586 23.707,53.293 22.293,54.854 31.293,64 32.707,64 41.707,54.854 40.293,53.366 33,60.586 33,0 " />
                         </g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                        <g></g>
-                    </svg>
+                    </g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                    <g></g>
+                </svg>
 
-                </span>
-                <span <?php 
+            </span>
+            <span <?php 
         $this->print_render_attribute_string( 'text' );
         ?>><?php 
         echo  esc_html( $settings['scroll_button_text'] ) ;
         ?></span>
-            </span>
-        <?php 
+        </span>
+    <?php 
     }
     
     public function render_scroll_button()
@@ -1772,19 +1783,19 @@ class Blog extends Widget_Base
         $this->add_render_attribute( 'bdt-scroll-down', 'data-selector', '#' . esc_attr( $settings['section_id'] ) );
         $this->add_render_attribute( 'bdt-scroll-wrapper', 'class', 'bdt-scroll-down-wrapper' );
         ?>
-            <div <?php 
+        <div <?php 
         $this->print_render_attribute_string( 'bdt-scroll-wrapper' );
         ?>>
-                <button <?php 
+            <button <?php 
         $this->print_render_attribute_string( 'bdt-scroll-down' );
         ?>>
-                    <?php 
+                <?php 
         $this->render_scroll_button_text();
         ?>
-                </button>
-            </div>
+            </button>
+        </div>
 
-        <?php 
+    <?php 
     }
     
     public function render_button( $post )
@@ -1804,16 +1815,16 @@ class Blog extends Widget_Base
         );
         ?>
 
-            <?php 
+        <?php 
         
         if ( 'yes' == $settings['show_button_text'] ) {
             ?>
 
-                <a <?php 
+            <a <?php 
             $this->print_render_attribute_string( 'slider-button' );
             ?>>
 
-                    <?php 
+                <?php 
             $this->add_render_attribute(
                 [
                 'content-wrapper' => [
@@ -1829,24 +1840,24 @@ class Blog extends Widget_Base
             );
             ?>
 
-                    <span <?php 
+                <span <?php 
             $this->print_render_attribute_string( 'content-wrapper' );
             ?>>
 
-                        <span <?php 
+                    <span <?php 
             $this->print_render_attribute_string( 'text' );
             ?>><?php 
             echo  esc_html( $settings['button_text'] ) ;
             ?><span class="bdt-slide-btn-icon"><svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" data-svg="arrow-right">
-                                    <polyline fill="none" stroke="#000" points="10 5 15 9.5 10 14"></polyline>
-                                    <line fill="none" stroke="#000" x1="4" y1="9.5" x2="15" y2="9.5"></line>
-                                </svg></span></span>
+                                <polyline fill="none" stroke="#000" points="10 5 15 9.5 10 14"></polyline>
+                                <line fill="none" stroke="#000" x1="4" y1="9.5" x2="15" y2="9.5"></line>
+                            </svg></span></span>
 
-                    </span>
+                </span>
 
 
-                </a>
-            <?php 
+            </a>
+        <?php 
         }
     
     }
@@ -1858,8 +1869,8 @@ class Blog extends Widget_Base
         }
         $strip_shortcode = $this->get_settings_for_display( 'strip_shortcode' );
         ?>
-            <div class="bdt-blog-text" data-reveal="reveal-active">
-                <?php 
+        <div class="bdt-blog-text" data-reveal="reveal-active">
+            <?php 
         
         if ( has_excerpt() ) {
             the_excerpt();
@@ -1868,8 +1879,8 @@ class Blog extends Widget_Base
         }
         
         ?>
-            </div>
-        <?php 
+        </div>
+    <?php 
     }
     
     public function render_category()
@@ -1878,111 +1889,111 @@ class Blog extends Widget_Base
             return;
         }
         ?>
-            <div class="bdt-ps-category" data-reveal="reveal-active">
-                <?php 
+        <div class="bdt-ps-category" data-reveal="reveal-active">
+            <?php 
         echo  get_the_category_list( ', ' ) ;
         ?>
-            </div>
-        <?php 
+        </div>
+    <?php 
     }
     
     public function render_meta()
     {
         $settings = $this->get_settings_for_display();
         ?>
-            <?php 
+        <?php 
         
         if ( 'yes' == $settings['show_meta'] ) {
             ?>
-                <div class="bdt-ps-meta" data-reveal="reveal-active">
-                    <div class="bdt-child-width-1-1 bdt-child-width-1-3@s bdt-grid-collapse" bdt-grid>
-                        <?php 
+            <div class="bdt-ps-meta" data-reveal="reveal-active">
+                <div class="bdt-child-width-1-1 bdt-child-width-1-3@s bdt-grid-collapse" bdt-grid>
+                    <?php 
             
             if ( 'yes' == $settings['show_author'] ) {
                 ?>
-                            <div class="bdt-ps-meta-item bdt-flex bdt-flex-middle" data-bdt-slideshow-parallax="y: 110,0,-110; opacity: 1,1,0">
-                                <div class="bdt-meta-icon">
-                                    <?php 
+                        <div class="bdt-ps-meta-item bdt-flex bdt-flex-middle" data-bdt-slideshow-parallax="y: 110,0,-110; opacity: 1,1,0">
+                            <div class="bdt-meta-icon">
+                                <?php 
                 echo  get_avatar( get_the_author_meta( 'ID' ), 48 ) ;
                 ?>
-                                </div>
-                                <div class="bdt-meta-text">
-                                    <span class="bdt-author bdt-text-capitalize">
-                                        <strong><?php 
+                            </div>
+                            <div class="bdt-meta-text">
+                                <span class="bdt-author bdt-text-capitalize">
+                                    <strong><?php 
                 esc_html_e( 'Written by', 'bdthemes-prime-slider' );
                 ?></strong>
-                                        <a href="<?php 
+                                    <a href="<?php 
                 echo  get_author_posts_url( get_the_author_meta( 'ID' ) ) ;
                 ?>"><?php 
                 echo  esc_attr( get_the_author() ) ;
                 ?></a>
-                                    </span>
-                                </div>
+                                </span>
                             </div>
-                        <?php 
+                        </div>
+                    <?php 
             }
             
             ?>
 
-                        <?php 
+                    <?php 
             
             if ( 'yes' == $settings['show_date'] ) {
                 ?>
-                            <div class="bdt-ps-meta-item bdt-flex bdt-flex-middle bdt-visible@s" data-bdt-slideshow-parallax="y: 140,0,-140; opacity: 1,1,0">
-                                <div class="bdt-meta-icon">
-                                    <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="calendar-day" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="svg-inline--fa fa-calendar-day fa-w-14 fa-2x">
-                                        <path fill="currentColor" d="M0 464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V192H0v272zm64-192c0-8.8 7.2-16 16-16h96c8.8 0 16 7.2 16 16v96c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16v-96zM400 64h-48V16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48H160V16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48H48C21.5 64 0 85.5 0 112v48h448v-48c0-26.5-21.5-48-48-48z" class=""></path>
-                                    </svg>
-                                </div>
-                                <div class="bdt-meta-text">
-                                    <span>
-                                        <strong><?php 
+                        <div class="bdt-ps-meta-item bdt-flex bdt-flex-middle bdt-visible@s" data-bdt-slideshow-parallax="y: 140,0,-140; opacity: 1,1,0">
+                            <div class="bdt-meta-icon">
+                                <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="calendar-day" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="svg-inline--fa fa-calendar-day fa-w-14 fa-2x">
+                                    <path fill="currentColor" d="M0 464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V192H0v272zm64-192c0-8.8 7.2-16 16-16h96c8.8 0 16 7.2 16 16v96c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16v-96zM400 64h-48V16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48H160V16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48H48C21.5 64 0 85.5 0 112v48h448v-48c0-26.5-21.5-48-48-48z" class=""></path>
+                                </svg>
+                            </div>
+                            <div class="bdt-meta-text">
+                                <span>
+                                    <strong><?php 
                 esc_html_e( 'Published on', 'bdthemes-prime-slider' );
                 ?></strong>
-                                        <?php 
+                                    <?php 
                 echo  get_the_date() ;
                 ?>
-                                    </span>
-                                </div>
+                                </span>
                             </div>
-                        <?php 
+                        </div>
+                    <?php 
             }
             
             ?>
 
-                        <?php 
+                    <?php 
             
             if ( 'yes' == $settings['show_comments'] ) {
                 ?>
-                            <div class="bdt-ps-meta-item bdt-flex bdt-flex-middle bdt-visible@s" data-bdt-slideshow-parallax="y: 170,0,-170; opacity: 1,1,0">
-                                <div class="bdt-meta-icon">
-                                    <svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="comment" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="svg-inline--fa fa-comment fa-w-16 fa-2x">
-                                        <path fill="currentColor" d="M256 32C114.6 32 0 125.1 0 240c0 47.6 19.9 91.2 52.9 126.3C38 405.7 7 439.1 6.5 439.5c-6.6 7-8.4 17.2-4.6 26S14.4 480 24 480c61.5 0 110-25.7 139.1-46.3C192 442.8 223.2 448 256 448c141.4 0 256-93.1 256-208S397.4 32 256 32zm0 368c-26.7 0-53.1-4.1-78.4-12.1l-22.7-7.2-19.5 13.8c-14.3 10.1-33.9 21.4-57.5 29 7.3-12.1 14.4-25.7 19.9-40.2l10.6-28.1-20.6-21.8C69.7 314.1 48 282.2 48 240c0-88.2 93.3-160 208-160s208 71.8 208 160-93.3 160-208 160z" class=""></path>
-                                    </svg>
-                                </div>
-                                <div class="bdt-meta-text">
-                                    <span>
-                                        <strong><?php 
+                        <div class="bdt-ps-meta-item bdt-flex bdt-flex-middle bdt-visible@s" data-bdt-slideshow-parallax="y: 170,0,-170; opacity: 1,1,0">
+                            <div class="bdt-meta-icon">
+                                <svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="comment" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="svg-inline--fa fa-comment fa-w-16 fa-2x">
+                                    <path fill="currentColor" d="M256 32C114.6 32 0 125.1 0 240c0 47.6 19.9 91.2 52.9 126.3C38 405.7 7 439.1 6.5 439.5c-6.6 7-8.4 17.2-4.6 26S14.4 480 24 480c61.5 0 110-25.7 139.1-46.3C192 442.8 223.2 448 256 448c141.4 0 256-93.1 256-208S397.4 32 256 32zm0 368c-26.7 0-53.1-4.1-78.4-12.1l-22.7-7.2-19.5 13.8c-14.3 10.1-33.9 21.4-57.5 29 7.3-12.1 14.4-25.7 19.9-40.2l10.6-28.1-20.6-21.8C69.7 314.1 48 282.2 48 240c0-88.2 93.3-160 208-160s208 71.8 208 160-93.3 160-208 160z" class=""></path>
+                                </svg>
+                            </div>
+                            <div class="bdt-meta-text">
+                                <span>
+                                    <strong><?php 
                 esc_html_e( 'Comments By', 'bdthemes-prime-slider' );
                 ?></strong>
-                                        <?php 
+                                    <?php 
                 echo  get_comments_number() ;
                 ?>
-                                    </span>
-                                </div>
+                                </span>
                             </div>
-                        <?php 
+                        </div>
+                    <?php 
             }
             
             ?>
 
-                    </div>
                 </div>
-            <?php 
+            </div>
+        <?php 
         }
         
         ?>
-        <?php 
+    <?php 
     }
     
     public function render_item_content( $post, $slide_index )
@@ -1991,77 +2002,77 @@ class Blog extends Widget_Base
         $parallax_title = 'data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
         $parallax_text = 'data-bdt-slideshow-parallax="y: 50,0,-10; opacity: 1,1,0"';
         ?>
-            <div class="bdt-ps-blog-container">
-                <div class="bdt-slideshow-content-wrapper">
-                    <div class="bdt-prime-slider-wrapper">
-                        <div class="bdt-prime-slider-content">
-                            <div class="bdt-prime-slider-desc bdt-grid bdt-grid-collapse">
+        <div class="bdt-ps-blog-container">
+            <div class="bdt-slideshow-content-wrapper">
+                <div class="bdt-prime-slider-wrapper">
+                    <div class="bdt-prime-slider-content">
+                        <div class="bdt-prime-slider-desc bdt-grid bdt-grid-collapse">
 
-                                <div class="bdt-width-1-1 bdt-width-3-5@m">
+                            <div class="bdt-width-1-1 bdt-width-3-5@m">
 
-                                    <?php 
+                                <?php 
         
         if ( 'yes' == $settings['show_category'] ) {
             ?>
-                                        <div data-bdt-slideshow-parallax="y: 80,0,-80; opacity: 1,1,0">
-                                            <?php 
+                                    <div data-bdt-slideshow-parallax="y: 80,0,-80; opacity: 1,1,0">
+                                        <?php 
             $this->render_category();
             ?>
-                                        </div>
-                                    <?php 
+                                    </div>
+                                <?php 
         }
         
         ?>
 
-                                    <?php 
+                                <?php 
         
         if ( 'yes' == $settings['show_title'] ) {
             ?>
-                                        <div class="bdt-main-title" data-reveal="reveal-active">
-                                            <<?php 
+                                    <div class="bdt-main-title" data-reveal="reveal-active">
+                                        <<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?> class="bdt-title-tag" <?php 
             echo  $parallax_title ;
             ?>>
 
-                                                <a href="<?php 
+                                            <a href="<?php 
             echo  esc_url( get_permalink( $post->ID ) ) ;
             ?>">
-                                                    <?php 
+                                                <?php 
             echo  prime_slider_first_word( get_the_title() ) ;
             ?>
-                                                </a>
+                                            </a>
 
-                                            </<?php 
+                                        </<?php 
             echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
             ?>>
-                                        </div>
-                                    <?php 
+                                    </div>
+                                <?php 
         }
         
         ?>
 
-                                    <?php 
+                                <?php 
         $this->render_meta();
         ?>
 
-                                    <div class="bdt-ps-blog-btn" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0">
-                                        <?php 
+                                <div class="bdt-ps-blog-btn" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0">
+                                    <?php 
         $this->render_button( $post );
         ?>
-                                    </div>
                                 </div>
+                            </div>
 
-                                <div class="bdt-width-1-1 bdt-width-2-5@m bdt-visible@m">
-                                    <?php 
+                            <div class="bdt-width-1-1 bdt-width-2-5@m bdt-visible@m">
+                                <?php 
         
         if ( 'yes' == $settings['show_excerpt'] ) {
             ?>
-                                        <div class="bdt-slider-excerpt" <?php 
+                                    <div class="bdt-slider-excerpt" <?php 
             echo  $parallax_text ;
             ?>>
 
-                                            <div class="bdt-slide-counter" data-label="<?php 
+                                        <div class="bdt-slide-counter" data-label="<?php 
             echo  str_pad(
                 $slide_index,
                 2,
@@ -2069,25 +2080,25 @@ class Blog extends Widget_Base
                 STR_PAD_LEFT
             ) ;
             ?>">
-                                                <?php 
+                                            <?php 
             $this->render_excerpt();
             ?>
-                                            </div>
-
                                         </div>
-                                    <?php 
+
+                                    </div>
+                                <?php 
         }
         
         ?>
-                                </div>
-
                             </div>
+
                         </div>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <?php 
+        <?php 
     }
     
     public function render_slides_loop()
@@ -2115,67 +2126,67 @@ class Blog extends Widget_Base
             
             ?>
 
-                <li class="bdt-slideshow-item bdt-flex bdt-flex-middle bdt-flex-center elementor-repeater-item-<?php 
+            <li class="bdt-slideshow-item bdt-flex bdt-flex-middle bdt-flex-center elementor-repeater-item-<?php 
             echo  get_the_ID() ;
             ?>">
 
-                    <div class="bdt-ps-blog-bg" style="background-image: url('<?php 
+                <div class="bdt-ps-blog-bg" style="background-image: url('<?php 
             echo  esc_url( $image_final_src ) ;
+            ?>')">
+
+                </div>
+
+                <?php 
+            
+            if ( 'yes' == $settings['kenburns_animation'] ) {
+                ?>
+                    <div class="bdt-position-cover bdt-animation-kenburns<?php 
+                echo  esc_attr( $kenburns_reverse ) ;
+                ?> bdt-transform-origin-center-left">
+                    <?php 
+            }
+            
+            ?>
+
+                    <div class="bdt-ps-blog-main-img bdt-ps-slide-img" style="background-image: url('<?php 
+            echo  esc_url( $image_src ) ;
             ?>')">
 
                     </div>
 
                     <?php 
-            
             if ( 'yes' == $settings['kenburns_animation'] ) {
                 ?>
-                        <div class="bdt-position-cover bdt-animation-kenburns<?php 
-                echo  esc_attr( $kenburns_reverse ) ;
-                ?> bdt-transform-origin-center-left">
-                        <?php 
-            }
-            
-            ?>
-
-                        <div class="bdt-ps-blog-main-img bdt-ps-slide-img" style="background-image: url('<?php 
-            echo  esc_url( $image_src ) ;
-            ?>')">
-
-                        </div>
-
-                        <?php 
-            if ( 'yes' == $settings['kenburns_animation'] ) {
-                ?>
-                        </div>
-                    <?php 
+                    </div>
+                <?php 
             }
             ?>
 
-                    <?php 
+                <?php 
             
             if ( 'none' !== $settings['overlay'] ) {
                 $blend_type = ( 'blend' == $settings['overlay'] ? ' bdt-blend-' . $settings['blend_type'] : '' );
                 ?>
-                        <div class="bdt-overlay-default bdt-position-cover<?php 
+                    <div class="bdt-overlay-default bdt-position-cover<?php 
                 echo  esc_attr( $blend_type ) ;
                 ?>"></div>
-                    <?php 
+                <?php 
             }
             
             ?>
 
-                    <?php 
+                <?php 
             $this->render_item_content( $post, $slide_index );
             ?>
 
-                    <?php 
+                <?php 
             $slide_index++;
             ?>
 
-                </li>
+            </li>
 
 
-    <?php 
+<?php 
         }
         wp_reset_postdata();
     }

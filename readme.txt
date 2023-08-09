@@ -1,15 +1,15 @@
 === Prime Slider - Addons For Elementor (Revolution of a slider, Hero Slider, Media Slider, Drag Drop Slider, Video Slider, Product Slider, Ecommerce Slider) ===
-Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, sohanurrahman, rakibulpk, muhammadasik, freemius
+Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, sohanurrahman, rakibulpk, muhammadasik, tauhidalam, freemius
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
 Tested up to: 6.2.2
-Requires PHP: 5.6.42
-Stable tag: 3.7.1
+Requires PHP: 7.0.0
+Stable tag: 3.8.3
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.13.4
+Elementor tested up to: 3.14.1
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -67,6 +67,7 @@ In search of an all-in-one plugin for creating a slider for a WordPress website?
 0. **[Mercury](https://primeslider.pro/demo/mercury/)** - Wanting to create the perfect post slider for your blogging website? Mercury answers your call with a fresh new outlook to showcase your blog posts with a minimalistic combination of text and image side-by-side and lots of smooth transitions to keep your visitors engaged.
 0. **[Mount](https://primeslider.pro/demo/mount/)** - Want a WordPress slider that can create big impact in your audience? Mount Slider of Prime Slider plugin offers a broad animated headline along with smooth background, text, and navigation transistions over an HD background 
 0. **[Multiscroll](https://primeslider.pro/demo/multiscroll/)** - Creative WordPress sliders like Multiscroll can turn your average website into a super dynamic hero page that changes with cursor scrollings and makes the slider occupy the whole canvas for a broad user-interactive layout
+0. **[Omatic](https://primeslider.pro/demo/omatic/)** - The Omatic slider helps you present your content with a very strong interface design that holds the user focus on the image first and then the content and without distracting the users. The interface has a mainstream animation effect that sets the mode.
 0. **[Pacific](https://primeslider.pro/demo/pacific/)** - Pacific is a minimalistic slider widget for WordPress that offers a dramatic post background layout with a category, title, meta, read more button, and seamless navigation systems. The interface is similar to accordion's and is best for a quick blog walkthrough.
 0. **[Pagepiling](https://primeslider.pro/demo/pagepiling/)** - The combination of a minimalistic background graphics and sleek slider scrolling effect, just like a paper flip, makes Pagepilling a one-of-a-kind slider for WordPress websites. It's easy, fun, and fast page slider widget.
 0. **[Rubix](https://primeslider.pro/demo/rubix/)** - Rubix is a unique slider widget brought to you by Prime Slider that is designed to deliver content with a modded layout interface to maximize user experience with a fresh new innovative design and animations for WordPress websites
@@ -193,6 +194,29 @@ https://youtu.be/XjFiW5rFrac
 
 
 == Changelog ==
+
+= 3.8.3 [23th July 2023] =
+
+* Fixed: Swiper Library v8.45 compatiblity added in Remote Arrows, Fraction, Pagination and Thumbs widgets
+* Fixed: XSS security vulnerability in the Freemius SDK
+
+= 3.8.2 [8th July 2023] =
+
+* Added: Skin folio button added in blog widget
+* Updated: Woo HotSpot tooltip system improved
+* Fixed: Slide issue fixed in mercury widget
+* Fixed: Thumbs navigation issue fixed in Fluent widget 
+
+= 3.8.1 [22nd June 2023] =
+
+* Fixed: Elementor pro version 3.14.0 (swiper slider) compatibility issue fixed
+* Fixed: Navigation icon hover color issue fixed in vertex, marble widgets
+* Fixed: Avatar widget slide content glitch issue fixed
+
+= 3.8.0 [14th June 2023] =
+
+* Added: Omatic widget added
+* Fixed: ID duplicator issue fixed in sniper widget
 
 = 3.7.1 [6th June 2023] =
 

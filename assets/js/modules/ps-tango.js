@@ -9,7 +9,7 @@
             return;
         }
 
-        var $tangoContainer = $tango.find('.swiper-container'),
+        var $tangoContainer = $tango.find('.swiper-tango'),
             $settings = $tango.data('settings');
 
 

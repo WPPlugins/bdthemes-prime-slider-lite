@@ -8,7 +8,7 @@
         if (!$vertex.length) {
             return;
         }
-        var $vertexContainer = $vertex.find('.swiper-container'),
+        var $vertexContainer = $vertex.find('.swiper-vertex'),
             $settings = $vertex.data('settings');
 
         const Swiper = elementorFrontend.utils.swiper;

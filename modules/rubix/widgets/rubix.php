@@ -10,6 +10,7 @@ use  Elementor\Group_Control_Image_Size ;
 use  Elementor\Group_Control_Typography ;
 use  Elementor\Group_Control_Text_Shadow ;
 use  Elementor\Widget_Base ;
+use  Elementor\Plugin ;
 use  PrimeSlider\Traits\Global_Widget_Controls ;
 use  PrimeSlider\Traits\QueryControls\GroupQuery\Group_Control_Query ;
 use  PrimeSlider\Utils ;
@@ -1246,6 +1247,8 @@ class Rubix extends Widget_Base
         ] ) ) ],
         ],
         ] );
+        $swiper_class = ( Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container' );
+        $this->add_render_attribute( 'swiper', 'class', 'bdt-main-slider ' . $swiper_class );
         ?>
         <div <?php 
         $this->print_render_attribute_string( 'slider' );
@@ -1253,7 +1256,9 @@ class Rubix extends Widget_Base
         <div <?php 
         $this->print_render_attribute_string( 'prime-slider-rubix' );
         ?>>
-            <div class="swiper-container bdt-main-slider">
+            <div <?php 
+        $this->print_render_attribute_string( 'swiper' );
+        ?>>
                 <div class="swiper-wrapper">
                 <?php 
     }
@@ -1379,6 +1384,8 @@ class Rubix extends Widget_Base
         if ( !$wp_query->found_posts ) {
             return;
         }
+        $swiper_class = ( Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container' );
+        $this->add_render_attribute( 'swiper-thumbs', 'class', 'bdt-thumb-slider ' . $swiper_class );
         ?>
 
             <?php 
@@ -1390,7 +1397,9 @@ class Rubix extends Widget_Base
         }
         $this->render_footer();
         ?>
-            <div thumbsSlider="" class="swiper-container bdt-thumb-slider">
+            <div thumbsSlider="" <?php 
+        $this->print_render_attribute_string( 'swiper-thumbs' );
+        ?>>
                 <div class="swiper-wrapper">
                     <?php 
         while ( $wp_query->have_posts() ) {

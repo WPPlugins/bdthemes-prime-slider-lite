@@ -11,6 +11,7 @@ use  Elementor\Group_Control_Box_Shadow ;
 use  Elementor\Group_Control_Image_Size ;
 use  Elementor\Group_Control_Text_Shadow ;
 use  Elementor\Repeater ;
+use  Elementor\Plugin ;
 use  PrimeSlider\Utils ;
 use  PrimeSlider\Traits\Global_Widget_Controls ;
 if ( !defined( 'ABSPATH' ) ) {
@@ -756,6 +757,8 @@ class Tango extends Widget_Base
         ],
         ] );
         $this->add_render_attribute( 'prime-slider', 'class', 'bdt-prime-slider' );
+        $swiper_class = ( Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container' );
+        $this->add_render_attribute( 'swiper', 'class', 'swiper-tango ' . $swiper_class );
         ?>
 		<div <?php 
         $this->print_render_attribute_string( 'prime-slider' );
@@ -763,7 +766,9 @@ class Tango extends Widget_Base
 		<div <?php 
         $this->print_render_attribute_string( 'prime-slider-tango' );
         ?>>
-			<div class="swiper-container">
+			<div <?php 
+        $this->print_render_attribute_string( 'swiper' );
+        ?>>
 				<div class="swiper-wrapper">
 		<?php 
     }

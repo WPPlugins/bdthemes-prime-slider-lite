@@ -126,7 +126,7 @@ class ModuleService {
                     'type'         => 'checkbox',
                     'default'      => "off",
                     'widget_type'  => 'pro',
-                    'content_type' => 'static new',
+                    'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/escape/',
                     'video_url'    => 'https://youtu.be/WTqtALRdhDc',
                 ],
@@ -272,6 +272,17 @@ class ModuleService {
                     'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/multiscroll/',
                     'video_url'    => 'https://youtu.be/uzBHDw_mdRE',
+                ],
+
+                [
+                    'name'         => 'omatic',
+                    'label'        => esc_html__('Omatic', 'bdthemes-prime-slider'),
+                    'type'         => 'checkbox',
+                    'default'      => "off",
+                    'widget_type'  => 'free',
+                    'content_type' => 'static new',
+                    'demo_url'     => 'https://primeslider.pro/demo/omatic/',
+                    'video_url'    => '',
                 ],
 
                 [

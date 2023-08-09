@@ -7,7 +7,7 @@
         var $pacific = $scope.find('.bdt-pacific-slider'),
             $settings = $pacific.data('settings'),
             $sliderSettings = $pacific.data('slider-settings'),
-            $pacificContainer = $pacific.find(".swiper-container");
+            $pacificContainer = $pacific.find(".swiper-pacific");
 
         if (!$pacific.length) {
             return;

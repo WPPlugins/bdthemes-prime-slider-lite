@@ -10,6 +10,7 @@ use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
 use PrimeSlider\Utils;
 use Elementor\Repeater;
+use Elementor\Plugin;
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
@@ -756,6 +757,10 @@ class Sniper extends Widget_Base {
 							"scrollbar" => [
 								"el"             => "#" . $id . " .swiper-scrollbar",
 							],
+							"pagination" => [
+								'el'   => "#" . $id . " .bdt-pagination",
+								'type' => "fraction",
+							],
 							"lazy" => [
 								"loadPrevNext"  => "true",
 							],
@@ -769,9 +774,12 @@ class Sniper extends Widget_Base {
 			]
 		);
 
+		$swiper_class = Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
+		$this->add_render_attribute('swiper', 'class', 'bdt-main-slider ' . $swiper_class);
+
 		?>
 		<div <?php $this->print_render_attribute_string( 'prime-slider-sniper' ); ?>>
-			<div class="swiper-container swiper bdt-main-slider">
+		<div <?php $this->print_render_attribute_string( 'swiper' ); ?>>
 				<div class="bdt-grid-line">
                     <span></span>
                     <span></span>

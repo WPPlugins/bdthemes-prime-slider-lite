@@ -10,6 +10,7 @@ use  Elementor\Group_Control_Image_Size ;
 use  Elementor\Group_Control_Typography ;
 use  Elementor\Group_Control_Text_Shadow ;
 use  Elementor\Widget_Base ;
+use  Elementor\Plugin ;
 use  PrimeSlider\Traits\Global_Widget_Controls ;
 use  PrimeSlider\Traits\QueryControls\GroupQuery\Group_Control_Query ;
 use  PrimeSlider\Utils ;
@@ -119,7 +120,7 @@ class Vertex extends Widget_Base
         ],
         ],
             'selectors' => [
-            '{{WRAPPER}} .bdt-vertex-slider .swiper-container' => 'padding: {{SIZE}}{{UNIT}} 0;',
+            '{{WRAPPER}} .bdt-vertex-slider .swiper-vertex' => 'padding: {{SIZE}}{{UNIT}} 0;',
         ],
         ] );
         $this->add_responsive_control( 'content_alignment', [
@@ -280,8 +281,8 @@ class Vertex extends Widget_Base
             'label'     => esc_html__( 'Border Line Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-vertex-slider .swiper-container::before' => 'background: {{VALUE}};',
-            '{{WRAPPER}} .bdt-vertex-slider .bdt-img-wrap .bdt-img'    => 'border-color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-vertex-slider .swiper-vertex::before' => 'background: {{VALUE}};',
+            '{{WRAPPER}} .bdt-vertex-slider .bdt-img-wrap .bdt-img' => 'border-color: {{VALUE}};',
         ],
             'separator' => 'before',
         ] );
@@ -295,8 +296,8 @@ class Vertex extends Widget_Base
         ],
         ],
             'selectors' => [
-            '{{WRAPPER}} .bdt-vertex-slider .swiper-container::before' => 'height: {{SIZE}}{{UNIT}};',
-            '{{WRAPPER}} .bdt-vertex-slider .bdt-img-wrap .bdt-img'    => 'border-width: {{SIZE}}{{UNIT}};',
+            '{{WRAPPER}} .bdt-vertex-slider .swiper-vertex::before' => 'height: {{SIZE}}{{UNIT}};',
+            '{{WRAPPER}} .bdt-vertex-slider .bdt-img-wrap .bdt-img' => 'border-width: {{SIZE}}{{UNIT}};',
         ],
         ] );
         $this->end_controls_section();
@@ -664,6 +665,8 @@ class Vertex extends Widget_Base
         ] ) ) ],
         ],
         ] );
+        $swiper_class = ( Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container' );
+        $this->add_render_attribute( 'swiper', 'class', 'swiper-vertex ' . $swiper_class );
         ?>
         <div <?php 
         $this->print_render_attribute_string( 'slider' );
@@ -671,7 +674,9 @@ class Vertex extends Widget_Base
         <div <?php 
         $this->print_render_attribute_string( 'prime-slider-vertex' );
         ?>>
-            <div class="swiper-container swiper">
+        <div <?php 
+        $this->print_render_attribute_string( 'swiper' );
+        ?>>
                 <div class="swiper-wrapper">
                 <?php 
     }

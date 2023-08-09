@@ -1,3 +1,42 @@
+## 3.8.3 [23th July 2023]
+
+### Fixed
+
+- Swiper Library v8.45 compatiblity added in Remote Arrows, Fraction, Pagination and Thumbs widgets
+
+## 3.8.2 [8th July 2023]
+
+### Added
+
+- Skin folio button added in blog widget
+
+### Fixed
+
+- Slide issue fixed in mercury widget
+- Thumbs navigation issue fixed in Fluent widget
+
+### Updated
+
+- Woo HotSpot widget tooltip system improved
+
+## 3.8.1 [22nd June 2023]
+
+### Fixed
+
+- Elementor pro version 3.14.0 (swiper slider) compatibility issue fixed
+- Navigation icon hover color issue fixed in vertex, marble widgets
+- Avatar widget slide content glitch issue fixed
+
+## 3.8.0 [14th June 2023]
+
+### Added
+
+- Omatic widget added
+
+### Fixed
+
+- ID duplicator issue fixed in sniper widget
+
 ## 3.7.1 [6th June 2023]
 
 ### Fixed

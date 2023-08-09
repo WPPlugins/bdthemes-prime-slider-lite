@@ -8,7 +8,7 @@
         if (!$storker.length) {
             return;
         }
-        var $storkerContainer = $storker.find('.swiper-container'),
+        var $storkerContainer = $storker.find('.swiper-storker'),
             $settings = $storker.data('settings');
 
         const Swiper = elementorFrontend.utils.swiper;
