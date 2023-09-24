@@ -179,7 +179,6 @@ class Prime_Slider_Loader
     public function register_site_scripts()
     {
         $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
-        $suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
         //TODO more attractive animation
         //Thirdparty widgets
         
@@ -316,7 +315,7 @@ class Prime_Slider_Loader
      */
     public function enqueue_site_scripts()
     {
-        $suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
+        $suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '.min' : '.min' );
         wp_enqueue_script(
             'bdt-uikit',
             BDTPS_ASSETS_URL . 'js/bdt-uikit.min.js',
@@ -333,7 +332,7 @@ class Prime_Slider_Loader
     
     public function enqueue_editor_scripts()
     {
-        $suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '' : '.min' );
+        $suffix = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ? '.min' : '.min' );
         wp_enqueue_script(
             'prime-slider',
             BDTPS_ASSETS_URL . 'js/prime-slider-editor' . $suffix . '.js',

@@ -68,7 +68,6 @@ class Admin {
 	public function enqueue_styles() {
 
 		$direction_suffix = is_rtl() ? '.rtl' : '';
-		$suffix           = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
 
 		wp_enqueue_style('bdt-uikit', BDTPS_ASSETS_URL . 'css/bdt-uikit' . $direction_suffix . '.css', [], '3.15.3');
 		wp_enqueue_style('prime-slider-font', BDTPS_ASSETS_URL . 'css/prime-slider-font' . $direction_suffix . '.css', [], BDTPS_VER);
@@ -157,7 +156,7 @@ class Admin {
 	 */
 
 	public function admin_script() {
-		$suffix = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
+		$suffix = '.min';
 		if (is_admin()) { // for Admin Dashboard Only
 			wp_enqueue_script('jquery');
 			wp_enqueue_script('jquery-form');

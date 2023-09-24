@@ -890,6 +890,10 @@ class PrimeSlider_Admin_Settings {
 
                 var search = jQuery(parentID).find('.bdt-search-input').val().toLowerCase();
 
+                jQuery(".ps-options .ps-option-item").filter(function() {
+                    jQuery(this).toggle(jQuery(this).attr('data-widget-name').toLowerCase().indexOf(search) > -1)
+                });
+
                 if ( !search ) {
                     jQuery(parentID).find('.bdt-search-input').attr('bdt-filter-control', "");
                     jQuery(parentID).find('.ps-widget-all').trigger('click');

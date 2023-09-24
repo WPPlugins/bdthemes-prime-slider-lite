@@ -1,7 +1,38 @@
+## 3.9.1 [14th August 2023]
+
+### Added 
+
+- Image width option added in fortune widget
+
+### Fixed
+
+- Tabs unclosing issue fixed in Custom widget
+- Search issue fixed in Dashboard
+
+## 3.9.0 [9th August 2023]
+
+### Added
+
+- Draggable option added in general widget
+
+### Updated
+
+- system improved
+
+### Fixed
+
+- Fix Parallax component responsiveness on resize of scroll container
+- Fix keyboard navigation in Navbar component
+- Fix aria-roledescription attribute in Slider nav component
+- Fix delayed show in Drop component shows drop, although toggle is no longer hovered
+- Fix potential rounding issues in offset() function, when used as setter
+- Fix to ensure Slider items have max-width: 100%
+
 ## 3.8.3 [23th July 2023]
 
 ### Fixed
 
+- XSS security vulnerability in the Freemius SDK
 - Swiper Library v8.45 compatiblity added in Remote Arrows, Fraction, Pagination and Thumbs widgets
 
 ## 3.8.2 [8th July 2023]

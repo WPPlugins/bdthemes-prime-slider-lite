@@ -554,6 +554,11 @@ class General extends Widget_Base
             'label' => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
             'type'  => Controls_Manager::SWITCHER,
         ] );
+        $this->add_control( 'draggable', [
+            'label'   => esc_html__( 'Draggable', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'    => Controls_Manager::SWITCHER,
+            'default' => 'yes',
+        ] );
         $this->add_control( 'velocity', [
             'label' => __( 'Animation Speed', 'bdthemes-element-pack' ),
             'type'  => Controls_Manager::SLIDER,
@@ -1729,6 +1734,7 @@ class General extends Widget_Base
             "autoplay"          => ( $settings["autoplay"] ? true : false ),
             "autoplay-interval" => $settings["autoplay_interval"],
             "pause-on-hover"    => ( "yes" === $settings["pause_on_hover"] ? true : false ),
+            "draggable"         => ( "yes" === $settings["draggable"] ? true : false ),
             "velocity"          => ( $settings["velocity"]["size"] ? $settings["velocity"]["size"] : 1 ),
             "finite"            => ( $settings["finite"] ? false : true ),
         ] ) ],

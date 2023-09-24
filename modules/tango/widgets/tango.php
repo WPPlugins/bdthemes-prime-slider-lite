@@ -471,12 +471,43 @@ class Tango extends Widget_Base
             'label' => __( 'Image', 'bdthemes-prime-slider' ),
             'tab'   => Controls_Manager::TAB_STYLE,
         ] );
+        // $this->add_group_control(
+        // 	Group_Control_Background::get_type(),
+        // 	[
+        // 		'name'     => 'image_overlay',
+        // 		'selector' => '{{WRAPPER}} .bdt-prime-slider-tango .bdt-image-wrap::before',
+        // 		'fields_options' => [
+        // 			'background' => [
+        // 				'label' => esc_html__('Overlay Color', 'pixel-gallery'),
+        // 			],
+        // 		],
+        // 	]
+        // );
         $this->add_group_control( Group_Control_Background::get_type(), [
             'name'           => 'image_overlay',
+            'label'          => esc_html__( 'Background', 'pixel-gallery' ),
+            'types'          => [ 'classic', 'gradient' ],
+            'exclude'        => [ 'image' ],
             'selector'       => '{{WRAPPER}} .bdt-prime-slider-tango .bdt-image-wrap::before',
             'fields_options' => [
-            'background' => [
-            'label' => esc_html__( 'Overlay Color', 'pixel-gallery' ),
+            'background'     => [
+            'label'   => esc_html__( 'Overlay Color', 'pixel-gallery' ),
+            'default' => 'gradient',
+        ],
+            'color'          => [
+            'default' => '#000',
+        ],
+            'color_b'        => [
+            'default' => '#00000000',
+        ],
+            'gradient_type'  => [
+            'default' => 'linear',
+        ],
+            'gradient_angle' => [
+            'default' => [
+            'unit' => 'deg',
+            'size' => 360,
+        ],
         ],
         ],
         ] );

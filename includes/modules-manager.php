@@ -56,7 +56,7 @@ final class Manager {
 
 
         $direction = is_rtl() ? '.rtl' : '';
-        $suffix    = defined('SCRIPT_DEBUG') && SCRIPT_DEBUG ? '' : '.min';
+        $suffix    = '.min';
 
         $module_id  = $module['name'];
         $class_name = str_replace('-', ' ', $module_id);

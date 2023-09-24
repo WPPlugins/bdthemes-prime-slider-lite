@@ -801,22 +801,25 @@ class Isolate extends Widget_Base
             'show_title' => [ 'yes' ],
         ],
         ] );
-        $this->add_responsive_control( 'title_width', [
-            'label'     => esc_html__( 'Title Width', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 220,
-            'max' => 1200,
-        ],
-        ],
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title' => 'max-width: {{SIZE}}{{UNIT}};',
-        ],
-            'condition' => [
-            'show_title' => [ 'yes' ],
-        ],
-        ] );
+        // $this->add_responsive_control(
+        //     'title_width',
+        //     [
+        //         'label' => esc_html__('Title Width', 'bdthemes-prime-slider'),
+        //         'type' => Controls_Manager::SLIDER,
+        //         'range' => [
+        //             'px' => [
+        //                 'min' => 220,
+        //                 'max' => 1200,
+        //             ],
+        //         ],
+        //         'selectors' => [
+        //             '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title' => 'max-width: {{SIZE}}{{UNIT}};',
+        //         ],
+        //         'condition' => [
+        //             'show_title' => ['yes'],
+        //         ],
+        //     ]
+        // );
         // $this->add_control(
         //     'show_text_stroke',
         //     [

@@ -3,13 +3,13 @@ Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, soha
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
-Tested up to: 6.2.2
-Requires PHP: 7.0.0
-Stable tag: 3.8.3
+Tested up to: 6.3
+Requires PHP: 5.6.42
+Stable tag: 3.9.1
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.14.1
+Elementor tested up to: 3.15.2
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -194,6 +194,23 @@ https://youtu.be/XjFiW5rFrac
 
 
 == Changelog ==
+
+= 3.9.1 [14th August 2023] =
+
+* Added: Image width option added in fortune widget
+* Fixed: Tabs unclosing issue fixed in Custom widget
+* Fixed: Search issue fixed in Dashboard
+
+= 3.9.0 [9th August 2023] =
+
+* Added: Draggable option added in general widget
+* Updated: System updated
+* Fixed: Fix Parallax component responsiveness on resize of scroll container
+* Fixed: Fix keyboard navigation in Navbar component
+* Fixed: Fix aria-roledescription attribute in Slider nav component
+* Fixed: Fix delayed show in Drop component shows drop, although toggle is no longer hovered
+* Fixed: Fix potential rounding issues in offset() function, when used as setter
+* Fixed: Fix to ensure Slider items have max-width: 100%
 
 = 3.8.3 [23th July 2023] =
 
