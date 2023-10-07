@@ -1090,16 +1090,16 @@ class Sequester extends Widget_Base
     public function render_header()
     {
         $settings = $this->get_settings_for_display();
-        $this->add_render_attribute( 'slider', 'class', 'bdt-prime-slider-sequester' );
+        $this->add_render_attribute( 'prime-slider', 'class', 'bdt-prime-slider-sequester' );
         /**
          * Advanced Animation
          */
-        $this->adv_anim();
+        $this->adv_anim( 'slideshow' );
         $this->add_render_attribute( 'slideshow', 'id', 'bdt-' . $this->get_id() );
         /**
          * Reveal Effects
          */
-        $this->reveal_effects_attr();
+        $this->reveal_effects_attr( 'slideshow' );
         //Viewport Height
         $ratio = ( !empty($settings['slider_size_ratio']['width']) && !empty($settings['slider_size_ratio']['height']) ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:8' );
         if ( isset( $settings["viewport_height"]["size"] ) && 'vh' == $settings['viewport_height']['unit'] ) {
@@ -1130,7 +1130,7 @@ class Sequester extends Widget_Base
         ?>
 			<div class="bdt-prime-slider">
 				<div <?php 
-        $this->print_render_attribute_string( 'slider' );
+        $this->print_render_attribute_string( 'prime-slider' );
         ?> >
 					<div class="bdt-position-relative bdt-visible-toggle" <?php 
         $this->print_render_attribute_string( 'slideshow' );

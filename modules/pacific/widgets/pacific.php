@@ -1019,25 +1019,11 @@ class Pacific extends Widget_Base
     {
         $settings = $this->get_settings_for_display();
         $id = 'bdt-pacific-slider-' . $this->get_id();
-        $this->add_render_attribute( 'slider', 'class', 'bdt-prime-slider-pacific' );
-        //Reveal Effect
-        $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
-        
-        if ( 'on' === $reveal_effects && 'yes' === $settings['reveal_effects_enable'] ) {
-            $this->add_render_attribute( 'slider', 'class', 'reveal-active-' . $this->get_id() );
-            $this->add_render_attribute( 'carousel', 'data-reveal-enable', $settings['reveal_effects_enable'] );
-            $this->add_render_attribute( [
-                'carousel' => [
-                'data-reveal-settings' => [ wp_json_encode( [
-                "bgColors"  => ( $settings["reveal_effects_color"] ? $settings["reveal_effects_color"] : "#333" ),
-                "direction" => ( $settings['reveal_effects_direction'] ? $settings['reveal_effects_direction'] : 'lr' ),
-                "duration"  => ( $settings['reveal_effects_speed']['size'] ? $settings['reveal_effects_speed']['size'] : 1000 ),
-                "easing"    => $settings['reveal_effects_easing'],
-            ] ) ],
-            ],
-            ] );
-        }
-        
+        $this->add_render_attribute( 'prime-slider', 'class', 'bdt-prime-slider-pacific' );
+        /**
+         * Reveal Effects
+         */
+        $this->reveal_effects_attr( 'carousel' );
         $elementor_vp_lg = get_option( 'elementor_viewport_lg' );
         $elementor_vp_md = get_option( 'elementor_viewport_md' );
         $viewport_lg = ( !empty($elementor_vp_lg) ? $elementor_vp_lg - 1 : 1023 );
@@ -1095,7 +1081,7 @@ class Pacific extends Widget_Base
         $this->add_render_attribute( 'swiper', 'class', 'swiper-pacific ' . $swiper_class . ' ' . $layout_style );
         ?>
 		<div <?php 
-        $this->print_render_attribute_string( 'slider' );
+        $this->print_render_attribute_string( 'prime-slider' );
         ?>>
 		<div <?php 
         $this->print_render_attribute_string( 'carousel' );

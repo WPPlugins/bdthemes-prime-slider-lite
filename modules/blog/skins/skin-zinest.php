@@ -65,6 +65,10 @@ class Skin_Zinest extends Elementor_Skin_Base
         </div>
 
         <?php 
+        $this->parent->render_social_link( $position = 'left', $label = false, $class = [] );
+        ?>
+
+        <?php 
         
         if ( 'yes' == $settings['show_featured_post'] ) {
             ?>

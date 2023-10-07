@@ -843,56 +843,19 @@ class Mount extends Widget_Base
         $this->end_controls_section();
     }
     
-    public function adv_anim()
-    {
-        $settings = $this->get_settings_for_display();
-        $animation_of = ( isset( $settings['animation_of'] ) ? implode( ", ", $settings['animation_of'] ) : '.bdt-image-expand-sub-title' );
-        $animation_of = ( strlen( $animation_of ) > 0 ? $animation_of : '.bdt-image-expand-sub-title' );
-        $animation_status = 'no';
-        
-        if ( $animation_status == 'yes' ) {
-            $this->add_render_attribute( [
-                'slideshow' => [
-                'data-settings' => [ wp_json_encode( [
-                'id'                    => '#bdt-' . $this->get_id(),
-                'animation_status'      => $animation_status,
-                'animation_of'          => $animation_of,
-                'animation_on'          => $settings['animation_on'],
-                'anim_perspective'      => ( $settings['anim_perspective']['size'] ? $settings['anim_perspective']['size'] : 400 ),
-                'anim_duration'         => ( $settings['anim_duration']['size'] ? $settings['anim_duration']['size'] : 0.1 ),
-                'anim_scale'            => ( $settings['anim_scale']['size'] ? $settings['anim_scale']['size'] : 0 ),
-                'anim_rotation_y'       => ( $settings['anim_rotationY']['size'] ? $settings['anim_rotationY']['size'] : 80 ),
-                'anim_rotation_x'       => ( $settings['anim_rotationX']['size'] ? $settings['anim_rotationX']['size'] : 180 ),
-                'anim_transform_origin' => ( $settings['anim_transform_origin'] ? $settings['anim_transform_origin'] : '0% 50% -50' ),
-            ] ) ],
-            ],
-            ] );
-        } else {
-            $this->add_render_attribute( [
-                'slideshow' => [
-                'data-settings' => [ wp_json_encode( [
-                'id'               => '#bdt-' . $this->get_id(),
-                'animation_status' => $animation_status,
-            ] ) ],
-            ],
-            ] );
-        }
-    
-    }
-    
     public function render_header()
     {
         $settings = $this->get_settings_for_display();
-        $this->add_render_attribute( 'slider', 'class', 'bdt-prime-slider-mount' );
+        $this->add_render_attribute( 'prime-slider', 'class', 'bdt-prime-slider-mount' );
         /**
          * Advanced Animation
          */
-        $this->adv_anim();
+        $this->adv_anim( 'slideshow' );
         $this->add_render_attribute( 'slideshow', 'id', 'bdt-' . $this->get_id() );
         /**
          * Reveal Effects
          */
-        $this->reveal_effects_attr();
+        $this->reveal_effects_attr( 'slideshow' );
         //Viewport Height
         $ratio = ( !empty($settings['slider_size_ratio']['width']) && !empty($settings['slider_size_ratio']['height']) ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:9' );
         if ( isset( $settings["viewport_height"]["size"] ) && 'vh' == $settings['viewport_height']['unit'] ) {
@@ -923,7 +886,7 @@ class Mount extends Widget_Base
         ?>
 		<div class="bdt-prime-slider">
 			<div <?php 
-        $this->print_render_attribute_string( 'slider' );
+        $this->print_render_attribute_string( 'prime-slider' );
         ?>>
 				<div <?php 
         $this->print_render_attribute_string( 'slideshow' );

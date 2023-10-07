@@ -3,13 +3,13 @@ Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, soha
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
-Tested up to: 6.3
+Tested up to: 6.3.1
 Requires PHP: 5.6.42
-Stable tag: 3.9.1
+Stable tag: 3.10.0
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.15.2
+Elementor tested up to: 3.16.4
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -47,7 +47,7 @@ Another thing is that we hear our customers and take attempts accordingly.
 In search of an all-in-one plugin for creating a slider for a WordPress website? Look no further. Prime Slider is speed optimized - good for SEO, easy to customize, **WooCommerce** ready slider addon for Elementor that you can use for building sliders of any sort of website.
 
 ###USEFUL LINKS 👇###
-**[Live Demo](https://primeslider.pro/demo/slider-demos/)** | **[Documentation](https://bdthemes.com/all-knowledge-base-of-prime-slider/)** | **[Video Tutorial](https://www.youtube.com/watch?v=VMBuGusjvtM&list=PLP0S85GEw7DP3-yJrkgwpIeDFoXy0PDlM)** | **[Need Support?](https://bdthemes.com/support/)**
+**[Live Demo](https://primeslider.pro/demo/)** | **[Documentation](https://bdthemes.com/all-knowledge-base-of-prime-slider/)** | **[Video Tutorial](https://www.youtube.com/watch?v=VMBuGusjvtM&list=PLP0S85GEw7DP3-yJrkgwpIeDFoXy0PDlM)** | **[Need Support?](https://bdthemes.com/support/)**
 
 
 == Free Core Widgets for Lifetime 🔥 ==
@@ -194,6 +194,12 @@ https://youtu.be/XjFiW5rFrac
 
 
 == Changelog ==
+
+= 3.10.0 [24th September 2023] =
+
+* Added: Social links added in zinest skin blog widget
+* Added: Modal background option added in woocircle widget
+* Added: Coddle, escape, fortune, knily, mercury, omatic, sniper, storker, titanic widgets swiper transition effects added
 
 = 3.9.1 [14th August 2023] =
 

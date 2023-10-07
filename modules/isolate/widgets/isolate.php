@@ -1744,14 +1744,14 @@ class Isolate extends Widget_Base
     public function render_header( $skin_name = 'isolate' )
     {
         $settings = $this->get_settings_for_display();
-        $this->add_render_attribute( 'slider', 'class', 'bdt-prime-slider-skin-' . $skin_name );
-        $this->add_render_attribute( 'slider', 'class', 'content-position-' . $settings['content_position'] );
-        $this->add_render_attribute( 'slider', 'class', 'content-position-' . $settings['content_column_position'] );
-        $this->add_render_attribute( 'slider', 'data-bdt-lightbox', 'toggle: .bdt-slide-play-button>a; animation: slide; video-autoplay: true;' );
+        $this->add_render_attribute( 'prime-slider', 'class', 'bdt-prime-slider-skin-' . $skin_name );
+        $this->add_render_attribute( 'prime-slider', 'class', 'content-position-' . $settings['content_position'] );
+        $this->add_render_attribute( 'prime-slider', 'class', 'content-position-' . $settings['content_column_position'] );
+        $this->add_render_attribute( 'prime-slider', 'data-bdt-lightbox', 'toggle: .bdt-slide-play-button>a; animation: slide; video-autoplay: true;' );
         /**
          * Reveal Effects
          */
-        $this->reveal_effects_attr();
+        $this->reveal_effects_attr( 'slideshow' );
         //Viewport Height
         $ratio = ( !empty($settings['slider_size_ratio']['width']) && !empty($settings['slider_size_ratio']['height']) ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:9' );
         if ( isset( $settings["viewport_height"]["size"] ) && 'vh' == $settings['viewport_height']['unit'] ) {
@@ -1786,7 +1786,7 @@ class Isolate extends Widget_Base
 		<div class="bdt-prime-slider">
 
 			<div <?php 
-        $this->print_render_attribute_string( 'slider' );
+        $this->print_render_attribute_string( 'prime-slider' );
         ?>>
 
 				<div class="bdt-position-relative bdt-visible-toggle" <?php 

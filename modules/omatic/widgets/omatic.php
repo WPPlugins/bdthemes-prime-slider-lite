@@ -15,9 +15,13 @@ use Elementor\Repeater;
 use Elementor\Plugin;
 use PrimeSlider\Utils;
 
+use PrimeSlider\Traits\Global_Widget_Controls;
+
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 class Omatic extends Widget_Base {
+
+	use Global_Widget_Controls;
 
 	public function get_name() {
 		return 'prime-slider-omatic';
@@ -43,7 +47,7 @@ class Omatic extends Widget_Base {
 		return ['prime-slider-font', 'ps-omatic'];
 	}
 	public function get_script_depends() {
-		return ['ps-omatic'];
+		return ['shutters', 'gl', 'slicer', 'tinder', 'ps-omatic'];
 	}
 
 	// public function get_custom_help_url() {
@@ -208,9 +212,6 @@ class Omatic extends Widget_Base {
 			[
 				'label' => esc_html__('Content Vertical Spacing', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
-				'default' => [
-					'size' => 50,
-				],
 				'selectors'   => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-slide-content' => 'top: {{SIZE}}%;',
 				],
@@ -353,9 +354,32 @@ class Omatic extends Widget_Base {
 				'label'   => __( 'Loop', 'bdthemes-prime-slider' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
+				'condition' => [
+					'swiper_effect!' => ['slicer', 'tinder']
+				],
 			]
 		);
 
+		$this->add_control(
+			'rewind',
+			[
+				'label'   => __( 'Rewind', 'bdthemes-prime-slider' ) . BDTPS_NC,
+				'type'    => Controls_Manager::SWITCHER,
+				'default' => 'yes',
+				'condition' => [
+					'swiper_effect' => ['slicer', 'tinder']
+				],
+			]
+		);
+
+		$this->add_control(
+			'mousewheel',
+			[
+				'label'   => __( 'Mousewheel', 'bdthemes-prime-slider' ) . BDTPS_NC,
+				'type'    => Controls_Manager::SWITCHER,
+				'default' => 'yes',		
+			]
+		);
 
 		$this->add_control(
 			'speed',
@@ -379,6 +403,17 @@ class Omatic extends Widget_Base {
 				'label'       => __( 'Observer', 'bdthemes-prime-slider' ),
 				'description' => __( 'When you use carousel in any hidden place (in tabs, accordion etc) keep it yes.', 'bdthemes-prime-slider' ),
 				'type'        => Controls_Manager::SWITCHER,				
+			]
+		);
+
+		/**
+		 * Swiper Effects global controls
+		 */
+		$this->register_swiper_effects_controls();
+		$this->update_control(
+			'swiper_effect',
+			[
+				'default' => 'cube',
 			]
 		);
 
@@ -506,7 +541,7 @@ class Omatic extends Widget_Base {
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
-					'{{WRAPPER}} .bdt-omatic-slider .bdt-slide-img-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+					'{{WRAPPER}} .bdt-omatic-slider .swiper-carousel' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
 				],
 			]
 		);
@@ -1320,12 +1355,19 @@ class Omatic extends Widget_Base {
 						wp_json_encode(array_filter([
 							"autoplay"       => ("yes" == $settings["autoplay"]) ? ["delay" => $settings["autoplay_speed"]] : false,
 							"loop"           => ($settings["loop"] == "yes") ? true : false,
+							"rewind"         => (isset($settings["rewind"]) && $settings["rewind"] == "yes") ? true : false,
 							"speed"          => $settings["speed"]["size"],
-							"effect"         => 'cube',
+							"effect"        => isset($settings["swiper_effect"]) ? $settings["swiper_effect"] : 'cube',
+							"gl"             => [
+								'shader' => isset($settings["gl_shader"]) ? $settings["gl_shader"] : 'random',
+							],
+							"creativeEffect" => isset($settings["creative_effect"]) ? $settings["creative_effect"] : false,
 							"fadeEffect"     => ['crossFade' => true],
 							"lazy"           => true,
 							"parallax"       => true,
-							"mousewheel"     => true,
+							"mousewheel"     => ($settings["mousewheel"] === "yes") ? true : false,
+							"watchSlidesProgress" => true,
+							"slidesPerGroupAuto" => false,
 							"grabCursor"     => ($settings["grab_cursor"] === "yes") ? true : false,
 							"pauseOnHover"   => ("yes" == $settings["pauseonhover"]) ? true : false,
 							"slidesPerView"  => 1,
@@ -1358,7 +1400,7 @@ class Omatic extends Widget_Base {
 		);
 
 		$swiper_class = Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
-		$this->add_render_attribute('swiper', 'class', 'bdt-omatic-slider ' . $swiper_class);
+		$this->add_render_attribute('swiper', 'class', 'swiper-carousel ' . $swiper_class);
 
 		?>
 		<div <?php $this->print_render_attribute_string( 'prime-slider-omatic' ); ?>>
@@ -1407,7 +1449,6 @@ class Omatic extends Widget_Base {
 						</div>
 					<?php endif; ?>
 				</div>
-
 				
 				<?php $this->render_text($slide); ?>
 				
@@ -1480,6 +1521,10 @@ class Omatic extends Widget_Base {
 	public function rendar_item_image($item, $alt = '') {
 		$settings = $this->get_settings_for_display();
 
+		$gl = $settings['swiper_effect'] == 'gl' ? ' swiper-gl-image' : '';
+		$shutters = $settings['swiper_effect'] == 'shutters' ? ' swiper-shutters-image' : '';
+		$slicer = $settings['swiper_effect'] == 'slicer' ? ' swiper-slicer-image' : '';
+
 		$image_src = Group_Control_Image_Size::get_attachment_image_src($item['image']['id'], 'thumbnail_size', $settings);
 
 		if ( $image_src ) {
@@ -1489,11 +1534,12 @@ class Omatic extends Widget_Base {
 		} else {
 			return;
 		}
+
 		?>
 
 		<div class="bdt-slide-img-wrap">
 			<div class="bdt-img-wrap">
-				<img class="bdt-img" src="<?php echo esc_url($image_src); ?>" alt="<?php echo esc_html($alt); ?>">
+				<img class="bdt-img <?php echo esc_attr( $gl . $shutters . $slicer ); ?>" src="<?php echo esc_url($image_src); ?>" alt="<?php echo esc_html($alt); ?>">
 			</div>
 		</div>
 

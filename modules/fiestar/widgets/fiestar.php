@@ -621,80 +621,14 @@ class Fiestar extends Widget_Base
     <?php 
     }
     
-    // public function adv_anim() {
-    // 	$settings = $this->get_settings_for_display();
-    // 	$animation_of = (isset($settings['animation_of'])) ? implode(", ", $settings['animation_of']) : '.bdt-image-expand-sub-title';
-    // 	$animation_of = (strlen($animation_of)) > 0 ? $animation_of : '.bdt-image-expand-sub-title';
-    // 	if (bdt_ps()->is__premium_only()) {
-    // 		$animation_status = ($settings['animation_status'] == 'yes' ? 'yes' : 'no');
-    // 	} else {
-    // 		$animation_status = 'no';
-    // 	}
-    // 	if ($animation_status == 'yes') {
-    // 		$this->add_render_attribute(
-    // 			[
-    // 				'prime-slider-fiestar' => [
-    // 					'data-settings' => [
-    // 						wp_json_encode([
-    // 							'id'        			=> '#bdt-' . $this->get_id(),
-    // 							'animation_status'		=> $animation_status,
-    // 							'animation_of'			=> $animation_of,
-    // 							'animation_on'     		=> $settings['animation_on'],
-    // 							'anim_perspective'      => ($settings['anim_perspective']['size']) ? $settings['anim_perspective']['size'] : 400,
-    // 							'anim_duration'    		=> ($settings['anim_duration']['size']) ? $settings['anim_duration']['size'] : 0.1,
-    // 							'anim_scale'    		=> ($settings['anim_scale']['size']) ? $settings['anim_scale']['size'] : 0,
-    // 							'anim_rotation_y'    	=> ($settings['anim_rotationY']['size']) ? $settings['anim_rotationY']['size'] : 80,
-    // 							'anim_rotation_x'    	=> ($settings['anim_rotationX']['size']) ? $settings['anim_rotationX']['size'] : 180,
-    // 							'anim_transform_origin' => ($settings['anim_transform_origin']) ? $settings['anim_transform_origin'] : '0% 50% -50',
-    // 						])
-    // 					]
-    // 				]
-    // 			]
-    // 		);
-    // 	} else {
-    // 		$this->add_render_attribute(
-    // 			[
-    // 				'prime-slider-fiestar' => [
-    // 					'data-settings' => [
-    // 						wp_json_encode([
-    // 							'id'        		=> '#bdt-' . $this->get_id(),
-    // 							'animation_status'	=> $animation_status,
-    // 						])
-    // 					]
-    // 				]
-    // 			]
-    // 		);
-    // 	}
-    // }
     protected function render_header()
     {
         $settings = $this->get_settings_for_display();
         $id = 'bdt-prime-slider-' . $this->get_id();
         /**
-         * Advanced Animation
+         * Reveal Effects
          */
-        // $this->adv_anim();
-        // $this->add_render_attribute('prime-slider-fiestar', 'id', 'bdt-' . $this->get_id());
-        /**
-         * Reveal Effect
-         */
-        $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
-        
-        if ( 'on' === $reveal_effects && 'yes' === $settings['reveal_effects_enable'] ) {
-            $this->add_render_attribute( 'prime-slider', 'class', 'reveal-active-' . $this->get_id() );
-            $this->add_render_attribute( 'prime-slider-fiestar', 'data-reveal-enable', $settings['reveal_effects_enable'] );
-            $this->add_render_attribute( [
-                'prime-slider-fiestar' => [
-                'data-reveal-settings' => [ wp_json_encode( [
-                "bgColors"  => ( $settings["reveal_effects_color"] ? $settings["reveal_effects_color"] : "#333" ),
-                "direction" => ( $settings['reveal_effects_direction'] ? $settings['reveal_effects_direction'] : 'lr' ),
-                "duration"  => ( $settings['reveal_effects_speed']['size'] ? $settings['reveal_effects_speed']['size'] : 1000 ),
-                "easing"    => $settings['reveal_effects_easing'],
-            ] ) ],
-            ],
-            ] );
-        }
-        
+        $this->reveal_effects_attr( 'prime-slider-fiestar' );
         $this->add_render_attribute( 'prime-slider-fiestar', 'id', $id );
         $this->add_render_attribute( 'prime-slider-fiestar', 'class', [ 'bdt-fiestar-slider', 'elementor-swiper' ] );
         $elementor_vp_lg = get_option( 'elementor_viewport_lg' );

@@ -715,24 +715,10 @@ class Tango extends Widget_Base
         $id = 'bdt-prime-slider-' . $this->get_id();
         $this->add_render_attribute( 'prime-slider-tango', 'id', $id );
         $this->add_render_attribute( 'prime-slider-tango', 'class', [ 'bdt-prime-slider-tango', 'elementor-swiper' ] );
-        //Reveal Effect
-        $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
-        
-        if ( 'on' === $reveal_effects && 'yes' === $settings['reveal_effects_enable'] ) {
-            $this->add_render_attribute( 'prime-slider', 'class', 'reveal-active-' . $this->get_id() );
-            $this->add_render_attribute( 'prime-slider-tango', 'data-reveal-enable', $settings['reveal_effects_enable'] );
-            $this->add_render_attribute( [
-                'prime-slider-tango' => [
-                'data-reveal-settings' => [ wp_json_encode( [
-                "bgColors"  => ( $settings["reveal_effects_color"] ? $settings["reveal_effects_color"] : "#333" ),
-                "direction" => ( $settings['reveal_effects_direction'] ? $settings['reveal_effects_direction'] : 'lr' ),
-                "duration"  => ( $settings['reveal_effects_speed']['size'] ? $settings['reveal_effects_speed']['size'] : 1000 ),
-                "easing"    => $settings['reveal_effects_easing'],
-            ] ) ],
-            ],
-            ] );
-        }
-        
+        /**
+         * Reveal Effects
+         */
+        $this->reveal_effects_attr( 'prime-slider-tango' );
         $elementor_vp_lg = get_option( 'elementor_viewport_lg' );
         $elementor_vp_md = get_option( 'elementor_viewport_md' );
         $viewport_lg = ( !empty($elementor_vp_lg) ? $elementor_vp_lg - 1 : 1024 );

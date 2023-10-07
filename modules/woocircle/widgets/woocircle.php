@@ -554,11 +554,28 @@ class Woocircle extends Widget_Base {
 			]
 		);
 
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
+			[
+				'name' => 'modal_background',
+				'label' => esc_html__('Background', 'bdthemes-prime-slider'),
+				'types' => ['classic', 'gradient'],
+				'exclude' => ['image'],
+				'selector' => '{{WRAPPER}} .bdt-elastic-slider .bdt-elastic-modal-wrap',
+				'fields_options' => [
+					'background' => [
+						'label' => esc_html__('Background', 'bdthemes-prime-slider') . BDTPS_NC,
+					],
+				],
+			]
+		);
+
 		$this->add_control(
 			'modal_contnet_max_width',
 			[
 				'label' => __('Content Max Width', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::HEADING,
+				'separator' => 'before',
 			]
 		);
 

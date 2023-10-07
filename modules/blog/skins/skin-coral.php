@@ -227,7 +227,7 @@ class Skin_Coral extends Elementor_Skin_Base
 
       </div>
         <?php 
-        $this->parent->render_social_link( $position = 'top', $class = [] );
+        $this->parent->render_social_link( $position = 'top', $label = false, $class = [] );
         ?>
         <?php 
         $this->render_scroll_button();

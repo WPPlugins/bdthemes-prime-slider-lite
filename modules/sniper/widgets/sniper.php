@@ -12,9 +12,13 @@ use PrimeSlider\Utils;
 use Elementor\Repeater;
 use Elementor\Plugin;
 
+use PrimeSlider\Traits\Global_Widget_Controls;
+
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 class Sniper extends Widget_Base {
+
+	use Global_Widget_Controls;
 
 	public function get_name() {
 		return 'prime-slider-sniper';
@@ -40,7 +44,7 @@ class Sniper extends Widget_Base {
 		return ['ps-sniper'];
 	}
 	public function get_script_depends() {
-		return ['ps-sniper'];
+		return ['shutters', 'gl', 'slicer', 'tinder', 'ps-sniper'];
 	}
 
 	// public function get_custom_help_url() {
@@ -348,7 +352,21 @@ class Sniper extends Widget_Base {
 				'label'   => __( 'Loop', 'bdthemes-prime-slider' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
-				
+				'condition' => [
+					'swiper_effect!' => ['slicer', 'tinder']
+				],
+			]
+		);
+
+		$this->add_control(
+			'rewind',
+			[
+				'label'   => __( 'Rewind', 'bdthemes-prime-slider' ) . BDTPS_PC,
+				'type'    => Controls_Manager::SWITCHER,
+				'default' => 'yes',
+				'condition' => [
+					'swiper_effect' => ['slicer', 'tinder']
+				],
 			]
 		);
 
@@ -386,6 +404,11 @@ class Sniper extends Widget_Base {
 			]
 		);
 
+		/**
+		 * Swiper Effects global controls
+		 */
+		$this->register_swiper_effects_controls();
+
 		$this->end_controls_section();
 	
 		//Style Start
@@ -408,24 +431,37 @@ class Sniper extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'image_overlay',
+		$this->add_group_control(
+			Group_Control_Background::get_type(),
 			[
-				'label' => esc_html__( 'O V E R L A Y', 'bdthemes-prime-slider' ),
-				'type' => Controls_Manager::HEADING,
-				'separator' => 'before',
+				'name' => 'image_background',
+				'label' => esc_html__('Background', 'pixel-gallery'),
+				'types' => ['classic', 'gradient'],
+				'exclude' => ['image'],
+				'selector' => '{{WRAPPER}} .bdt-sniper-slider .bdt-ps-iamge-overlay::before',
+				'fields_options' => [
+					'background' => [
+						'label' => esc_html__('Overlay Color', 'pixel-gallery'),
+						'default' => 'gradient',
+					],
+					'color' => [
+						'default' => '#111019',
+					],
+					'color_b' => [
+						'default' => '#00000000',
+					],
+					'gradient_type' => [
+						'default' => 'linear',
+					],
+					'gradient_angle' => [
+						'default' => [
+							'unit' => 'deg',
+							'size' => 45,
+						],
+					],
+				],
 			]
 		);
-
-		$this->add_group_control(
-            Group_Control_Background::get_type(),
-            [
-                'name'      => 'image_background',
-                'label'     => esc_html__('Overlay', 'ultimate-store-kit'),
-                'types'     => ['classic', 'gradient'],
-                'selector'  => '{{WRAPPER}} .bdt-sniper-slider .bdt-image-wrap::before',
-            ]
-        );
 
 		$this->start_controls_tabs('slider_item_style');
 
@@ -741,12 +777,19 @@ class Sniper extends Widget_Base {
 					'data-settings' => [
 						wp_json_encode(array_filter([
 							"autoplay"       => ("yes" == $settings["autoplay"]) ? ["delay" => $settings["autoplay_speed"]] : false,
-							"loop"           => ($settings["loop"] == "yes") ? true : false,
+							"loop"           => (isset($settings["loop"]) && $settings["loop"] == "yes") ? true : false,
+							"rewind"           => (isset($settings["rewind"]) && $settings["rewind"] == "yes") ? true : false,
 							"speed"          => $settings["speed"]["size"],
-							"effect"         => 'slide',
+							"effect"        => isset($settings["swiper_effect"]) ? $settings["swiper_effect"] : 'slide',
+							"gl"             => [
+								'shader' => isset($settings["gl_shader"]) ? $settings["gl_shader"] : 'random',
+							],
+							"creativeEffect" => isset($settings["creative_effect"]) ? $settings["creative_effect"] : false,
 							"fadeEffect"     => ['crossFade' => true],
 							"lazy"           => true,
 							"parallax"       => true,
+							"watchSlidesProgress" => true,
+							"slidesPerGroupAuto" => false,
 							"grabCursor"     => ($settings["grab_cursor"] === "yes") ? true : false,
 							"pauseOnHover"   => ("yes" == $settings["pauseonhover"]) ? true : false,
 							"slidesPerView"  => 1,
@@ -780,13 +823,14 @@ class Sniper extends Widget_Base {
 		?>
 		<div <?php $this->print_render_attribute_string( 'prime-slider-sniper' ); ?>>
 		<div <?php $this->print_render_attribute_string( 'swiper' ); ?>>
-				<div class="bdt-grid-line">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-				<div class="swiper-wrapper">
+			<div class="bdt-ps-iamge-overlay"></div>
+			<div class="bdt-grid-line">
+				<span></span>
+				<span></span>
+				<span></span>
+				<span></span>
+			</div>
+			<div class="swiper-wrapper">
 		<?php
 	}
 
@@ -856,20 +900,25 @@ class Sniper extends Widget_Base {
 	public function rendar_item_image($slide) {
 		$settings = $this->get_settings_for_display();
 
+		$gl = $settings['swiper_effect'] == 'gl' ? ' swiper-gl-image' : '';
+		$shutters = $settings['swiper_effect'] == 'shutters' ? ' swiper-shutters-image' : '';
+		$slicer = $settings['swiper_effect'] == 'slicer' ? ' swiper-slicer-image' : '';
+
 		?>
 
 		<div class="bdt-image-wrap">
+			
 			<?php
 			$thumb_url = Group_Control_Image_Size::get_attachment_image_src($slide['image']['id'], 'thumbnail_size', $settings);
 			if (!$thumb_url) {
-				printf('<img src="%1$s" alt="%2$s" class="bdt-img">', $slide['image']['url'], esc_html($slide['title']));
+				printf('<img src="%1$s" alt="%2$s" class="bdt-img %3$s">', $slide['image']['url'], esc_html($slide['title']), $gl . $shutters . $slicer);
 			} else {
 				print(wp_get_attachment_image(
 					$slide['image']['id'],
 					$settings['thumbnail_size_size'],
 					false,
 					[
-						'class' => 'bdt-img',
+						'class' => 'bdt-img' . $gl . $shutters . $slicer,
 						'alt' => esc_html($slide['title'])
 					]
 				));
@@ -888,6 +937,7 @@ class Sniper extends Widget_Base {
 			?>
 			<div class="bdt-item swiper-slide">
 				<?php $this->rendar_item_image($slide); ?>
+				
 			</div>
 
         <?php endforeach;

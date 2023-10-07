@@ -66,9 +66,19 @@ class Storker extends Widget_Base
         $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
         
         if ( 'on' === $reveal_effects ) {
-            return [ 'ps-storker' ];
+            return [
+                'shutters',
+                'gl',
+                'tinder',
+                'ps-storker'
+            ];
         } else {
-            return [ 'ps-storker' ];
+            return [
+                'shutters',
+                'gl',
+                'tinder',
+                'ps-storker'
+            ];
         }
     
     }
@@ -284,7 +294,23 @@ class Storker extends Widget_Base
             'type'  => Controls_Manager::SWITCHER,
         ] );
         $this->add_control( 'loop', [
-            'label'   => __( 'Loop', 'bdthemes-prime-slider' ),
+            'label'     => __( 'Loop', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'condition' => [
+            'swiper_effect!' => [ 'tinder' ],
+        ],
+        ] );
+        $this->add_control( 'rewind', [
+            'label'     => __( 'Rewind', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'condition' => [
+            'swiper_effect' => [ 'tinder' ],
+        ],
+        ] );
+        $this->add_control( 'mousewheel', [
+            'label'   => __( 'Mousewheel', 'bdthemes-prime-slider' ) . BDTPS_NC,
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
@@ -307,6 +333,71 @@ class Storker extends Widget_Base
             'description' => __( 'When you use carousel in any hidden place (in tabs, accordion etc) keep it yes.', 'bdthemes-prime-slider' ),
             'type'        => Controls_Manager::SWITCHER,
         ] );
+        /**
+         * Swiper Effects global controls
+         */
+        $this->add_control( 'swiper_effect', [
+            'label'   => esc_html__( 'Swiper Effect', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'    => Controls_Manager::SELECT,
+            'default' => 'fade',
+            'options' => [
+            'slide'     => esc_html__( 'Slide', 'bdthemes-prime-slider' ),
+            'fade'      => esc_html__( 'Fade', 'bdthemes-prime-slider' ),
+            'cube'      => esc_html__( 'Cube', 'bdthemes-prime-slider' ),
+            'coverflow' => esc_html__( 'Coverflow', 'bdthemes-prime-slider' ),
+            'flip'      => esc_html__( 'Flip', 'bdthemes-prime-slider' ),
+            'shutters'  => esc_html__( 'Shutters', 'bdthemes-prime-slider' ),
+            'tinder'    => esc_html__( 'Tinder', 'bdthemes-prime-slider' ),
+            'gl'        => esc_html__( 'GL', 'bdthemes-prime-slider' ),
+            'creative'  => esc_html__( 'Creative', 'bdthemes-prime-slider' ),
+        ],
+        ] );
+        //gl_shader control
+        $this->add_control( 'gl_shader', [
+            'label'     => esc_html__( 'GL Shader', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SELECT,
+            'default'   => 'random',
+            'options'   => [
+            'random'         => esc_html__( 'random', 'bdthemes-prime-slider' ),
+            'dots'           => esc_html__( 'dots', 'bdthemes-prime-slider' ),
+            'flyeye'         => esc_html__( 'flyeye', 'bdthemes-prime-slider' ),
+            'morph-x'        => esc_html__( 'morph-x', 'bdthemes-prime-slider' ),
+            'morph-y'        => esc_html__( 'morph-y', 'bdthemes-prime-slider' ),
+            'page-curl'      => esc_html__( 'page-curl', 'bdthemes-prime-slider' ),
+            'peel-x'         => esc_html__( 'peel-x', 'bdthemes-prime-slider' ),
+            'peel-y'         => esc_html__( 'peel-y', 'bdthemes-prime-slider' ),
+            'polygons-fall'  => esc_html__( 'polygons-fall', 'bdthemes-prime-slider' ),
+            'polygons-morph' => esc_html__( 'polygons-morph', 'bdthemes-prime-slider' ),
+            'polygons-wind'  => esc_html__( 'polygons-wind', 'bdthemes-prime-slider' ),
+            'pixelize'       => esc_html__( 'pixelize', 'bdthemes-prime-slider' ),
+            'ripple'         => esc_html__( 'ripple', 'bdthemes-prime-slider' ),
+            'shutters'       => esc_html__( 'shutters', 'bdthemes-prime-slider' ),
+            'slices'         => esc_html__( 'slices', 'bdthemes-prime-slider' ),
+            'squares'        => esc_html__( 'squares', 'bdthemes-prime-slider' ),
+            'stretch'        => esc_html__( 'stretch', 'bdthemes-prime-slider' ),
+            'wave-x'         => esc_html__( 'wave-x', 'bdthemes-prime-slider' ),
+            'wind'           => esc_html__( 'wind', 'bdthemes-prime-slider' ),
+        ],
+            'condition' => [
+            'swiper_effect' => 'gl',
+        ],
+        ] );
+        //creative effect control
+        $this->add_control( 'creative_effect', [
+            'label'     => esc_html__( 'Creative Effect', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SELECT,
+            'default'   => 'creative-1',
+            'options'   => [
+            'creative-1' => esc_html__( 'Creative 1', 'bdthemes-prime-slider' ),
+            'creative-2' => esc_html__( 'Creative 2', 'bdthemes-prime-slider' ),
+            'creative-3' => esc_html__( 'Creative 3', 'bdthemes-prime-slider' ),
+            'creative-4' => esc_html__( 'Creative 4', 'bdthemes-prime-slider' ),
+            'creative-5' => esc_html__( 'Creative 5', 'bdthemes-prime-slider' ),
+        ],
+            'condition' => [
+            'swiper_effect' => 'creative',
+        ],
+        ] );
         $this->add_control( 'show_navigation_dots', [
             'label'     => __( 'Show Navigation Dots', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'      => Controls_Manager::SWITCHER,
@@ -325,33 +416,17 @@ class Storker extends Widget_Base
             'label' => __( 'Sliders', 'bdthemes-prime-slider' ),
             'tab'   => Controls_Manager::TAB_STYLE,
         ] );
-        // $this->add_control(
-        //     'item_overlay_color',
-        //     [
-        //         'label'     => esc_html__('Overlay Color', 'bdthemes-prime-slider'),
-        //         'type'      => Controls_Manager::COLOR,
-        //         'selectors' => [
-        //             '{{WRAPPER}} .bdt-image-wrap::before' => 'background: {{VALUE}};',
-        //         ],
-        //     ]
-        // );
-        // $this->add_control(
-        //     'item_overlay_color_deprecated_notice',
-        //     [
-        //         'type'        => Controls_Manager::DEPRECATED_NOTICE,
-        //         'widget'      => ' control Overlay of this',
-        //         'since'       => '3.0.0',
-        //         'last'        => '3.1.0',
-        //         'replacement' => 'below new Overlay Color',
-        //     ]
-        // );
         $this->add_group_control( Group_Control_Background::get_type(), [
             'name'           => 'item_adv_overlay_color',
             'label'          => esc_html__( 'Overlay Color', 'bdthemes-prime-slider' ),
             'types'          => [ 'classic', 'gradient' ],
             'fields_options' => [
             'background' => [
-            'label' => esc_html__( 'Overlay', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'label'   => esc_html__( 'Overlay', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'default' => 'classic',
+        ],
+            'color'      => [
+            'default' => 'rgba(43, 45, 66, 0.4)',
         ],
         ],
             'selector'       => '{{WRAPPER}} .bdt-prime-slider-storker .bdt-image-wrap::before',
@@ -1201,25 +1276,34 @@ class Storker extends Widget_Base
         return $query;
     }
     
-    public function render_image()
+    public function render_image( $post_id, $size )
     {
         $settings = $this->get_settings_for_display();
         $placeholder_image_src = Utils::get_placeholder_image_src();
-        $image_src = Group_Control_Image_Size::get_attachment_image_src( get_post_thumbnail_id(), 'primary_thumbnail', $settings );
+        $image_src = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), $size );
+        $gl = ( $settings['swiper_effect'] == 'gl' ? ' swiper-gl-image' : '' );
+        $shutters = ( $settings['swiper_effect'] == 'shutters' ? ' swiper-shutters-image' : '' );
+        // $slicer = $settings['swiper_effect'] == 'slicer' ? ' swiper-slicer-image' : '';
         
-        if ( $image_src ) {
-            $image_final_src = $image_src;
-        } elseif ( $placeholder_image_src ) {
-            $image_final_src = $placeholder_image_src;
+        if ( !$image_src ) {
+            printf(
+                '<img src="%1$s" alt="%2$s" class="bdt-storker-img %3$s">',
+                $placeholder_image_src,
+                esc_html( get_the_title() ),
+                $gl . $shutters
+            );
         } else {
-            return;
+            print wp_get_attachment_image(
+                get_post_thumbnail_id(),
+                $size,
+                false,
+                [
+                'class' => 'bdt-storker-img' . $gl . $shutters,
+                'alt'   => esc_html( get_the_title() ),
+            ]
+            );
         }
-        
-        ?>
-        <div class="bdt-storker-img" style="background-image: url('<?php 
-        echo  esc_url( $image_final_src ) ;
-        ?>')"></div>
-    <?php 
+    
     }
     
     public function render_title()
@@ -1369,50 +1453,44 @@ class Storker extends Widget_Base
         $id = 'bdt-prime-slider-' . $this->get_id();
         $this->add_render_attribute( 'prime-slider-storker', 'id', $id );
         $this->add_render_attribute( 'prime-slider-storker', 'class', [ 'bdt-prime-slider-storker', 'elementor-swiper' ] );
-        $this->add_render_attribute( 'slider', 'class', 'bdt-prime-slider' );
-        //Reveal Effect
-        $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
-        
-        if ( 'on' === $reveal_effects && 'yes' === $settings['reveal_effects_enable'] ) {
-            $this->add_render_attribute( 'slider', 'class', 'reveal-active-' . $this->get_id() );
-            $this->add_render_attribute( 'prime-slider-storker', 'data-reveal-enable', $settings['reveal_effects_enable'] );
-            $this->add_render_attribute( [
-                'prime-slider-storker' => [
-                'data-reveal-settings' => [ wp_json_encode( [
-                "bgColors"  => ( $settings["reveal_effects_color"] ? $settings["reveal_effects_color"] : "#333" ),
-                "direction" => ( $settings['reveal_effects_direction'] ? $settings['reveal_effects_direction'] : 'lr' ),
-                "duration"  => ( $settings['reveal_effects_speed']['size'] ? $settings['reveal_effects_speed']['size'] : 1000 ),
-                "easing"    => $settings['reveal_effects_easing'],
-            ] ) ],
-            ],
-            ] );
-        }
-        
+        $this->add_render_attribute( 'prime-slider', 'class', 'bdt-prime-slider' );
+        /**
+         * Reveal Effects
+         */
+        $this->reveal_effects_attr( 'prime-slider-storker' );
         $this->add_render_attribute( [
             'prime-slider-storker' => [
             'data-settings' => [ wp_json_encode( array_filter( [
-            "autoplay"       => ( "yes" == $settings["autoplay"] ? [
+            "autoplay"            => ( "yes" == $settings["autoplay"] ? [
             "delay" => $settings["autoplay_speed"],
         ] : false ),
-            "loop"           => ( $settings["loop"] == "yes" ? true : false ),
-            "speed"          => $settings["speed"]["size"],
-            "effect"         => 'fade',
-            "fadeEffect"     => [
+            "loop"                => ( $settings["loop"] == "yes" ? true : false ),
+            "rewind"              => ( isset( $settings["rewind"] ) && $settings["rewind"] == "yes" ? true : false ),
+            "speed"               => $settings["speed"]["size"],
+            "effect"              => ( isset( $settings["swiper_effect"] ) ? $settings["swiper_effect"] : 'fade' ),
+            "gl"                  => [
+            'shader' => ( isset( $settings["gl_shader"] ) ? $settings["gl_shader"] : 'random' ),
+        ],
+            "creativeEffect"      => ( isset( $settings["creative_effect"] ) ? $settings["creative_effect"] : false ),
+            "fadeEffect"          => [
             'crossFade' => true,
         ],
-            "lazy"           => true,
-            "parallax"       => true,
-            "grabCursor"     => ( $settings["grab_cursor"] === "yes" ? true : false ),
-            "pauseOnHover"   => ( "yes" == $settings["pauseonhover"] ? true : false ),
-            "slidesPerView"  => 1,
-            "loopedSlides"   => 4,
-            "observer"       => ( $settings["observer"] ? true : false ),
-            "observeParents" => ( $settings["observer"] ? true : false ),
-            "pagination"     => [
+            "lazy"                => true,
+            "parallax"            => true,
+            "watchSlidesProgress" => true,
+            "slidesPerGroupAuto"  => false,
+            "mousewheel"          => ( $settings["mousewheel"] === "yes" ? true : false ),
+            "grabCursor"          => ( $settings["grab_cursor"] === "yes" ? true : false ),
+            "pauseOnHover"        => ( "yes" == $settings["pauseonhover"] ? true : false ),
+            "slidesPerView"       => 1,
+            "loopedSlides"        => 4,
+            "observer"            => ( $settings["observer"] ? true : false ),
+            "observeParents"      => ( $settings["observer"] ? true : false ),
+            "pagination"          => [
             "el"        => "#" . $id . " .swiper-pagination",
             "clickable" => "true",
         ],
-            "lazy"           => [
+            "lazy"                => [
             "loadPrevNext" => "true",
         ],
         ] ) ) ],
@@ -1422,7 +1500,7 @@ class Storker extends Widget_Base
         $this->add_render_attribute( 'swiper', 'class', 'swiper-storker ' . $swiper_class );
         ?>
         <div <?php 
-        $this->print_render_attribute_string( 'slider' );
+        $this->print_render_attribute_string( 'prime-slider' );
         ?>>
         <div <?php 
         $this->print_render_attribute_string( 'prime-slider-storker' );
@@ -1485,7 +1563,7 @@ class Storker extends Widget_Base
     <?php 
     }
     
-    public function render_slider_item( $excerpt_length )
+    public function render_slider_item( $post_id, $image_size, $excerpt_length )
     {
         $settings = $this->get_settings_for_display();
         $this->add_render_attribute(
@@ -1500,7 +1578,7 @@ class Storker extends Widget_Base
         ?>>
             <div class="bdt-image-wrap">
                 <?php 
-        $this->render_image();
+        $this->render_image( $post_id, $image_size );
         ?>
             </div>
             <div class="bdt-storker-content">
@@ -1572,7 +1650,8 @@ class Storker extends Widget_Base
         $this->render_header();
         while ( $wp_query->have_posts() ) {
             $wp_query->the_post();
-            $this->render_slider_item( $settings['excerpt_length'] );
+            $thumbnail_size = $settings['primary_thumbnail_size'];
+            $this->render_slider_item( get_the_ID(), $thumbnail_size, $settings['excerpt_length'] );
         }
         $this->render_footer();
         ?>

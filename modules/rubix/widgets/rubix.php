@@ -1182,25 +1182,11 @@ class Rubix extends Widget_Base
     {
         $settings = $this->get_settings_for_display();
         $id = 'bdt-prime-slider-' . $this->get_id();
-        $this->add_render_attribute( 'slider', 'class', 'bdt-prime-slider-rubix' );
-        //Reveal Effect
-        $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
-        
-        if ( 'on' === $reveal_effects && 'yes' === $settings['reveal_effects_enable'] ) {
-            $this->add_render_attribute( 'slider', 'class', 'reveal-active-' . $this->get_id() );
-            $this->add_render_attribute( 'prime-slider-rubix', 'data-reveal-enable', $settings['reveal_effects_enable'] );
-            $this->add_render_attribute( [
-                'prime-slider-rubix' => [
-                'data-reveal-settings' => [ wp_json_encode( [
-                "bgColors"  => ( $settings["reveal_effects_color"] ? $settings["reveal_effects_color"] : "#333" ),
-                "direction" => ( $settings['reveal_effects_direction'] ? $settings['reveal_effects_direction'] : 'lr' ),
-                "duration"  => ( $settings['reveal_effects_speed']['size'] ? $settings['reveal_effects_speed']['size'] : 1000 ),
-                "easing"    => $settings['reveal_effects_easing'],
-            ] ) ],
-            ],
-            ] );
-        }
-        
+        $this->add_render_attribute( 'prime-slider', 'class', 'bdt-prime-slider-rubix' );
+        /**
+         * Reveal Effects
+         */
+        $this->reveal_effects_attr( 'prime-slider-rubix' );
         $this->add_render_attribute( 'prime-slider-rubix', 'id', $id );
         $this->add_render_attribute( 'prime-slider-rubix', 'class', [ 'bdt-rubix-slider', 'elementor-swiper', $settings['thumbs_position'] ] );
         $elementor_vp_lg = get_option( 'elementor_viewport_lg' );
@@ -1251,7 +1237,7 @@ class Rubix extends Widget_Base
         $this->add_render_attribute( 'swiper', 'class', 'bdt-main-slider ' . $swiper_class );
         ?>
         <div <?php 
-        $this->print_render_attribute_string( 'slider' );
+        $this->print_render_attribute_string( 'prime-slider' );
         ?>>
         <div <?php 
         $this->print_render_attribute_string( 'prime-slider-rubix' );
