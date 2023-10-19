@@ -144,32 +144,18 @@ class Vertex extends Widget_Base
             '{{WRAPPER}} .bdt-vertex-slider .bdt-content' => 'text-align: {{VALUE}};',
         ],
         ] );
-        $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'    => 'primary_thumbnail',
-            'exclude' => [ 'custom' ],
-            'default' => 'full',
-        ] );
-        $this->add_control( 'show_title', [
-            'label'     => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'title_tags', [
-            'label'     => __( 'Title HTML Tag', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'      => Controls_Manager::SELECT,
-            'options'   => prime_slider_title_tags(),
-            'default'   => 'h3',
-            'condition' => [
-            'show_title' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_category', [
-            'label'     => esc_html__( 'Show Category', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
+        /**
+         * Primary Thumbnail Controls
+         */
+        $this->register_primary_thumbnail_controls();
+        /**
+         * Show title & title tags controls
+         */
+        $this->register_show_title_and_title_tags_controls();
+        /**
+         * Show Category Controls
+         */
+        $this->register_show_category_controls();
         $this->end_controls_section();
         //New Query Builder Settings
         $this->start_controls_section( 'section_post_query_builder', [
@@ -181,23 +167,10 @@ class Vertex extends Widget_Base
         $this->start_controls_section( 'section_slider_settings', [
             'label' => __( 'Slider Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'autoplay', [
-            'label'   => __( 'Autoplay', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay_speed', [
-            'label'     => esc_html__( 'Autoplay Speed', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::NUMBER,
-            'default'   => 5000,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'pauseonhover', [
-            'label' => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
+        /**
+         * Autoplay Controls
+         */
+        $this->register_autoplay_controls();
         $this->add_responsive_control( 'slides_to_scroll', [
             'type'           => Controls_Manager::SELECT,
             'label'          => esc_html__( 'Slides to Scroll', 'bdthemes-prime-slider' ),
@@ -219,36 +192,22 @@ class Vertex extends Widget_Base
             'type'        => Controls_Manager::SWITCHER,
             'default'     => 'yes',
         ] );
-        $this->add_control( 'grab_cursor', [
-            'label' => __( 'Grab Cursor', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'free_mode', [
-            'label' => __( 'Drag free Mode', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'loop', [
-            'label'   => __( 'Loop', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'speed', [
-            'label'   => __( 'Animation Speed (ms)', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SLIDER,
-            'default' => [
-            'size' => 500,
-        ],
-            'range'   => [
-            'min'  => 100,
-            'max'  => 5000,
-            'step' => 50,
-        ],
-        ] );
-        $this->add_control( 'observer', [
-            'label'       => __( 'Observer', 'bdthemes-prime-slider' ),
-            'description' => __( 'When you use carousel in any hidden place (in tabs, accordion etc) keep it yes.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SWITCHER,
-        ] );
+        /**
+         * Grab Cursor Controls
+         */
+        $this->register_grab_cursor_controls();
+        /**
+         * Free Mode Controls
+         */
+        $this->register_free_mode_controls();
+        /**
+         * Loop Controls
+         */
+        $this->register_loop_controls();
+        /**
+         * Speed & Observer Controls
+         */
+        $this->register_speed_observer_controls();
         $this->end_controls_section();
         /**
          * Reveal Effects
@@ -536,53 +495,6 @@ class Vertex extends Widget_Base
         return $query;
     }
     
-    public function render_image( $post_id, $size )
-    {
-        $placeholder_image_src = Utils::get_placeholder_image_src();
-        $image_src = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), $size );
-        
-        if ( !$image_src ) {
-            printf( '<img src="%1$s" alt="%2$s" class="bdt-img swiper-lazy">', $placeholder_image_src, esc_html( get_the_title() ) );
-        } else {
-            print wp_get_attachment_image(
-                get_post_thumbnail_id(),
-                $size,
-                false,
-                [
-                'class' => 'bdt-img swiper-lazy',
-                'alt'   => esc_html( get_the_title() ),
-            ]
-            );
-        }
-    
-    }
-    
-    public function render_title()
-    {
-        $settings = $this->get_settings_for_display();
-        if ( !$this->get_settings( 'show_title' ) ) {
-            return;
-        }
-        $this->add_render_attribute(
-            'slider-title',
-            'class',
-            'bdt-title',
-            true
-        );
-        $this->add_render_attribute(
-            'slider-title',
-            'data-reveal',
-            'reveal-active',
-            true
-        );
-        $titleClass = $this->get_render_attribute_string( 'slider-title' );
-        echo  '<' . esc_html( $settings['title_tags'] ) . ' ' . $titleClass . ' >
-                    <a href="' . esc_url( get_permalink() ) . '" title="' . esc_attr( get_the_title() ) . '">
-                        ' . esc_html( get_the_title() ) . '
-                    </a>
-                </' . esc_html( $settings['title_tags'] ) . '>' ;
-    }
-    
     public function render_category()
     {
         if ( !$this->get_settings( 'show_category' ) ) {
@@ -594,7 +506,7 @@ class Vertex extends Widget_Base
         echo  get_the_category_list( ' ' ) ;
         ?>
         </div>
-    <?php 
+        <?php 
     }
     
     protected function render_header()
@@ -664,7 +576,7 @@ class Vertex extends Widget_Base
         $this->print_render_attribute_string( 'swiper' );
         ?>>
                 <div class="swiper-wrapper">
-                <?php 
+        <?php 
     }
     
     public function render_footer()
@@ -685,7 +597,7 @@ class Vertex extends Widget_Base
             </div>
         </div>
         </div>
-    <?php 
+        <?php 
     }
     
     public function render_slider_item( $post_id, $image_size, $slide_index )
@@ -716,7 +628,7 @@ class Vertex extends Widget_Base
             ?>
                     <div data-swiper-parallax="-300" data-swiper-parallax-duration="900">
                         <?php 
-            $this->render_title();
+            $this->render_post_title();
             ?>
                     </div>
                 <?php 
@@ -726,7 +638,7 @@ class Vertex extends Widget_Base
             </div>
         </div>
 
-    <?php 
+        <?php 
     }
     
     public function render()

@@ -79,80 +79,27 @@ class Mount extends Widget_Base
         $this->start_controls_section( 'section_content_layout', [
             'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'slider_size_ratio', [
-            'label'       => esc_html__( 'Size Ratio', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::IMAGE_DIMENSIONS,
-            'description' => 'Slider ratio to width and height, such as 16:9',
-            'separator'   => 'before',
-            'condition'   => [
-            'enable_height!' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'slider_min_height', [
-            'label'     => esc_html__( 'Minimum Height', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 50,
-            'max' => 1024,
-        ],
-        ],
-            'condition' => [
-            'enable_height!' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'enable_height', [
-            'label'   => esc_html__( 'Enable Viewport Height', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
-            'type'    => Controls_Manager::SWITCHER,
-            'classes' => BDTPS_IS_PC,
-        ] );
-        $this->add_control( 'viewport_height', [
-            'label'      => esc_html__( 'Height', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::SLIDER,
-            'size_units' => [ 'vh' ],
-            'range'      => [
-            'vh' => [
-            'min' => 0,
-            'max' => 100,
-        ],
-        ],
-            'default'    => [
-            'unit' => 'vh',
-            'size' => 70,
-        ],
-            'condition'  => [
-            'enable_height' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_title', [
-            'label'   => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'title_html_tag', [
-            'label'     => __( 'Title HTML Tag', 'bdthemes-element-pack' ) . BDTPS_PC,
-            'type'      => Controls_Manager::SELECT,
-            'default'   => 'h1',
-            'options'   => prime_slider_title_tags(),
-            'condition' => [
-            'show_title' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_sub_title', [
-            'label'   => esc_html__( 'Show Sub Title', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
+        /**
+         * Slider Height Controls
+         */
+        $this->register_slider_height_controls();
+        /**
+         * Show Title Controls
+         */
+        $this->register_show_title_controls();
+        /**
+         * Show Sub Title Controls
+         */
+        $this->register_show_sub_title_controls();
         $this->add_control( 'show_social_share', [
             'label'   => esc_html__( 'Show Social Share', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
-        $this->add_control( 'show_navigation_arrows', [
-            'label'   => esc_html__( 'Show Arrows', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
+        /**
+         * Show Navigation Controls
+         */
+        $this->register_show_navigation_controls();
         $this->add_control( 'show_navigation_dots', [
             'label'   => esc_html__( 'Show Dots', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'    => Controls_Manager::SWITCHER,
@@ -179,13 +126,10 @@ class Mount extends Widget_Base
             '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content *' => 'text-align: {{VALUE}} !important;',
         ],
         ] );
-        $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'      => 'thumbnail_size',
-            'label'     => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
-            'exclude'   => [ 'custom' ],
-            'default'   => 'full',
-            'separator' => 'before',
-        ] );
+        /**
+         * Thumbnail Size Controls
+         */
+        $this->register_thumbnail_size_controls();
         //Global background settings Controls
         $this->register_background_settings( '.bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' );
         $this->end_controls_section();
@@ -193,46 +137,22 @@ class Mount extends Widget_Base
             'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
         ] );
         $repeater = new Repeater();
-        $repeater->add_control( 'sub_title', [
-            'label'       => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'title', [
-            'label'       => esc_html__( 'Title', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'title_link', [
-            'label'         => esc_html__( 'Title Link', 'bdthemes-prime-slider' ),
-            'type'          => Controls_Manager::URL,
-            'default'       => [
-            'url' => '',
-        ],
-            'show_external' => false,
-            'dynamic'       => [
-            'active' => true,
-        ],
-            'condition'     => [
-            'title!' => '',
-        ],
-        ] );
-        $repeater->add_control( 'image', [
-            'label'   => esc_html__( 'Image', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::MEDIA,
-            'default' => [
-            'url' => Utils::get_placeholder_image_src(),
-        ],
-            'dynamic' => [
-            'active' => true,
-        ],
-        ] );
+        /**
+         * Repeater Sub Title Controls
+         */
+        $this->register_repeater_sub_title_controls( $repeater );
+        /**
+         * Repeater Title Controls
+         */
+        $this->register_repeater_title_controls( $repeater );
+        /**
+         * Repeater Title Link Controls
+         */
+        $this->register_repeater_title_link_controls( $repeater );
+        /**
+         * Repeater Image Controls
+         */
+        $this->register_repeater_image_controls( $repeater );
         $this->add_control( 'slides', [
             'label'       => esc_html__( 'Slider Items', 'bdthemes-prime-slider' ),
             'type'        => Controls_Manager::REPEATER,
@@ -294,39 +214,10 @@ class Mount extends Widget_Base
         $this->start_controls_section( 'section_style_animation', [
             'label' => esc_html__( 'Slider Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'finite', [
-            'label'   => esc_html__( 'Loop', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay', [
-            'label'   => esc_html__( 'Autoplay', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay_interval', [
-            'label'     => esc_html__( 'Autoplay Interval (ms)', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::NUMBER,
-            'default'   => 7000,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'pause_on_hover', [
-            'label' => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'velocity', [
-            'label' => __( 'Animation Speed', 'bdthemes-element-pack' ),
-            'type'  => Controls_Manager::SLIDER,
-            'range' => [
-            'px' => [
-            'min'  => 0.1,
-            'max'  => 1,
-            'step' => 0.1,
-        ],
-        ],
-        ] );
+        /**
+         * Slider Settings Controls
+         */
+        $this->register_slider_settings_controls();
         $this->end_controls_section();
         /**
          * Advanced Animation
@@ -340,126 +231,6 @@ class Mount extends Widget_Base
             'type'    => Controls_Manager::SWITCHER,
             'classes' => BDTPS_IS_PC,
         ] );
-        $this->add_control( 'animation_of', [
-            'label'     => __( 'Animation Of', 'bdthemes-element-pack' ),
-            'type'      => Controls_Manager::SELECT2,
-            'multiple'  => true,
-            'options'   => [
-            '.bdt-sub-title-inner' => __( 'Sub Title', 'bdthemes-element-pack' ),
-            '.bdt-title-tag'       => __( 'Title', 'bdthemes-element-pack' ),
-        ],
-            'default'   => [ '.bdt-title-tag' ],
-            'condition' => [
-            'animation_status' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'animation_on', [
-            'label'     => __( 'Animation On', 'bdthemes-element-pack' ),
-            'type'      => Controls_Manager::SELECT,
-            'default'   => 'words',
-            'options'   => [
-            'chars' => 'Chars',
-            'words' => 'Words',
-            'lines' => 'Lines',
-        ],
-            'condition' => [
-            'animation_status' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'animation_options', [
-            'label'        => __( 'Animation Options', 'bdthemes-element-pack' ),
-            'type'         => Controls_Manager::POPOVER_TOGGLE,
-            'label_off'    => __( 'Default', 'bdthemes-element-pack' ),
-            'label_on'     => __( 'Custom', 'bdthemes-element-pack' ),
-            'return_value' => 'yes',
-            'default'      => 'yes',
-            'condition'    => [
-            'animation_status' => 'yes',
-        ],
-        ] );
-        $this->start_popover();
-        $this->add_control( 'anim_perspective', [
-            'label'       => esc_html__( 'Perspective', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SLIDER,
-            'placeholder' => '400',
-            'range'       => [
-            'px' => [
-            'min' => 50,
-            'max' => 400,
-        ],
-        ],
-            'condition'   => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_duration', [
-            'label'     => esc_html__( 'Transition Duration', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min'  => 0.1,
-            'step' => 0.1,
-            'max'  => 1,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_scale', [
-            'label'     => esc_html__( 'Scale', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 1,
-            'max' => 10,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_rotationY', [
-            'label'     => esc_html__( 'rotationY', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => -360,
-            'max' => 360,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_rotationX', [
-            'label'     => esc_html__( 'rotationX', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => -360,
-            'max' => 360,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_transform_origin', [
-            'label'     => esc_html__( 'Transform Origin', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::TEXT,
-            'default'   => '0% 50% -50',
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->end_popover();
         $this->end_controls_section();
         /**
          * Reveal Effects
@@ -658,12 +429,12 @@ class Mount extends Widget_Base
             'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content h4' => 'color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-sub-title-inner' => 'color: {{VALUE}};',
         ],
         ] );
         $this->add_group_control( Group_Control_Typography::get_type(), [
             'name'     => 'sub_title_typography',
-            'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content h4',
+            'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-sub-title-inner',
         ] );
         $this->add_responsive_control( 'prime_slider_sub_title_spacing', [
             'label'     => esc_html__( 'Sub Title Spacing', 'bdthemes-prime-slider' ),
@@ -675,7 +446,7 @@ class Mount extends Widget_Base
         ],
         ],
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-sub-title h4' => 'padding-bottom: {{SIZE}}{{UNIT}};',
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-sub-title .bdt-sub-title-inner' => 'padding-bottom: {{SIZE}}{{UNIT}};',
         ],
             'condition' => [
             'show_sub_title' => [ 'yes' ],
@@ -856,45 +627,10 @@ class Mount extends Widget_Base
          * Reveal Effects
          */
         $this->reveal_effects_attr( 'slideshow' );
-        //Viewport Height
-        $ratio = ( !empty($settings['slider_size_ratio']['width']) && !empty($settings['slider_size_ratio']['height']) ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:9' );
-        if ( isset( $settings["viewport_height"]["size"] ) && 'vh' == $settings['viewport_height']['unit'] ) {
-            $ratio = false;
-        }
-        $this->add_render_attribute( 'slideshow-items', 'class', 'bdt-slideshow-items' );
-        if ( isset( $settings["viewport_height"]["size"] ) && $ratio == false ) {
-            $this->add_render_attribute( [
-                'slideshow-items' => [
-                'style' => 'min-height:' . $settings["viewport_height"]["size"] . 'vh',
-            ],
-            ] );
-        }
-        $this->add_render_attribute( [
-            'slideshow' => [
-            'bdt-slideshow' => [ wp_json_encode( [
-            "animation"         => 'fade',
-            "ratio"             => $ratio,
-            'min-height'        => ( !empty($settings['slider_min_height']['size']) && $ratio !== false ? $settings['slider_min_height']['size'] : (( $ratio !== false ? 460 : false )) ),
-            "autoplay"          => ( $settings["autoplay"] ? true : false ),
-            "finite"            => ( $settings["finite"] == 'yes' ? false : true ),
-            "autoplay-interval" => $settings["autoplay_interval"],
-            "pause-on-hover"    => ( "yes" === $settings["pause_on_hover"] ? true : false ),
-        ] ) ],
-        ],
-        ] );
-        $this->add_render_attribute( 'slideshow', 'class', 'bdt-position-relative bdt-visible-toggle' );
-        ?>
-		<div class="bdt-prime-slider">
-			<div <?php 
-        $this->print_render_attribute_string( 'prime-slider' );
-        ?>>
-				<div <?php 
-        $this->print_render_attribute_string( 'slideshow' );
-        ?>>
-					<ul <?php 
-        $this->print_render_attribute_string( 'slideshow-items' );
-        ?>>
-		<?php 
+        /**
+         * Slideshow Settings
+         */
+        $this->render_slideshows_settings( '460' );
     }
     
     public function render_navigation_arrows()
@@ -1034,28 +770,6 @@ class Mount extends Widget_Base
 		<?php 
     }
     
-    public function rendar_item_image( $item, $alt = '' )
-    {
-        $settings = $this->get_settings_for_display();
-        $image_src = Group_Control_Image_Size::get_attachment_image_src( $item['image']['id'], 'thumbnail_size', $settings );
-        
-        if ( $image_src ) {
-            $image_final_src = $image_src;
-        } elseif ( $item['image']['url'] ) {
-            $image_final_src = $item['image']['url'];
-        } else {
-            return;
-        }
-        
-        ?>
-
-		<div class="bdt-ps-slide-img" style="background-image: url('<?php 
-        echo  esc_url( $image_final_src ) ;
-        ?>')"></div>
-
-		<?php 
-    }
-    
     public function render_item_content( $slide_content )
     {
         $settings = $this->get_settings_for_display();
@@ -1067,11 +781,15 @@ class Mount extends Widget_Base
         if ( $slide_content['sub_title'] && 'yes' == $settings['show_sub_title'] ) {
             ?>
 					<div class="bdt-sub-title">
-						<h4 class="bdt-sub-title-inner" data-reveal="reveal-active">
+						<<?php 
+            echo  Utils::get_valid_html_tag( $settings['sub_title_html_tag'] ) ;
+            ?> class="bdt-sub-title-inner" data-reveal="reveal-active">
 							<?php 
             echo  wp_kses_post( $slide_content['sub_title'] ) ;
             ?>
-						</h4>
+						</<?php 
+            echo  Utils::get_valid_html_tag( $settings['sub_title_html_tag'] ) ;
+            ?>>
 					</div>
 				<?php 
         }
@@ -1132,7 +850,7 @@ class Mount extends Widget_Base
             ?>">
 
 				<?php 
-            $this->rendar_item_image( $slide, $slide['title'] );
+            $this->rendar_item_image( $slide, "bdt-ps-slide-img" );
             ?>
 
 				<?php 

@@ -154,11 +154,10 @@ class Mercury extends Widget_Base
             '{{WRAPPER}} .bdt-mercury-content-slider .bdt-content' => 'text-align: {{VALUE}};',
         ],
         ] );
-        $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'    => 'primary_thumbnail',
-            'exclude' => [ 'custom' ],
-            'default' => 'full',
-        ] );
+        /**
+         * Primary Thumbnail Controls
+         */
+        $this->register_primary_thumbnail_controls();
         $this->end_controls_section();
         //New Query Builder Settings
         $this->start_controls_section( 'section_post_query_builder', [
@@ -170,168 +169,50 @@ class Mercury extends Widget_Base
         $this->start_controls_section( 'section_additional_settings', [
             'label' => esc_html__( 'Additional Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'show_title', [
-            'label'     => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'title_tags', [
-            'label'     => __( 'Title HTML Tag', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'      => Controls_Manager::SELECT,
-            'options'   => prime_slider_title_tags(),
-            'default'   => 'h3',
-            'condition' => [
-            'show_title' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_excerpt', [
-            'label'     => __( 'Show Text', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'excerpt_length', [
-            'label'       => __( 'Text Limit', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'description' => esc_html__( 'It\'s just work for main content, but not working with excerpt. If you set 0 so you will get full main content.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::NUMBER,
-            'default'     => 30,
-            'condition'   => [
-            'show_excerpt' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'strip_shortcode', [
-            'label'     => esc_html__( 'Strip Shortcode', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            'show_excerpt' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_category', [
-            'label'     => esc_html__( 'Show Category', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'show_author', [
-            'label'     => esc_html__( 'Show Author', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'meta_separator', [
-            'label'       => __( 'Separator', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'        => Controls_Manager::TEXT,
-            'default'     => '//',
-            'label_block' => false,
-        ] );
-        $this->add_control( 'show_date', [
-            'label'   => esc_html__( 'Date', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'human_diff_time', [
-            'label'     => esc_html__( 'Human Different Time', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'show_date' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'human_diff_time_short', [
-            'label'       => esc_html__( 'Time Short Format', 'bdthemes-prime-slider' ),
-            'description' => esc_html__( 'This will work for Hours, Minute and Seconds', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SWITCHER,
-            'condition'   => [
-            'human_diff_time' => 'yes',
-            'show_date'       => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_time', [
-            'label'     => esc_html__( 'Show Time', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'human_diff_time' => '',
-            'show_date'       => 'yes',
-        ],
-        ] );
+        /**
+         * Show title & title tags controls
+         */
+        $this->register_show_title_and_title_tags_controls();
+        /**
+         * Show Post Excerpt Controls
+         */
+        $this->register_show_post_excerpt_controls();
+        /**
+         * Show Category Controls
+         */
+        $this->register_show_category_controls();
+        /**
+         * Show Author Controls
+         */
+        $this->register_show_author_controls();
+        /**
+         * Meta Separator Controls
+         */
+        $this->register_meta_separator_controls();
+        /**
+         * Show date & human diff time Controls
+         */
+        $this->register_show_date_and_human_diff_time_controls();
         $this->end_controls_section();
         $this->start_controls_section( 'section_slider_settings', [
             'label' => __( 'Slider Settings', 'bdthemes-prime-slider' ),
         ] );
-        // $this->add_control(
-        //     'effect',
-        //     [
-        //         'label'   => esc_html__( 'Effect', 'bdthemes-prime-slider' ),
-        //         'type'    => Controls_Manager::SELECT,
-        //         'default' => 'slide',
-        //         'options' => [
-        //             'fade'  => esc_html__( 'Fade', 'bdthemes-prime-slider' ),
-        //             'slide' => esc_html__( 'Slide', 'bdthemes-prime-slider' ),
-        //         ],
-        //     ]
-        // );
-        $this->add_control( 'autoplay', [
-            'label'   => __( 'Autoplay', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay_speed', [
-            'label'     => esc_html__( 'Autoplay Speed', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::NUMBER,
-            'default'   => 5000,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'pauseonhover', [
-            'label' => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'grab_cursor', [
-            'label' => __( 'Grab Cursor', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'loop', [
-            'label'     => __( 'Loop', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            'effect!' => [ 'slicer', 'tinder' ],
-        ],
-        ] );
-        $this->add_control( 'rewind', [
-            'label'     => __( 'Rewind', 'bdthemes-prime-slider' ) . BDTPS_NC,
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            'effect' => [ 'slicer', 'tinder' ],
-        ],
-        ] );
-        $this->add_control( 'mousewheel', [
-            'label'   => __( 'Mousewheel', 'bdthemes-prime-slider' ) . BDTPS_NC,
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'speed', [
-            'label'   => __( 'Animation Speed (ms)', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SLIDER,
-            'default' => [
-            'size' => 500,
-        ],
-            'range'   => [
-            'px' => [
-            'min'  => 100,
-            'max'  => 5000,
-            'step' => 50,
-        ],
-        ],
-        ] );
-        $this->add_control( 'observer', [
-            'label'       => __( 'Observer', 'bdthemes-prime-slider' ),
-            'description' => __( 'When you use carousel in any hidden place (in tabs, accordion etc) keep it yes.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SWITCHER,
-        ] );
+        /**
+         * Autoplay Controls
+         */
+        $this->register_autoplay_controls();
+        /**
+         * Grab Cursor Controls
+         */
+        $this->register_grab_cursor_controls();
+        /**
+         * Loop, Rewind & mousewheel Controls
+         */
+        $this->register_loop_rewind_mousewheel_controls();
+        /**
+         * Speed & Observer Controls
+         */
+        $this->register_speed_observer_controls();
         $this->add_control( 'effect', [
             'label'   => esc_html__( 'Swiper Effect', 'bdthemes-prime-slider' ) . BDTPS_NC,
             'type'    => Controls_Manager::SELECT,
@@ -534,7 +415,7 @@ class Mercury extends Widget_Base
         ],
         ] );
         $this->add_control( 'meta_hover_color', [
-            'label'     => esc_html__( 'Hover Color', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Author Hover Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
             '{{WRAPPER}} .bdt-mercury-content-slider .bdt-author a:hover' => 'color: {{VALUE}};',
@@ -788,62 +669,6 @@ class Mercury extends Widget_Base
         return $query;
     }
     
-    public function render_image( $post_id, $size )
-    {
-        $settings = $this->get_settings_for_display();
-        $placeholder_image_src = Utils::get_placeholder_image_src();
-        $image_src = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), $size );
-        $gl = ( $settings['effect'] == 'gl' ? ' swiper-gl-image' : '' );
-        $shutters = ( $settings['effect'] == 'shutters' ? ' swiper-shutters-image' : '' );
-        $slicer = ( $settings['effect'] == 'slicer' ? ' swiper-slicer-image' : '' );
-        
-        if ( !$image_src ) {
-            printf(
-                '<img src="%1$s" alt="%2$s" class="bdt-img %3$s swiper-lazy">',
-                $placeholder_image_src,
-                esc_html( get_the_title() ),
-                $gl . $shutters . $slicer
-            );
-        } else {
-            print wp_get_attachment_image(
-                get_post_thumbnail_id(),
-                $size,
-                false,
-                [
-                'class' => 'bdt-img swiper-lazy' . $gl . $shutters . $slicer,
-                'alt'   => esc_html( get_the_title() ),
-            ]
-            );
-        }
-    
-    }
-    
-    public function render_title()
-    {
-        $settings = $this->get_settings_for_display();
-        if ( !$this->get_settings( 'show_title' ) ) {
-            return;
-        }
-        $this->add_render_attribute(
-            'slider-title',
-            'class',
-            'bdt-title',
-            true
-        );
-        $this->add_render_attribute(
-            'slider-title',
-            'data-reveal',
-            'reveal-active',
-            true
-        );
-        $titleClass = $this->get_render_attribute_string( 'slider-title' );
-        echo  '<' . esc_html( $settings['title_tags'] ) . ' ' . $titleClass . ' >
-                    <a href="' . esc_url( get_permalink() ) . '" title="' . esc_attr( get_the_title() ) . '">
-                        ' . esc_html( get_the_title() ) . '
-                    </a>
-                </' . esc_html( $settings['title_tags'] ) . '>' ;
-    }
-    
     public function render_excerpt( $excerpt_length )
     {
         if ( !$this->get_settings( 'show_excerpt' ) ) {
@@ -851,8 +676,8 @@ class Mercury extends Widget_Base
         }
         $strip_shortcode = $this->get_settings_for_display( 'strip_shortcode' );
         ?>
-            <div class="bdt-desc" data-reveal="reveal-active" data-swiper-parallax="-150" data-swiper-parallax-duration="1100">
-                <?php 
+        <div class="bdt-desc" data-reveal="reveal-active" data-swiper-parallax="-150" data-swiper-parallax-duration="1100">
+            <?php 
         
         if ( has_excerpt() ) {
             the_excerpt();
@@ -861,8 +686,8 @@ class Mercury extends Widget_Base
         }
         
         ?>
-            </div>
-            <?php 
+        </div>
+        <?php 
     }
     
     public function render_category()
@@ -871,12 +696,12 @@ class Mercury extends Widget_Base
             return;
         }
         ?>
-            <div class="bdt-category" data-reveal="reveal-active" data-swiper-parallax="-300" data-swiper-parallax-duration="600">
-                <?php 
+        <div class="bdt-category" data-reveal="reveal-active" data-swiper-parallax="-300" data-swiper-parallax-duration="600">
+            <?php 
         echo  get_the_category_list( ' ' ) ;
         ?>
-		    </div>
-            <?php 
+        </div>
+        <?php 
     }
     
     public function render_date()
@@ -886,11 +711,11 @@ class Mercury extends Widget_Base
             return;
         }
         ?>
-            <div class="bdt-flex bdt-flex-middle">
-                <div class="bdt-date">
-                   <i class="ps-wi-calendar" aria-hidden="true"></i>
-                   <span>
-                      <?php 
+        <div class="bdt-flex bdt-flex-middle">
+            <div class="bdt-date">
+                <i class="ps-wi-calendar" aria-hidden="true"></i>
+                <span>
+                    <?php 
         
         if ( $settings['human_diff_time'] == 'yes' ) {
             echo  prime_slider_post_time_diff( ( $settings['human_diff_time_short'] == 'yes' ? 'short' : '' ) ) ;
@@ -899,26 +724,26 @@ class Mercury extends Widget_Base
         }
         
         ?>
-                   </span>
+                </span>
 
-                </div>
-                <?php 
+            </div>
+            <?php 
         
         if ( $settings['show_time'] ) {
             ?>
-                <div class="bdt-post-time">
-                    <i class="ps-wi-clock-o" aria-hidden="true"></i>
-                    <?php 
+            <div class="bdt-post-time">
+                <i class="ps-wi-clock-o" aria-hidden="true"></i>
+                <?php 
             echo  get_the_time() ;
             ?>
-                </div>
-                <?php 
+            </div>
+            <?php 
         }
         
         ?>
-            </div>
+        </div>
 
-            <?php 
+        <?php 
     }
     
     public function render_author()
@@ -927,19 +752,19 @@ class Mercury extends Widget_Base
             return;
         }
         ?>
-            <div class="bdt-author">
-                <span class="bdt-by"><?php 
+        <div class="bdt-author">
+            <span class="bdt-by"><?php 
         echo  esc_html__( 'by', 'bdthemes-prime-slider' ) ;
         ?></span>
-                <a class="bdt-author-name" href="<?php 
+            <a class="bdt-author-name" href="<?php 
         echo  get_author_posts_url( get_the_author_meta( 'ID' ) ) ;
         ?>">
-                    <?php 
+                <?php 
         echo  get_the_author() ;
         ?>
-                </a>
-            </div>
-            <?php 
+            </a>
+        </div>
+        <?php 
     }
     
     public function render_button()
@@ -949,19 +774,19 @@ class Mercury extends Widget_Base
             return;
         }
         ?>
-            <div class="bdt-mercury-play-and-button-wrap">
-                <div class="bdt-mercury-button-wrap" data-swiper-parallax-y ="-50" data-swiper-parallax-duration="700">
-                    <a href="<?php 
+        <div class="bdt-mercury-play-and-button-wrap">
+            <div class="bdt-mercury-button-wrap" data-swiper-parallax-y ="-50" data-swiper-parallax-duration="700">
+                <a href="<?php 
         echo  esc_url( get_permalink() ) ;
         ?>">
-                        <span><?php 
+                    <span><?php 
         echo  esc_html( $settings['button_text'] ) ;
         ?></span>
-                        <i class="ps-wi-arrow-right"></i>
-                    </a>
-                </div>
+                    <i class="ps-wi-arrow-right"></i>
+                </a>
             </div>
-            <?php 
+        </div>
+        <?php 
     }
     
     protected function render_header()
@@ -1020,40 +845,40 @@ class Mercury extends Widget_Base
         $swiper_class = ( Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container' );
         $this->add_render_attribute( 'swiper', 'class', 'bdt-mercury-image-slider ' . $swiper_class );
         ?>
-            <div <?php 
+        <div <?php 
         $this->print_render_attribute_string( 'prime-slider' );
         ?>>
-            <div <?php 
+        <div <?php 
         $this->print_render_attribute_string( 'prime-slider-mercury' );
         ?>>
-                <div <?php 
+            <div <?php 
         $this->print_render_attribute_string( 'swiper' );
         ?>>
-                    <div class="swiper-wrapper">
-            <?php 
+                <div class="swiper-wrapper">
+        <?php 
     }
     
     public function render_footer()
     {
         $settings = $this->get_settings_for_display();
         ?>
-                    </div>
-                    <?php 
+                </div>
+                <?php 
         if ( $settings['show_navigation'] ) {
             ?>
-                    <div class="bdt-navigation-wrap reveal-muted">
-                        <div class="bdt-button-next">
-                            <i class="ps-wi-arrow-right"></i>
-                        </div>
-                        <div class="bdt-button-prev">
-                            <i class="ps-wi-arrow-left"></i>
-                        </div>
+                <div class="bdt-navigation-wrap reveal-muted">
+                    <div class="bdt-button-next">
+                        <i class="ps-wi-arrow-right"></i>
                     </div>
-                    <?php 
+                    <div class="bdt-button-prev">
+                        <i class="ps-wi-arrow-left"></i>
+                    </div>
+                </div>
+                <?php 
         }
         ?>
-                </div>
-            <?php 
+            </div>
+        <?php 
     }
     
     public function render_thumbnav( $excerpt_length )
@@ -1067,55 +892,84 @@ class Mercury extends Widget_Base
         );
         ?>
 
-            <div <?php 
+        <div <?php 
         echo  $this->get_render_attribute_string( 'thumb-item' ) ;
         ?>>
-                <div class="bdt-content">
-                    <?php 
+            <div class="bdt-content">
+                <?php 
         $this->render_category();
         ?>
-                    <?php 
+                <?php 
         
         if ( $settings['show_title'] ) {
             ?>
-                        <div data-swiper-parallax="-200" data-swiper-parallax-duration="1000">
-                            <?php 
-            $this->render_title();
-            "";
+                    <div data-swiper-parallax="-200" data-swiper-parallax-duration="1000">
+                        <?php 
+            $this->render_post_title();
             ?>
-                        </div>
-                    <?php 
+                    </div>
+                <?php 
         }
         
         ?>
 
-                    <?php 
+                <?php 
         $this->render_excerpt( $excerpt_length );
         ?>
 
-                    <?php 
+                <?php 
         
         if ( $settings['show_author'] or $settings['show_date'] ) {
             ?>
-                        <div class="bdt-meta" data-reveal="reveal-active" data-swiper-parallax="-300" data-swiper-parallax-duration="800">
-                            <?php 
+                    <div class="bdt-meta" data-reveal="reveal-active" data-swiper-parallax="-300" data-swiper-parallax-duration="800">
+                        <?php 
             $this->render_author();
             ?>
-                            <span class="bdt-separator"><?php 
+                        <span class="bdt-separator"><?php 
             echo  $settings['meta_separator'] ;
             ?></span>
-                            <?php 
+                        <?php 
             $this->render_date();
             ?>
-                        </div>
-                    <?php 
+                    </div>
+                <?php 
         }
         
         ?>
 
-                </div>
             </div>
-            <?php 
+        </div>
+        <?php 
+    }
+    
+    public function render_image( $post_id, $size )
+    {
+        $settings = $this->get_settings_for_display();
+        $placeholder_image_src = Utils::get_placeholder_image_src();
+        $image_src = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), $size );
+        $gl = ( $settings['effect'] == 'gl' ? ' swiper-gl-image' : '' );
+        $shutters = ( $settings['effect'] == 'shutters' ? ' swiper-shutters-image' : '' );
+        $slicer = ( $settings['effect'] == 'slicer' ? ' swiper-slicer-image' : '' );
+        
+        if ( !$image_src ) {
+            printf(
+                '<img src="%1$s" alt="%2$s" class="bdt-img %3$s swiper-lazy">',
+                $placeholder_image_src,
+                esc_html( get_the_title() ),
+                $gl . $shutters . $slicer
+            );
+        } else {
+            print wp_get_attachment_image(
+                get_post_thumbnail_id(),
+                $size,
+                false,
+                [
+                'class' => 'bdt-img swiper-lazy' . $gl . $shutters . $slicer,
+                'alt'   => esc_html( get_the_title() ),
+            ]
+            );
+        }
+    
     }
     
     public function render_slider_item( $post_id, $image_size )
@@ -1129,17 +983,17 @@ class Mercury extends Widget_Base
         );
         ?>
 
-            <div <?php 
+        <div <?php 
         echo  $this->get_render_attribute_string( 'slider-item' ) ;
         ?>>
-                <div class="bdt-img-wrap" data-reveal="reveal-active">
-                    <?php 
+            <div class="bdt-img-wrap" data-reveal="reveal-active">
+                <?php 
         $this->render_image( $post_id, $image_size );
         ?>
-                </div>
             </div>
+        </div>
 
-            <?php 
+        <?php 
     }
     
     public function render()
@@ -1153,7 +1007,7 @@ class Mercury extends Widget_Base
         $this->add_render_attribute( 'swiper-thumbs', 'class', 'bdt-mercury-content-slider ' . $swiper_class );
         ?>
 
-                <?php 
+            <?php 
         $this->render_header();
         while ( $wp_query->have_posts() ) {
             $wp_query->the_post();
@@ -1162,22 +1016,22 @@ class Mercury extends Widget_Base
         }
         $this->render_footer();
         ?>
-                <div thumbsSlider="" <?php 
+            <div thumbsSlider="" <?php 
         $this->print_render_attribute_string( 'swiper-thumbs' );
         ?>>
-                    <div class="swiper-wrapper">
-                        <?php 
+                <div class="swiper-wrapper">
+                    <?php 
         while ( $wp_query->have_posts() ) {
             $wp_query->the_post();
             $this->render_thumbnav( $settings['excerpt_length'] );
         }
         ?>
-                    </div>
                 </div>
+            </div>
 
-            </div>
-            </div>
-            <?php 
+        </div>
+        </div>
+        <?php 
         wp_reset_postdata();
     }
 

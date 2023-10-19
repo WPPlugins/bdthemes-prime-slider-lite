@@ -1,3 +1,37 @@
+## 3.10.2 [14th October 2023]
+
+### Added
+
+- Layout style option added in fortune widget
+
+### Fixed
+
+- Viewport height issue fixed
+- Avatar widget z-index issue fixed
+
+## 3.10.1 [7th October 2023]
+
+### Added
+
+- Title text stroke added in storker widget
+- Title text stroke & text shadow options added in sniper widget
+- Navigation arrows icon option added in fiestar widget
+- Scroll button Space Between option added in blog widget
+- Title text stroke added in fiestar widget
+- Thumbs active & title padding option added in flogia widget
+- Arrows hover color added in reveal widget
+
+### Fixed
+
+- Deprecated warning fixed
+- Thumbs title issue fixed in knily widget
+- Pagination issue fixed in isolate & sequester widgets
+- Read more radius issue fixed in rubix widget
+- Text spacing, button overflow issue fixed in blog widget
+- Thumbs height issue fixed in flogia widget
+- Avatar radius & meta align issue fixed in fluent widget
+- Slice skin responsive issue fixed
+
 ## 3.10.0 [24th September 2023]
 
 ### Added

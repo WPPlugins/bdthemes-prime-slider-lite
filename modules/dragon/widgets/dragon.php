@@ -957,13 +957,13 @@ class dragon extends Widget_Base
 
 			<div class="bdt-ps-dragon-bg">
 				<?php 
-            $this->rendar_item_image( $slide, $slide['title'], 'bdt-ps-slide-img' );
+            $this->rendar_item_image( $slide, 'bdt-ps-slide-img' );
             ?>
 			</div>
 
 			<div class="bdt-ps-dragon-slide-image">
 				<?php 
-            $this->rendar_item_image( $slide, $slide['title'], 'bdt-ps-slide-img' );
+            $this->rendar_item_image( $slide, 'bdt-ps-slide-img' );
             ?>
 			</div>
 

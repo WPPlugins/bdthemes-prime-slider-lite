@@ -584,6 +584,30 @@ trait Global_Widget_Controls
     }
     
     /**
+     * Show Price controls
+     */
+    protected function register_show_price_controls()
+    {
+        $this->add_control( 'show_price', [
+            'label'   => __( 'Show Price', 'bdthemes-prime-slider' ),
+            'type'    => Controls_Manager::SWITCHER,
+            'default' => 'yes',
+        ] );
+    }
+    
+    /**
+     * Show Cart controls
+     */
+    protected function register_show_cart_controls()
+    {
+        $this->add_control( 'show_cart', [
+            'label'   => __( 'Add to Cart', 'bdthemes-prime-slider' ),
+            'type'    => Controls_Manager::SWITCHER,
+            'default' => 'yes',
+        ] );
+    }
+    
+    /**
      * Slider Settings Controls
      */
     protected function register_slider_settings_controls()
@@ -620,6 +644,25 @@ trait Global_Widget_Controls
             'label'   => esc_html__( 'Loop', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
+        ] );
+    }
+    
+    /**
+     * Ken Burns Controls
+     */
+    protected function register_ken_burns_controls()
+    {
+        $this->add_control( 'kenburns_animation', [
+            'label'     => esc_html__( 'Kenburns Animation', 'bdthemes-prime-slider' ),
+            'separator' => 'before',
+            'type'      => Controls_Manager::SWITCHER,
+        ] );
+        $this->add_control( 'kenburns_reverse', [
+            'label'     => esc_html__( 'Kenburn Reverse', 'bdthemes-prime-slider' ) . BDTPS_PC,
+            'type'      => Controls_Manager::SWITCHER,
+            'condition' => [
+            'kenburns_animation' => 'yes',
+        ],
         ] );
     }
     
@@ -808,6 +851,19 @@ trait Global_Widget_Controls
     }
     
     /**
+     * Show Category Controls
+     */
+    protected function register_show_category_controls()
+    {
+        $this->add_control( 'show_category', [
+            'label'     => esc_html__( 'Show Category', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'separator' => 'before',
+        ] );
+    }
+    
+    /**
      * Slider Height controls
      */
     protected function register_slider_height_controls()
@@ -840,22 +896,26 @@ trait Global_Widget_Controls
             'classes' => BDTPS_IS_PC,
         ] );
         $this->add_control( 'viewport_height', [
-            'label'      => esc_html__( 'Height', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::SLIDER,
-            'size_units' => [ 'vh' ],
-            'range'      => [
+            'label'       => esc_html__( 'Height', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::SLIDER,
+            'size_units'  => [ 'vh' ],
+            'range'       => [
             'vh' => [
             'min' => 0,
             'max' => 100,
         ],
         ],
-            'default'    => [
+            'default'     => [
             'unit' => 'vh',
             'size' => 70,
         ],
-            'condition'  => [
+            'condition'   => [
             'enable_height' => 'yes',
         ],
+            'selectors'   => [
+            '{{WRAPPER}} .bdt-slideshow .bdt-slideshow-items' => 'min-height: {{SIZE}}{{UNIT}};',
+        ],
+            'render_type' => 'template',
         ] );
     }
     
@@ -923,10 +983,32 @@ trait Global_Widget_Controls
             'separator' => 'before',
         ] );
         $this->add_control( 'title_html_tag', [
-            'label'     => __( 'Title HTML Tag', 'bdthemes-element-pack' ) . BDTPS_PC,
+            'label'     => __( 'Title HTML Tag', 'bdthemes-element-pack' ),
             'type'      => Controls_Manager::SELECT,
             'default'   => 'h1',
             'options'   => prime_slider_title_tags(),
+            'condition' => [
+            'show_title' => 'yes',
+        ],
+        ] );
+    }
+    
+    /**
+     * Show Title & Title Tags Controls
+     */
+    protected function register_show_title_and_title_tags_controls()
+    {
+        $this->add_control( 'show_title', [
+            'label'     => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'separator' => 'before',
+        ] );
+        $this->add_control( 'title_tags', [
+            'label'     => __( 'Title HTML Tag', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SELECT,
+            'options'   => prime_slider_title_tags(),
+            'default'   => 'h3',
             'condition' => [
             'show_title' => 'yes',
         ],
@@ -991,6 +1073,18 @@ trait Global_Widget_Controls
     }
     
     /**
+     * Show readmore controls
+     */
+    protected function register_show_readmore_controls()
+    {
+        $this->add_control( 'show_readmore', [
+            'label'   => esc_html__( 'Show Read More', 'bdthemes-prime-slider' ),
+            'type'    => Controls_Manager::SWITCHER,
+            'default' => 'yes',
+        ] );
+    }
+    
+    /**
      * Show Excerpt controls
      */
     protected function register_show_excerpt_controls()
@@ -1003,9 +1097,9 @@ trait Global_Widget_Controls
     }
     
     /**
-     * Show Post Except controls
+     * Show Post Excerpt controls
      */
-    protected function register_show_post_except_controls()
+    protected function register_show_post_excerpt_controls()
     {
         $this->add_control( 'show_excerpt', [
             'label'     => __( 'Show Text', 'bdthemes-prime-slider' ),
@@ -1028,6 +1122,43 @@ trait Global_Widget_Controls
             'default'   => 'yes',
             'condition' => [
             'show_excerpt' => 'yes',
+        ],
+        ] );
+    }
+    
+    /**
+     * Show date & human diff time controls
+     */
+    protected function register_show_date_and_human_diff_time_controls()
+    {
+        $this->add_control( 'show_date', [
+            'label'     => esc_html__( 'Show Date', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'separator' => 'before',
+        ] );
+        $this->add_control( 'human_diff_time', [
+            'label'     => esc_html__( 'Human Different Time', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SWITCHER,
+            'condition' => [
+            'show_date' => 'yes',
+        ],
+        ] );
+        $this->add_control( 'human_diff_time_short', [
+            'label'       => esc_html__( 'Time Short Format', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'description' => esc_html__( 'This will work for Hours, Minute and Seconds', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::SWITCHER,
+            'condition'   => [
+            'human_diff_time' => 'yes',
+            'show_date'       => 'yes',
+        ],
+        ] );
+        $this->add_control( 'show_time', [
+            'label'     => esc_html__( 'Show Time', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SWITCHER,
+            'condition' => [
+            'human_diff_time' => '',
+            'show_date'       => 'yes',
         ],
         ] );
     }
@@ -1085,12 +1216,32 @@ trait Global_Widget_Controls
     }
     
     /**
+     * Show button & button text controls
+     */
+    protected function register_show_button_and_button_text_controls()
+    {
+        $this->add_control( 'show_button', [
+            'label'     => esc_html__( 'Show Button', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'separator' => 'before',
+        ] );
+        $this->add_control( 'button_text', [
+            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::TEXT,
+            'placeholder' => esc_html__( 'More Details', 'bdthemes-prime-slider' ),
+            'default'     => esc_html__( 'More Details', 'bdthemes-prime-slider' ),
+            'label_block' => false,
+        ] );
+    }
+    
+    /**
      * Show Navigation controls
      */
     protected function register_show_navigation_controls()
     {
         $this->add_control( 'show_navigation_arrows', [
-            'label'   => esc_html__( 'Show Navigation', 'bdthemes-prime-slider' ) . BDTPS_PC,
+            'label'   => esc_html__( 'Show Navigation', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
@@ -1288,6 +1439,45 @@ trait Global_Widget_Controls
     }
     
     /**
+     * Show Author controls
+     */
+    protected function register_show_author_controls()
+    {
+        $this->add_control( 'show_author', [
+            'label'     => esc_html__( 'Show Author', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'separator' => 'before',
+        ] );
+    }
+    
+    /**
+     * Meta Separator controls
+     */
+    protected function register_meta_separator_controls()
+    {
+        $this->add_control( 'meta_separator', [
+            'label'       => __( 'Separator', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::TEXT,
+            'default'     => '//',
+            'label_block' => false,
+        ] );
+    }
+    
+    /**
+     * Primary Thumbnail controls
+     */
+    protected function register_primary_thumbnail_controls()
+    {
+        $this->add_group_control( Group_Control_Image_Size::get_type(), [
+            'name'      => 'primary_thumbnail',
+            'exclude'   => [ 'custom' ],
+            'default'   => 'full',
+            'separator' => 'before',
+        ] );
+    }
+    
+    /**
      * Free Mode controls
      */
     protected function register_free_mode_controls()
@@ -1358,10 +1548,49 @@ trait Global_Widget_Controls
         ],
         ] );
         $this->add_control( 'mousewheel', [
-            'label'   => __( 'Mousewheel', 'bdthemes-prime-slider' ) . BDTPS_NC,
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
+            'label' => __( 'Mousewheel', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'  => Controls_Manager::SWITCHER,
         ] );
+    }
+    
+    /**
+     * Social links text controls
+     */
+    protected function register_social_links_text_controls()
+    {
+        $this->start_controls_section( 'section_content_social_link', [
+            'label'     => __( 'Social Share', 'bdthemes-prime-slider' ),
+            'condition' => [
+            'show_social_icon' => 'yes',
+        ],
+        ] );
+        $repeater = new Repeater();
+        $repeater->add_control( 'social_link_title', [
+            'label'   => __( 'Title', 'bdthemes-prime-slider' ),
+            'type'    => Controls_Manager::TEXT,
+            'default' => 'Facebook',
+        ] );
+        $repeater->add_control( 'social_link', [
+            'label'   => __( 'Link', 'bdthemes-prime-slider' ),
+            'type'    => Controls_Manager::TEXT,
+            'default' => __( 'http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider' ),
+        ] );
+        $this->add_control( 'social_link_list', [
+            'type'        => Controls_Manager::REPEATER,
+            'fields'      => $repeater->get_controls(),
+            'default'     => [ [
+            'social_link'       => __( 'http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider' ),
+            'social_link_title' => 'Facebook',
+        ], [
+            'social_link'       => __( 'http://www.twitter.com/bdthemes/', 'bdthemes-prime-slider' ),
+            'social_link_title' => 'Twitter',
+        ], [
+            'social_link'       => __( 'http://www.instagram.com/bdthemes/', 'bdthemes-prime-slider' ),
+            'social_link_title' => 'Instagram',
+        ] ],
+            'title_field' => '{{{ social_link_title }}}',
+        ] );
+        $this->end_controls_section();
     }
     
     /**
@@ -1551,9 +1780,38 @@ trait Global_Widget_Controls
     }
     
     /**
+     * Post Title Here
+     */
+    public function render_post_title()
+    {
+        $settings = $this->get_settings_for_display();
+        if ( !$this->get_settings( 'show_title' ) ) {
+            return;
+        }
+        $this->add_render_attribute(
+            'slider-title',
+            'class',
+            'bdt-title',
+            true
+        );
+        $this->add_render_attribute(
+            'slider-title',
+            'data-reveal',
+            'reveal-active',
+            true
+        );
+        $titleClass = $this->get_render_attribute_string( 'slider-title' );
+        echo  '<' . esc_html( $settings['title_tags'] ) . ' ' . $titleClass . ' >
+                <a href="' . esc_url( get_permalink() ) . '" title="' . esc_attr( get_the_title() ) . '">
+                    ' . esc_html( get_the_title() ) . '
+                </a>
+            </' . esc_html( $settings['title_tags'] ) . '>' ;
+    }
+    
+    /**
      * Background image
      */
-    public function rendar_item_image( $item, $alt = '', $class )
+    public function rendar_item_image( $item, $class )
     {
         $settings = $this->get_settings_for_display();
         $image_src = Group_Control_Image_Size::get_attachment_image_src( $item['image']['id'], 'thumbnail_size', $settings );
@@ -1669,6 +1927,52 @@ trait Global_Widget_Controls
         ?>
         </div>
         <?php 
+    }
+    
+    public function rendar_post_image( $class )
+    {
+        $settings = $this->get_settings_for_display();
+        $placeholder_image_src = Utils::get_placeholder_image_src();
+        $image_src = Group_Control_Image_Size::get_attachment_image_src( get_post_thumbnail_id(), 'thumbnail_size', $settings );
+        
+        if ( $image_src ) {
+            $image_final_src = $image_src;
+        } elseif ( $placeholder_image_src ) {
+            $image_final_src = $placeholder_image_src;
+        } else {
+            return;
+        }
+        
+        ?>
+
+            <div class="<?php 
+        echo  esc_attr( $class ) ;
+        ?>" style="background-image: url('<?php 
+        echo  esc_url( $image_final_src ) ;
+        ?>')"></div>
+
+        <?php 
+    }
+    
+    public function render_image( $post_id, $size )
+    {
+        $placeholder_image_src = Utils::get_placeholder_image_src();
+        $image_src = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), $size );
+        
+        if ( !$image_src ) {
+            printf( '<img src="%1$s" alt="%2$s" class="bdt-img swiper-lazy">', $placeholder_image_src, esc_html( get_the_title() ) );
+        } else {
+            print wp_get_attachment_image(
+                get_post_thumbnail_id(),
+                $size,
+                false,
+                [
+                'class' => 'bdt-img swiper-lazy',
+                'alt'   => esc_html( get_the_title() ),
+            ]
+            );
+        }
+    
     }
 
 }

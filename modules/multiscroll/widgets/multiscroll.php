@@ -13,11 +13,13 @@ use Elementor\Group_Control_Border;
 use Elementor\Repeater;
 use PrimeSlider\Utils;
 
-use PrimeSlider\Prime_Slider_Loader;
+use PrimeSlider\Traits\Global_Widget_Controls;
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
 
 class Multiscroll extends Widget_Base {
+
+	use Global_Widget_Controls;
 
 	public function get_name() {
 		return 'prime-slider-multiscroll';
@@ -63,41 +65,20 @@ class Multiscroll extends Widget_Base {
 
 		$repeater = new Repeater();
 
-		$repeater->add_control(
-			'sub_title',
-			[
-				'label'       => esc_html__('Sub Title', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__('Subtitle Goes Here', 'bdthemes-prime-slider'),
-				'label_block' => true,
-				'dynamic'     => ['active' => true],
-			]
-		);
+		/**
+         * Repeater Sub Title Controls
+         */
+        $this->register_repeater_sub_title_controls($repeater);
 
-		$repeater->add_control(
-			'title',
-			[
-				'label'       => esc_html__('Title', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__('Slide Title Here', 'bdthemes-prime-slider'),
-				'label_block' => true,
-				'dynamic'     => ['active' => true],
-			]
-		);
+		/**
+         * Repeater Title Controls
+         */
+        $this->register_repeater_title_controls($repeater);
 
-		$repeater->add_control(
-			'title_link',
-			[
-				'label'         => esc_html__('Title Link', 'bdthemes-prime-slider'),
-				'type'          => Controls_Manager::URL,
-				'default'       => ['url' => ''],
-				'show_external' => false,
-				'dynamic'       => ['active' => true],
-				'condition'     => [
-					'title!' => ''
-				]
-			]
-		);
+		/**
+         * Repeater Title Link Controls
+         */
+        $this->register_repeater_title_link_controls($repeater);
 
 		$repeater->add_control(
 			'description',
@@ -320,16 +301,10 @@ class Multiscroll extends Widget_Base {
 			]
 		);
 
-		$this->add_group_control(
-			Group_Control_Image_Size::get_type(),
-			[
-				'name'         => 'thumbnail_size',
-				'label'        => esc_html__('Image Size', 'bdthemes-prime-slider'),
-				'exclude'      => ['custom'],
-				'default'      => 'full',
-				'prefix_class' => 'bdt-mltiscroll-slider--thumbnail-size-',
-			]
-		);
+		/**
+		* Thumbnail Size Controls
+		*/
+		$this->register_thumbnail_size_controls();
 
 		$this->add_control(
 			'content_position',
@@ -419,14 +394,10 @@ class Multiscroll extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'show_title',
-			[
-				'label'   => esc_html__('Show Title', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
+		/**
+		* Show Title Controls
+		*/
+		$this->register_show_title_controls();
 
 		$this->add_control(
 			'show_description',
@@ -434,6 +405,7 @@ class Multiscroll extends Widget_Base {
 				'label'   => esc_html__('Show Test', 'bdthemes-prime-slider'),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
+				'separator' => 'before',
 			]
 		);
 
@@ -468,19 +440,6 @@ class Multiscroll extends Widget_Base {
 				'label'   => esc_html__('Show Shadow Title', 'bdthemes-prime-slider'),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
-			]
-		);
-
-		$this->add_control(
-			'title_html_tag',
-			[
-				'label'   => __('Title HTML Tag', 'bdthemes-prime-slider') . BDTPS_PC,
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h1',
-				'options' => prime_slider_title_tags(),
-				'condition' => [
-					'show_title' => 'yes'
-				]
 			]
 		);
 
@@ -1202,13 +1161,13 @@ class Multiscroll extends Widget_Base {
 			$slide_image = $content['slide_image']['url'];
 		}
 
-?>
+		?>
 
 		<div class="bdt-multiscroll-image bdt-position-center">
 			<img src="<?php echo esc_url($slide_image); ?>" alt="<?php echo get_the_title(); ?>">
 		</div>
 
-	<?php
+		<?php
 	}
 
 	public function rendar_background_image($position_bg) {
@@ -1217,17 +1176,13 @@ class Multiscroll extends Widget_Base {
 
 		$slide_image = Group_Control_Image_Size::get_attachment_image_src($position_bg, 'thumbnail_size', $settings);
 
-		// if ( ! $slide_image ) {
-		// 	$slide_image = $content['left_background_image']['url'];
-		// }
-
 		return 'background-image: url(' . esc_url($slide_image) . ')';
 	}
 
 	public function rendar_item_content($content) {
 		$settings = $this->get_settings_for_display();
 
-	?>
+		?>
 		<div class="bdt-mltiscroll-slider-content bdt-position-center">
 			<div class="bdt-position-relative">
 				<?php if ($content['sub_title'] && ('yes' == $settings['show_subtitle'])) : ?>
@@ -1257,7 +1212,7 @@ class Multiscroll extends Widget_Base {
 			</div>
 		</div>
 
-	<?php
+		<?php
 	}
 
 	public function render_content_center() {
@@ -1265,7 +1220,7 @@ class Multiscroll extends Widget_Base {
 
 		$this->add_render_attribute('button-position', 'class', 'bdt-mltiscroll-slider-button bdt-btn-position-' . $settings['button_position']);
 
-	?>
+		?>
 		<div class="bdt-content-center">
 			<div id="left-side" class="ms-left">
 				<?php
@@ -1363,7 +1318,7 @@ class Multiscroll extends Widget_Base {
 
 		</div>
 
-	<?php
+		<?php
 	}
 
 	public function render_content_text_left() {
@@ -1371,7 +1326,7 @@ class Multiscroll extends Widget_Base {
 
 		$this->add_render_attribute('button-position', 'class', 'bdt-mltiscroll-slider-button bdt-btn-position-' . $settings['button_position']);
 
-	?>
+		?>
 		<div class="bdt-content-text-left">
 			<div id="left-side" class="ms-left">
 				<?php
@@ -1458,7 +1413,7 @@ class Multiscroll extends Widget_Base {
 				?>
 			</div>
 		</div>
-	<?php
+		<?php
 	}
 
 	public function render_content_text_right() {
@@ -1466,7 +1421,7 @@ class Multiscroll extends Widget_Base {
 
 		$this->add_render_attribute('button-position', 'class', 'bdt-mltiscroll-slider-button bdt-btn-position-' . $settings['button_position']);
 
-	?>
+		?>
 		<div class="bdt-content-text-right">
 			<div id="left-side" class="ms-left">
 				<?php
@@ -1551,7 +1506,7 @@ class Multiscroll extends Widget_Base {
 				?>
 			</div>
 		</div>
-	<?php
+		<?php
 	}
 
 	public function render() {
@@ -1578,7 +1533,7 @@ class Multiscroll extends Widget_Base {
 			]
 		);
 
-	?>
+		?>
 		<div <?php $this->print_render_attribute_string('multiscroll_slider'); ?> id="<?php echo esc_attr($id); ?>">
 
 			<?php
@@ -1592,6 +1547,6 @@ class Multiscroll extends Widget_Base {
 			?>
 
 		</div>
-<?php
+		<?php
 	}
 }

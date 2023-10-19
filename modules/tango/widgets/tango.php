@@ -126,21 +126,19 @@ class Tango extends Widget_Base
             '{{WRAPPER}} .bdt-prime-slider-tango' => 'height: {{SIZE}}{{UNIT}};',
         ],
         ] );
-        $this->add_control( 'show_title', [
-            'label'   => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
+        /**
+         * Show Title Controls
+         */
+        $this->register_show_title_controls();
         $this->add_control( 'show_sub_title', [
             'label'   => esc_html__( 'Show Label', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
-        $this->add_control( 'show_navigation_arrows', [
-            'label'   => esc_html__( 'Show Arrows', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
+        /**
+         * Show Navigation Controls
+         */
+        $this->register_show_navigation_controls();
         $this->add_control( 'navigation_center_arrows', [
             'label'     => esc_html__( 'Center Arrows', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::SWITCHER,
@@ -149,11 +147,10 @@ class Tango extends Widget_Base
             'show_navigation_arrows' => 'yes',
         ],
         ] );
-        $this->add_control( 'show_navigation_dots', [
-            'label'   => esc_html__( 'Show Pagination', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
+        /**
+         * Show Pagination Controls
+         */
+        $this->register_show_pagination_controls();
         $this->add_control( 'hide_on_mobile', [
             'label'        => esc_html__( 'Pagination Hide on Mobile', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'         => Controls_Manager::SWITCHER,
@@ -162,15 +159,6 @@ class Tango extends Widget_Base
             'show_navigation_dots' => 'yes',
         ],
             'prefix_class' => 'bdt-pagination-hide-',
-        ] );
-        $this->add_control( 'title_html_tag', [
-            'label'     => __( 'Title HTML Tag', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'      => Controls_Manager::SELECT,
-            'default'   => 'h1',
-            'options'   => prime_slider_title_tags(),
-            'condition' => [
-            'show_title' => 'yes',
-        ],
         ] );
         $this->add_responsive_control( 'content_alignment', [
             'label'     => esc_html__( 'Alignment', 'bdthemes-prime-slider' ),
@@ -193,13 +181,10 @@ class Tango extends Widget_Base
             '{{WRAPPER}} .bdt-prime-slider-tango .bdt-content-wrap' => 'text-align: {{VALUE}};',
         ],
         ] );
-        $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'         => 'thumbnail_size',
-            'label'        => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
-            'exclude'      => [ 'custom' ],
-            'default'      => 'full',
-            'prefix_class' => 'bdt-prime-slider-thumbnail-size-',
-        ] );
+        /**
+         * Thumbnail Size Controls
+         */
+        $this->register_thumbnail_size_controls();
         $this->end_controls_section();
         $this->start_controls_section( 'section_content_sliders', [
             'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
@@ -213,38 +198,18 @@ class Tango extends Widget_Base
             'active' => true,
         ],
         ] );
-        $repeater->add_control( 'title', [
-            'label'       => esc_html__( 'Title', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'title_link', [
-            'label'         => esc_html__( 'Title Link', 'bdthemes-prime-slider' ),
-            'type'          => Controls_Manager::URL,
-            'default'       => [
-            'url' => '',
-        ],
-            'show_external' => false,
-            'dynamic'       => [
-            'active' => true,
-        ],
-            'condition'     => [
-            'title!' => '',
-        ],
-        ] );
-        $repeater->add_control( 'image', [
-            'label'   => esc_html__( 'Image', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::MEDIA,
-            'default' => [
-            'url' => Utils::get_placeholder_image_src(),
-        ],
-            'dynamic' => [
-            'active' => true,
-        ],
-        ] );
+        /**
+         * Repeater Title Controls
+         */
+        $this->register_repeater_title_controls( $repeater );
+        /**
+         * Repeater Title Link Controls
+         */
+        $this->register_repeater_title_link_controls( $repeater );
+        /**
+         * Repeater Image Controls
+         */
+        $this->register_repeater_image_controls( $repeater );
         $this->add_control( 'slides', [
             'label'       => esc_html__( 'Slider Items', 'bdthemes-prime-slider' ),
             'type'        => Controls_Manager::REPEATER,
@@ -388,23 +353,10 @@ class Tango extends Widget_Base
             'label' => __( 'Item Match Height', 'bdthemes-prime-slider' ),
             'type'  => Controls_Manager::SWITCHER,
         ] );
-        $this->add_control( 'autoplay', [
-            'label'   => __( 'Autoplay', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'no',
-        ] );
-        $this->add_control( 'autoplay_speed', [
-            'label'     => esc_html__( 'Autoplay Speed', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::NUMBER,
-            'default'   => 8000,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'pauseonhover', [
-            'label' => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
+        /**
+         * Autoplay Controls
+         */
+        $this->register_autoplay_controls();
         $this->add_responsive_control( 'slides_to_scroll', [
             'type'           => Controls_Manager::SELECT,
             'label'          => esc_html__( 'Slides to Scroll', 'bdthemes-prime-slider' ),
@@ -420,32 +372,18 @@ class Tango extends Widget_Base
             6 => '6',
         ],
         ] );
-        $this->add_control( 'grab_cursor', [
-            'label' => __( 'Grab Cursor', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'loop', [
-            'label'   => __( 'Loop', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'speed', [
-            'label'   => __( 'Animation Speed (ms)', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SLIDER,
-            'default' => [
-            'size' => 1200,
-        ],
-            'range'   => [
-            'min'  => 100,
-            'max'  => 5000,
-            'step' => 50,
-        ],
-        ] );
-        $this->add_control( 'observer', [
-            'label'       => __( 'Observer', 'bdthemes-prime-slider' ),
-            'description' => __( 'When you use carousel in any hidden place (in tabs, accordion etc) keep it yes.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SWITCHER,
-        ] );
+        /**
+         * Grab Cursor Controls
+         */
+        $this->register_grab_cursor_controls();
+        /**
+         * Loop Controls
+         */
+        $this->register_loop_controls();
+        /**
+         * Speed & Observer Controls
+         */
+        $this->register_speed_observer_controls();
         $this->end_controls_section();
         /**
          * Reveal Effects
@@ -471,18 +409,6 @@ class Tango extends Widget_Base
             'label' => __( 'Image', 'bdthemes-prime-slider' ),
             'tab'   => Controls_Manager::TAB_STYLE,
         ] );
-        // $this->add_group_control(
-        // 	Group_Control_Background::get_type(),
-        // 	[
-        // 		'name'     => 'image_overlay',
-        // 		'selector' => '{{WRAPPER}} .bdt-prime-slider-tango .bdt-image-wrap::before',
-        // 		'fields_options' => [
-        // 			'background' => [
-        // 				'label' => esc_html__('Overlay Color', 'pixel-gallery'),
-        // 			],
-        // 		],
-        // 	]
-        // );
         $this->add_group_control( Group_Control_Background::get_type(), [
             'name'           => 'image_overlay',
             'label'          => esc_html__( 'Background', 'pixel-gallery' ),
@@ -810,8 +736,8 @@ class Tango extends Widget_Base
 			<div <?php 
             $this->print_render_attribute_string( 'prime-slider-arrows' );
             ?>>
-				<a href="" class="bdt-navigation-prev bdt-slidenav"><i class="ps-wi-arrow-left-5"></i></a>
-				<a href="" class="bdt-navigation-next bdt-slidenav"><i class="ps-wi-arrow-right-5"></i></a>
+				<div class="bdt-navigation-prev bdt-slidenav"><i class="ps-wi-arrow-left-5"></i></div>
+				<div class="bdt-navigation-next bdt-slidenav"><i class="ps-wi-arrow-right-5"></i></div>
 			</div>
 			<?php 
         }
@@ -889,7 +815,6 @@ class Tango extends Widget_Base
 						<?php 
             $this->rendar_item_image( $slide );
             ?>
-
 					</div>
 					<div class="bdt-content-wrap">
 
@@ -911,15 +836,15 @@ class Tango extends Widget_Base
             
             if ( $slide['title'] && 'yes' == $settings['show_title'] ) {
                 ?>
-								<<?php 
+							<<?php 
                 echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
                 ?> class="bdt-title" data-reveal="reveal-active">
-									<?php 
+								<?php 
                 
                 if ( '' !== $slide['title_link']['url'] ) {
                     ?>
 
-										<?php 
+									<?php 
                     
                     if ( !empty($slide['title_link']['is_external']) ) {
                         $target = 'target="_blank"';
@@ -929,26 +854,26 @@ class Tango extends Widget_Base
                     
                     ?>
 
-										<a href="<?php 
+									<a href="<?php 
                     echo  esc_url( $slide['title_link']['url'] ) ;
                     ?>" <?php 
                     echo  wp_kses_post( $target ) ;
                     ?>>
-										<?php 
+									<?php 
                 }
                 
                 ?>
-										<?php 
+									<?php 
                 echo  prime_slider_first_word( $slide['title'] ) ;
                 ?>
-										<?php 
+									<?php 
                 if ( '' !== $slide['title_link']['url'] ) {
                     ?>
-										</a>
-									<?php 
+									</a>
+								<?php 
                 }
                 ?>
-								</<?php 
+							</<?php 
                 echo  Utils::get_valid_html_tag( $settings['title_html_tag'] ) ;
                 ?>>
 						<?php 

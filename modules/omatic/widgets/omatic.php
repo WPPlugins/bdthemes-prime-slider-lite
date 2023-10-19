@@ -50,9 +50,9 @@ class Omatic extends Widget_Base {
 		return ['shutters', 'gl', 'slicer', 'tinder', 'ps-omatic'];
 	}
 
-	// public function get_custom_help_url() {
-	// 	return 'https://youtu.be/pk5kCstNHBY';
-	// }
+	public function get_custom_help_url() {
+		return 'https://youtu.be/ndqeKBM8wfw?si=F3-PLdDn_79QizNM';
+	}
 
 	protected function register_controls() {
 
@@ -74,37 +74,20 @@ class Omatic extends Widget_Base {
 			]
 		);
 
-		$repeater->add_control(
-			'sub_title',
-			[
-				'label'       => esc_html__('Sub Title', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::TEXT,
-				'label_block' => true,
-				'dynamic'     => ['active' => true],
-			]
-		);
+		/**
+         * Repeater Sub Title Controls
+         */
+        $this->register_repeater_sub_title_controls($repeater);
 
-		$repeater->add_control(
-			'title',
-			[
-				'label'       => esc_html__('Title', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::TEXT,
-				'label_block' => true,
-				'dynamic'     => ['active' => true],
-			]
-		);
+		/**
+         * Repeater Title Controls
+         */
+        $this->register_repeater_title_controls($repeater);
 
-		$repeater->add_control(
-			'image',
-			[
-				'label'     => esc_html__('Image', 'bdthemes-prime-slider'),
-				'type'      => Controls_Manager::MEDIA,
-				'default' => [
-					'url' => Utils::get_placeholder_image_src(),
-				],
-				'dynamic'     => ['active' => true],
-			]
-		);
+		/**
+         * Repeater Image Controls
+         */
+        $this->register_repeater_image_controls($repeater);
 
 		$repeater->end_controls_tab();
 		
@@ -115,30 +98,15 @@ class Omatic extends Widget_Base {
 			]
 		);
 
-		$repeater->add_control(
-			'title_link',
-			[
-				'label'         => esc_html__('Title Link', 'bdthemes-prime-slider'),
-				'type'          => Controls_Manager::URL,
-				'default'       => ['url' => ''],
-				'show_external' => false,
-				'dynamic'       => ['active' => true],
-				'condition'     => [
-					'title!' => ''
-				]
-			]
-		);
+		/**
+         * Repeater Title Link Controls
+         */
+        $this->register_repeater_title_link_controls($repeater);
 
-		$repeater->add_control(
-			'text',
-			[
-				'label'       => esc_html__('Text', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::WYSIWYG,
-				'default'     => esc_html__('Prime Slider Addons for Elementor is a page builder extension that allows you to build sliders with drag and drop.', 'bdthemes-prime-slider'),
-				'label_block' => true,
-				'dynamic'     => ['active' => true],
-			]
-        );
+		/**
+         * Repeater Text Controls
+         */
+        $this->register_repeater_text_controls($repeater);
 
 		$repeater->end_controls_tab();
 		
@@ -218,87 +186,35 @@ class Omatic extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'show_sub_title',
-			[
-				'label'   => esc_html__('Show Sub Title', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-				'separator' => 'before'
-			]
-		);
+		/**
+		* Show Sub Title Controls
+		*/
+		$this->register_show_sub_title_controls();
 
-		$this->add_control(
-			'show_title',
-			[
-				'label'   => esc_html__('Show Title', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
+		/**
+		* Show Title Controls
+		*/
+		$this->register_show_title_controls();
 
-		$this->add_control(
-			'title_html_tag',
-			[
-				'label'   => __( 'Title HTML Tag', 'bdthemes-prime-slider' ),
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h1',
-				'options' => prime_slider_title_tags(),
-				'condition' => [
-					'show_title' => 'yes'
-				]
-			]
-		);
+		/**
+		* Show text Controls
+		*/
+		$this->register_show_text_controls();
 
-		$this->add_control(
-			'show_text',
-			[
-				'label'   => esc_html__('Show Text', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-				'separator' => 'before'
-			]
-		);
+		/**
+		 * Text Hide On Controls
+		 */
+		$this->register_text_hide_on_controls();
 
-		$this->add_control(
-			'text_hide_on',
-			[
-				'label'       => __('Text Hide On', 'bdthemes-prime-slider') . BDTPS_NC,
-				'type'        => Controls_Manager::SELECT2,
-				'multiple'    => true,
-				'label_block' => true,
-				'options'     => [
-					'desktop' => __('Desktop', 'bdthemes-prime-slider'),
-					'tablet'  => __('Tablet', 'bdthemes-prime-slider'),
-					'mobile'  => __('Mobile', 'bdthemes-prime-slider'),
-				],
-				'frontend_available' => true,
-				'condition' => [
-					'show_text' => 'yes'
-				]
-			]
-		);
+		/**
+		* Show Navigation Controls
+		*/
+		$this->register_show_navigation_controls();
 
-
-		$this->add_control(
-			'show_navigation_arrows',
-			[
-				'label'   => esc_html__('Show Arrows', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Image_Size::get_type(),
-			[
-				'name'    => 'thumbnail_size',
-				'label'   => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
-				'exclude' => [ 'custom' ],
-				'default' => 'full',
-				'separator' => 'before',
-			]
-		);
+		/**
+		* Thumbnail Size Controls
+		*/
+		$this->register_thumbnail_size_controls();
 		
 		$this->end_controls_section();
 
@@ -310,101 +226,25 @@ class Omatic extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'autoplay',
-			[
-				'label'   => __( 'Autoplay', 'bdthemes-prime-slider' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-				
-			]
-		);
+		/**
+		 * Autoplay Controls
+		 */
+		$this->register_autoplay_controls();
 
-		$this->add_control(
-			'autoplay_speed',
-			[
-				'label'     => esc_html__( 'Autoplay Speed', 'bdthemes-prime-slider' ),
-				'type'      => Controls_Manager::NUMBER,
-				'default'   => 5000,
-				'condition' => [
-					'autoplay' => 'yes',
-				],
-			]
-		);
+        /**
+		 * Grab Cursor Controls
+		 */
+		$this->register_grab_cursor_controls();
 
-		$this->add_control(
-			'pauseonhover',
-			[
-				'label' => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-				'type'  => Controls_Manager::SWITCHER,
-			]
-		);
+		/**
+		 * Loop, Rewind & mousewheel Controls
+		 */
+		$this->register_loop_rewind_mousewheel_controls();
 
-		$this->add_control(
-			'grab_cursor',
-			[
-				'label'   => __( 'Grab Cursor', 'bdthemes-prime-slider' ),
-				'type'    => Controls_Manager::SWITCHER,
-			]
-		);
-
-		$this->add_control(
-			'loop',
-			[
-				'label'   => __( 'Loop', 'bdthemes-prime-slider' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-				'condition' => [
-					'swiper_effect!' => ['slicer', 'tinder']
-				],
-			]
-		);
-
-		$this->add_control(
-			'rewind',
-			[
-				'label'   => __( 'Rewind', 'bdthemes-prime-slider' ) . BDTPS_NC,
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-				'condition' => [
-					'swiper_effect' => ['slicer', 'tinder']
-				],
-			]
-		);
-
-		$this->add_control(
-			'mousewheel',
-			[
-				'label'   => __( 'Mousewheel', 'bdthemes-prime-slider' ) . BDTPS_NC,
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',		
-			]
-		);
-
-		$this->add_control(
-			'speed',
-			[
-				'label'   => __( 'Animation Speed (ms)', 'bdthemes-prime-slider' ),
-				'type'    => Controls_Manager::SLIDER,
-				'default' => [
-					'size' => 900,
-				],
-				'range' => [
-					'min'  => 100,
-					'max'  => 5000,
-					'step' => 50,
-				],
-			]
-		);
-
-		$this->add_control(
-			'observer',
-			[
-				'label'       => __( 'Observer', 'bdthemes-prime-slider' ),
-				'description' => __( 'When you use carousel in any hidden place (in tabs, accordion etc) keep it yes.', 'bdthemes-prime-slider' ),
-				'type'        => Controls_Manager::SWITCHER,				
-			]
-		);
+        /**
+		 * Speed & Observer Controls
+		 */
+		$this->register_speed_observer_controls();
 
 		/**
 		 * Swiper Effects global controls
@@ -1410,7 +1250,7 @@ class Omatic extends Widget_Base {
 		<?php
 	}
 
-          public function render_footer() {
+    public function render_footer() {
 		$settings = $this->get_settings_for_display();
 		?> 
 				</div>
@@ -1499,7 +1339,6 @@ class Omatic extends Widget_Base {
 		<?php
 	}
 
-
 	public function render_sub_title($slide) {
 		$settings = $this->get_settings_for_display();
 
@@ -1509,9 +1348,9 @@ class Omatic extends Widget_Base {
 
 		?>
 		<div class="bdt-sub-title-wrap">
-			<h4 class="bdt-sub-title">
+			<<?php echo Utils::get_valid_html_tag($settings['sub_title_html_tag']); ?> class="bdt-sub-title">
 				<?php echo wp_kses($slide['sub_title'], prime_slider_allow_tags('title')); ?>
-			</h4>
+			</<?php echo Utils::get_valid_html_tag($settings['sub_title_html_tag']); ?>>
 			<span class="bdt-sub-line"></span>
 		</div>
 
@@ -1546,7 +1385,6 @@ class Omatic extends Widget_Base {
 		<?php
 	}
 
-
     public function render_slides_loop() {
         $settings = $this->get_settings_for_display();
 
@@ -1561,11 +1399,8 @@ class Omatic extends Widget_Base {
     }
 
     public function render() {
-		
         $this->render_header();
-
         $this->render_slides_loop();
-
         $this->render_footer();
     }
 }

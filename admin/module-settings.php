@@ -194,7 +194,7 @@ class ModuleService {
                     'widget_type'  => 'free',
                     'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/general/',
-                    'video_url'    => 'https://youtu.be/VMBuGusjvtM',
+                    'video_url'    => 'https://youtu.be/RuZsr2W-EZc?si=GwdRk4niBDNblnsj',
                 ],
 
                 [
@@ -282,7 +282,7 @@ class ModuleService {
                     'widget_type'  => 'free',
                     'content_type' => 'static swiper new',
                     'demo_url'     => 'https://primeslider.pro/demo/omatic/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/ndqeKBM8wfw?si=F3-PLdDn_79QizNM',
                 ],
 
                 [
@@ -293,7 +293,7 @@ class ModuleService {
                     'widget_type'  => 'free',
                     'content_type' => 'post swiper',
                     'demo_url'     => 'https://primeslider.pro/demo/pacific/',
-                    'video_url'    => 'https://youtu.be/H0X7qTvts9E',
+                    'video_url'    => 'https://youtu.be/H0X7qTvts9E?si=5gAb7-PWTyukBYxX',
                 ],
 
                 [
@@ -337,7 +337,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'static',
                     'demo_url'     => 'https://primeslider.pro/demo/prism/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/kqx65jzUi6s?si=7ss9GTUlKG0J6Nng',
                 ],
 
                 // [
@@ -459,7 +459,7 @@ class ModuleService {
                     'widget_type'  => 'free',
                     'content_type' => 'static swiper',
                     'demo_url'     => 'https://primeslider.pro/demo/sniper/',
-                    'video_url'    => 'https://youtu.be/KZstgwk-pog',
+                    'video_url'    => 'https://youtu.be/KZstgwk-pog?si=k0t9Gj7POSuEzDIi',
                 ],
 
                 [
@@ -492,7 +492,7 @@ class ModuleService {
                     'widget_type'  => 'pro',
                     'content_type' => 'static swiper new',
                     'demo_url'     => 'https://primeslider.pro/demo/titanic/',
-                    'video_url'    => '',
+                    'video_url'    => 'https://youtu.be/EITpA2vI9V4?si=wUIJKjMeB0hzseu8',
                 ],
 
                 // [

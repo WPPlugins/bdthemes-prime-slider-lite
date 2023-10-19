@@ -9,6 +9,7 @@ use  Elementor\Group_Control_Box_Shadow ;
 use  Elementor\Group_Control_Image_Size ;
 use  Elementor\Group_Control_Typography ;
 use  Elementor\Group_Control_Text_Shadow ;
+use  Elementor\Group_Control_Text_Stroke ;
 use  Elementor\Widget_Base ;
 use  PrimeSlider\Traits\Global_Widget_Controls ;
 use  PrimeSlider\Traits\QueryControls\GroupQuery\Group_Control_Query ;
@@ -195,6 +196,12 @@ class Fiestar extends Widget_Base
             'type'      => Controls_Manager::SWITCHER,
             'separator' => 'before',
         ] );
+        $this->add_control( 'show_navigation_arrows', [
+            'label'     => esc_html__( 'Show Arrows', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'separator' => 'before',
+        ] );
         $this->end_controls_section();
         //New Query Builder Settings
         $this->start_controls_section( 'section_post_query_builder', [
@@ -206,23 +213,10 @@ class Fiestar extends Widget_Base
         $this->start_controls_section( 'section_slider_settings', [
             'label' => __( 'Slider Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'autoplay', [
-            'label'   => __( 'Autoplay', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay_speed', [
-            'label'     => esc_html__( 'Autoplay Speed', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::NUMBER,
-            'default'   => 5000,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'pauseonhover', [
-            'label' => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
+        /**
+         * Autoplay Controls
+         */
+        $this->register_autoplay_controls();
         $this->add_responsive_control( 'slides_to_scroll', [
             'type'           => Controls_Manager::SELECT,
             'label'          => esc_html__( 'Slides to Scroll', 'bdthemes-prime-slider' ),
@@ -244,36 +238,22 @@ class Fiestar extends Widget_Base
             'type'        => Controls_Manager::SWITCHER,
             'default'     => 'yes',
         ] );
-        $this->add_control( 'grab_cursor', [
-            'label' => __( 'Grab Cursor', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'free_mode', [
-            'label' => __( 'Drag free Mode', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'loop', [
-            'label'   => __( 'Loop', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'speed', [
-            'label'   => __( 'Animation Speed (ms)', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SLIDER,
-            'default' => [
-            'size' => 500,
-        ],
-            'range'   => [
-            'min'  => 100,
-            'max'  => 5000,
-            'step' => 50,
-        ],
-        ] );
-        $this->add_control( 'observer', [
-            'label'       => __( 'Observer', 'bdthemes-prime-slider' ),
-            'description' => __( 'When you use carousel in any hidden place (in tabs, accordion etc) keep it yes.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SWITCHER,
-        ] );
+        /**
+         * Grab Cursor Controls
+         */
+        $this->register_grab_cursor_controls();
+        /**
+         * Free Mode Controls
+         */
+        $this->register_free_mode_controls();
+        /**
+         * Loop Controls
+         */
+        $this->register_loop_controls();
+        /**
+         * Speed & Observer Controls
+         */
+        $this->register_speed_observer_controls();
         $this->end_controls_section();
         /**
          * Reveal Effects
@@ -343,6 +323,11 @@ class Fiestar extends Widget_Base
         $this->add_group_control( Group_Control_Text_Shadow::get_type(), [
             'name'     => 'title_text_shadow',
             'label'    => __( 'Text Shadow', 'bdthemes-prime-slider' ),
+            'selector' => '{{WRAPPER}} .bdt-fiestar-slider .bdt-title a',
+        ] );
+        $this->add_group_control( Group_Control_Text_Stroke::get_type(), [
+            'name'     => 'title_text_stroke',
+            'label'    => __( 'Text Stroke', 'bdthemes-prime-slider' ) . BDTPS_NC,
             'selector' => '{{WRAPPER}} .bdt-fiestar-slider .bdt-title a',
         ] );
         $this->end_controls_section();
@@ -453,8 +438,42 @@ class Fiestar extends Widget_Base
         $this->end_controls_section();
         //Navigation Css
         $this->start_controls_section( 'section_style_navigation', [
-            'label' => __( 'Navigation', 'bdthemes-prime-slider' ),
-            'tab'   => Controls_Manager::TAB_STYLE,
+            'label'     => __( 'Navigation', 'bdthemes-prime-slider' ),
+            'tab'       => Controls_Manager::TAB_STYLE,
+            'condition' => [
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_control( 'nav_arrows_icon', [
+            'label'   => esc_html__( 'Arrows Icon', 'bdthemes-element-pack' ) . BDTPS_NC,
+            'type'    => Controls_Manager::SELECT,
+            'default' => '8',
+            'options' => [
+            '0'        => esc_html__( 'Default', 'bdthemes-element-pack' ),
+            '1'        => esc_html__( 'Style 1', 'bdthemes-element-pack' ),
+            '2'        => esc_html__( 'Style 2', 'bdthemes-element-pack' ),
+            '3'        => esc_html__( 'Style 3', 'bdthemes-element-pack' ),
+            '4'        => esc_html__( 'Style 4', 'bdthemes-element-pack' ),
+            '5'        => esc_html__( 'Style 5', 'bdthemes-element-pack' ),
+            '6'        => esc_html__( 'Style 6', 'bdthemes-element-pack' ),
+            '7'        => esc_html__( 'Style 7', 'bdthemes-element-pack' ),
+            '8'        => esc_html__( 'Style 8', 'bdthemes-element-pack' ),
+            '9'        => esc_html__( 'Style 9', 'bdthemes-element-pack' ),
+            '10'       => esc_html__( 'Style 10', 'bdthemes-element-pack' ),
+            '11'       => esc_html__( 'Style 11', 'bdthemes-element-pack' ),
+            '12'       => esc_html__( 'Style 12', 'bdthemes-element-pack' ),
+            '13'       => esc_html__( 'Style 13', 'bdthemes-element-pack' ),
+            '14'       => esc_html__( 'Style 14', 'bdthemes-element-pack' ),
+            '15'       => esc_html__( 'Style 15', 'bdthemes-element-pack' ),
+            '16'       => esc_html__( 'Style 16', 'bdthemes-element-pack' ),
+            '17'       => esc_html__( 'Style 17', 'bdthemes-element-pack' ),
+            '18'       => esc_html__( 'Style 18', 'bdthemes-element-pack' ),
+            'circle-1' => esc_html__( 'Style 19', 'bdthemes-element-pack' ),
+            'circle-2' => esc_html__( 'Style 20', 'bdthemes-element-pack' ),
+            'circle-3' => esc_html__( 'Style 21', 'bdthemes-element-pack' ),
+            'circle-4' => esc_html__( 'Style 22', 'bdthemes-element-pack' ),
+            'square-1' => esc_html__( 'Style 23', 'bdthemes-element-pack' ),
+        ],
         ] );
         $this->start_controls_tabs( 'tabs_navigation_arrows_style' );
         $this->start_controls_tab( 'tabs_nav_arrows_normal', [
@@ -618,7 +637,7 @@ class Fiestar extends Widget_Base
         echo  get_the_category_list( ' ' ) ;
         ?>
         </div>
-    <?php 
+        <?php 
     }
     
     protected function render_header()
@@ -678,36 +697,48 @@ class Fiestar extends Widget_Base
         ] );
         $this->add_render_attribute( 'prime-slider', 'class', 'bdt-prime-slider' );
         ?>
-    <div <?php 
+        <div <?php 
         $this->print_render_attribute_string( 'prime-slider' );
         ?>>
-        <div <?php 
+            <div <?php 
         $this->print_render_attribute_string( 'prime-slider-fiestar' );
         ?>>
-            <div class="bdt-center-slider">
-                <div class="swiper-wrapper">
-                <?php 
+                <div class="bdt-center-slider">
+                    <div class="swiper-wrapper">
+                    <?php 
     }
     
     public function render_footer()
     {
         $settings = $this->get_settings_for_display();
         ?>
-                </div>
-
-                <div class="bdt-navigation-wrap reveal-muted">
-                    <div class="bdt-navigation-prev">
-                        <i class="ps-wi-arrow-left"></i>
                     </div>
-                    <div class="bdt-navigation-next">
-                        <i class="ps-wi-arrow-right"></i>
-                    </div>
-                </div>
 
+                    <?php 
+        
+        if ( $settings['show_navigation_arrows'] ) {
+            ?>
+                    <div class="bdt-navigation-wrap reveal-muted">
+                        <div class="bdt-navigation-prev">
+                            <i class="ps-wi-arrow-left-<?php 
+            echo  esc_attr( $settings['nav_arrows_icon'] ) ;
+            ?>"></i>
+                        </div>
+                        <div class="bdt-navigation-next">
+                            <i class="ps-wi-arrow-right-<?php 
+            echo  esc_attr( $settings['nav_arrows_icon'] ) ;
+            ?>"></i>
+                        </div>
+                    </div>
+                    <?php 
+        }
+        
+        ?>
+
+                </div>
             </div>
         </div>
-    </div>
-    <?php 
+        <?php 
     }
     
     public function render_slider_item( $post_id, $image_size )
@@ -750,7 +781,7 @@ class Fiestar extends Widget_Base
         
         ?>
         </div>
-    <?php 
+        <?php 
     }
     
     public function render()

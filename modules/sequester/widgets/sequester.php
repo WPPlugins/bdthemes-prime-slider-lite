@@ -78,123 +78,67 @@ class Sequester extends Widget_Base
         $this->start_controls_section( 'section_content_layout', [
             'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'slider_size_ratio', [
-            'label'       => esc_html__( 'Size Ratio', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::IMAGE_DIMENSIONS,
-            'description' => 'Slider ratio to width and height, such as 16:9',
-            'separator'   => 'before',
-            'condition'   => [
-            'enable_height!' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'slider_min_height', [
-            'label'     => esc_html__( 'Minimum Height', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 50,
-            'max' => 1024,
-        ],
-        ],
-            'condition' => [
-            'enable_height!' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'enable_height', [
-            'label'   => esc_html__( 'Enable Viewport Height', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
-            'type'    => Controls_Manager::SWITCHER,
-            'classes' => BDTPS_IS_PC,
-        ] );
-        $this->add_control( 'viewport_height', [
-            'label'      => esc_html__( 'Height', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::SLIDER,
-            'size_units' => [ 'vh' ],
-            'range'      => [
-            'vh' => [
-            'min' => 0,
-            'max' => 100,
-        ],
-        ],
-            'default'    => [
-            'unit' => 'vh',
-            'size' => 70,
-        ],
-            'condition'  => [
-            'enable_height' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_title', [
-            'label'   => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_sub_title', [
-            'label'   => esc_html__( 'Show Sub Title', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_button_text', [
-            'label'   => esc_html__( 'Show Button', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_excerpt', [
-            'label'   => esc_html__( 'Show Excerpt', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_social_icon', [
-            'label'   => esc_html__( 'Show Social Share', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_navigation_arrows', [
-            'label'   => esc_html__( 'Show Arrows', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_navigation_dots', [
-            'label'   => esc_html__( 'Show Dots', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'title_html_tag', [
-            'label'     => __( 'Title HTML Tag', 'bdthemes-element-pack' ) . BDTPS_PC,
-            'type'      => Controls_Manager::SELECT,
-            'default'   => 'h1',
-            'options'   => prime_slider_title_tags(),
-            'condition' => [
-            'show_title' => 'yes',
-        ],
-        ] );
+        /**
+         * Slider Height Controls
+         */
+        $this->register_slider_height_controls();
+        /**
+         * Show Title Controls
+         */
+        $this->register_show_title_controls();
+        /**
+         * Show Sub Title Controls
+         */
+        $this->register_show_sub_title_controls();
+        /**
+         * Show Button Text Controls
+         */
+        $this->register_show_button_text_controls();
+        /**
+         * Show Excerpt Controls
+         */
+        $this->register_show_excerpt_controls();
+        /**
+         * Show social links Controls
+         */
+        $this->register_show_social_link_controls();
+        /**
+         * Show Navigation Controls
+         */
+        $this->register_show_navigation_controls();
+        /**
+         * Show Pagination Controls
+         */
+        $this->register_show_pagination_controls();
         $this->add_responsive_control( 'content_alignment', [
             'label'     => esc_html__( 'Alignment', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::CHOOSE,
             'options'   => [
-            'left'   => [
+            'left'    => [
             'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
             'icon'  => 'eicon-text-align-left',
         ],
-            'center' => [
+            'center'  => [
             'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
             'icon'  => 'eicon-text-align-center',
         ],
-            'right'  => [
+            'right'   => [
             'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
             'icon'  => 'eicon-text-align-right',
+        ],
+            'justify' => [
+            'title' => esc_html__( 'Justified', 'bdthemes-prime-slider' ),
+            'icon'  => 'eicon-text-align-justify',
         ],
         ],
             'selectors' => [
             '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content' => 'text-align: {{VALUE}};',
         ],
         ] );
-        $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'         => 'thumbnail_size',
-            'label'        => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
-            'exclude'      => [ 'custom' ],
-            'default'      => 'full',
-            'prefix_class' => 'bdt-custom-gallery--thumbnail-size-',
-        ] );
+        /**
+         * Thumbnail Size Controls
+         */
+        $this->register_thumbnail_size_controls();
         $this->add_control( 'show_image_match_height', [
             'label'        => esc_html__( 'Image Match Height', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
             'type'         => Controls_Manager::SWITCHER,
@@ -206,171 +150,77 @@ class Sequester extends Widget_Base
             'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
         ] );
         $repeater = new Repeater();
-        $repeater->add_control( 'sub_title', [
-            'label'       => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
-            'default'     => esc_html__( 'This is a Label', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
-        ],
+        $repeater->start_controls_tabs( 'tabs_repeater_content' );
+        $repeater->start_controls_tab( 'tab_main_content', [
+            'label' => esc_html__( 'Content', 'bdthemes-prime-slider' ),
         ] );
-        $repeater->add_control( 'title', [
-            'label'       => esc_html__( 'Title', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'default'     => esc_html__( 'Slide Title', 'bdthemes-prime-slider' ),
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
-        ],
+        /**
+         * Repeater Title Controls
+         */
+        $this->register_repeater_title_controls( $repeater );
+        /**
+         * Repeater Button Text & Link Controls
+         */
+        $this->register_repeater_button_text_link_controls( $repeater );
+        /**
+         * Repeater Image Controls
+         */
+        $this->register_repeater_image_controls( $repeater );
+        $repeater->end_controls_tab();
+        $repeater->start_controls_tab( 'tab_optional_content', [
+            'label' => esc_html__( 'Optional', 'bdthemes-prime-slider' ),
         ] );
-        $repeater->add_control( 'title_link', [
-            'label'         => esc_html__( 'Title Link', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'          => Controls_Manager::URL,
-            'default'       => [
-            'url' => '',
-        ],
-            'show_external' => false,
-            'dynamic'       => [
-            'active' => true,
-        ],
-            'condition'     => [
-            'title!' => '',
-        ],
-        ] );
-        $repeater->add_control( 'slide_button_text', [
-            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'default'     => esc_html__( 'See Details', 'bdthemes-prime-slider' ),
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'button_link', [
-            'label'     => esc_html__( 'Button Link', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::URL,
-            'default'   => [
-            'url' => '',
-        ],
-            'dynamic'   => [
-            'active' => true,
-        ],
-            'condition' => [
-            'title!' => '',
-        ],
-        ] );
-        $repeater->add_control( 'excerpt', [
-            'label'       => esc_html__( 'Excerpt', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::WYSIWYG,
-            'default'     => esc_html__( 'Sed ut perspiciatis unde omnis iste natus error sit voluptatem, totam rem aperiam, eaque ipsa quae ab illo inventore et quasi architecto beatae vitae dicta sunt explicabo.', 'bdthemes-prime-slider' ),
-            'label_block' => true,
-            'dynamic'     => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'image', [
-            'label'   => esc_html__( 'Image', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::MEDIA,
-            'default' => [
-            'url' => Utils::get_placeholder_image_src(),
-        ],
-            'dynamic' => [
-            'active' => true,
-        ],
-        ] );
+        /**
+         * Repeater Sub Title Controls
+         */
+        $this->register_repeater_sub_title_controls( $repeater );
+        /**
+         * Repeater Title Link Controls
+         */
+        $this->register_repeater_title_link_controls( $repeater );
+        /**
+         * Repeater Excerpt Controls
+         */
+        $this->register_repeater_excerpt_controls( $repeater );
+        $repeater->end_controls_tab();
+        $repeater->end_controls_tabs();
         $this->add_control( 'slides', [
             'label'       => esc_html__( 'Slider Items', 'bdthemes-prime-slider' ),
             'type'        => Controls_Manager::REPEATER,
             'fields'      => $repeater->get_controls(),
             'default'     => [ [
-            'title' => esc_html__( 'Sequester Slide One', 'bdthemes-prime-slider' ),
-            'image' => [
+            'sub_title' => esc_html__( 'This is a Label', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'Sequester Slide One', 'bdthemes-prime-slider' ),
+            'image'     => [
             'url' => BDTPS_ASSETS_URL . 'images/svg-img/item-01.svg',
         ],
         ], [
-            'title' => esc_html__( 'Sequester Slide Two', 'bdthemes-prime-slider' ),
-            'image' => [
+            'sub_title' => esc_html__( 'This is a Label', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'Sequester Slide Two', 'bdthemes-prime-slider' ),
+            'image'     => [
             'url' => BDTPS_ASSETS_URL . 'images/svg-img/item-02.svg',
         ],
         ], [
-            'title' => esc_html__( 'Sequester Slide Three', 'bdthemes-prime-slider' ),
-            'image' => [
+            'sub_title' => esc_html__( 'This is a Label', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'Sequester Slide Three', 'bdthemes-prime-slider' ),
+            'image'     => [
             'url' => BDTPS_ASSETS_URL . 'images/svg-img/item-03.svg',
         ],
         ] ],
             'title_field' => '{{{ title }}}',
         ] );
         $this->end_controls_section();
-        $this->start_controls_section( 'section_content_social_link', [
-            'label'     => __( 'Social Share', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'show_social_icon' => 'yes',
-        ],
-        ] );
-        $repeater = new Repeater();
-        $repeater->add_control( 'social_link_title', [
-            'label'   => __( 'Title', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::TEXT,
-            'default' => 'Facebook',
-        ] );
-        $repeater->add_control( 'social_link', [
-            'label'   => __( 'Link', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::TEXT,
-            'default' => __( 'http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider' ),
-        ] );
-        $this->add_control( 'social_link_list', [
-            'type'        => Controls_Manager::REPEATER,
-            'fields'      => $repeater->get_controls(),
-            'default'     => [ [
-            'social_link'       => __( 'http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider' ),
-            'social_link_title' => 'Facebook',
-        ], [
-            'social_link'       => __( 'http://www.twitter.com/bdthemes/', 'bdthemes-prime-slider' ),
-            'social_link_title' => 'Twitter',
-        ], [
-            'social_link'       => __( 'http://www.instagram.com/bdthemes/', 'bdthemes-prime-slider' ),
-            'social_link_title' => 'Instagram',
-        ] ],
-            'title_field' => '{{{ social_link_title }}}',
-        ] );
-        $this->end_controls_section();
+        /**
+         * Social links Text Controls
+         */
+        $this->register_social_links_text_controls();
         $this->start_controls_section( 'section_content_animation', [
             'label' => esc_html__( 'Slider Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'finite', [
-            'label'   => esc_html__( 'Loop', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay', [
-            'label'   => esc_html__( 'Autoplay', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay_interval', [
-            'label'     => esc_html__( 'Autoplay Interval', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::NUMBER,
-            'default'   => 7000,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'pause_on_hover', [
-            'label' => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'velocity', [
-            'label' => __( 'Animation Speed', 'bdthemes-element-pack' ),
-            'type'  => Controls_Manager::SLIDER,
-            'range' => [
-            'px' => [
-            'min'  => 0.1,
-            'max'  => 1,
-            'step' => 0.1,
-        ],
-        ],
-        ] );
+        /**
+         * Slider Settings Controls
+         */
+        $this->register_slider_settings_controls();
         $this->end_controls_section();
         /**
          * Advanced Animation
@@ -384,127 +234,6 @@ class Sequester extends Widget_Base
             'type'    => Controls_Manager::SWITCHER,
             'classes' => BDTPS_IS_PC,
         ] );
-        $this->add_control( 'animation_of', [
-            'label'     => __( 'Animation Of', 'bdthemes-element-pack' ),
-            'type'      => Controls_Manager::SELECT2,
-            'multiple'  => true,
-            'options'   => [
-            '.bdt-sub-title-inner' => __( 'Sub Title', 'bdthemes-element-pack' ),
-            '.bdt-title-tag'       => __( 'Title', 'bdthemes-element-pack' ),
-            '.bdt-slider-excerpt'  => __( 'Excerpt', 'bdthemes-element-pack' ),
-        ],
-            'default'   => [ '.bdt-title-tag' ],
-            'condition' => [
-            'animation_status' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'animation_on', [
-            'label'     => __( 'Animation On', 'bdthemes-element-pack' ),
-            'type'      => Controls_Manager::SELECT,
-            'default'   => 'words',
-            'options'   => [
-            'chars' => 'Chars',
-            'words' => 'Words',
-            'lines' => 'Lines',
-        ],
-            'condition' => [
-            'animation_status' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'animation_options', [
-            'label'        => __( 'Animation Options', 'bdthemes-element-pack' ),
-            'type'         => Controls_Manager::POPOVER_TOGGLE,
-            'label_off'    => __( 'Default', 'bdthemes-element-pack' ),
-            'label_on'     => __( 'Custom', 'bdthemes-element-pack' ),
-            'return_value' => 'yes',
-            'default'      => 'yes',
-            'condition'    => [
-            'animation_status' => 'yes',
-        ],
-        ] );
-        $this->start_popover();
-        $this->add_control( 'anim_perspective', [
-            'label'       => esc_html__( 'Perspective', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SLIDER,
-            'placeholder' => '400',
-            'range'       => [
-            'px' => [
-            'min' => 50,
-            'max' => 400,
-        ],
-        ],
-            'condition'   => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_duration', [
-            'label'     => esc_html__( 'Transition Duration', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min'  => 0.1,
-            'step' => 0.1,
-            'max'  => 1,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_scale', [
-            'label'     => esc_html__( 'Scale', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 1,
-            'max' => 10,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_rotationY', [
-            'label'     => esc_html__( 'rotationY', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => -360,
-            'max' => 360,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_rotationX', [
-            'label'     => esc_html__( 'rotationX', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => -360,
-            'max' => 360,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_transform_origin', [
-            'label'     => esc_html__( 'Transform Origin', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::TEXT,
-            'default'   => '0% 50% -50',
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->end_popover();
         $this->end_controls_section();
         /**
          * Reveal Effects
@@ -571,17 +300,6 @@ class Sequester extends Widget_Base
             'show_title' => [ 'yes' ],
         ],
         ] );
-        // $this->add_control(
-        // 	'show_text_stroke',
-        // 	[
-        // 		'label'   => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_NC,
-        // 		'type'    => Controls_Manager::SWITCHER,
-        // 		'prefix_class' => 'bdt-text-stroke--',
-        // 		'condition' => [
-        // 			'show_title' => ['yes'],
-        // 		],
-        // 	]
-        // );
         $this->add_control( 'title_color', [
             'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
@@ -650,13 +368,13 @@ class Sequester extends Widget_Base
             'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc h4' => 'color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-sub-title-inner' => 'color: {{VALUE}};',
         ],
         ] );
         $this->add_group_control( Group_Control_Typography::get_type(), [
             'name'     => 'sub_title_typography',
             'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
-            'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc h4',
+            'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-sub-title-inner',
         ] );
         $this->add_responsive_control( 'prime_slider_sub_title_spacing', [
             'label'     => esc_html__( 'Sub Title Spacing', 'bdthemes-prime-slider' ),
@@ -668,7 +386,7 @@ class Sequester extends Widget_Base
         ],
         ],
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-sub-title h4' => 'padding-bottom: {{SIZE}}{{UNIT}};',
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-sub-title .bdt-sub-title-inner' => 'padding-bottom: {{SIZE}}{{UNIT}};',
         ],
             'condition' => [
             'show_sub_title' => [ 'yes' ],
@@ -997,7 +715,7 @@ class Sequester extends Widget_Base
         ],
         ] );
         $this->add_control( 'navi_dot_heading', [
-            'label'     => __( 'D O T S', 'bdthemes-prime-slider' ),
+            'label'     => __( 'DOTS', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::HEADING,
             'condition' => [
             'show_navigation_dots' => [ 'yes' ],
@@ -1008,7 +726,7 @@ class Sequester extends Widget_Base
             'label'     => __( 'Dot Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-dotnav li a' => 'background: {{VALUE}}',
+            '{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li:before' => 'background: {{VALUE}}',
         ],
             'condition' => [
             'show_navigation_dots' => [ 'yes' ],
@@ -1018,9 +736,7 @@ class Sequester extends Widget_Base
             'label'     => __( 'Active Dot Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-slideshow-nav li a:before'                                                    => 'border-color: {{VALUE}}',
-            '{{WRAPPER}} .bdt-prime-slider-skin-slide .bdt-dotnav li a'                                     => 'background: {{VALUE}}',
-            '{{WRAPPER}} .bdt-prime-slider .bdt-dotnav li:hover a, {{WRAPPER}} .bdt-dotnav li.bdt-active a' => 'background: {{VALUE}}',
+            '{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li:hover:before, {{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li.bdt-active:before' => 'background: {{VALUE}}',
         ],
             'condition' => [
             'show_navigation_dots' => [ 'yes' ],
@@ -1030,8 +746,8 @@ class Sequester extends Widget_Base
             'label'     => __( 'Border Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li::before'           => 'border: 1px solid {{VALUE}}',
-            '{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li.bdt-active::after' => 'border-top-color: {{VALUE}}',
+            '{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li a::before'           => 'border: 1px solid {{VALUE}}',
+            '{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li.bdt-active a::after' => 'border-top-color: {{VALUE}}',
         ],
             'condition' => [
             'show_navigation_dots' => [ 'yes' ],
@@ -1041,8 +757,8 @@ class Sequester extends Widget_Base
             'label'     => __( 'Active Border Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li.bdt-active::before' => 'border-top-color: {{VALUE}}; border-right-color: {{VALUE}}; border-bottom-color: {{VALUE}}',
-            '{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li.bdt-active::after'  => 'border-top-color: {{VALUE}}',
+            '{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li.bdt-active a::before' => 'border-top-color: {{VALUE}}; border-right-color: {{VALUE}}; border-bottom-color: {{VALUE}}',
+            '{{WRAPPER}} .bdt-prime-slider-sequester .bdt-dotnav li.bdt-active a::after'  => 'border-top-color: {{VALUE}}',
         ],
             'condition' => [
             'show_navigation_dots' => [ 'yes' ],
@@ -1100,45 +816,10 @@ class Sequester extends Widget_Base
          * Reveal Effects
          */
         $this->reveal_effects_attr( 'slideshow' );
-        //Viewport Height
-        $ratio = ( !empty($settings['slider_size_ratio']['width']) && !empty($settings['slider_size_ratio']['height']) ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:8' );
-        if ( isset( $settings["viewport_height"]["size"] ) && 'vh' == $settings['viewport_height']['unit'] ) {
-            $ratio = false;
-        }
-        $this->add_render_attribute( 'slideshow-items', 'class', 'bdt-slideshow-items' );
-        if ( isset( $settings["viewport_height"]["size"] ) && $ratio == false ) {
-            $this->add_render_attribute( [
-                'slideshow-items' => [
-                'style' => 'min-height:' . $settings["viewport_height"]["size"] . 'vh',
-            ],
-            ] );
-        }
-        $this->add_render_attribute( [
-            'slideshow' => [
-            'bdt-slideshow' => [ wp_json_encode( [
-            "animation"         => 'fade',
-            "ratio"             => $ratio,
-            'min-height'        => ( !empty($settings['slider_min_height']['size']) && $ratio !== false ? $settings['slider_min_height']['size'] : (( $ratio !== false ? 540 : false )) ),
-            "autoplay"          => ( $settings["autoplay"] ? true : false ),
-            "autoplay-interval" => $settings["autoplay_interval"],
-            "pause-on-hover"    => ( "yes" === $settings["pause_on_hover"] ? true : false ),
-            "velocity"          => ( $settings["velocity"]["size"] ? $settings["velocity"]["size"] : 1 ),
-            "finite"            => ( $settings["finite"] ? false : true ),
-        ] ) ],
-        ],
-        ] );
-        ?>
-			<div class="bdt-prime-slider">
-				<div <?php 
-        $this->print_render_attribute_string( 'prime-slider' );
-        ?> >
-					<div class="bdt-position-relative bdt-visible-toggle" <?php 
-        $this->print_render_attribute_string( 'slideshow' );
-        ?>>
-						<ul <?php 
-        $this->print_render_attribute_string( 'slideshow-items' );
-        ?>>
-		<?php 
+        /**
+         * Slideshow Settings
+         */
+        $this->render_slideshows_settings( '540' );
     }
     
     public function render_navigation_arrows()
@@ -1370,13 +1051,17 @@ class Sequester extends Widget_Base
         if ( $slide_content['sub_title'] && 'yes' == $settings['show_sub_title'] ) {
             ?>
 					<div class="bdt-sub-title">
-						<h4 class="bdt-sub-title-inner" <?php 
+						<<?php 
+            echo  Utils::get_valid_html_tag( $settings['sub_title_html_tag'] ) ;
+            ?> class="bdt-sub-title-inner" <?php 
             echo  $parallax_sub_title ;
             ?> data-reveal="reveal-active">
 							<?php 
             echo  wp_kses_post( $slide_content['sub_title'] ) ;
             ?>
-						</h4>
+						</<?php 
+            echo  Utils::get_valid_html_tag( $settings['sub_title_html_tag'] ) ;
+            ?>>
 					</div>
 				<?php 
         }

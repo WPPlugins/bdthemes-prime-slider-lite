@@ -82,51 +82,10 @@ class Woocommerce extends Widget_Base
         $this->start_controls_section( 'section_content_layout', [
             'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'slider_size_ratio', [
-            'label'       => esc_html__( 'Size Ratio', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::IMAGE_DIMENSIONS,
-            'description' => 'Slider ratio to width and height, such as 16:9',
-            'separator'   => 'before',
-            'condition'   => [
-            'enable_height!' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'slider_min_height', [
-            'label'     => esc_html__( 'Minimum Height', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 50,
-            'max' => 1024,
-        ],
-        ],
-            'condition' => [
-            'enable_height!' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'enable_height', [
-            'label'   => esc_html__( 'Enable Viewport Height', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
-            'type'    => Controls_Manager::SWITCHER,
-            'classes' => BDTPS_IS_PC,
-        ] );
-        $this->add_control( 'viewport_height', [
-            'label'      => esc_html__( 'Height', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::SLIDER,
-            'size_units' => [ 'vh' ],
-            'range'      => [
-            'vh' => [
-            'min' => 0,
-            'max' => 100,
-        ],
-        ],
-            'default'    => [
-            'unit' => 'vh',
-            'size' => 70,
-        ],
-            'condition'  => [
-            'enable_height' => 'yes',
-        ],
-        ] );
+        /**
+         * Slider Height Controls
+         */
+        $this->register_slider_height_controls();
         $this->add_responsive_control( 'wc_background_image_width', [
             'label'     => esc_html__( 'Image Width', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::SLIDER,
@@ -140,70 +99,48 @@ class Woocommerce extends Widget_Base
             '{{WRAPPER}} .bdt-prime-slider .bdt-ps-wc-product-img, {{WRAPPER}} .bdt-prime-slider .bdt-ps-dotnav-width' => 'width: {{SIZE}}{{UNIT}};',
         ],
         ] );
-        $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'         => 'thumbnail_size',
-            'label'        => esc_html__( 'Image Size', 'bdthemes-prime-slider' ) . BDTPS_NC,
-            'exclude'      => [ 'custom' ],
-            'default'      => 'full',
-            'prefix_class' => 'bdt-prime-slider-thumbnail-size-',
-        ] );
+        /**
+         * Thumbnail Size Controls
+         */
+        $this->register_thumbnail_size_controls();
         //Global background settings Controls
         $this->register_background_settings( '.bdt-prime-slider-skin-woocommerce .bdt-ps-wc-product-img' );
-        $this->add_control( 'show_title', [
-            'label'     => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'show_category', [
-            'label'   => esc_html__( 'Show Category', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_excerpt', [
-            'label'   => esc_html__( 'Show Excerpt', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_price', [
-            'label'   => __( 'Price', 'bdthemes-element-pack' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_cart', [
-            'label'   => __( 'Add to Cart', 'bdthemes-element-pack' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_social_icon', [
-            'label'   => esc_html__( 'Show Social Share', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_scroll_button', [
-            'label'   => esc_html__( 'Show Scroll Button', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_navigation_arrows', [
-            'label'   => esc_html__( 'Show Arrows', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_navigation_dots', [
-            'label'   => esc_html__( 'Show Dots', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'title_html_tag', [
-            'label'     => __( 'Title HTML Tag', 'bdthemes-element-pack' ) . BDTPS_PC,
-            'type'      => Controls_Manager::SELECT,
-            'default'   => 'h1',
-            'options'   => prime_slider_title_tags(),
-            'condition' => [
-            'show_title' => 'yes',
-        ],
-        ] );
+        /**
+         * Show Title Controls
+         */
+        $this->register_show_title_controls();
+        /**
+         * Show Category Controls
+         */
+        $this->register_show_category_controls();
+        /**
+         * Show Excerpt Controls
+         */
+        $this->register_show_excerpt_controls();
+        /**
+         * Show Price Controls
+         */
+        $this->register_show_price_controls();
+        /**
+         * Show Cart Controls
+         */
+        $this->register_show_cart_controls();
+        /**
+         * Show social links Controls
+         */
+        $this->register_show_social_link_controls();
+        /**
+         * Show Scroll Button Controls
+         */
+        $this->register_show_scroll_button_controls();
+        /**
+         * Show Navigation Controls
+         */
+        $this->register_show_navigation_controls();
+        /**
+         * Show Pagination Controls
+         */
+        $this->register_show_pagination_controls();
         $this->add_responsive_control( 'content_alignment', [
             'label'     => esc_html__( 'Alignment', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::CHOOSE,
@@ -247,120 +184,21 @@ class Woocommerce extends Widget_Base
             'default' => 3,
         ] );
         $this->end_controls_section();
-        $this->start_controls_section( 'section_content_social_link', [
-            'label'     => __( 'Social Share', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'show_social_icon' => 'yes',
-        ],
-        ] );
-        $repeater = new Repeater();
-        $repeater->add_control( 'social_link_title', [
-            'label'   => __( 'Title', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::TEXT,
-            'default' => 'Facebook',
-        ] );
-        $repeater->add_control( 'social_link', [
-            'label'   => __( 'Link', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::TEXT,
-            'default' => __( 'http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider' ),
-        ] );
-        $this->add_control( 'social_link_list', [
-            'type'        => Controls_Manager::REPEATER,
-            'fields'      => $repeater->get_controls(),
-            'default'     => [ [
-            'social_link'       => __( 'http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider' ),
-            'social_link_title' => 'Facebook',
-        ], [
-            'social_link'       => __( 'http://www.twitter.com/bdthemes/', 'bdthemes-prime-slider' ),
-            'social_link_title' => 'Twitter',
-        ], [
-            'social_link'       => __( 'http://www.instagram.com/bdthemes/', 'bdthemes-prime-slider' ),
-            'social_link_title' => 'Instagram',
-        ] ],
-            'title_field' => '{{{ social_link_title }}}',
-        ] );
-        $this->end_controls_section();
-        $this->start_controls_section( 'section_content_scroll_button', [
-            'label'     => esc_html__( 'Scroll Down', 'bdthemes-prime-slider' ),
-            'condition' => [
-            'show_scroll_button' => [ 'yes' ],
-        ],
-        ] );
-        $this->add_control( 'duration', [
-            'label'      => esc_html__( 'Duration', 'bdthemes-prime-slider' ),
-            'type'       => Controls_Manager::SLIDER,
-            'size_units' => [ 'px' ],
-            'range'      => [
-            'px' => [
-            'min'  => 100,
-            'max'  => 5000,
-            'step' => 50,
-        ],
-        ],
-        ] );
-        $this->add_control( 'offset', [
-            'label' => esc_html__( 'Offset', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'  => Controls_Manager::SLIDER,
-            'range' => [
-            'px' => [
-            'min'  => -200,
-            'max'  => 200,
-            'step' => 10,
-        ],
-        ],
-        ] );
-        $this->add_control( 'scroll_button_text', [
-            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'        => Controls_Manager::TEXT,
-            'dynamic'     => [
-            'active' => true,
-        ],
-            'default'     => esc_html__( 'Scroll Down', 'bdthemes-prime-slider' ),
-            'placeholder' => esc_html__( 'Scroll Down', 'bdthemes-prime-slider' ),
-        ] );
-        $this->add_control( 'section_id', [
-            'label'       => esc_html__( 'Section ID', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::TEXT,
-            'default'     => 'my-header',
-            'description' => esc_html__( "By clicking this scroll button, to which section in your page you want to go? Just write that's section ID here such 'my-header'. N.B: No need to add '#'.", 'bdthemes-prime-slider' ),
-        ] );
-        $this->end_controls_section();
+        /**
+         * Social links Text Controls
+         */
+        $this->register_social_links_text_controls();
+        /**
+         * Scroll Down Controls
+         */
+        $this->register_scroll_down_controls();
         $this->start_controls_section( 'section_style_animation', [
             'label' => esc_html__( 'Slider Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'finite', [
-            'label'   => esc_html__( 'Loop', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay', [
-            'label'   => esc_html__( 'Autoplay', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay_interval', [
-            'label'     => esc_html__( 'Autoplay Interval (ms)', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::NUMBER,
-            'default'   => 7000,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'pause_on_hover', [
-            'label' => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'velocity', [
-            'label' => __( 'Animation Speed', 'bdthemes-element-pack' ),
-            'type'  => Controls_Manager::SLIDER,
-            'range' => [
-            'px' => [
-            'min'  => 0.1,
-            'max'  => 1,
-            'step' => 0.1,
-        ],
-        ],
-        ] );
+        /**
+         * Slider Settings Controls
+         */
+        $this->register_slider_settings_controls();
         $this->end_controls_section();
         /**
          * Advanced Animation
@@ -374,126 +212,6 @@ class Woocommerce extends Widget_Base
             'type'    => Controls_Manager::SWITCHER,
             'classes' => BDTPS_IS_PC,
         ] );
-        $this->add_control( 'animation_of', [
-            'label'     => __( 'Animation Of', 'bdthemes-element-pack' ),
-            'type'      => Controls_Manager::SELECT2,
-            'multiple'  => true,
-            'options'   => [
-            '.bdt-ps-title' => __( 'Title', 'bdthemes-element-pack' ),
-            '.bdt-ps-text'  => __( 'Excerpt', 'bdthemes-element-pack' ),
-        ],
-            'default'   => [ '.bdt-ps-title' ],
-            'condition' => [
-            'animation_status' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'animation_on', [
-            'label'     => __( 'Animation On', 'bdthemes-element-pack' ),
-            'type'      => Controls_Manager::SELECT,
-            'default'   => 'words',
-            'options'   => [
-            'chars' => 'Chars',
-            'words' => 'Words',
-            'lines' => 'Lines',
-        ],
-            'condition' => [
-            'animation_status' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'animation_options', [
-            'label'        => __( 'Animation Options', 'bdthemes-element-pack' ),
-            'type'         => Controls_Manager::POPOVER_TOGGLE,
-            'label_off'    => __( 'Default', 'bdthemes-element-pack' ),
-            'label_on'     => __( 'Custom', 'bdthemes-element-pack' ),
-            'return_value' => 'yes',
-            'default'      => 'yes',
-            'condition'    => [
-            'animation_status' => 'yes',
-        ],
-        ] );
-        $this->start_popover();
-        $this->add_control( 'anim_perspective', [
-            'label'       => esc_html__( 'Perspective', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SLIDER,
-            'placeholder' => '400',
-            'range'       => [
-            'px' => [
-            'min' => 50,
-            'max' => 400,
-        ],
-        ],
-            'condition'   => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_duration', [
-            'label'     => esc_html__( 'Transition Duration', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min'  => 0.1,
-            'step' => 0.1,
-            'max'  => 1,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_scale', [
-            'label'     => esc_html__( 'Scale', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 1,
-            'max' => 10,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_rotationY', [
-            'label'     => esc_html__( 'rotationY', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => -360,
-            'max' => 360,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_rotationX', [
-            'label'     => esc_html__( 'rotationX', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => -360,
-            'max' => 360,
-        ],
-        ],
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'anim_transform_origin', [
-            'label'     => esc_html__( 'Transform Origin', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::TEXT,
-            'default'   => '0% 50% -50',
-            'condition' => [
-            'animation_status'  => 'yes',
-            'animation_options' => 'yes',
-        ],
-        ] );
-        $this->end_popover();
         $this->end_controls_section();
         /**
          * Reveal Effects
@@ -566,17 +284,6 @@ class Woocommerce extends Widget_Base
             'show_title' => [ 'yes' ],
         ],
         ] );
-        // $this->add_control(
-        // 	'show_text_stroke',
-        // 	[
-        // 		'label'   => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_NC,
-        // 		'type'    => Controls_Manager::SWITCHER,
-        // 		'prefix_class' => 'bdt-text-stroke--',
-        // 		'condition' => [
-        // 			'show_title' => ['yes'],
-        // 		],
-        // 	]
-        // );
         $this->add_control( 'title_color', [
             'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
@@ -903,16 +610,6 @@ class Woocommerce extends Widget_Base
         $this->start_controls_tab( 'tab_button_hover', [
             'label' => __( 'Hover', 'bdthemes-element-pack' ),
         ] );
-        // $this->add_control(
-        // 	'button_hover_background',
-        // 	[
-        // 		'label' => __( 'Background', 'bdthemes-element-pack' ),
-        // 		'type' => Controls_Manager::COLOR,
-        // 		'selectors' => [
-        // 			'{{WRAPPER}} .bdt-prime-slider .bdt-ps-slideshow-content-wrapper .bdt-ps-add-to-cart .button:hover' => 'background-color: {{VALUE}};',
-        // 		],
-        // 	]
-        // );
         $this->add_control( 'button_hover_color', [
             'label'     => __( 'Color', 'bdthemes-element-pack' ),
             'type'      => Controls_Manager::COLOR,
@@ -1056,15 +753,6 @@ class Woocommerce extends Widget_Base
             '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a:hover' => 'color: {{VALUE}};',
         ],
         ] );
-        // $this->add_group_control(
-        // 	Group_Control_Background::get_type(),
-        // 	[
-        // 		'name'      => 'social_icon_hover_background',
-        // 		'types'     => ['classic', 'gradient'],
-        // 		'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a:hover',
-        // 		'separator' => 'after',
-        // 	]
-        // );
         $this->add_control( 'icon_hover_border_color', [
             'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
@@ -1230,7 +918,6 @@ class Woocommerce extends Widget_Base
     public function render_header( $skin_name = 'woocommerce' )
     {
         $settings = $this->get_settings_for_display();
-        // $this->add_render_attribute('header', 'class', 'bdt-prime-header-skin-' . $skin_name);
         $this->add_render_attribute( 'prime-slider', 'class', 'bdt-prime-slider-skin-' . $skin_name );
         /**
          * Advanced Animation
@@ -1241,48 +928,10 @@ class Woocommerce extends Widget_Base
          * Reveal Effects
          */
         $this->reveal_effects_attr( 'slideshow' );
-        //Viewport Height
-        $ratio = ( !empty($settings['slider_size_ratio']['width']) && !empty($settings['slider_size_ratio']['height']) ? $settings['slider_size_ratio']['width'] . ":" . $settings['slider_size_ratio']['height'] : '16:9' );
-        if ( isset( $settings["viewport_height"]["size"] ) && 'vh' == $settings['viewport_height']['unit'] ) {
-            $ratio = false;
-        }
-        $this->add_render_attribute( 'slideshow-items', 'class', 'bdt-slideshow-items' );
-        if ( isset( $settings["viewport_height"]["size"] ) && $ratio == false ) {
-            $this->add_render_attribute( [
-                'slideshow-items' => [
-                'style' => 'min-height:' . $settings["viewport_height"]["size"] . 'vh',
-            ],
-            ] );
-        }
-        $this->add_render_attribute( [
-            'slideshow' => [
-            'bdt-slideshow' => [ wp_json_encode( [
-            "animation"         => 'fade',
-            "ratio"             => $ratio,
-            'min-height'        => ( !empty($settings['slider_min_height']['size']) && $ratio !== false ? $settings['slider_min_height']['size'] : (( $ratio !== false ? 460 : false )) ),
-            "autoplay"          => ( $settings["autoplay"] ? true : false ),
-            "autoplay-interval" => $settings["autoplay_interval"],
-            "pause-on-hover"    => ( "yes" === $settings["pause_on_hover"] ? true : false ),
-            "velocity"          => ( $settings["velocity"]["size"] ? $settings["velocity"]["size"] : 1 ),
-            "finite"            => ( $settings["finite"] ? false : true ),
-        ] ) ],
-        ],
-        ] );
-        ?>
-		<div class="bdt-prime-slider">
-
-			<div <?php 
-        $this->print_render_attribute_string( 'prime-slider' );
-        ?>>
-
-				<div class="bdt-position-relative bdt-visible-toggle" <?php 
-        $this->print_render_attribute_string( 'slideshow' );
-        ?>>
-
-					<ul <?php 
-        $this->print_render_attribute_string( 'slideshow-items' );
-        ?>>
-					<?php 
+        /**
+         * Slideshow Settings
+         */
+        $this->render_slideshows_settings( '460' );
     }
     
     public function render_navigation_arrows()
@@ -1290,20 +939,18 @@ class Woocommerce extends Widget_Base
         $settings = $this->get_settings_for_display();
         ?>
 
-						<?php 
+			<?php 
         if ( $settings['show_navigation_arrows'] ) {
             ?>
-							<div class="bdt-navigation-arrows reveal-muted">
-								<a class="bdt-prime-slider-previous bdt-position-center-left" href="#" bdt-slidenav-previous bdt-slideshow-item="previous"></a>
-								<a class="bdt-prime-slider-next bdt-position-center-right" href="#" bdt-slidenav-next bdt-slideshow-item="next"></a>
-							</div>
-
-
-						<?php 
+				<div class="bdt-navigation-arrows reveal-muted">
+					<a class="bdt-prime-slider-previous bdt-position-center-left" href="#" bdt-slidenav-previous bdt-slideshow-item="previous"></a>
+					<a class="bdt-prime-slider-next bdt-position-center-right" href="#" bdt-slidenav-next bdt-slideshow-item="next"></a>
+				</div>
+			<?php 
         }
         ?>
 
-					<?php 
+		<?php 
     }
     
     public function render_navigation_dots()
@@ -1313,15 +960,15 @@ class Woocommerce extends Widget_Base
             return;
         }
         ?>
-						<ul class="bdt-ps-dotnav bdt-position-bottom-right reveal-muted">
-							<?php 
+			<ul class="bdt-ps-dotnav bdt-position-bottom-right reveal-muted">
+				<?php 
         $slide_index = 1;
         $wp_query = $this->render_query();
         while ( $wp_query->have_posts() ) {
             $wp_query->the_post();
             ?>
 
-								<li bdt-slideshow-item="<?php 
+					<li bdt-slideshow-item="<?php 
             echo  $slide_index - 1 ;
             ?>" data-label="<?php 
             echo  str_pad(
@@ -1338,16 +985,16 @@ class Woocommerce extends Widget_Base
                 STR_PAD_LEFT
             ) ;
             ?></a>
-									<?php 
+						<?php 
             $slide_index++;
             ?>
-								</li>
+					</li>
 
-							<?php 
+				<?php 
         }
         wp_reset_postdata();
         ?>
-							<span><?php 
+				<span><?php 
         echo  str_pad(
             $slide_index - 1,
             2,
@@ -1355,8 +1002,8 @@ class Woocommerce extends Widget_Base
             STR_PAD_LEFT
         ) ;
         ?></span>
-						</ul>
-					<?php 
+			</ul>
+		<?php 
     }
     
     public function render_footer()
@@ -1659,7 +1306,7 @@ class Woocommerce extends Widget_Base
 
 				</li>
 
-	<?php 
+		<?php 
         }
         wp_reset_postdata();
     }

@@ -8,6 +8,8 @@ use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
+use Elementor\Group_Control_Text_Shadow;
+use Elementor\Group_Control_Text_Stroke;
 use PrimeSlider\Utils;
 use Elementor\Repeater;
 use Elementor\Plugin;
@@ -47,9 +49,9 @@ class Sniper extends Widget_Base {
 		return ['shutters', 'gl', 'slicer', 'tinder', 'ps-sniper'];
 	}
 
-	// public function get_custom_help_url() {
-	// 	return 'https://youtu.be/pk5kCstNHBY';
-	// }
+	public function get_custom_help_url() {
+		return 'https://youtu.be/KZstgwk-pog?si=k0t9Gj7POSuEzDIi';
+	}
 
 	protected function register_controls() {
 
@@ -86,54 +88,25 @@ class Sniper extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'show_title',
-			[
-				'label'   => esc_html__('Show Title', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
+		/**
+		* Show Title Controls
+		*/
+		$this->register_show_title_controls();
 
-		$this->add_control(
-			'show_sub_title',
-			[
-				'label'   => esc_html__('Show Sub Title', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
+		/**
+		* Show Sub Title Controls
+		*/
+		$this->register_show_sub_title_controls();
 
-		$this->add_control(
-			'show_navigation_arrows',
-			[
-				'label'   => esc_html__('Show Arrows', 'bdthemes-prime-slider') . BDTPS_PC,
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
+		/**
+		* Show Navigation Controls
+		*/
+		$this->register_show_navigation_controls();
 
-		$this->add_control(
-			'show_navigation_dots',
-			[
-				'label'   => esc_html__('Show Pagination', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
-
-		$this->add_control(
-			'title_html_tag',
-			[
-				'label'   => __( 'Title HTML Tag', 'bdthemes-element-pack' ) . BDTPS_PC,
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h1',
-				'options' => prime_slider_title_tags(),
-				'condition' => [
-					'show_title' => 'yes'
-				]
-			]
-		);
+		/**
+		* Show Pagination Controls
+		*/
+		$this->register_show_pagination_controls();
 
 		$this->add_responsive_control(
             'content_alignment',
@@ -160,16 +133,10 @@ class Sniper extends Widget_Base {
             ]
         );
 
-		$this->add_group_control(
-			Group_Control_Image_Size::get_type(),
-			[
-				'name'         => 'thumbnail_size',
-				'label'        => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
-				'exclude'      => [ 'custom' ],
-				'default'      => 'full',
-				'prefix_class' => 'bdt-custom-gallery--thumbnail-size-',
-			]
-		);
+		/**
+		* Thumbnail Size Controls
+		*/
+		$this->register_thumbnail_size_controls();
 		
 		$this->end_controls_section();
 
@@ -182,53 +149,25 @@ class Sniper extends Widget_Base {
 
 		$repeater = new Repeater();
 
-        $repeater->add_control(
-			'sub_title',
-            [
-				'label'       => esc_html__('Sub Title', 'bdthemes-prime-slider'),
-				'default'     => esc_html__('This is a Label', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::TEXT,
-				'label_block' => true,
-				'dynamic'     => ['active' => true],
-			]
-        );
+        /**
+         * Repeater Sub Title Controls
+         */
+        $this->register_repeater_sub_title_controls($repeater);
 
-        $repeater->add_control(
-			'title',
-			[
-				'label'       => esc_html__('Title', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__('Slide Title', 'bdthemes-prime-slider'),
-				'label_block' => true,
-				'dynamic'     => ['active' => true],
-			]
-        );
+        /**
+         * Repeater Title Controls
+         */
+        $this->register_repeater_title_controls($repeater);
 
-        $repeater->add_control(
-			'title_link',
-			[
-				'label'         => esc_html__('Title Link', 'bdthemes-prime-slider'),
-				'type'          => Controls_Manager::URL,
-				'default'       => ['url' => ''],
-				'show_external' => false,
-				'dynamic'       => ['active' => true],
-				'condition'     => [
-					'title!' => ''
-				]
-			]
-        );
+		/**
+         * Repeater Title Link Controls
+         */
+        $this->register_repeater_title_link_controls($repeater);
 
-        $repeater->add_control(
-			'image',
-			[
-				'label'     => esc_html__('Image', 'bdthemes-prime-slider'),
-				'type'      => Controls_Manager::MEDIA,
-				'default' => [
-					'url' => Utils::get_placeholder_image_src(),
-				],
-				'dynamic'     => ['active' => true],
-			]
-        );
+        /**
+         * Repeater Image Controls
+         */
+        $this->register_repeater_image_controls($repeater);
 
 		$this->add_control(
 			'slides',
@@ -271,35 +210,10 @@ class Sniper extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'autoplay',
-			[
-				'label'   => __( 'Autoplay', 'bdthemes-prime-slider' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-				
-			]
-		);
-
-		$this->add_control(
-			'autoplay_speed',
-			[
-				'label'     => esc_html__( 'Autoplay Speed', 'bdthemes-prime-slider' ),
-				'type'      => Controls_Manager::NUMBER,
-				'default'   => 5000,
-				'condition' => [
-					'autoplay' => 'yes',
-				],
-			]
-		);
-
-		$this->add_control(
-			'pauseonhover',
-			[
-				'label' => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-				'type'  => Controls_Manager::SWITCHER,
-			]
-		);
+		/**
+		 * Autoplay Controls
+		 */
+		$this->register_autoplay_controls();
 
 		$this->add_responsive_control(
 			'slides_to_scroll',
@@ -330,79 +244,25 @@ class Sniper extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'grab_cursor',
-			[
-				'label'   => __( 'Grab Cursor', 'bdthemes-prime-slider' ),
-				'type'    => Controls_Manager::SWITCHER,
-			]
-		);
+		/**
+		 * Grab Cursor Controls
+		 */
+		$this->register_grab_cursor_controls();
 
-		$this->add_control(
-			'free_mode',
-			[
-				'label'   => __( 'Drag free Mode', 'bdthemes-prime-slider' ),
-				'type'    => Controls_Manager::SWITCHER,
-			]
-		);
+		/**
+		 * Free Mode Controls
+		 */
+		$this->register_free_mode_controls();
 
-		$this->add_control(
-			'loop',
-			[
-				'label'   => __( 'Loop', 'bdthemes-prime-slider' ),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-				'condition' => [
-					'swiper_effect!' => ['slicer', 'tinder']
-				],
-			]
-		);
+		/**
+		 * Loop, Rewind & mousewheel Controls
+		 */
+		$this->register_loop_rewind_mousewheel_controls();
 
-		$this->add_control(
-			'rewind',
-			[
-				'label'   => __( 'Rewind', 'bdthemes-prime-slider' ) . BDTPS_PC,
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-				'condition' => [
-					'swiper_effect' => ['slicer', 'tinder']
-				],
-			]
-		);
-
-		$this->add_control(
-			'mousewheel',
-			[
-				'label'   => __( 'Mousewheel', 'bdthemes-prime-slider' ) . BDTPS_NC,
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',		
-			]
-		);
-
-		$this->add_control(
-			'speed',
-			[
-				'label'   => __( 'Animation Speed (ms)', 'bdthemes-prime-slider' ),
-				'type'    => Controls_Manager::SLIDER,
-				'default' => [
-					'size' => 900,
-				],
-				'range' => [
-					'min'  => 100,
-					'max'  => 5000,
-					'step' => 50,
-				],
-			]
-		);
-
-		$this->add_control(
-			'observer',
-			[
-				'label'       => __( 'Observer', 'bdthemes-prime-slider' ),
-				'description' => __( 'When you use carousel in any hidden place (in tabs, accordion etc) keep it yes.', 'bdthemes-prime-slider' ),
-				'type'        => Controls_Manager::SWITCHER,				
-			]
-		);
+		/**
+		 * Speed & Observer Controls
+		 */
+		$this->register_speed_observer_controls();
 
 		/**
 		 * Swiper Effects global controls
@@ -550,6 +410,30 @@ class Sniper extends Widget_Base {
 			[
 				'name'     => 'title_typography',
 				'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
+				'selector' => '{{WRAPPER}} .bdt-sniper-slider .bdt-title',
+				'condition' => [
+					'show_title' => ['yes'],
+				],
+			]
+		);
+		//text stroke control
+		$this->add_group_control(
+			Group_Control_Text_Stroke::get_type(),
+			[
+				'name'     => 'title_text_stroke',
+				'label'    => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_PC . BDTPS_NC,
+				'selector' => '{{WRAPPER}} .bdt-sniper-slider .bdt-title',
+				'condition' => [
+					'show_title' => ['yes'],
+				],
+			]
+		);
+		//text shadow control
+		$this->add_group_control(
+			Group_Control_Text_Shadow::get_type(),
+			[
+				'name'     => 'title_text_shadow',
+				'label'    => esc_html__('Text Shadow', 'bdthemes-prime-slider') . BDTPS_PC . BDTPS_NC,
 				'selector' => '{{WRAPPER}} .bdt-sniper-slider .bdt-title',
 				'condition' => [
 					'show_title' => ['yes'],
@@ -855,9 +739,9 @@ class Sniper extends Widget_Base {
                         <div class="bdt-content">
 
 							<?php if ($slide['sub_title'] && ('yes' == $settings['show_sub_title'])) : ?>
-								<div class="bdt-sub-title">
+								<<?php echo Utils::get_valid_html_tag($settings['sub_title_html_tag']); ?> class="bdt-sub-title">
 									<span><?php echo wp_kses_post($slide['sub_title']); ?></span>
-								</div>
+								</<?php echo Utils::get_valid_html_tag($settings['sub_title_html_tag']); ?>>
 							<?php endif; ?>
 
 							<?php if ($slide['title'] && ('yes' == $settings['show_title'])) : ?>
@@ -897,38 +781,6 @@ class Sniper extends Widget_Base {
 		<?php
 	}
 
-	public function rendar_item_image($slide) {
-		$settings = $this->get_settings_for_display();
-
-		$gl = $settings['swiper_effect'] == 'gl' ? ' swiper-gl-image' : '';
-		$shutters = $settings['swiper_effect'] == 'shutters' ? ' swiper-shutters-image' : '';
-		$slicer = $settings['swiper_effect'] == 'slicer' ? ' swiper-slicer-image' : '';
-
-		?>
-
-		<div class="bdt-image-wrap">
-			
-			<?php
-			$thumb_url = Group_Control_Image_Size::get_attachment_image_src($slide['image']['id'], 'thumbnail_size', $settings);
-			if (!$thumb_url) {
-				printf('<img src="%1$s" alt="%2$s" class="bdt-img %3$s">', $slide['image']['url'], esc_html($slide['title']), $gl . $shutters . $slicer);
-			} else {
-				print(wp_get_attachment_image(
-					$slide['image']['id'],
-					$settings['thumbnail_size_size'],
-					false,
-					[
-						'class' => 'bdt-img' . $gl . $shutters . $slicer,
-						'alt' => esc_html($slide['title'])
-					]
-				));
-			}
-			?>
-		</div>
-
-		<?php
-	}
-
     public function render_slides_loop() {
         $settings = $this->get_settings_for_display();
 
@@ -936,8 +788,7 @@ class Sniper extends Widget_Base {
 		
 			?>
 			<div class="bdt-item swiper-slide">
-				<?php $this->rendar_item_image($slide); ?>
-				
+				<?php $this->rendar_image($slide, ''); ?>
 			</div>
 
         <?php endforeach;

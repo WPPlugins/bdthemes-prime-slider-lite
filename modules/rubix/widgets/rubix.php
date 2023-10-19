@@ -178,11 +178,10 @@ class Rubix extends Widget_Base
             '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-content' => 'text-align: {{VALUE}};',
         ],
         ] );
-        $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'    => 'primary_thumbnail',
-            'exclude' => [ 'custom' ],
-            'default' => 'full',
-        ] );
+        /**
+         * Primary Thumbnail Controls
+         */
+        $this->register_primary_thumbnail_controls();
         $this->end_controls_section();
         //New Query Builder Settings
         $this->start_controls_section( 'section_post_query_builder', [
@@ -194,85 +193,26 @@ class Rubix extends Widget_Base
         $this->start_controls_section( 'section_additional_settings', [
             'label' => esc_html__( 'Additional Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'show_title', [
-            'label'     => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'title_tags', [
-            'label'     => __( 'Title HTML Tag', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'      => Controls_Manager::SELECT,
-            'options'   => prime_slider_title_tags(),
-            'default'   => 'h3',
-            'condition' => [
-            'show_title' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_excerpt', [
-            'label'     => __( 'Show Text', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'excerpt_length', [
-            'label'       => __( 'Text Limit', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'description' => esc_html__( 'It\'s just work for main content, but not working with excerpt. If you set 0 so you will get full main content.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::NUMBER,
-            'default'     => 30,
-            'condition'   => [
-            'show_excerpt' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'strip_shortcode', [
-            'label'     => esc_html__( 'Strip Shortcode', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            'show_excerpt' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_category', [
-            'label'     => esc_html__( 'Show Category', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'show_author', [
-            'label'   => esc_html__( 'Show Author', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_date', [
-            'label'     => esc_html__( 'Date', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'human_diff_time', [
-            'label'     => esc_html__( 'Human Different Time', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'show_date' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'human_diff_time_short', [
-            'label'       => esc_html__( 'Time Short Format', 'bdthemes-prime-slider' ),
-            'description' => esc_html__( 'This will work for Hours, Minute and Seconds', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SWITCHER,
-            'condition'   => [
-            'human_diff_time' => 'yes',
-            'show_date'       => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_time', [
-            'label'     => esc_html__( 'Show Time', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'human_diff_time' => '',
-            'show_date'       => 'yes',
-        ],
-        ] );
+        /**
+         * Show title & title tags controls
+         */
+        $this->register_show_title_and_title_tags_controls();
+        /**
+         * Show Post Excerpt Controls
+         */
+        $this->register_show_post_excerpt_controls();
+        /**
+         * Show Category Controls
+         */
+        $this->register_show_category_controls();
+        /**
+         * Show Author Controls
+         */
+        $this->register_show_author_controls();
+        /**
+         * Show date & human diff time Controls
+         */
+        $this->register_show_date_and_human_diff_time_controls();
         $this->add_control( 'show_read_more', [
             'label'     => __( 'Show Read More', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::SWITCHER,
@@ -295,26 +235,10 @@ class Rubix extends Widget_Base
         $this->start_controls_section( 'section_slider_settings', [
             'label' => __( 'Slider Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'autoplay', [
-            'label'   => __( 'Autoplay', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay_speed', [
-            'label'     => esc_html__( 'Autoplay Speed', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::NUMBER,
-            'default'   => 5000,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'pauseonhover', [
-            'label'     => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
+        /**
+         * Autoplay Controls
+         */
+        $this->register_autoplay_controls();
         $this->add_responsive_control( 'slides_to_scroll', [
             'type'           => Controls_Manager::SELECT,
             'label'          => esc_html__( 'Slides to Scroll', 'bdthemes-prime-slider' ),
@@ -336,38 +260,22 @@ class Rubix extends Widget_Base
             'type'        => Controls_Manager::SWITCHER,
             'default'     => 'yes',
         ] );
-        $this->add_control( 'grab_cursor', [
-            'label' => __( 'Grab Cursor', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'free_mode', [
-            'label' => __( 'Drag free Mode', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'loop', [
-            'label'   => __( 'Loop', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'speed', [
-            'label'   => __( 'Animation Speed (ms)', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SLIDER,
-            'default' => [
-            'size' => 500,
-        ],
-            'range'   => [
-            'px' => [
-            'min'  => 100,
-            'max'  => 5000,
-            'step' => 50,
-        ],
-        ],
-        ] );
-        $this->add_control( 'observer', [
-            'label'       => __( 'Observer', 'bdthemes-prime-slider' ),
-            'description' => __( 'When you use carousel in any hidden place (in tabs, accordion etc) keep it yes.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SWITCHER,
-        ] );
+        /**
+         * Grab Cursor Controls
+         */
+        $this->register_grab_cursor_controls();
+        /**
+         * Free Mode Controls
+         */
+        $this->register_free_mode_controls();
+        /**
+         * Loop Controls
+         */
+        $this->register_loop_controls();
+        /**
+         * Speed & Observer Controls
+         */
+        $this->register_speed_observer_controls();
         $this->end_controls_section();
         /**
          * Reveal Effects
@@ -725,7 +633,7 @@ class Rubix extends Widget_Base
             'type'       => Controls_Manager::DIMENSIONS,
             'size_units' => [ 'px', '%' ],
             'selectors'  => [
-            '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-read-more a i' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+            '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-read-more a i, {{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-read-more a i:after' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
         ],
         ] );
         $this->add_responsive_control( 'read_more_icon_padding', [
@@ -992,53 +900,6 @@ class Rubix extends Widget_Base
         return $query;
     }
     
-    public function render_image( $post_id, $size )
-    {
-        $placeholder_image_src = Utils::get_placeholder_image_src();
-        $image_src = wp_get_attachment_image_src( get_post_thumbnail_id( $post_id ), $size );
-        
-        if ( !$image_src ) {
-            printf( '<img src="%1$s" alt="%2$s" class="bdt-img swiper-lazy">', $placeholder_image_src, esc_html( get_the_title() ) );
-        } else {
-            print wp_get_attachment_image(
-                get_post_thumbnail_id(),
-                $size,
-                false,
-                [
-                'class' => 'bdt-img swiper-lazy',
-                'alt'   => esc_html( get_the_title() ),
-            ]
-            );
-        }
-    
-    }
-    
-    public function render_title()
-    {
-        $settings = $this->get_settings_for_display();
-        if ( !$this->get_settings( 'show_title' ) ) {
-            return;
-        }
-        $this->add_render_attribute(
-            'slider-title',
-            'class',
-            'bdt-title',
-            true
-        );
-        $this->add_render_attribute(
-            'slider-title',
-            'data-reveal',
-            'reveal-active',
-            true
-        );
-        $titleClass = $this->get_render_attribute_string( 'slider-title' );
-        echo  '<' . esc_html( $settings['title_tags'] ) . ' ' . $titleClass . ' >
-                    <a href="' . esc_url( get_permalink() ) . '" title="' . esc_attr( get_the_title() ) . '">
-                        ' . esc_html( get_the_title() ) . '
-                    </a>
-                </' . esc_html( $settings['title_tags'] ) . '>' ;
-    }
-    
     public function render_thumbs_title()
     {
         $settings = $this->get_settings_for_display();
@@ -1080,7 +941,7 @@ class Rubix extends Widget_Base
         
         ?>
         </div>
-    <?php 
+        <?php 
     }
     
     public function render_category()
@@ -1094,7 +955,7 @@ class Rubix extends Widget_Base
         echo  get_the_category_list( ' ' ) ;
         ?>
         </div>
-    <?php 
+        <?php 
     }
     
     public function render_date()
@@ -1136,7 +997,7 @@ class Rubix extends Widget_Base
         ?>
         </div>
 
-    <?php 
+        <?php 
     }
     
     public function render_author()
@@ -1153,7 +1014,7 @@ class Rubix extends Widget_Base
         ?>
             </a>
         </div>
-    <?php 
+        <?php 
     }
     
     public function render_button()
@@ -1175,7 +1036,7 @@ class Rubix extends Widget_Base
                 </a>
             </div>
         </div>
-    <?php 
+        <?php 
     }
     
     protected function render_header()
@@ -1253,8 +1114,8 @@ class Rubix extends Widget_Base
     {
         $settings = $this->get_settings_for_display();
         ?>
-                </div>
             </div>
+        </div>
         <?php 
     }
     
@@ -1338,7 +1199,7 @@ class Rubix extends Widget_Base
         $this->render_category();
         ?>
                     <?php 
-        $this->render_title();
+        $this->render_post_title();
         ?>
                     <?php 
         $this->render_excerpt( $excerpt_length );
@@ -1398,7 +1259,7 @@ class Rubix extends Widget_Base
 
         </div>
         </div>
-<?php 
+        <?php 
         wp_reset_postdata();
     }
 

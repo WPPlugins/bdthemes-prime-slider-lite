@@ -108,7 +108,7 @@ class Blog extends Widget_Base
         /**
          * Show Post Excerpt Controls
          */
-        $this->register_show_post_except_controls();
+        $this->register_show_post_excerpt_controls();
         $this->add_control( 'show_button_text', [
             'label'     => esc_html__( 'Show Button', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::SWITCHER,
@@ -348,18 +348,10 @@ class Blog extends Widget_Base
          * Slider Settings Controls
          */
         $this->register_slider_settings_controls();
-        $this->add_control( 'kenburns_animation', [
-            'label'     => esc_html__( 'Kenburns Animation', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'kenburns_reverse', [
-            'label'     => esc_html__( 'Kenburn Reverse', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'kenburns_animation' => 'yes',
-        ],
-        ] );
+        /**
+         * Ken Burns Controls
+         */
+        $this->register_ken_burns_controls();
         $this->end_controls_section();
         /**
          * Advanced Animation
@@ -565,7 +557,7 @@ class Blog extends Widget_Base
         ],
             'condition' => [
             'show_excerpt' => 'yes',
-            '_skin!'       => 'zinest',
+            '_skin'        => [ 'coral', 'folio' ],
         ],
         ] );
         $this->end_controls_tab();
@@ -861,6 +853,16 @@ class Blog extends Widget_Base
             'name'     => 'scroll_button_typography',
             'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
             'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down span',
+        ] );
+        //margin bottom controls
+        $this->add_responsive_control( 'scroll_button_space_between', [
+            'label'      => esc_html__( 'Space Between', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'       => Controls_Manager::SLIDER,
+            'size_units' => [ 'px', '%', 'em' ],
+            'selectors'  => [
+            '{{WRAPPER}} .bdt-prime-slider-skin-blog .bdt-scroll-down .bdt-scroll-icon svg' => 'margin-bottom: calc(25px + {{SIZE}}{{UNIT}});',
+            '{{WRAPPER}} .bdt-prime-slider-skin-coral .bdt-scroll-down .bdt-scroll-icon'    => 'margin-right: {{SIZE}}{{UNIT}};',
+        ],
         ] );
         $this->end_controls_tab();
         $this->start_controls_tab( 'tab_scroll_button_hover', [

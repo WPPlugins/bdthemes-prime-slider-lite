@@ -74,9 +74,11 @@ class Pacific extends Widget_Base
     
     }
     
-    // public function get_custom_help_url() {
-    //     return 'https://youtu.be/G32YlydUcHg';
-    // }
+    public function get_custom_help_url()
+    {
+        return 'https://youtu.be/H0X7qTvts9E?si=5gAb7-PWTyukBYxX';
+    }
+    
     protected function register_controls()
     {
         $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
@@ -160,11 +162,10 @@ class Pacific extends Widget_Base
             '{{WRAPPER}} .bdt-pacific-slider .bdt-item' => 'text-align: {{VALUE}};',
         ],
         ] );
-        $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'    => 'primary_thumbnail',
-            'exclude' => [ 'custom' ],
-            'default' => 'full',
-        ] );
+        /**
+         * Primary Thumbnail Controls
+         */
+        $this->register_primary_thumbnail_controls();
         $this->end_controls_section();
         //New Query Builder Settings
         $this->start_controls_section( 'section_post_query_builder', [
@@ -176,89 +177,36 @@ class Pacific extends Widget_Base
         $this->start_controls_section( 'section_additional_settings', [
             'label' => esc_html__( 'Additional Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'show_title', [
-            'label'     => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'title_tags', [
-            'label'     => __( 'Title HTML Tag', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'      => Controls_Manager::SELECT,
-            'options'   => prime_slider_title_tags(),
-            'default'   => 'h3',
-            'condition' => [
-            'show_title' => 'yes',
-        ],
-        ] );
+        /**
+         * Show title & title tags controls
+         */
+        $this->register_show_title_and_title_tags_controls();
         $this->add_control( 'modal_show_title', [
             'label'     => __( 'Modal Show Title', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::SWITCHER,
             'default'   => 'yes',
             'separator' => 'before',
         ] );
-        $this->add_control( 'show_excerpt', [
-            'label'     => __( 'Modal Show Text', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'after',
-        ] );
-        $this->add_control( 'excerpt_length', [
-            'label'       => __( 'Text Limit', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'description' => esc_html__( 'It\'s just work for main content, but not working with excerpt. If you set 0 so you will get full main content.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::NUMBER,
-            'default'     => 30,
-            'condition'   => [
-            'show_excerpt' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_category', [
-            'label'     => esc_html__( 'Show Category', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'show_author', [
-            'label'     => esc_html__( 'Show Author', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'meta_separator', [
-            'label'       => __( 'Separator', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'        => Controls_Manager::TEXT,
-            'default'     => '//',
-            'label_block' => false,
-        ] );
-        $this->add_control( 'show_date', [
-            'label'   => esc_html__( 'Date', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'human_diff_time', [
-            'label'     => esc_html__( 'Human Different Time', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'show_date' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'human_diff_time_short', [
-            'label'       => esc_html__( 'Time Short Format', 'bdthemes-prime-slider' ),
-            'description' => esc_html__( 'This will work for Hours, Minute and Seconds', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SWITCHER,
-            'condition'   => [
-            'human_diff_time' => 'yes',
-            'show_date'       => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_time', [
-            'label'     => esc_html__( 'Show Time', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'human_diff_time' => '',
-            'show_date'       => 'yes',
-        ],
-        ] );
+        /**
+         * Show Post Excerpt Controls
+         */
+        $this->register_show_post_excerpt_controls();
+        /**
+         * Show Category Controls
+         */
+        $this->register_show_category_controls();
+        /**
+         * Show Author Controls
+         */
+        $this->register_show_author_controls();
+        /**
+         * Meta Separator Controls
+         */
+        $this->register_meta_separator_controls();
+        /**
+         * Show date & human diff time Controls
+         */
+        $this->register_show_date_and_human_diff_time_controls();
         $this->add_control( 'show_read_more', [
             'label'     => __( 'Show Read More', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::SWITCHER,
@@ -286,26 +234,10 @@ class Pacific extends Widget_Base
         $this->start_controls_section( 'section_carousel_settings', [
             'label' => __( 'Carousel Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'autoplay', [
-            'label'   => __( 'Autoplay', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay_speed', [
-            'label'     => esc_html__( 'Autoplay Speed', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::NUMBER,
-            'default'   => 5000,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'pause_on_hover', [
-            'label'     => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
+        /**
+         * Autoplay Controls
+         */
+        $this->register_autoplay_controls();
         $this->add_responsive_control( 'slides_to_scroll', [
             'type'           => Controls_Manager::SELECT,
             'label'          => esc_html__( 'Slides to Scroll', 'bdthemes-prime-slider' ),
@@ -327,34 +259,18 @@ class Pacific extends Widget_Base
             'type'        => Controls_Manager::SWITCHER,
             'default'     => 'yes',
         ] );
-        $this->add_control( 'grab_cursor', [
-            'label' => __( 'Grab Cursor', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'loop', [
-            'label'   => __( 'Loop', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'speed', [
-            'label'   => __( 'Animation Speed (ms)', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SLIDER,
-            'default' => [
-            'size' => 500,
-        ],
-            'range'   => [
-            'px' => [
-            'min'  => 100,
-            'max'  => 5000,
-            'step' => 50,
-        ],
-        ],
-        ] );
-        $this->add_control( 'observer', [
-            'label'       => __( 'Observer', 'bdthemes-prime-slider' ),
-            'description' => __( 'When you use carousel in any hidden place (in tabs, accordion etc) keep it yes.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SWITCHER,
-        ] );
+        /**
+         * Grab Cursor Controls
+         */
+        $this->register_grab_cursor_controls();
+        /**
+         * Loop Controls
+         */
+        $this->register_loop_controls();
+        /**
+         * Speed & Observer Controls
+         */
+        $this->register_speed_observer_controls();
         $this->end_controls_section();
         /**
          * Reveal Effects
@@ -459,7 +375,7 @@ class Pacific extends Widget_Base
         ],
         ] );
         $this->add_control( 'meta_hover_color', [
-            'label'     => esc_html__( 'Hover Color', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Author Hover Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
             '{{WRAPPER}} .bdt-pacific-slider .bdt-meta-box .bdt-author-wrap  a:hover' => 'color: {{VALUE}};',
@@ -708,7 +624,7 @@ class Pacific extends Widget_Base
             'tab'   => Controls_Manager::TAB_STYLE,
         ] );
         $this->add_control( 'modal_heading', [
-            'label' => __( 'M O D A L', 'bdthemes-prime-slider' ),
+            'label' => __( 'MODAL', 'bdthemes-prime-slider' ),
             'type'  => Controls_Manager::HEADING,
         ] );
         $this->add_control( 'modal_cross_color', [
@@ -783,7 +699,7 @@ class Pacific extends Widget_Base
             'selector' => '.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-text',
         ] );
         $this->add_control( 'modal_image_heading', [
-            'label'     => __( 'I M A G E', 'bdthemes-prime-slider' ),
+            'label'     => __( 'IMAGE', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::HEADING,
             'separator' => 'before',
         ] );
@@ -805,7 +721,6 @@ class Pacific extends Widget_Base
             'selector' => '.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-background-cover',
         ] );
         $this->end_controls_section();
-        //Navigation Css
     }
     
     public function query_posts()
@@ -857,11 +772,11 @@ class Pacific extends Widget_Base
         }
         
         ?>
-		<div class="bdt-background-cover" style="background-image: url('<?php 
+			<div class="bdt-background-cover" style="background-image: url('<?php 
         echo  esc_url( $image_src ) ;
         ?>');" bdt-height-viewport>
-		</div>
-	<?php 
+			</div>
+		<?php 
     }
     
     public function render_title()
@@ -929,8 +844,8 @@ class Pacific extends Widget_Base
         }
         $strip_shortcode = $this->get_settings_for_display( 'strip_shortcode' );
         ?>
-		<div class="bdt-text" data-reveal="reveal-active">
-			<?php 
+			<div class="bdt-text" data-reveal="reveal-active">
+				<?php 
         
         if ( has_excerpt() ) {
             the_excerpt();
@@ -939,8 +854,8 @@ class Pacific extends Widget_Base
         }
         
         ?>
-		</div>
-	<?php 
+			</div>
+		<?php 
     }
     
     public function render_category()
@@ -949,12 +864,12 @@ class Pacific extends Widget_Base
             return;
         }
         ?>
-		<div class="bdt-category" data-reveal="reveal-active" data-swiper-parallax="-300" data-swiper-parallax-duration="600">
-			<?php 
+			<div class="bdt-category" data-reveal="reveal-active" data-swiper-parallax="-300" data-swiper-parallax-duration="600">
+				<?php 
         echo  get_the_category_list( ' ' ) ;
         ?>
-		</div>
-	<?php 
+			</div>
+		<?php 
     }
     
     public function render_date()
@@ -964,10 +879,11 @@ class Pacific extends Widget_Base
             return;
         }
         ?>
-		<div class="bdt-date">
-			<i class="ps-wi-calendar" aria-hidden="true"></i>
-			<span>
-				<?php 
+		<div class="bdt-flex bdt-flex-middle">
+			<div class="bdt-date">
+				<i class="ps-wi-calendar" aria-hidden="true"></i>
+				<span>
+					<?php 
         
         if ( $settings['human_diff_time'] == 'yes' ) {
             echo  prime_slider_post_time_diff( ( $settings['human_diff_time_short'] == 'yes' ? 'short' : '' ) ) ;
@@ -976,9 +892,9 @@ class Pacific extends Widget_Base
         }
         
         ?>
-			</span>
-		</div>
-		<?php 
+				</span>
+			</div>
+			<?php 
         
         if ( $settings['show_time'] ) {
             ?>
@@ -988,12 +904,12 @@ class Pacific extends Widget_Base
             echo  get_the_time() ;
             ?>
 			</div>
-		<?php 
+			<?php 
         }
         
         ?>
-
-	<?php 
+		</div>
+		<?php 
     }
     
     public function render_author()
@@ -1002,17 +918,17 @@ class Pacific extends Widget_Base
             return;
         }
         ?>
-		<div class="bdt-author-wrap">
-			<i class="ps-wi-user-circle-o" aria-hidden="true"></i>
-			<a href="<?php 
+			<div class="bdt-author-wrap">
+				<i class="ps-wi-user-circle-o" aria-hidden="true"></i>
+				<a href="<?php 
         echo  get_author_posts_url( get_the_author_meta( 'ID' ) ) ;
         ?>">
-				<?php 
+					<?php 
         echo  get_the_author() ;
         ?>
-			</a>
-		</div>
-	<?php 
+				</a>
+			</div>
+		<?php 
     }
     
     protected function render_header()
@@ -1042,7 +958,7 @@ class Pacific extends Widget_Base
         ] : false ),
             "loop"                  => ( $settings["loop"] == "yes" ? true : false ),
             "speed"                 => $settings["speed"]["size"],
-            "pauseOnHover"          => ( "yes" == $settings["pause_on_hover"] ? true : false ),
+            "pauseOnHover"          => ( "yes" == $settings["pauseonhover"] ? true : false ),
             "slidesPerView"         => ( isset( $settings["columns_mobile"] ) ? (int) $settings["columns_mobile"] : 1 ),
             "slidesPerGroup"        => ( isset( $settings["slides_to_scroll_mobile"] ) ? (int) $settings["slides_to_scroll_mobile"] : 1 ),
             "spaceBetween"          => ( !empty($settings["item_gap_mobile"]["size"]) ? $settings["item_gap_mobile"]["size"] : 5 ),
@@ -1097,21 +1013,21 @@ class Pacific extends Widget_Base
     {
         $settings = $this->get_settings_for_display();
         ?>
-					<div class="bdt-navigation-wrap bdt-position-bottom-left reveal-muted">
-						<div class="bdt-navigation-prev">
-							<span class="bdt-n-p-icon  bdt-prev-icon eicon-arrow-left"></span>
-							<span class="bdt-n-p-text bdt-prev"><?php 
+			<div class="bdt-navigation-wrap bdt-position-bottom-left reveal-muted">
+				<div class="bdt-navigation-prev">
+					<span class="bdt-n-p-icon  bdt-prev-icon eicon-arrow-left"></span>
+					<span class="bdt-n-p-text bdt-prev"><?php 
         esc_html_e( 'prev', 'bdthemes-prime-slider' );
         ?></span>
-						</div>
-						<div class="bdt-navigation-next">
-							<span class="bdt-n-p-text bdt-next"><?php 
+				</div>
+				<div class="bdt-navigation-next">
+					<span class="bdt-n-p-text bdt-next"><?php 
         esc_html_e( 'next', 'bdthemes-prime-slider' );
         ?></span>
-							<span class="bdt-n-p-icon bdt-next-icon eicon-arrow-right"></span>
-						</div>
-					</div>
-				<?php 
+					<span class="bdt-n-p-icon bdt-next-icon eicon-arrow-right"></span>
+				</div>
+			</div>
+		<?php 
     }
     
     function render_pagination()
@@ -1121,10 +1037,10 @@ class Pacific extends Widget_Base
             return;
         }
         ?>
-					<div class="bdt-pagi-wrap bdt-position-bottom-right reveal-muted">
-						<div class="swiper-pagination"></div>
-					</div>
-				<?php 
+			<div class="bdt-pagi-wrap bdt-position-bottom-right reveal-muted">
+				<div class="swiper-pagination"></div>
+			</div>
+		<?php 
     }
     
     function render_arrows_fraction()
@@ -1132,44 +1048,44 @@ class Pacific extends Widget_Base
         $settings = $this->get_settings_for_display();
         $hide_arrow_on_mobile = ( $settings['hide_arrow_on_mobile'] ? 'bdt-visible@m' : '' );
         ?>
-					<div class="reveal-muted bdt-position-z-index bdt-position-<?php 
+			<div class="reveal-muted bdt-position-z-index bdt-position-<?php 
         echo  esc_html( $settings['arrows_fraction_position'] ) ;
         ?>">
-						<div class="bdt-arrows-fraction-container bdt-slidenav-container ">
+				<div class="bdt-arrows-fraction-container bdt-slidenav-container ">
 
-							<div class="bdt-flex bdt-flex-middle">
-								<div class="<?php 
+					<div class="bdt-flex bdt-flex-middle">
+						<div class="<?php 
         echo  esc_html( $hide_arrow_on_mobile ) ;
         ?>">
-									<a href="" class="bdt-navigation-prev">
-										<i class="ps-wi-arrow-left-<?php 
+							<a href="" class="bdt-navigation-prev">
+								<i class="ps-wi-arrow-left-<?php 
         echo  esc_html( $settings['nav_arrows_icon'] ) ;
         ?>" aria-hidden="true"></i>
-									</a>
-								</div>
+							</a>
+						</div>
 
-								<?php 
+						<?php 
         if ( 'center' !== $settings['arrows_fraction_position'] ) {
             ?>
-									<div class="swiper-pagination"></div>
-								<?php 
+							<div class="swiper-pagination"></div>
+						<?php 
         }
         ?>
 
-								<div class="<?php 
+						<div class="<?php 
         echo  esc_html( $hide_arrow_on_mobile ) ;
         ?>">
-									<a href="" class="bdt-navigation-next">
-										<i class="ps-wi-arrow-right-<?php 
+							<a href="" class="bdt-navigation-next">
+								<i class="ps-wi-arrow-right-<?php 
         echo  esc_html( $settings['nav_arrows_icon'] ) ;
         ?>" aria-hidden="true"></i>
-									</a>
-								</div>
-
-							</div>
+							</a>
 						</div>
+
 					</div>
-				<?php 
+				</div>
+			</div>
+		<?php 
     }
     
     function render_footer()
@@ -1185,15 +1101,12 @@ class Pacific extends Widget_Base
 
 		</div>
 		</div>
-	<?php 
+		<?php 
     }
     
     public function render_slider_item( $post_id, $image_size, $excerpt_length )
     {
         $settings = $this->get_settings_for_display();
-        // if ('yes' == $settings['global_link']) {
-        // 	$this->add_render_attribute('slider-item', 'onclick', "window.open('" . esc_url(get_permalink()) . "', '_self')", true);
-        // }
         $this->add_render_attribute(
             'slider-item',
             'class',
@@ -1283,7 +1196,7 @@ class Pacific extends Widget_Base
 			</div>
 		</div>
 
-	<?php 
+		<?php 
     }
     
     public function render()
@@ -1294,8 +1207,8 @@ class Pacific extends Widget_Base
             return;
         }
         ?>
-				<div class="bdt-prime-slider">
-				<?php 
+		<div class="bdt-prime-slider">
+		<?php 
         $this->render_header();
         while ( $wp_query->have_posts() ) {
             $wp_query->the_post();
@@ -1304,8 +1217,8 @@ class Pacific extends Widget_Base
         }
         $this->render_footer();
         ?>
-				</div>
-				<?php 
+		</div>
+		<?php 
         wp_reset_postdata();
     }
 

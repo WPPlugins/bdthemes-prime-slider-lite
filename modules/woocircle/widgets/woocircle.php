@@ -100,66 +100,30 @@ class Woocircle extends Widget_Base {
 			]
 		);
 
-		$this->add_group_control(
-			Group_Control_Image_Size::get_type(),
-			[
-				'name'         => 'thumbnail_size',
-				'label'        => esc_html__('Image Size', 'bdthemes-prime-slider'),
-				'exclude'      => ['custom'],
-				'default'      => 'medium',
-			]
-		);
+		/**
+		* Thumbnail Size Controls
+		*/
+		$this->register_thumbnail_size_controls();
 
-		$this->add_control(
-			'show_title',
-			[
-				'label'   => esc_html__('Show Title', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-				'separator'	=> 'before',
-			]
-		);
+		/**
+		* Show Title Controls
+		*/
+		$this->register_show_title_controls();
 
-		$this->add_control(
-			'title_html_tag',
-			[
-				'label'   => __('Title HTML Tag', 'bdthemes-prime-slider') . BDTPS_PC,
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h1',
-				'options' => prime_slider_title_tags(),
-				'condition' => [
-					'show_title' => 'yes'
-				]
-			]
-		);
+		/**
+		* Show Excerpt Controls
+		*/
+		$this->register_show_excerpt_controls();
 
-		$this->add_control(
-			'show_excerpt',
-			[
-				'label'     => esc_html__('Show Excerpt', 'bdthemes-prime-slider'),
-				'type'      => Controls_Manager::SWITCHER,
-				'default'   => 'yes',
-				'separator' => 'before',
-			]
-		);
+		/**
+		 * Show Price Controls
+		 */
+		$this->register_show_price_controls();
 
-		$this->add_control(
-			'show_price',
-			[
-				'label'   => __('Price', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
-
-		$this->add_control(
-			'show_cart',
-			[
-				'label'   => __('Add to Cart', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
+		/**
+		 * Show Cart Controls
+		 */
+		$this->register_show_cart_controls();
 
 		$this->end_controls_section();
 
@@ -1272,7 +1236,7 @@ class Woocircle extends Widget_Base {
 			]
 		);
 
-?>
+		?>
 		<div class="bdt-prime-slider">
 			<div <?php $this->print_render_attribute_string('slider'); ?>>
 				<div <?php $this->print_render_attribute_string('elastic-slider'); ?>>
@@ -1287,24 +1251,24 @@ class Woocircle extends Widget_Base {
 				</div>
 			</div>
 		</div>
-	<?php
-			}
+		<?php
+	}
 
-			public function render_item_content() {
-				$settings = $this->get_settings_for_display();
+	public function render_item_content() {
+		$settings = $this->get_settings_for_display();
 
-				$placeholder_image_src = Utils::get_placeholder_image_src();
-				$image_src = Group_Control_Image_Size::get_attachment_image_src(get_post_thumbnail_id(), 'thumbnail_size', $settings);
+		$placeholder_image_src = Utils::get_placeholder_image_src();
+		$image_src = Group_Control_Image_Size::get_attachment_image_src(get_post_thumbnail_id(), 'thumbnail_size', $settings);
 
-				if ($image_src) {
-					$image_final_src = $image_src;
-				} elseif ($placeholder_image_src) {
-					$image_final_src = $placeholder_image_src;
-				} else {
-					return;
-				}
+		if ($image_src) {
+			$image_final_src = $image_src;
+		} elseif ($placeholder_image_src) {
+			$image_final_src = $placeholder_image_src;
+		} else {
+			return;
+		}
 
-	?>
+		?>
 		<div class="bdt-elastic-slide-item">
 			<div class="bdt-elastic-slide-content">
 
@@ -1359,23 +1323,23 @@ class Woocircle extends Widget_Base {
 				</div>
 			</div>
 		</div>
-<?php
-			}
+		<?php
+	}
 
-			public function render_slides_loop() {
+	public function render_slides_loop() {
 
-				$wp_query = $this->render_query();
-				while ($wp_query->have_posts()) : $wp_query->the_post();
+		$wp_query = $this->render_query();
+		while ($wp_query->have_posts()) : $wp_query->the_post();
 
-					$this->render_item_content();
+			$this->render_item_content();
 
-				endwhile;
-				wp_reset_postdata();
-			}
+		endwhile;
+		wp_reset_postdata();
+	}
 
-			public function render() {
-				$this->render_header();
-				$this->render_slides_loop();
-				$this->render_footer();
-			}
-		}
+	public function render() {
+		$this->render_header();
+		$this->render_slides_loop();
+		$this->render_footer();
+	}
+}

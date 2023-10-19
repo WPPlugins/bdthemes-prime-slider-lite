@@ -4,14 +4,14 @@
  * Plugin Name: Prime Slider
  * Plugin URI: https://primeslider.pro/
  * Description: Prime Slider is a packed of elementor widget that gives you some awesome header and slider combination for your website.
- * Version: 3.10.0
+ * Version: 3.10.2
  * Author: BdThemes
  * Author URI: https://bdthemes.com/
  * Text Domain: bdthemes-prime-slider
  * Domain Path: /languages
  * License: GPL3
  * Elementor requires at least: 3.0.0
- * Elementor tested up to: 3.16.4
+ * Elementor tested up to: 3.16.5
  *
  */
 
@@ -57,7 +57,7 @@ if ( function_exists( 'bdt_ps' ) ) {
     }
     
     // Some pre define value for easy use
-    define( 'BDTPS_VER', '3.10.0' );
+    define( 'BDTPS_VER', '3.10.2' );
     define( 'BDTPS__FILE__', __FILE__ );
     // Helper function here
     include dirname( __FILE__ ) . '/includes/helper.php';

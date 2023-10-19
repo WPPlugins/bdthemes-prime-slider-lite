@@ -3,13 +3,13 @@ Contributors: bdthemes, selimmw, mohammaadfarid, bdkoder, abutalib, maudud, soha
 Donate link: http://bdthemes.com/
 Tags: elementor, prime slider, modern slider, slider addons, elementor addons, dynamic slider, woocommerce slider, multiscroll
 Requires at least: 5.0.0
-Tested up to: 6.3.1
+Tested up to: 6.3.2
 Requires PHP: 5.6.42
-Stable tag: 3.10.0
+Stable tag: 3.10.2
 License: GPL3
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Elementor requires at least: 3.0.0
-Elementor tested up to: 3.16.4
+Elementor tested up to: 3.16.5
 
 Best Addon for Elementor WordPress Plugin with 50+ Awesome slider design that you can use your modern website with elementor website builder.
 
@@ -52,7 +52,7 @@ In search of an all-in-one plugin for creating a slider for a WordPress website?
 
 == Free Core Widgets for Lifetime 🔥 ==
 
-0. **[Blog - Base](https://primeslider.pro/demo/blog-page/)** - Blog base makes the most profound layout to display your blog posts on any modern WordPress blogging website. The slider offers a eye-catchy post interface combined with accent colors to bring the most out of the whole layout
+0. **[Blog - Base](https://primeslider.pro/demo/blog-base/)** - Blog base makes the most profound layout to display your blog posts on any modern WordPress blogging website. The slider offers a eye-catchy post interface combined with accent colors to bring the most out of the whole layout
 0. **[Coral - Skin](https://primeslider.pro/demo/blog-skin-coral/)** - Part of Blog slider, the Coral skin boosts the slider navigations by adding thumb post module along with scroll down button to jump to the designated section in one click. Enjoy modern blog interfaces with lavish background images
 0. **[Crelly - Skin](https://primeslider.pro/demo/general-skin-crelly/)** - As a part of General Base slider, Crelly combines fluid color swatches with a wide canvas to bring out the inner beauty of your posts. The slider has heightened social share buttons, adding more impact on social engagements
 0. **[Dragon](https://primeslider.pro/demo/dragon/)** - Dragon is a charming WordPress slider plugin for displaying posts, products, services on your landing page with an exquisite interface made to perform beyond your expectations. Comes with animations and smart navigation
@@ -194,6 +194,30 @@ https://youtu.be/XjFiW5rFrac
 
 
 == Changelog ==
+
+= 3.10.2 [14th October 2023] =
+
+* Added: Layout style option added in fortune widget
+* Fixed: Viewport height issue fixed
+* Fixed: Avatar widget z-index issue fixed
+
+= 3.10.1 [7th October 2023] =
+
+* Added: Title text stroke added in storker widget
+* Added: Title text stroke & text shadow options added in sniper widget
+* Added: Navigation arrows icon option added in fiestar widget
+* Added: Scroll button Space Between option added in blog widget
+* Added: Title text stroke added in fiestar widget
+* Added: Thumbs active & title padding option added in flogia widget
+* Added: Arrows hover color added in reveal widget
+* Fixed: Deprecated warning fixed
+* Fixed: Thumbs title issue fixed in knily widget
+* Fixed: Pagination issue fixed in isolate & sequester widgets
+* Fixed: Read more radius issue fixed in rubix widget
+* Fixed: Text spacing, button overflow issue fixed in blog widget
+* Fixed: Thumbs height issue fixed in flogia widget
+* Fixed: Avatar radius & meta align issue fixed in fluent widget
+* Fixed: Slice skin responsive issue fixed
 
 = 3.10.0 [24th September 2023] =
 

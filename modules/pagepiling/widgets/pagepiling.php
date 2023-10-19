@@ -63,76 +63,30 @@ class Pagepiling extends Widget_Base {
 
 		$repeater = new Repeater();
 
-		$repeater->add_control(
-			'sub_title',
-			[
-				'label'       => esc_html__('Sub Title', 'bdthemes-prime-slider'),
-				'default'     => esc_html__('This is a label'),
-				'type'        => Controls_Manager::TEXT,
-				'label_block' => true,
-				'dynamic'     => ['active' => true],
-			]
-		);
+		/**
+         * Repeater Sub Title Controls
+         */
+        $this->register_repeater_sub_title_controls($repeater);
 
-		$repeater->add_control(
-			'title',
-			[
-				'label'       => esc_html__('Title', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__('Slide Title', 'bdthemes-prime-slider'),
-				'label_block' => true,
-				'dynamic'     => ['active' => true],
-			]
-		);
+		/**
+         * Repeater Title Controls
+         */
+        $this->register_repeater_title_controls($repeater);
 
-		$repeater->add_control(
-			'title_link',
-			[
-				'label'         => esc_html__('Title Link', 'bdthemes-prime-slider') . BDTPS_PC,
-				'type'          => Controls_Manager::URL,
-				'default'       => ['url' => ''],
-				'show_external' => false,
-				'dynamic'       => ['active' => true],
-				'condition'     => [
-					'title!' => ''
-				]
-			]
-		);
+		/**
+         * Repeater Title Link Controls
+         */
+        $this->register_repeater_title_link_controls($repeater);
 
-		$repeater->add_control(
-			'slide_button_text',
-			[
-				'label'       => esc_html__('Button Text', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__('Show Project', 'bdthemes-prime-slider'),
-				'label_block' => true,
-				'dynamic'     => ['active' => true],
-			]
-		);
+		/**
+         * Repeater Button Text & Link Controls
+         */
+        $this->register_repeater_button_text_link_controls($repeater);
 
-		$repeater->add_control(
-			'button_link',
-			[
-				'label'         => esc_html__('Button Link', 'bdthemes-prime-slider'),
-				'type'          => Controls_Manager::URL,
-				'default'       => ['url' => ''],
-				'dynamic'       => ['active' => true],
-				'condition'     => [
-					'title!' => '',
-				]
-			]
-		);
-
-		$repeater->add_control(
-			'excerpt',
-			[
-				'label'       => esc_html__('Excerpt', 'bdthemes-prime-slider'),
-				'type'        => Controls_Manager::WYSIWYG,
-				'default'     => esc_html__('Sed ut perspiciatis unde omnis iste natus error sit voluptatem, totam rem aperiam, eaque ipsa quae ab illo inventore et quasi architecto beatae vitae dicta sunt explicabo.', 'bdthemes-prime-slider'),
-				'label_block' => true,
-				'dynamic'     => ['active' => true],
-			]
-		);
+		/**
+         * Repeater Excerpt Controls
+         */
+        $this->register_repeater_excerpt_controls($repeater);
 
 		$repeater->add_control(
 			'slide_image',
@@ -200,41 +154,25 @@ class Pagepiling extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'show_title',
-			[
-				'label'   => esc_html__('Show Title', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
+		/**
+		* Show Title Controls
+		*/
+		$this->register_show_title_controls();
 
-		$this->add_control(
-			'show_sub_title',
-			[
-				'label'   => esc_html__('Show Sub Title', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
+		/**
+		* Show Sub Title Controls
+		*/
+		$this->register_show_sub_title_controls();
 
-		$this->add_control(
-			'show_button_text',
-			[
-				'label'   => esc_html__('Show Button', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
+		/**
+		* Show Button Text Controls
+		*/
+		$this->register_show_button_text_controls();
 
-		$this->add_control(
-			'show_excerpt',
-			[
-				'label'   => esc_html__('Show Excerpt', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
+		/**
+		* Show Excerpt Controls
+		*/
+		$this->register_show_excerpt_controls();
 
 		$this->add_control(
 			'show_play_button',
@@ -245,38 +183,15 @@ class Pagepiling extends Widget_Base {
 			]
 		);
 
-		$this->add_control(
-			'show_social_icon',
-			[
-				'label'   => esc_html__('Show Social Icon', 'bdthemes-prime-slider'),
-				'type'    => Controls_Manager::SWITCHER,
-				'default' => 'yes',
-			]
-		);
+		/**
+         * Show social links Controls
+         */
+        $this->register_show_social_link_controls();
 
-		$this->add_control(
-			'title_html_tag',
-			[
-				'label'   => __( 'Title HTML Tag', 'bdthemes-element-pack' ) . BDTPS_PC,
-				'type'    => Controls_Manager::SELECT,
-				'default' => 'h1',
-				'options' => prime_slider_title_tags(),
-				'condition' => [
-					'show_title' => 'yes'
-				]
-			]
-		);
-
-		$this->add_group_control(
-			Group_Control_Image_Size::get_type(),
-			[
-				'name'         => 'thumbnail_size',
-				'label'        => esc_html__( 'Image Size', 'bdthemes-element-pack' ),
-				'exclude'      => [ 'custom' ],
-				'default'      => 'full',
-				'prefix_class' => 'bdt-pagepiling-slider--thumbnail-size-',
-			]
-		);
+		/**
+		* Thumbnail Size Controls
+		*/
+		$this->register_thumbnail_size_controls();
 
 		//Global background settings Controls
         $this->register_background_settings('.bdt-pagepiling-slider .pp-section');
@@ -523,18 +438,6 @@ class Pagepiling extends Widget_Base {
 			]
 		);
 
-		// $this->add_control(
-		// 	'show_text_stroke',
-		// 	[
-		// 		'label'   => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_NC,
-		// 		'type'    => Controls_Manager::SWITCHER,
-		// 		'prefix_class' => 'bdt-text-stroke--',
-		// 		'condition' => [
-		// 			'show_title' => ['yes'],
-		// 		],
-		// 	]
-		// );
-
 		$this->add_control(
 			'title_color',
 			[
@@ -641,7 +544,7 @@ class Pagepiling extends Widget_Base {
 				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
-					'{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-sub-title h4' => 'color: {{VALUE}};',
+					'{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-sub-title .bdt-sub-title-tag' => 'color: {{VALUE}};',
 				],
 			]
 		);
@@ -651,7 +554,7 @@ class Pagepiling extends Widget_Base {
 			[
 				'name'     => 'sub_title_typography',
 				'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
-				'selector' => '{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-sub-title h4',
+				'selector' => '{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-sub-title .bdt-sub-title-tag',
 			]
 		);
 
@@ -667,7 +570,7 @@ class Pagepiling extends Widget_Base {
 					],
 				],
 				'selectors' => [
-					'{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-sub-title h4' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+					'{{WRAPPER}} .bdt-pagepiling-slider .bdt-prime-slider-content .bdt-sub-title .bdt-sub-title-tag' => 'margin-bottom: {{SIZE}}{{UNIT}};',
 				],
 				'condition' => [
 					'show_sub_title' => ['yes'],
@@ -1218,7 +1121,6 @@ class Pagepiling extends Widget_Base {
 
 		$this->end_controls_section();
 
-
 	}
 
 	public function render_social_link($class = []) {
@@ -1327,9 +1229,9 @@ class Pagepiling extends Widget_Base {
 
 			<?php if ($slide_content['sub_title'] && ('yes' == $settings['show_sub_title'])) : ?>
 				<div class="bdt-sub-title">
-					<h4 data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0">
+					<<?php echo Utils::get_valid_html_tag($settings['sub_title_html_tag']); ?> class="bdt-sub-title-tag" data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0">
 						<?php echo wp_kses_post($slide_content['sub_title']); ?>
-					</h4>
+					</<?php echo Utils::get_valid_html_tag($settings['sub_title_html_tag']); ?>>
 				</div>
 			<?php endif; ?>
 
@@ -1413,5 +1315,4 @@ class Pagepiling extends Widget_Base {
 		</div>
 		<?php
 	}
-
 }

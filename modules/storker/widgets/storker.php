@@ -9,6 +9,7 @@ use  Elementor\Group_Control_Box_Shadow ;
 use  Elementor\Group_Control_Image_Size ;
 use  Elementor\Group_Control_Typography ;
 use  Elementor\Group_Control_Text_Shadow ;
+use  Elementor\Group_Control_Text_Stroke ;
 use  Elementor\Widget_Base ;
 use  Elementor\Plugin ;
 use  PrimeSlider\Traits\Global_Widget_Controls ;
@@ -146,13 +147,10 @@ class Storker extends Widget_Base
             '{{WRAPPER}} .bdt-prime-slider-storker .bdt-storker-content' => 'text-align: {{VALUE}};',
         ],
         ] );
-        $this->add_group_control( Group_Control_Image_Size::get_type(), [
-            'name'      => 'primary_thumbnail',
-            'label'     => esc_html__( 'Image Size', 'bdthemes-prime-slider' ),
-            'exclude'   => [ 'custom' ],
-            'default'   => 'full',
-            'separator' => 'before',
-        ] );
+        /**
+         * Primary Thumbnail Controls
+         */
+        $this->register_primary_thumbnail_controls();
         //Global background settings Controls
         $this->register_background_settings( '.bdt-prime-slider-storker .bdt-image-wrap .bdt-storker-img' );
         $this->end_controls_section();
@@ -170,129 +168,46 @@ class Storker extends Widget_Base
         $this->start_controls_section( 'section_additional_settings', [
             'label' => esc_html__( 'Additional Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'show_title', [
-            'label'     => esc_html__( 'Show Title', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'title_tags', [
-            'label'     => __( 'Title HTML Tag', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'      => Controls_Manager::SELECT,
-            'options'   => prime_slider_title_tags(),
-            'default'   => 'h3',
-            'condition' => [
-            'show_title' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_excerpt', [
-            'label'     => __( 'Show Text', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'excerpt_length', [
-            'label'       => __( 'Text Limit', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'description' => esc_html__( 'It\'s just work for main content, but not working with excerpt. If you set 0 so you will get full main content.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::NUMBER,
-            'default'     => 30,
-            'condition'   => [
-            'show_excerpt' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'strip_shortcode', [
-            'label'     => esc_html__( 'Strip Shortcode', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            'show_excerpt' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_category', [
-            'label'     => esc_html__( 'Show Category', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'show_author', [
-            'label'     => esc_html__( 'Show Author', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'meta_separator', [
-            'label'       => __( 'Separator', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'        => Controls_Manager::TEXT,
-            'default'     => '//',
-            'label_block' => false,
-        ] );
-        $this->add_control( 'show_date', [
-            'label'   => esc_html__( 'Date', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'human_diff_time', [
-            'label'     => esc_html__( 'Human Different Time', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'show_date' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'human_diff_time_short', [
-            'label'       => esc_html__( 'Time Short Format', 'bdthemes-prime-slider' ),
-            'description' => esc_html__( 'This will work for Hours, Minute and Seconds', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SWITCHER,
-            'condition'   => [
-            'human_diff_time' => 'yes',
-            'show_date'       => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_time', [
-            'label'     => esc_html__( 'Show Time', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            'human_diff_time' => '',
-            'show_date'       => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_button', [
-            'label'     => esc_html__( 'Show Button', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
-        $this->add_control( 'button_text', [
-            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'        => Controls_Manager::TEXT,
-            'placeholder' => esc_html__( 'More Details', 'bdthemes-prime-slider' ),
-            'default'     => esc_html__( 'More Details', 'bdthemes-prime-slider' ),
-            'label_block' => false,
-        ] );
+        /**
+         * Show title & title tags controls
+         */
+        $this->register_show_title_and_title_tags_controls();
+        /**
+         * Show Post Excerpt Controls
+         */
+        $this->register_show_post_excerpt_controls();
+        /**
+         * Show Category Controls
+         */
+        $this->register_show_category_controls();
+        /**
+         * Show Author Controls
+         */
+        $this->register_show_author_controls();
+        /**
+         * Meta Separator Controls
+         */
+        $this->register_meta_separator_controls();
+        /**
+         * Show date & human diff time Controls
+         */
+        $this->register_show_date_and_human_diff_time_controls();
+        /**
+         * Show button & button text controls
+         */
+        $this->register_show_button_and_button_text_controls();
         $this->end_controls_section();
         $this->start_controls_section( 'section_slider_settings', [
             'label' => __( 'Slider Settings', 'bdthemes-prime-slider' ),
         ] );
-        $this->add_control( 'autoplay', [
-            'label'   => __( 'Autoplay', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'autoplay_speed', [
-            'label'     => esc_html__( 'Autoplay Speed', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::NUMBER,
-            'default'   => 5000,
-            'condition' => [
-            'autoplay' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'pauseonhover', [
-            'label' => esc_html__( 'Pause on Hover', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
-        $this->add_control( 'grab_cursor', [
-            'label' => __( 'Grab Cursor', 'bdthemes-prime-slider' ),
-            'type'  => Controls_Manager::SWITCHER,
-        ] );
+        /**
+         * Autoplay Controls
+         */
+        $this->register_autoplay_controls();
+        /**
+         * Grab Cursor Controls
+         */
+        $this->register_grab_cursor_controls();
         $this->add_control( 'loop', [
             'label'     => __( 'Loop', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::SWITCHER,
@@ -314,25 +229,10 @@ class Storker extends Widget_Base
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
-        $this->add_control( 'speed', [
-            'label'   => __( 'Animation Speed (ms)', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SLIDER,
-            'default' => [
-            'size' => 500,
-        ],
-            'range'   => [
-            'px' => [
-            'min'  => 100,
-            'max'  => 5000,
-            'step' => 50,
-        ],
-        ],
-        ] );
-        $this->add_control( 'observer', [
-            'label'       => __( 'Observer', 'bdthemes-prime-slider' ),
-            'description' => __( 'When you use carousel in any hidden place (in tabs, accordion etc) keep it yes.', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::SWITCHER,
-        ] );
+        /**
+         * Speed & Observer Controls
+         */
+        $this->register_speed_observer_controls();
         /**
          * Swiper Effects global controls
          */
@@ -398,12 +298,10 @@ class Storker extends Widget_Base
             'swiper_effect' => 'creative',
         ],
         ] );
-        $this->add_control( 'show_navigation_dots', [
-            'label'     => __( 'Show Navigation Dots', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'separator' => 'before',
-        ] );
+        /**
+         * Show Pagination Controls
+         */
+        $this->register_show_pagination_controls();
         $this->end_controls_section();
         /**
          * Reveal Effects
@@ -420,6 +318,7 @@ class Storker extends Widget_Base
             'name'           => 'item_adv_overlay_color',
             'label'          => esc_html__( 'Overlay Color', 'bdthemes-prime-slider' ),
             'types'          => [ 'classic', 'gradient' ],
+            'exclude'        => [ 'image' ],
             'fields_options' => [
             'background' => [
             'label'   => esc_html__( 'Overlay', 'bdthemes-prime-slider' ) . BDTPS_NC,
@@ -459,14 +358,14 @@ class Storker extends Widget_Base
             'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider-storker .bdt-storker-title a' => 'color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-prime-slider-storker .bdt-title a' => 'color: {{VALUE}};',
         ],
         ] );
         $this->add_control( 'title_hover_color', [
             'label'     => esc_html__( 'Hover Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider-storker .bdt-storker-title a:hover' => 'color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-prime-slider-storker .bdt-title a:hover' => 'color: {{VALUE}};',
         ],
         ] );
         $this->add_responsive_control( 'title_spacing', [
@@ -479,18 +378,24 @@ class Storker extends Widget_Base
         ],
         ],
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider-storker .bdt-storker-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
+            '{{WRAPPER}} .bdt-prime-slider-storker .bdt-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
         ],
         ] );
         $this->add_group_control( Group_Control_Typography::get_type(), [
             'name'     => 'title_typography',
             'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
-            'selector' => '{{WRAPPER}} .bdt-prime-slider-storker .bdt-storker-title',
+            'selector' => '{{WRAPPER}} .bdt-prime-slider-storker .bdt-title',
         ] );
         $this->add_group_control( Group_Control_Text_Shadow::get_type(), [
             'name'     => 'title_text_shadow',
             'label'    => __( 'Text Shadow', 'bdthemes-prime-slider' ),
-            'selector' => '{{WRAPPER}} .bdt-prime-slider-storker .bdt-storker-title a',
+            'selector' => '{{WRAPPER}} .bdt-prime-slider-storker .bdt-title a',
+        ] );
+        //text stroke control
+        $this->add_group_control( Group_Control_Text_Stroke::get_type(), [
+            'name'     => 'title_text_stroke',
+            'label'    => __( 'Text Stroke', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'selector' => '{{WRAPPER}} .bdt-prime-slider-storker .bdt-title',
         ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_style_text', [
@@ -846,13 +751,13 @@ class Storker extends Widget_Base
             'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-storker-thumbs .bdt-storker-title a' => 'color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-storker-thumbs .bdt-title a' => 'color: {{VALUE}};',
         ],
         ] );
         $this->add_group_control( Group_Control_Typography::get_type(), [
             'name'     => 'thumb_title_typography',
             'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
-            'selector' => '{{WRAPPER}} .bdt-storker-thumbs .bdt-storker-title',
+            'selector' => '{{WRAPPER}} .bdt-storker-thumbs .bdt-title',
         ] );
         $this->add_control( 'thumb_arrow_heading', [
             'label'     => esc_html__( 'A R R O W S', 'bdthemes-prime-slider' ),
@@ -917,7 +822,7 @@ class Storker extends Widget_Base
             'label'     => esc_html__( 'Title Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-storker-thumbs .bdt-item:hover .bdt-storker-title a' => 'color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-storker-thumbs .bdt-item:hover .bdt-title a' => 'color: {{VALUE}};',
         ],
             'separator' => 'before',
         ] );
@@ -977,7 +882,7 @@ class Storker extends Widget_Base
             'label'     => esc_html__( 'Title Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-storker-thumbs .bdt-item.swiper-slide-active .bdt-storker-title a' => 'color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-storker-thumbs .bdt-item.swiper-slide-active .bdt-title a' => 'color: {{VALUE}};',
         ],
             'separator' => 'before',
         ] );
@@ -1306,32 +1211,6 @@ class Storker extends Widget_Base
     
     }
     
-    public function render_title()
-    {
-        $settings = $this->get_settings_for_display();
-        if ( !$this->get_settings( 'show_title' ) ) {
-            return;
-        }
-        $this->add_render_attribute(
-            'slider-title',
-            'class',
-            'bdt-storker-title',
-            true
-        );
-        $this->add_render_attribute(
-            'slider-title',
-            'data-reveal',
-            'reveal-active',
-            true
-        );
-        $titleClass = $this->get_render_attribute_string( 'slider-title' );
-        echo  '<' . esc_html( $settings['title_tags'] ) . ' ' . $titleClass . ' >
-                    <a href="' . esc_url( get_permalink() ) . '" title="' . esc_attr( get_the_title() ) . '">
-                        ' . esc_html( get_the_title() ) . '
-                    </a>
-                </' . esc_html( $settings['title_tags'] ) . '>' ;
-    }
-    
     public function render_excerpt( $excerpt_length )
     {
         if ( !$this->get_settings( 'show_excerpt' ) ) {
@@ -1350,7 +1229,7 @@ class Storker extends Widget_Base
         
         ?>
         </div>
-    <?php 
+        <?php 
     }
     
     public function render_category()
@@ -1364,7 +1243,7 @@ class Storker extends Widget_Base
         echo  get_the_category_list( ' ' ) ;
         ?>
         </div>
-    <?php 
+        <?php 
     }
     
     public function render_date()
@@ -1402,7 +1281,7 @@ class Storker extends Widget_Base
         ?>
         </div>
 
-    <?php 
+        <?php 
     }
     
     public function render_author()
@@ -1423,7 +1302,7 @@ class Storker extends Widget_Base
         ?>
             </a>
         </div>
-    <?php 
+        <?php 
     }
     
     public function render_button()
@@ -1444,7 +1323,7 @@ class Storker extends Widget_Base
                 <i class="ps-wi-arrow-right-8" aria-hidden="true"></i>
             </a>
         </div>
-    <?php 
+        <?php 
     }
     
     protected function render_header()
@@ -1528,7 +1407,7 @@ class Storker extends Widget_Base
         ?>
             </div>
         </div>
-    <?php 
+        <?php 
     }
     
     public function render_thumbnav()
@@ -1545,7 +1424,7 @@ class Storker extends Widget_Base
         echo  $this->get_render_attribute_string( 'thumb-item' ) ;
         ?>>
             <div class="bdt-storker-content">
-                <h3 class="bdt-storker-title">
+                <h3 class="bdt-title">
                     <a href="javascript:void(0);"><?php 
         echo  esc_html( get_the_title() ) ;
         ?></a>
@@ -1560,7 +1439,7 @@ class Storker extends Widget_Base
                 </a>
             </div>
         </div>
-    <?php 
+        <?php 
     }
     
     public function render_slider_item( $post_id, $image_size, $excerpt_length )
@@ -1592,7 +1471,7 @@ class Storker extends Widget_Base
             ?>
                     <div data-swiper-parallax-y="-100" data-swiper-parallax-duration="500">
                         <?php 
-            $this->render_title();
+            $this->render_post_title();
             ?>
                     </div>
                 <?php 
@@ -1632,7 +1511,7 @@ class Storker extends Widget_Base
 
             </div>
         </div>
-    <?php 
+        <?php 
     }
     
     public function render()
@@ -1669,7 +1548,7 @@ class Storker extends Widget_Base
             </div>
 
         </div>
-<?php 
+        <?php 
         wp_reset_postdata();
     }
 
