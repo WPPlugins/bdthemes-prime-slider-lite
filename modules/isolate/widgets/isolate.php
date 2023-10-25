@@ -88,6 +88,160 @@ class Isolate extends Widget_Base
     protected function register_controls()
     {
         $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
+        $this->start_controls_section( 'section_content_sliders', [
+            'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
+        ] );
+        $repeater = new Repeater();
+        $repeater->start_controls_tabs( 'tabs_slider_item_content' );
+        $repeater->start_controls_tab( 'tab_slider_content', [
+            'label' => __( 'Content', 'bdthemes-prime-slider' ),
+        ] );
+        /**
+         * Repeater Title Controls
+         */
+        $this->register_repeater_title_controls( $repeater );
+        /**
+         * Repeater Button Text & Link Controls
+         */
+        $this->register_repeater_button_text_link_controls( $repeater );
+        /**
+         * Repeater Image Controls
+         */
+        $this->register_repeater_image_controls( $repeater );
+        $repeater->add_control( 'image_link_type', [
+            'label'       => esc_html__( 'Lightbox/Link', 'bdthemes-element-pack' ),
+            'type'        => Controls_Manager::SELECT,
+            'default'     => 'youtube',
+            'label_block' => true,
+            'options'     => [
+            ''           => esc_html__( 'Selected Image', 'bdthemes-element-pack' ),
+            'website'    => esc_html__( 'Website', 'bdthemes-element-pack' ),
+            'video'      => esc_html__( 'Video', 'bdthemes-element-pack' ),
+            'youtube'    => esc_html__( 'YouTube', 'bdthemes-element-pack' ),
+            'vimeo'      => esc_html__( 'Vimeo', 'bdthemes-element-pack' ),
+            'google-map' => esc_html__( 'Google Map', 'bdthemes-element-pack' ),
+        ],
+        ] );
+        $repeater->add_control( 'image_link_video', [
+            'label'         => __( 'Video Source', 'bdthemes-element-pack' ),
+            'type'          => Controls_Manager::URL,
+            'show_external' => false,
+            'default'       => [
+            'url' => '//clips.vorwaerts-gmbh.de/big_buck_bunny.mp4',
+        ],
+            'placeholder'   => '//example.com/video.mp4',
+            'label_block'   => true,
+            'condition'     => [
+            'image_link_type' => 'video',
+        ],
+            'dynamic'       => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->add_control( 'lightbox_link', [
+            'label'         => __( 'YouTube Source', 'bdthemes-element-pack' ),
+            'type'          => Controls_Manager::URL,
+            'show_external' => false,
+            'default'       => [
+            'url' => 'https://www.youtube.com/watch?v=YE7VzlLtp-4',
+        ],
+            'placeholder'   => 'https://youtube.com/watch?v=xyzxyz',
+            'label_block'   => true,
+            'condition'     => [
+            'image_link_type' => 'youtube',
+        ],
+            'dynamic'       => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->add_control( 'image_link_vimeo', [
+            'label'         => __( 'Vimeo Source', 'bdthemes-element-pack' ),
+            'type'          => Controls_Manager::URL,
+            'show_external' => false,
+            'default'       => [
+            'url' => 'https://vimeo.com/1084537',
+        ],
+            'placeholder'   => 'https://vimeo.com/123123',
+            'label_block'   => true,
+            'condition'     => [
+            'image_link_type' => 'vimeo',
+        ],
+            'dynamic'       => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->add_control( 'image_link_google_map', [
+            'label'         => __( 'Goggle Map Embed URL', 'bdthemes-element-pack' ),
+            'type'          => Controls_Manager::URL,
+            'show_external' => false,
+            'default'       => [
+            'url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4740.819266853735!2d9.99008871708242!3d53.550454675412404!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x3f9d24afe84a0263!2sRathaus!5e0!3m2!1sde!2sde!4v1499675200938',
+        ],
+            'placeholder'   => '//google.com/maps/embed?pb',
+            'label_block'   => true,
+            'condition'     => [
+            'image_link_type' => 'google-map',
+        ],
+            'dynamic'       => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->add_control( 'image_link_website', [
+            'name'          => 'image_link_website',
+            'label'         => esc_html__( 'Custom Link', 'bdthemes-element-pack' ),
+            'type'          => Controls_Manager::URL,
+            'show_external' => false,
+            'condition'     => [
+            'image_link_type' => 'website',
+        ],
+            'dynamic'       => [
+            'active' => true,
+        ],
+        ] );
+        $repeater->end_controls_tab();
+        $repeater->start_controls_tab( 'tab_slider_optional', [
+            'label' => __( 'Optional', 'bdthemes-prime-slider' ),
+        ] );
+        /**
+         * Repeater Sub Title Controls
+         */
+        $this->register_repeater_sub_title_controls( $repeater );
+        /**
+         * Repeater Title Link Controls
+         */
+        $this->register_repeater_title_link_controls( $repeater );
+        /**
+         * Repeater Excerpt Controls
+         */
+        $this->register_repeater_excerpt_controls( $repeater );
+        $repeater->end_controls_tab();
+        $repeater->end_controls_tabs();
+        $this->add_control( 'slides', [
+            'label'       => esc_html__( 'Slider Items', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::REPEATER,
+            'fields'      => $repeater->get_controls(),
+            'default'     => [ [
+            'sub_title' => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'Massive', 'bdthemes-prime-slider' ),
+            'image'     => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-4.svg',
+        ],
+        ], [
+            'sub_title' => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'Vibrant', 'bdthemes-prime-slider' ),
+            'image'     => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-5.svg',
+        ],
+        ], [
+            'sub_title' => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'Wallow', 'bdthemes-prime-slider' ),
+            'image'     => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-6.svg',
+        ],
+        ] ],
+            'title_field' => '{{{ title }}}',
+        ] );
+        $this->end_controls_section();
         $this->start_controls_section( 'section_content_layout', [
             'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),
         ] );
@@ -257,160 +411,6 @@ class Isolate extends Widget_Base
         ],
         ] );
         $this->end_popover();
-        $this->end_controls_section();
-        $this->start_controls_section( 'section_content_sliders', [
-            'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
-        ] );
-        $repeater = new Repeater();
-        $repeater->start_controls_tabs( 'tabs_slider_item_content' );
-        $repeater->start_controls_tab( 'tab_slider_content', [
-            'label' => __( 'Content', 'bdthemes-prime-slider' ),
-        ] );
-        /**
-         * Repeater Title Controls
-         */
-        $this->register_repeater_title_controls( $repeater );
-        /**
-         * Repeater Button Text & Link Controls
-         */
-        $this->register_repeater_button_text_link_controls( $repeater );
-        /**
-         * Repeater Image Controls
-         */
-        $this->register_repeater_image_controls( $repeater );
-        $repeater->add_control( 'image_link_type', [
-            'label'       => esc_html__( 'Lightbox/Link', 'bdthemes-element-pack' ),
-            'type'        => Controls_Manager::SELECT,
-            'default'     => 'youtube',
-            'label_block' => true,
-            'options'     => [
-            ''           => esc_html__( 'Selected Image', 'bdthemes-element-pack' ),
-            'website'    => esc_html__( 'Website', 'bdthemes-element-pack' ),
-            'video'      => esc_html__( 'Video', 'bdthemes-element-pack' ),
-            'youtube'    => esc_html__( 'YouTube', 'bdthemes-element-pack' ),
-            'vimeo'      => esc_html__( 'Vimeo', 'bdthemes-element-pack' ),
-            'google-map' => esc_html__( 'Google Map', 'bdthemes-element-pack' ),
-        ],
-        ] );
-        $repeater->add_control( 'image_link_video', [
-            'label'         => __( 'Video Source', 'bdthemes-element-pack' ),
-            'type'          => Controls_Manager::URL,
-            'show_external' => false,
-            'default'       => [
-            'url' => '//clips.vorwaerts-gmbh.de/big_buck_bunny.mp4',
-        ],
-            'placeholder'   => '//example.com/video.mp4',
-            'label_block'   => true,
-            'condition'     => [
-            'image_link_type' => 'video',
-        ],
-            'dynamic'       => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'lightbox_link', [
-            'label'         => __( 'YouTube Source', 'bdthemes-element-pack' ),
-            'type'          => Controls_Manager::URL,
-            'show_external' => false,
-            'default'       => [
-            'url' => 'https://www.youtube.com/watch?v=YE7VzlLtp-4',
-        ],
-            'placeholder'   => 'https://youtube.com/watch?v=xyzxyz',
-            'label_block'   => true,
-            'condition'     => [
-            'image_link_type' => 'youtube',
-        ],
-            'dynamic'       => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'image_link_vimeo', [
-            'label'         => __( 'Vimeo Source', 'bdthemes-element-pack' ),
-            'type'          => Controls_Manager::URL,
-            'show_external' => false,
-            'default'       => [
-            'url' => 'https://vimeo.com/1084537',
-        ],
-            'placeholder'   => 'https://vimeo.com/123123',
-            'label_block'   => true,
-            'condition'     => [
-            'image_link_type' => 'vimeo',
-        ],
-            'dynamic'       => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'image_link_google_map', [
-            'label'         => __( 'Goggle Map Embed URL', 'bdthemes-element-pack' ),
-            'type'          => Controls_Manager::URL,
-            'show_external' => false,
-            'default'       => [
-            'url' => 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4740.819266853735!2d9.99008871708242!3d53.550454675412404!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x3f9d24afe84a0263!2sRathaus!5e0!3m2!1sde!2sde!4v1499675200938',
-        ],
-            'placeholder'   => '//google.com/maps/embed?pb',
-            'label_block'   => true,
-            'condition'     => [
-            'image_link_type' => 'google-map',
-        ],
-            'dynamic'       => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->add_control( 'image_link_website', [
-            'name'          => 'image_link_website',
-            'label'         => esc_html__( 'Custom Link', 'bdthemes-element-pack' ),
-            'type'          => Controls_Manager::URL,
-            'show_external' => false,
-            'condition'     => [
-            'image_link_type' => 'website',
-        ],
-            'dynamic'       => [
-            'active' => true,
-        ],
-        ] );
-        $repeater->end_controls_tab();
-        $repeater->start_controls_tab( 'tab_slider_optional', [
-            'label' => __( 'Optional', 'bdthemes-prime-slider' ),
-        ] );
-        /**
-         * Repeater Sub Title Controls
-         */
-        $this->register_repeater_sub_title_controls( $repeater );
-        /**
-         * Repeater Title Link Controls
-         */
-        $this->register_repeater_title_link_controls( $repeater );
-        /**
-         * Repeater Excerpt Controls
-         */
-        $this->register_repeater_excerpt_controls( $repeater );
-        $repeater->end_controls_tab();
-        $repeater->end_controls_tabs();
-        $this->add_control( 'slides', [
-            'label'       => esc_html__( 'Slider Items', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::REPEATER,
-            'fields'      => $repeater->get_controls(),
-            'default'     => [ [
-            'sub_title' => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
-            'title'     => esc_html__( 'Massive', 'bdthemes-prime-slider' ),
-            'image'     => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-4.svg',
-        ],
-        ], [
-            'sub_title' => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
-            'title'     => esc_html__( 'Vibrant', 'bdthemes-prime-slider' ),
-            'image'     => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-5.svg',
-        ],
-        ], [
-            'sub_title' => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
-            'title'     => esc_html__( 'Wallow', 'bdthemes-prime-slider' ),
-            'image'     => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-6.svg',
-        ],
-        ] ],
-            'title_field' => '{{{ title }}}',
-        ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_content_social_link', [
             'label'     => __( 'Social Icon', 'bdthemes-prime-slider' ),

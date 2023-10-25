@@ -523,6 +523,13 @@ class Tango extends Widget_Base
             'show_navigation_arrows' => [ 'yes' ],
         ],
         ] );
+        $this->start_controls_tabs( 'tabs_arrows_style' );
+        $this->start_controls_tab( 'tab_arrows_normal', [
+            'label'     => esc_html__( 'Normal', 'bdthemes-prime-slider' ),
+            'condition' => [
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+        ] );
         $this->add_control( 'arrows_color', [
             'label'     => __( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
@@ -533,12 +540,45 @@ class Tango extends Widget_Base
             'show_navigation_arrows' => [ 'yes' ],
         ],
         ] );
-        $this->add_control( 'arrows_hover_color', [
-            'label'     => __( 'Hover Color', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::COLOR,
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-next:hover, {{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-prev:hover' => 'color: {{VALUE}}',
+        $this->add_group_control( Group_Control_Background::get_type(), [
+            'name'      => 'arrows_background_color',
+            'selector'  => '{{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-next, {{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-prev',
+            'condition' => [
+            'show_navigation_arrows' => [ 'yes' ],
         ],
+        ] );
+        $this->add_group_control( Group_Control_Border::get_type(), [
+            'name'      => 'arrows_border',
+            'selector'  => '{{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-next, {{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-prev',
+            'condition' => [
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_responsive_control( 'arrows_border_radius', [
+            'label'      => __( 'Border Radius', 'bdthemes-prime-slider' ),
+            'type'       => Controls_Manager::DIMENSIONS,
+            'size_units' => [ 'px', '%' ],
+            'selectors'  => [
+            '{{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-next, {{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-prev' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+        ],
+            'condition'  => [
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_responsive_control( 'arrows_text_padding', [
+            'label'      => __( 'Padding', 'bdthemes-prime-slider' ),
+            'type'       => Controls_Manager::DIMENSIONS,
+            'size_units' => [ 'px', 'em', '%' ],
+            'selectors'  => [
+            '{{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-next, {{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-prev' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+        ],
+            'condition'  => [
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_group_control( Group_Control_Box_Shadow::get_type(), [
+            'name'      => 'arrows_box_shadow',
+            'selector'  => '{{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-next, {{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-prev',
             'condition' => [
             'show_navigation_arrows' => [ 'yes' ],
         ],
@@ -594,6 +634,43 @@ class Tango extends Widget_Base
             'navigation_center_arrows' => 'yes',
         ],
         ] );
+        $this->end_controls_tab();
+        $this->start_controls_tab( 'tab_arrows_hover', [
+            'label'     => esc_html__( 'Hover', 'bdthemes-prime-slider' ),
+            'condition' => [
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_control( 'arrows_hover_color', [
+            'label'     => __( 'Color', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::COLOR,
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-next:hover, {{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-prev:hover' => 'color: {{VALUE}}',
+        ],
+            'condition' => [
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_group_control( Group_Control_Background::get_type(), [
+            'name'      => 'arrows_background_color_hover',
+            'selector'  => '{{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-next:hover, {{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-prev:hover',
+            'condition' => [
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_control( 'arrows_hover_border_color', [
+            'label'     => __( 'Border Color', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::COLOR,
+            'condition' => [
+            'arrows_border_border!'  => '',
+            'show_navigation_arrows' => [ 'yes' ],
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-next:hover, {{WRAPPER}} .bdt-prime-slider-tango .bdt-navigation-arrows .bdt-navigation-prev:hover' => 'border-color: {{VALUE}};',
+        ],
+        ] );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
         $this->add_control( 'pagination_heading', [
             'label'     => __( 'Pagination', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::HEADING,

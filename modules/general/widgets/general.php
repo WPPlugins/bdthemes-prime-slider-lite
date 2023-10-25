@@ -86,130 +86,6 @@ class General extends Widget_Base
     protected function register_controls()
     {
         $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
-        $this->start_controls_section( 'section_content_layout', [
-            'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),
-        ] );
-        /**
-         * Slider Height Controls
-         */
-        $this->register_slider_height_controls();
-        $this->add_responsive_control( 'content_max_width', [
-            'label'      => esc_html__( 'Content Max Width', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
-            'type'       => Controls_Manager::SLIDER,
-            'size_units' => [ 'px', 'em', '%' ],
-            'range'      => [
-            'px' => [
-            'min' => 100,
-            'max' => 1600,
-        ],
-            '%'  => [
-            'min' => 10,
-            'max' => 100,
-        ],
-        ],
-            'selectors'  => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc' => 'width: {{SIZE}}{{UNIT}};',
-        ],
-            'classes'    => BDTPS_IS_PC,
-        ] );
-        $this->add_responsive_control( 'content_alignment', [
-            'label'     => esc_html__( 'Alignment', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::CHOOSE,
-            'options'   => [
-            'left'   => [
-            'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-text-align-left',
-        ],
-            'center' => [
-            'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-text-align-center',
-        ],
-            'right'  => [
-            'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-text-align-right',
-        ],
-        ],
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content *' => 'text-align: {{VALUE}} !important;',
-        ],
-        ] );
-        /**
-         * Show Sub Title Controls
-         */
-        $this->register_show_sub_title_controls();
-        /**
-         * Show Title Controls
-         */
-        $this->register_show_title_controls();
-        /**
-         * Show Button Text Controls
-         */
-        $this->register_show_button_text_controls();
-        // show button icon control
-        $this->add_control( 'show_button_icon', [
-            'label'     => esc_html__( 'Show Button Icon', 'bdthemes-prime-slider' ) . BDTPS_NC,
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            'show_button_text' => 'yes',
-        ],
-        ] );
-        $this->add_control( 'show_excerpt', [
-            'label'   => esc_html__( 'Show Excerpt', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        $this->add_control( 'show_otherview', [
-            'label'     => esc_html__( 'Show Otherview Text', 'bdthemes-prime-slider' ) . BDTPS_NC,
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            '_skin' => [ 'crelly' ],
-        ],
-        ] );
-        $this->add_control( 'alter_btn_excerpt', [
-            'label'     => esc_html__( 'Alter Button and Excerpt', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
-            'type'      => Controls_Manager::SWITCHER,
-            'condition' => [
-            '_skin' => '',
-        ],
-        ] );
-        $this->add_control( 'show_share_us', [
-            'label'     => esc_html__( 'Show Share Us', 'bdthemes-prime-slider' ) . BDTPS_NC,
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            '_skin' => [ 'crelly' ],
-        ],
-        ] );
-        $this->add_control( 'show_social_icon', [
-            'label'     => esc_html__( 'Show Social Icon', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SWITCHER,
-            'default'   => 'yes',
-            'condition' => [
-            '_skin!' => [ 'slide' ],
-        ],
-        ] );
-        $this->add_control( 'show_scroll_button', [
-            'label'   => esc_html__( 'Show Scroll Button', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
-        ] );
-        /**
-         * Show Navigation Controls
-         */
-        $this->register_show_navigation_controls();
-        /**
-         * Show Pagination Controls
-         */
-        $this->register_show_pagination_controls();
-        /**
-         * Thumbnail Size Controls
-         */
-        $this->register_thumbnail_size_controls();
-        //Global background settings Controls
-        $this->register_background_settings( '.bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' );
-        $this->end_controls_section();
         $this->start_controls_section( 'section_content_sliders', [
             'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
         ] );
@@ -328,6 +204,132 @@ class General extends Widget_Base
             'title_field' => '{{{ title }}}',
         ] );
         $this->end_controls_section();
+        $this->start_controls_section( 'section_content_layout', [
+            'label' => esc_html__( 'Additional Settings', 'bdthemes-prime-slider' ),
+        ] );
+        /**
+         * Slider Height Controls
+         */
+        $this->register_slider_height_controls();
+        $this->add_responsive_control( 'content_max_width', [
+            'label'      => esc_html__( 'Content Max Width', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
+            'type'       => Controls_Manager::SLIDER,
+            'size_units' => [ 'px', 'em', '%' ],
+            'range'      => [
+            'px' => [
+            'min' => 100,
+            'max' => 1600,
+        ],
+            '%'  => [
+            'min' => 10,
+            'max' => 100,
+        ],
+        ],
+            'selectors'  => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc' => 'width: {{SIZE}}{{UNIT}};',
+        ],
+            'classes'    => BDTPS_IS_PC,
+        ] );
+        $this->add_responsive_control( 'content_alignment', [
+            'label'     => esc_html__( 'Alignment', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::CHOOSE,
+            'options'   => [
+            'left'   => [
+            'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
+            'icon'  => 'eicon-text-align-left',
+        ],
+            'center' => [
+            'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
+            'icon'  => 'eicon-text-align-center',
+        ],
+            'right'  => [
+            'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
+            'icon'  => 'eicon-text-align-right',
+        ],
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content *' => 'text-align: {{VALUE}} !important;',
+        ],
+        ] );
+        /**
+         * Show Sub Title Controls
+         */
+        $this->register_show_sub_title_controls();
+        /**
+         * Show Title Controls
+         */
+        $this->register_show_title_controls();
+        /**
+         * Show Button Text Controls
+         */
+        $this->register_show_button_text_controls();
+        // show button icon control
+        $this->add_control( 'show_button_icon', [
+            'label'     => esc_html__( 'Show Button Icon', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'condition' => [
+            'show_button_text' => 'yes',
+        ],
+        ] );
+        $this->add_control( 'show_excerpt', [
+            'label'   => esc_html__( 'Show Excerpt', 'bdthemes-prime-slider' ) . BDTPS_PC,
+            'type'    => Controls_Manager::SWITCHER,
+            'default' => 'yes',
+            'classes' => BDTPS_IS_PC,
+        ] );
+        $this->add_control( 'show_otherview', [
+            'label'     => esc_html__( 'Show Otherview Text', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'condition' => [
+            '_skin' => [ 'crelly' ],
+        ],
+        ] );
+        $this->add_control( 'alter_btn_excerpt', [
+            'label'     => esc_html__( 'Alter Button and Excerpt', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
+            'type'      => Controls_Manager::SWITCHER,
+            'condition' => [
+            '_skin' => '',
+        ],
+            'classes'   => BDTPS_IS_PC,
+        ] );
+        $this->add_control( 'show_share_us', [
+            'label'     => esc_html__( 'Show Share Us', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'condition' => [
+            '_skin' => [ 'crelly' ],
+        ],
+        ] );
+        $this->add_control( 'show_social_icon', [
+            'label'     => esc_html__( 'Show Social Icon', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'condition' => [
+            '_skin!' => [ 'slide' ],
+        ],
+        ] );
+        $this->add_control( 'show_scroll_button', [
+            'label'   => esc_html__( 'Show Scroll Button', 'bdthemes-prime-slider' ),
+            'type'    => Controls_Manager::SWITCHER,
+            'default' => 'yes',
+        ] );
+        /**
+         * Show Navigation Controls
+         */
+        $this->register_show_navigation_controls();
+        /**
+         * Show Pagination Controls
+         */
+        $this->register_show_pagination_controls();
+        /**
+         * Thumbnail Size Controls
+         */
+        $this->register_thumbnail_size_controls();
+        //Global background settings Controls
+        $this->register_background_settings( '.bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' );
+        $this->end_controls_section();
         $this->start_controls_section( 'section_content_social_link', [
             'label'     => __( 'Social Icon', 'bdthemes-prime-slider' ),
             'condition' => [
@@ -402,18 +404,19 @@ class General extends Widget_Base
         ],
         ] );
         $this->add_control( 'offset', [
-            'label' => esc_html__( 'Offset', 'bdthemes-prime-slider' ) . BDTPS_PC,
-            'type'  => Controls_Manager::SLIDER,
-            'range' => [
+            'label'   => esc_html__( 'Offset', 'bdthemes-prime-slider' ) . BDTPS_PC,
+            'type'    => Controls_Manager::SLIDER,
+            'range'   => [
             'px' => [
             'min'  => -200,
             'max'  => 200,
             'step' => 10,
         ],
         ],
+            'classes' => BDTPS_IS_PC,
         ] );
         $this->add_control( 'scroll_button_text', [
-            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ) . BDTPS_PC,
+            'label'       => esc_html__( 'Button Text', 'bdthemes-prime-slider' ),
             'type'        => Controls_Manager::TEXT,
             'dynamic'     => [
             'active' => true,

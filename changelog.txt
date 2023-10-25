@@ -1,3 +1,10 @@
+## 3.10.3 [18th October 2023]
+
+### Added
+
+- Arrows Style added in Monster Slider (Thanks to Ozy)
+- Image Link feature added in Monster Slider (Thanks to Ozy)
+
 ## 3.10.2 [14th October 2023]
 
 ### Added

@@ -106,74 +106,6 @@ class Skin_Slice extends Elementor_Skin_Base
 
                 </ul>
 
-                <?php 
-        
-        if ( 'yes' == $settings['show_play_button'] ) {
-            ?>
-                <div class="bdt-position-bottom-right bdt-position-z-index bdt-visible@s reveal-muted">
-                    <div class="bdt-slide-thumbnav-img bdt-height-small">
-                        <?php 
-            $slide_index = 1;
-            foreach ( $settings['slides'] as $slide ) {
-                ?>
-                            <li bdt-slideshow-item="<?php 
-                echo  $slide_index - 1 ;
-                ?>" data-label="<?php 
-                echo  str_pad(
-                    $slide_index,
-                    2,
-                    '0',
-                    STR_PAD_LEFT
-                ) ;
-                ?>">
-    
-                                <?php 
-                $this->parent->rendar_item_image( $slide );
-                ?>
-    
-                            </li>
-                        <?php 
-                $slide_index++;
-            }
-            ?>
-    
-                        <div class="bdt-skin-slice-play-btn">
-                            <?php 
-            $slide_index = 1;
-            $index = 0;
-            foreach ( $settings['slides'] as $slide ) {
-                $index += 1;
-                ?>
-                                <div class="slice-play-btn" bdt-slideshow-item="<?php 
-                echo  $slide_index - 1 ;
-                ?>" data-label="<?php 
-                echo  str_pad(
-                    $slide_index,
-                    2,
-                    '0',
-                    STR_PAD_LEFT
-                ) ;
-                ?>">
-
-                                    <?php 
-                $this->parent->render_play_button( $slide, $index );
-                ?>
-
-                                </div>
-                            <?php 
-                $slide_index++;
-            }
-            ?>
-
-                        </div>
-                    </div>
-                </div>
-                <?php 
-        }
-        
-        ?>
-
-
                 <div class="bdt-flex bdt-position-bottom reveal-muted">
                     <div class="bdt-width-1-1">
                         <div class="bdt-grid">
@@ -349,7 +281,9 @@ class Skin_Slice extends Elementor_Skin_Base
     {
         $settings = $this->parent->get_settings_for_display();
         $kenburns_reverse = ( $settings['kenburns_reverse'] ? ' bdt-animation-reverse' : '' );
+        $index = 0;
         foreach ( $settings['slides'] as $slide ) {
+            $index += 1;
             ?>
 
             <li class="bdt-slideshow-item bdt-flex bdt-flex-column bdt-flex-middle elementor-repeater-item-<?php 
@@ -376,6 +310,9 @@ class Skin_Slice extends Elementor_Skin_Base
         
                                 <?php 
             $this->parent->rendar_item_image( $slide );
+            ?>
+                                <?php 
+            $this->parent->render_play_button( $slide, $index );
             ?>
         
                             <?php 
