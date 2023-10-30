@@ -73,8 +73,72 @@ class dragon extends Widget_Base
     protected function register_controls()
     {
         $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
+        $this->start_controls_section( 'section_content_sliders', [
+            'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
+        ] );
+        $repeater = new Repeater();
+        $repeater->start_controls_tabs( 'tabs_slider_items' );
+        $repeater->start_controls_tab( 'tab_slider_content', [
+            'label' => esc_html__( 'Content', 'bdthemes-prime-slider' ),
+        ] );
+        /**
+         * Repeater Sub Title Controls
+         */
+        $this->register_repeater_sub_title_controls( $repeater );
+        /**
+         * Repeater Title Controls
+         */
+        $this->register_repeater_title_controls( $repeater );
+        /**
+         * Repeater Button Text & Link Controls
+         */
+        $this->register_repeater_button_text_link_controls( $repeater );
+        /**
+         * Repeater Image Controls
+         */
+        $this->register_repeater_image_controls( $repeater );
+        $repeater->end_controls_tab();
+        $repeater->start_controls_tab( 'tab_slider_Optional', [
+            'label' => esc_html__( 'Optional', 'bdthemes-prime-slider' ),
+        ] );
+        /**
+         * Repeater Title Link Controls
+         */
+        $this->register_repeater_title_link_controls( $repeater );
+        /**
+         * Repeater Excerpt Controls
+         */
+        $this->register_repeater_excerpt_controls( $repeater );
+        $repeater->end_controls_tab();
+        $repeater->end_controls_tabs();
+        $this->add_control( 'slides', [
+            'label'       => esc_html__( 'Items', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::REPEATER,
+            'fields'      => $repeater->get_controls(),
+            'default'     => [ [
+            'sub_title' => esc_html__( 'Addons For Elementor', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'Prime Slider', 'bdthemes-prime-slider' ),
+            'image'     => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-1.svg',
+        ],
+        ], [
+            'sub_title' => esc_html__( 'Addons For Elementor', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'Element Pack', 'bdthemes-prime-slider' ),
+            'image'     => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-2.svg',
+        ],
+        ], [
+            'sub_title' => esc_html__( 'Discover your Talents', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'On Elementor', 'bdthemes-prime-slider' ),
+            'image'     => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-3.svg',
+        ],
+        ] ],
+            'title_field' => '{{{ title }}}',
+        ] );
+        $this->end_controls_section();
         $this->start_controls_section( 'section_content_layout', [
-            'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),
+            'label' => esc_html__( 'Additional Settings', 'bdthemes-prime-slider' ),
         ] );
         /**
          * Slider Height Controls
@@ -116,60 +180,6 @@ class dragon extends Widget_Base
         $this->register_thumbnail_size_controls();
         //Global background settings Controls
         $this->register_background_settings( '.bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img' );
-        $this->end_controls_section();
-        $this->start_controls_section( 'section_content_sliders', [
-            'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
-        ] );
-        $repeater = new Repeater();
-        /**
-         * Repeater Sub Title Controls
-         */
-        $this->register_repeater_sub_title_controls( $repeater );
-        /**
-         * Repeater Title Controls
-         */
-        $this->register_repeater_title_controls( $repeater );
-        /**
-         * Repeater Title Link Controls
-         */
-        $this->register_repeater_title_link_controls( $repeater );
-        /**
-         * Repeater Button Text & Link Controls
-         */
-        $this->register_repeater_button_text_link_controls( $repeater );
-        /**
-         * Repeater Excerpt Controls
-         */
-        $this->register_repeater_excerpt_controls( $repeater );
-        /**
-         * Repeater Image Controls
-         */
-        $this->register_repeater_image_controls( $repeater );
-        $this->add_control( 'slides', [
-            'label'       => esc_html__( 'Slider Items', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::REPEATER,
-            'fields'      => $repeater->get_controls(),
-            'default'     => [ [
-            'sub_title' => esc_html__( 'Addons For Elementor', 'bdthemes-prime-slider' ),
-            'title'     => esc_html__( 'Prime Slider', 'bdthemes-prime-slider' ),
-            'image'     => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-1.svg',
-        ],
-        ], [
-            'sub_title' => esc_html__( 'Addons For Elementor', 'bdthemes-prime-slider' ),
-            'title'     => esc_html__( 'Element Pack', 'bdthemes-prime-slider' ),
-            'image'     => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-2.svg',
-        ],
-        ], [
-            'sub_title' => esc_html__( 'Discover your Talents', 'bdthemes-prime-slider' ),
-            'title'     => esc_html__( 'On Elementor', 'bdthemes-prime-slider' ),
-            'image'     => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/img-3.svg',
-        ],
-        ] ],
-            'title_field' => '{{{ title }}}',
-        ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_content_social_link', [
             'label'     => __( 'Social Link', 'bdthemes-prime-slider' ),

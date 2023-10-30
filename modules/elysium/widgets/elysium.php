@@ -76,8 +76,75 @@ class Elysium extends Widget_Base
     protected function register_controls()
     {
         $reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
+        $this->start_controls_section( 'section_content_sliders', [
+            'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
+        ] );
+        $repeater = new Repeater();
+        $repeater->start_controls_tabs( 'tabs_slider_item_content' );
+        $repeater->start_controls_tab( 'tab_slider_content', [
+            'label' => __( 'Content', 'bdthemes-prime-slider' ),
+        ] );
+        /**
+         * Repeater Title Controls
+         */
+        $this->register_repeater_title_controls( $repeater );
+        /**
+         * Repeater Image Controls
+         */
+        $this->register_repeater_image_controls( $repeater );
+        $repeater->end_controls_tab();
+        $repeater->start_controls_tab( 'tab_slider_optional', [
+            'label' => __( 'Optional', 'bdthemes-prime-slider' ),
+        ] );
+        /**
+         * Repeater Title Link Controls
+         */
+        $this->register_repeater_title_link_controls( $repeater );
+        /**
+         * Repeater Text Controls
+         */
+        $this->register_repeater_text_controls( $repeater );
+        $repeater->end_controls_tab();
+        $repeater->end_controls_tabs();
+        $this->add_control( 'slides', [
+            'label'       => esc_html__( 'Items', 'bdthemes-prime-slider' ),
+            'type'        => Controls_Manager::REPEATER,
+            'fields'      => $repeater->get_controls(),
+            'default'     => [
+            [
+            'title' => esc_html__( 'Item One', 'bdthemes-prime-slider' ),
+            'text'  => esc_html__( 'Prime Slider Addons for elementor!', 'bdthemes-prime-slider' ),
+            'image' => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/item-1.svg',
+        ],
+        ],
+            [
+            'title' => esc_html__( 'Item Two', 'bdthemes-prime-slider' ),
+            'text'  => esc_html__( 'Prime Slider Addons for elementor!', 'bdthemes-prime-slider' ),
+            'image' => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/item-4.svg',
+        ],
+        ],
+            [
+            'title' => esc_html__( 'Item Three', 'bdthemes-prime-slider' ),
+            'text'  => esc_html__( 'Prime Slider Addons for elementor!', 'bdthemes-prime-slider' ),
+            'image' => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/item-5.svg',
+        ],
+        ],
+            [
+            'title' => esc_html__( 'Item Four', 'bdthemes-prime-slider' ),
+            'text'  => esc_html__( 'Prime Slider Addons for elementor!', 'bdthemes-prime-slider' ),
+            'image' => [
+            'url' => BDTPS_ASSETS_URL . 'images/gallery/item-6.svg',
+        ],
+        ]
+        ],
+            'title_field' => '{{{ title }}}',
+        ] );
+        $this->end_controls_section();
         $this->start_controls_section( 'section_content_layout', [
-            'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),
+            'label' => esc_html__( 'Additional Settings', 'bdthemes-prime-slider' ),
         ] );
         $this->add_responsive_control( 'slider_slider_height', [
             'label'      => esc_html__( 'Slider Height', 'bdthemes-prime-slider' ),
@@ -152,73 +219,6 @@ class Elysium extends Widget_Base
          * Thumbnail Size Controls
          */
         $this->register_thumbnail_size_controls();
-        $this->end_controls_section();
-        $this->start_controls_section( 'section_content_sliders', [
-            'label' => esc_html__( 'Sliders', 'bdthemes-prime-slider' ),
-        ] );
-        $repeater = new Repeater();
-        $repeater->start_controls_tabs( 'tabs_slider_item_content' );
-        $repeater->start_controls_tab( 'tab_slider_content', [
-            'label' => __( 'Content', 'bdthemes-prime-slider' ),
-        ] );
-        /**
-         * Repeater Title Controls
-         */
-        $this->register_repeater_title_controls( $repeater );
-        /**
-         * Repeater Image Controls
-         */
-        $this->register_repeater_image_controls( $repeater );
-        $repeater->end_controls_tab();
-        $repeater->start_controls_tab( 'tab_slider_optional', [
-            'label' => __( 'Optional', 'bdthemes-prime-slider' ),
-        ] );
-        /**
-         * Repeater Title Link Controls
-         */
-        $this->register_repeater_title_link_controls( $repeater );
-        /**
-         * Repeater Text Controls
-         */
-        $this->register_repeater_text_controls( $repeater );
-        $repeater->end_controls_tab();
-        $repeater->end_controls_tabs();
-        $this->add_control( 'slides', [
-            'label'       => esc_html__( 'Slider Items', 'bdthemes-prime-slider' ),
-            'type'        => Controls_Manager::REPEATER,
-            'fields'      => $repeater->get_controls(),
-            'default'     => [
-            [
-            'title' => esc_html__( 'Item One', 'bdthemes-prime-slider' ),
-            'text'  => esc_html__( 'Prime Slider Addons for elementor!', 'bdthemes-prime-slider' ),
-            'image' => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/item-1.svg',
-        ],
-        ],
-            [
-            'title' => esc_html__( 'Item Two', 'bdthemes-prime-slider' ),
-            'text'  => esc_html__( 'Prime Slider Addons for elementor!', 'bdthemes-prime-slider' ),
-            'image' => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/item-4.svg',
-        ],
-        ],
-            [
-            'title' => esc_html__( 'Item Three', 'bdthemes-prime-slider' ),
-            'text'  => esc_html__( 'Prime Slider Addons for elementor!', 'bdthemes-prime-slider' ),
-            'image' => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/item-5.svg',
-        ],
-        ],
-            [
-            'title' => esc_html__( 'Item Four', 'bdthemes-prime-slider' ),
-            'text'  => esc_html__( 'Prime Slider Addons for elementor!', 'bdthemes-prime-slider' ),
-            'image' => [
-            'url' => BDTPS_ASSETS_URL . 'images/gallery/item-6.svg',
-        ],
-        ]
-        ],
-            'title_field' => '{{{ title }}}',
-        ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_carousel_settings', [
             'label' => __( 'Slider Settings', 'bdthemes-prime-slider' ),
