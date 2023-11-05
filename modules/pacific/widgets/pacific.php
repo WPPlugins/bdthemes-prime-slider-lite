@@ -961,7 +961,7 @@ class Pacific extends Widget_Base
             "pauseOnHover"          => ( "yes" == $settings["pauseonhover"] ? true : false ),
             "slidesPerView"         => ( isset( $settings["columns_mobile"] ) ? (int) $settings["columns_mobile"] : 1 ),
             "slidesPerGroup"        => ( isset( $settings["slides_to_scroll_mobile"] ) ? (int) $settings["slides_to_scroll_mobile"] : 1 ),
-            "spaceBetween"          => ( !empty($settings["item_gap_mobile"]["size"]) ? $settings["item_gap_mobile"]["size"] : 5 ),
+            "spaceBetween"          => ( !empty($settings["item_gap_mobile"]["size"]) ? $settings["item_gap_mobile"]["size"] : false ),
             "centeredSlides"        => ( $settings["layout_style"] == 2 ? true : false ),
             "grabCursor"            => ( $settings["grab_cursor"] === "yes" ? true : false ),
             "observer"              => ( $settings["observer"] ? true : false ),
@@ -972,12 +972,12 @@ class Pacific extends Widget_Base
             "breakpoints"           => [
             (int) $viewport_md => [
             "slidesPerView"  => ( isset( $settings["columns_tablet"] ) ? (int) $settings["columns_tablet"] : 2 ),
-            "spaceBetween"   => ( !empty($settings["item_gap_tablet"]["size"]) ? $settings["item_gap_tablet"]["size"] : 5 ),
+            "spaceBetween"   => ( !empty($settings["item_gap_tablet"]["size"]) ? $settings["item_gap_tablet"]["size"] : false ),
             "slidesPerGroup" => ( isset( $settings["slides_to_scroll_tablet"] ) ? (int) $settings["slides_to_scroll_tablet"] : 1 ),
         ],
             (int) $viewport_lg => [
             "slidesPerView"  => ( isset( $settings["columns"] ) ? (int) $settings["columns"] : 3 ),
-            "spaceBetween"   => ( !empty($settings["item_gap"]["size"]) ? $settings["item_gap"]["size"] : 5 ),
+            "spaceBetween"   => ( !empty($settings["item_gap"]["size"]) ? $settings["item_gap"]["size"] : false ),
             "slidesPerGroup" => ( isset( $settings["slides_to_scroll"] ) ? (int) $settings["slides_to_scroll"] : 1 ),
         ],
         ],

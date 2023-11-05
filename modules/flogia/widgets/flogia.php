@@ -5,6 +5,7 @@ namespace PrimeSlider\Modules\Flogia\Widgets;
 use  Elementor\Controls_Manager ;
 use  Elementor\Group_Control_Border ;
 use  Elementor\Group_Control_Image_Size ;
+use  Elementor\Group_Control_Text_Shadow ;
 use  Elementor\Group_Control_Text_Stroke ;
 use  Elementor\Group_Control_Typography ;
 use  Elementor\Widget_Base ;
@@ -96,6 +97,53 @@ class Flogia extends Widget_Base
             '{{WRAPPER}} .bdt-prime-slider-flogia .bdt-ps-container' => 'width: {{SIZE}}{{UNIT}}; max-width: {{SIZE}}{{UNIT}};',
         ],
         ] );
+        //content align controls
+        $this->add_responsive_control( 'content_position', [
+            'label'     => esc_html__( 'Content Position', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::CHOOSE,
+            'options'   => [
+            'flex-start' => [
+            'title' => esc_html__( 'Start', 'bdthemes-prime-slider' ),
+            'icon'  => 'eicon-v-align-top',
+        ],
+            'center'     => [
+            'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
+            'icon'  => 'eicon-v-align-middle',
+        ],
+            'flex-end'   => [
+            'title' => esc_html__( 'End', 'bdthemes-prime-slider' ),
+            'icon'  => 'eicon-v-align-bottom',
+        ],
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-item' => 'align-items: {{VALUE}};',
+        ],
+        ] );
+        $this->add_responsive_control( 'content_alignment', [
+            'label'     => esc_html__( 'Alignment', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::CHOOSE,
+            'options'   => [
+            'left'    => [
+            'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
+            'icon'  => 'eicon-text-align-left',
+        ],
+            'center'  => [
+            'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
+            'icon'  => 'eicon-text-align-center',
+        ],
+            'right'   => [
+            'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
+            'icon'  => 'eicon-text-align-right',
+        ],
+            'justify' => [
+            'title' => esc_html__( 'Justify', 'bdthemes-prime-slider' ),
+            'icon'  => 'eicon-text-align-justify',
+        ],
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-ps-content' => 'text-align: {{VALUE}};',
+        ],
+        ] );
         /**
          * Thumbnail Size Controls
          */
@@ -115,7 +163,7 @@ class Flogia extends Widget_Base
          */
         $this->register_show_category_controls();
         $this->add_control( 'show_admin_info', [
-            'label'   => esc_html__( 'Show Author Meta', 'bdthemes-prime-slider' ),
+            'label'   => esc_html__( 'Show Author', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
         ] );
@@ -128,7 +176,7 @@ class Flogia extends Widget_Base
         ],
         ] );
         $this->add_control( 'show_thumbnav', [
-            'label'     => esc_html__( 'Show Thumbnav', 'bdthemes-prime-slider' ) . BDTPS_PC,
+            'label'     => esc_html__( 'Show Thumbs', 'bdthemes-prime-slider' ) . BDTPS_PC,
             'type'      => Controls_Manager::SWITCHER,
             'default'   => 'yes',
             'separator' => 'before',
@@ -149,31 +197,9 @@ class Flogia extends Widget_Base
         ],
         ] );
         $this->add_control( 'show_navigation_arrows_dots', [
-            'label'   => esc_html__( 'Show Navigation Arrows/Dots', 'bdthemes-prime-slider' ),
+            'label'   => esc_html__( 'Show Navigation', 'bdthemes-prime-slider' ),
             'type'    => Controls_Manager::SWITCHER,
             'default' => 'yes',
-        ] );
-        $this->add_responsive_control( 'content_alignment', [
-            'label'     => esc_html__( 'Alignment', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::CHOOSE,
-            'options'   => [
-            'left'   => [
-            'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-text-align-left',
-        ],
-            'center' => [
-            'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-text-align-center',
-        ],
-            'right'  => [
-            'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
-            'icon'  => 'eicon-text-align-right',
-        ],
-        ],
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content' => 'text-align: {{VALUE}};',
-        ],
-            'separator' => 'before',
         ] );
         $this->end_controls_section();
         $this->start_controls_section( 'section_post_query_builder', [
@@ -248,12 +274,12 @@ class Flogia extends Widget_Base
             'overlay' => 'blend',
         ],
         ] );
-        $this->add_control( 'ps_content_innner_padding', [
-            'label'      => esc_html__( 'Content Inner Padding', 'bdthemes-prime-slider' ),
+        $this->add_responsive_control( 'ps_content_innner_padding', [
+            'label'      => esc_html__( 'Content Padding', 'bdthemes-prime-slider' ),
             'type'       => Controls_Manager::DIMENSIONS,
             'size_units' => [ 'px', '%' ],
             'selectors'  => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+            '{{WRAPPER}} .bdt-prime-slider .bdt-ps-content' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
         ],
         ] );
         $this->add_responsive_control( 'title_width', [
@@ -271,7 +297,7 @@ class Flogia extends Widget_Base
         ],
         ],
             'selectors'  => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content' => 'width: {{SIZE}}{{UNIT}};',
+            '{{WRAPPER}} .bdt-prime-slider .bdt-ps-content' => 'width: {{SIZE}}{{UNIT}};',
         ],
         ] );
         $this->start_controls_tabs( 'tabs_slider_style' );
@@ -282,7 +308,17 @@ class Flogia extends Widget_Base
             'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-main-title h1 a' => 'color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-prime-slider .bdt-ps-content .bdt-title-tag a' => 'color: {{VALUE}};',
+        ],
+            'condition' => [
+            'show_title' => [ 'yes' ],
+        ],
+        ] );
+        $this->add_control( 'title_hover_color', [
+            'label'     => esc_html__( 'Hover Color', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::COLOR,
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-ps-content .bdt-title-tag a:hover, {{WRAPPER}} .bdt-prime-slider .bdt-ps-content .bdt-title-tag a:hover span' => 'color: {{VALUE}};',
         ],
             'condition' => [
             'show_title' => [ 'yes' ],
@@ -292,36 +328,27 @@ class Flogia extends Widget_Base
             'label'     => esc_html__( 'First Word Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-main-title h1 a span' => 'color: {{VALUE}};',
+            '{{WRAPPER}} .bdt-prime-slider .bdt-ps-content .bdt-title-tag a span' => 'color: {{VALUE}};',
         ],
         ] );
         $this->add_group_control( Group_Control_Typography::get_type(), [
             'name'      => 'title_typography',
             'label'     => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
-            'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-main-title h1',
+            'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-content .bdt-title-tag',
             'condition' => [
             'show_title' => [ 'yes' ],
         ],
         ] );
-        $this->add_responsive_control( 'prime_slider_title_spacing', [
-            'label'     => esc_html__( 'Title Spacing', 'bdthemes-prime-slider' ),
-            'type'      => Controls_Manager::SLIDER,
-            'range'     => [
-            'px' => [
-            'min' => 0,
-            'max' => 100,
-        ],
-        ],
-            'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-main-title h1' => 'padding-bottom: {{SIZE}}{{UNIT}};',
-        ],
+        $this->add_group_control( Group_Control_Text_Shadow::get_type(), [
+            'name'      => 'title_text_shadow',
+            'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-content .bdt-title-tag a',
             'condition' => [
             'show_title' => [ 'yes' ],
         ],
         ] );
         $this->add_group_control( Group_Control_Text_Stroke::get_type(), [
             'name'           => 'title_text_stroke',
-            'selector'       => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content .bdt-main-title h1 a',
+            'selector'       => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-content .bdt-title-tag a',
             'fields_options' => [
             'text_stroke_type' => [
             'label' => esc_html__( 'Text Stroke', 'bdthemes-prime-slider' ) . BDTPS_NC . BDTPS_PC,
@@ -331,9 +358,25 @@ class Flogia extends Widget_Base
             'show_title' => [ 'yes' ],
         ],
         ] );
+        $this->add_responsive_control( 'prime_slider_title_spacing', [
+            'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SLIDER,
+            'range'     => [
+            'px' => [
+            'min' => 0,
+            'max' => 100,
+        ],
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-ps-content .bdt-title-tag' => 'padding-bottom: {{SIZE}}{{UNIT}};',
+        ],
+            'condition' => [
+            'show_title' => [ 'yes' ],
+        ],
+        ] );
         $this->end_controls_tab();
         $this->start_controls_tab( 'slider_style_excerpt', [
-            'label'     => esc_html__( 'Excerpt', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'label'     => esc_html__( 'Text', 'bdthemes-prime-slider' ),
             'condition' => [
             'show_excerpt' => [ 'yes' ],
         ],
@@ -374,7 +417,7 @@ class Flogia extends Widget_Base
         ],
         ] );
         $this->add_responsive_control( 'prime_slider_excerpt_spacing', [
-            'label'     => esc_html__( 'Excerpt Spacing', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::SLIDER,
             'range'     => [
             'px' => [
@@ -396,6 +439,10 @@ class Flogia extends Widget_Base
             'show_category' => 'yes',
         ],
         ] );
+        $this->add_control( 'category_normal_heading', [
+            'label' => __( 'NORMAL', 'bdthemes-prime-slider' ),
+            'type'  => Controls_Manager::HEADING,
+        ] );
         $this->add_control( 'category_icon_color', [
             'label'     => __( 'Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
@@ -404,7 +451,7 @@ class Flogia extends Widget_Base
         ],
         ] );
         $this->add_control( 'category_icon_background_color', [
-            'label'     => __( 'Background', 'bdthemes-prime-slider' ),
+            'label'     => __( 'Background Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
             '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a' => 'background: {{VALUE}}',
@@ -416,7 +463,7 @@ class Flogia extends Widget_Base
             'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a',
         ] );
         $this->add_responsive_control( 'category_border_radius', [
-            'label'      => esc_html__( 'Radius', 'bdthemes-prime-slider' ),
+            'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
             'type'       => Controls_Manager::DIMENSIONS,
             'size_units' => [ 'px', '%' ],
             'selectors'  => [
@@ -449,18 +496,67 @@ class Flogia extends Widget_Base
             '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category-wrapper' => 'padding-bottom: {{SIZE}}{{UNIT}};',
         ],
         ] );
+        $this->add_responsive_control( 'ps_category_space_between', [
+            'label'     => esc_html__( 'Space Between', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SLIDER,
+            'range'     => [
+            'px' => [
+            'min' => 0,
+            'max' => 100,
+        ],
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a + a' => 'margin-left: {{SIZE}}{{UNIT}};',
+        ],
+        ] );
+        $this->add_control( 'category_hover_heading', [
+            'label'     => __( 'HOVER', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::HEADING,
+            'separator' => 'before',
+        ] );
+        $this->add_control( 'category_hover_color', [
+            'label'     => __( 'Color', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::COLOR,
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a:hover' => 'color: {{VALUE}}',
+        ],
+        ] );
+        $this->add_control( 'category_hover_background_color', [
+            'label'     => __( 'Background Color', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::COLOR,
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a:hover' => 'background: {{VALUE}}',
+        ],
+        ] );
+        $this->add_control( 'category_hover_border_color', [
+            'label'     => __( 'Border Color', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::COLOR,
+            'condition' => [
+            'category_border_border!' => '',
+        ],
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a:hover' => 'border-color: {{VALUE}};',
+        ],
+        ] );
         $this->end_controls_tab();
         $this->start_controls_tab( 'tab_slider_meta', [
-            'label'     => __( 'Meta', 'bdthemes-prime-slider' ),
+            'label'     => __( 'Author', 'bdthemes-prime-slider' ),
             'condition' => [
             'show_admin_info' => 'yes',
         ],
         ] );
         $this->add_control( 'meta_text_color', [
-            'label'     => __( 'Color', 'bdthemes-prime-slider' ),
+            'label'     => __( 'Text Color', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::COLOR,
             'selectors' => [
-            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-meta .bdt-author' => 'color: {{VALUE}}',
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-meta .bdt-author, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-meta .bdt-author a' => 'color: {{VALUE}}',
+        ],
+        ] );
+        $this->add_control( 'meta_text_hover_color', [
+            'label'     => __( 'Hover Color', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::COLOR,
+            'selectors' => [
+            '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-meta .bdt-author a:hover' => 'color: {{VALUE}}',
         ],
         ] );
         $this->add_group_control( Group_Control_Typography::get_type(), [
@@ -468,11 +564,37 @@ class Flogia extends Widget_Base
             'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
             'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-meta .bdt-author',
         ] );
+        $this->add_control( 'author_avatar_heading', [
+            'label'     => __( 'AVATAR', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'      => Controls_Manager::HEADING,
+            'separator' => 'before',
+        ] );
+        $this->add_control( 'avatar_size', [
+            'label'   => _x( 'Size', 'bdthemes-prime-slider' ) . BDTPS_NC,
+            'type'    => Controls_Manager::SELECT,
+            'default' => '42',
+            'options' => [
+            '24' => '24 X 24',
+            '36' => '36 X 36',
+            '42' => '42 X 42',
+            '48' => '48 X 48',
+            '60' => '60 X 60',
+            '70' => '70 X 70',
+            '90' => '90 X 90',
+        ],
+        ] );
+        $this->add_responsive_control( 'avatar_spacing', [
+            'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SLIDER,
+            'selectors' => [
+            '{{WRAPPER}} .bdt-post-slider-author' => 'margin-right: {{SIZE}}{{UNIT}} !important;',
+        ],
+        ] );
         $this->end_controls_tab();
         $this->end_controls_tabs();
         $this->end_controls_section();
         $this->start_controls_section( 'section_style_featured_post', [
-            'label'     => esc_html__( 'Featured Post', 'bdthemes-prime-slider' ),
+            'label'     => esc_html__( 'Thumbs', 'bdthemes-prime-slider' ),
             'tab'       => Controls_Manager::TAB_STYLE,
             'condition' => [
             'show_thumbnav' => 'yes',
@@ -903,10 +1025,11 @@ class Flogia extends Widget_Base
     {
         $settings = $this->get_settings_for_display();
         $parallax_title = 'data-bdt-slideshow-parallax="y: 80,0,-80; opacity: 1,1,0"';
+        $avatar_size = $settings['avatar_size'];
         ?>
 
         <div class="bdt-ps-container">
-            <div class="bdt-prime-slider-content">
+            <div class="bdt-ps-content">
 
                 <?php 
         
@@ -960,9 +1083,9 @@ class Flogia extends Widget_Base
         if ( 'yes' == $settings['show_admin_info'] ) {
             ?>
                     <div class="bdt-prime-slider-meta bdt-flex-inline bdt-flex-middle" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 70,-30">
-                        <div class="bdt-post-slider-author bdt-margin-small-right bdt-border-circle bdt-overflow-hidden">
+                        <div class="bdt-post-slider-author bdt-flex bdt-margin-small-right bdt-border-circle bdt-overflow-hidden">
                             <?php 
-            echo  get_avatar( get_the_author_meta( 'ID' ), 32 ) ;
+            echo  get_avatar( get_the_author_meta( 'ID' ), $avatar_size ) ;
             ?>
                         </div>
                         <div class="bdt-meta-author bdt-flex bdt-flex-middle">
@@ -978,9 +1101,12 @@ class Flogia extends Widget_Base
             }
             
             ?>
-                                <?php 
+                                <a href="<?php 
+            echo  get_author_posts_url( get_the_author_meta( 'ID' ) ) ;
+            ?>"><?php 
             echo  esc_attr( get_the_author() ) ;
-            ?> </span>
+            ?></a>
+                            </span>
                         </div>
                     </div>
                 <?php 
@@ -1008,7 +1134,7 @@ class Flogia extends Widget_Base
             $wp_query->the_post();
             ?>
 
-                <li class="bdt-slideshow-item bdt-flex bdt-flex-middle elementor-repeater-item-<?php 
+                <li class="bdt-slideshow-item bdt-flex elementor-repeater-item-<?php 
             echo  get_the_ID() ;
             ?>">
 

@@ -1,3 +1,15 @@
+## 3.10.5 [30th October 2023]
+
+### Added
+
+- Content position, avatar controls added in flogia widget
+- Thumbs style & text stroke controls added in fluent widget
+- Item gap zero option added in pacific widget
+
+### Updated
+
+- Flogia & fluent widgets controls & layout improved
+
 ## 3.10.4 [25th October 2023]
 
 ### Fixed
