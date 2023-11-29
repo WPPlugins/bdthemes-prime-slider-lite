@@ -203,14 +203,18 @@ class Skin_Meteor extends Elementor_Skin_Base
         
         if ( $slide_content['sub_title'] && 'yes' == $settings['show_sub_title'] ) {
             ?>
-                                <div class="bdt-sub-title bdt-ps-sub-title">
-                                    <h4 <?php 
+                                <div class="bdt-sub-title">
+                                    <<?php 
+            echo  Utils::get_valid_html_tag( $settings['sub_title_html_tag'] ) ;
+            ?> <?php 
             echo  $parallax_sub_title ;
-            ?> data-reveal="reveal-active">
+            ?> data-reveal="reveal-active" class="bdt-ps-sub-title">
                                         <?php 
             echo  wp_kses_post( $slide_content['sub_title'] ) ;
             ?>
-                                    </h4>
+                                    </<?php 
+            echo  Utils::get_valid_html_tag( $settings['sub_title_html_tag'] ) ;
+            ?>>
                                 </div>
                             <?php 
         }

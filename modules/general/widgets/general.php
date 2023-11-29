@@ -195,11 +195,14 @@ class General extends Widget_Base
             'type'        => Controls_Manager::REPEATER,
             'fields'      => $repeater->get_controls(),
             'default'     => [ [
-            'title' => esc_html__( 'Massive', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'Massive', 'bdthemes-prime-slider' ),
+            'sub_title' => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
         ], [
-            'title' => esc_html__( 'Vibrant', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'Vibrant', 'bdthemes-prime-slider' ),
+            'sub_title' => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
         ], [
-            'title' => esc_html__( 'Wallow', 'bdthemes-prime-slider' ),
+            'title'     => esc_html__( 'Wallow', 'bdthemes-prime-slider' ),
+            'sub_title' => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
         ] ],
             'title_field' => '{{{ title }}}',
         ] );
@@ -311,14 +314,21 @@ class General extends Widget_Base
         ],
         ] );
         $this->add_control( 'show_scroll_button', [
-            'label'   => esc_html__( 'Show Scroll Button', 'bdthemes-prime-slider' ),
-            'type'    => Controls_Manager::SWITCHER,
-            'default' => 'yes',
+            'label'     => esc_html__( 'Show Scroll Button', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'condition' => [
+            '_skin!' => [ 'slide', 'crelly' ],
+        ],
         ] );
-        /**
-         * Show Navigation Controls
-         */
-        $this->register_show_navigation_controls();
+        $this->add_control( 'show_navigation_arrows', [
+            'label'     => esc_html__( 'Show Navigation', 'bdthemes-prime-slider' ),
+            'type'      => Controls_Manager::SWITCHER,
+            'default'   => 'yes',
+            'condition' => [
+            '_skin!' => [ 'meteor' ],
+        ],
+        ] );
         /**
          * Show Pagination Controls
          */
@@ -423,6 +433,9 @@ class General extends Widget_Base
         ],
             'default'     => esc_html__( 'Scroll Down', 'bdthemes-prime-slider' ),
             'placeholder' => esc_html__( 'Scroll Down', 'bdthemes-prime-slider' ),
+            'condition'   => [
+            '_skin!' => [ 'meteor' ],
+        ],
         ] );
         $this->add_control( 'section_id', [
             'label'       => esc_html__( 'Section ID', 'bdthemes-prime-slider' ),
@@ -1373,7 +1386,7 @@ class General extends Widget_Base
         ],
         ] );
         $this->add_control( 'dot_heading', [
-            'label'     => __( 'D O T S', 'bdthemes-prime-slider' ),
+            'label'     => __( 'DOTS', 'bdthemes-prime-slider' ),
             'type'      => Controls_Manager::HEADING,
             'condition' => [
             'show_navigation_dots' => [ 'yes' ],
