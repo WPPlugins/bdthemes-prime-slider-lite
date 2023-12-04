@@ -25,7 +25,7 @@ class Prime_Slider_Admin_Feeds {
 			return;
 		}
 		$direction_suffix = is_rtl() ? '.rtl' : '';
-		wp_enqueue_style('ps-product-feed', BDTPS_ADMIN_URL . 'assets/css/ps-product-feed' . $direction_suffix . '.css', [], BDTPS_VER);
+		wp_enqueue_style('ps-product-feed', BDTPS_CORE_ADMIN_URL . 'assets/css/ps-product-feed' . $direction_suffix . '.css', [], BDTPS_CORE_VER);
 	}
 
 
@@ -119,7 +119,7 @@ class Prime_Slider_Admin_Feeds {
 							'title' => esc_html__('Docs', 'bdthemes-prime-slider-lite'),
 						],
 						[
-							'url'   => 'https://www.primeslider.pro/pricing/',
+							'url'   => 'https://www.PrimeSlider.pro/pricing/',
 							'title' => esc_html__('Get Pro', 'bdthemes-prime-slider-lite'),
 						],
 						[
