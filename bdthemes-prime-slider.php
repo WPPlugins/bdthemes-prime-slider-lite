@@ -4,21 +4,21 @@
  * Plugin Name: Prime Slider
  * Plugin URI: https://primeslider.pro/
  * Description: Prime Slider is a packed of elementor widget that gives you some awesome header and slider combination for your website.
- * Version: 3.11.7
+ * Version: 3.11.9
  * Author: BdThemes
  * Author URI: https://bdthemes.com/
  * Text Domain: bdthemes-prime-slider
  * Domain Path: /languages
  * License: GPL3
  * Elementor requires at least: 3.0.0
- * Elementor tested up to: 3.18.2
+ * Elementor tested up to: 3.18.3
  *
  */
 
 // Some pre define value for easy use
 
 if ( ! defined( 'BDTPS_CORE_VER' ) ) {
-	define( 'BDTPS_CORE_VER', '3.11.7' );
+	define( 'BDTPS_CORE_VER', '3.11.9' );
 }
 if ( ! defined( 'BDTPS_CORE__FILE__' ) ) {
 	define( 'BDTPS_CORE__FILE__', __FILE__ );
@@ -122,3 +122,27 @@ function prime_slider_fail_load() {
 	echo '<div class="error">' . $admin_message . '</div>';
 }
 
+/**
+ * Review Automation Integration
+ */
+
+if ( ! function_exists( 'rc_ps_lite_plugin' ) ) {
+	function rc_ps_lite_plugin() {
+
+		require_once BDTPS_CORE_INC_PATH . 'reviews-collector/start.php';
+
+		rc_dynamic_init( array(
+			'sdk_version'  => '1.0.0',
+			'plugin_name'  => 'Prime Slider',
+			'slug'         => 'prime_slider_options',
+			'menu'         => array(
+				'slug' => 'prime_slider_options',
+			),
+			'review_url'   => 'https://bdt.to/prime-slider-elementor-addons-review',
+			'plugin_title' => 'Yay! Great that you\'re using <strong>Prime Slider</strong>',
+			'plugin_msg'   => '<p>Loved using Prime Slider on your website? Share your experience in a review and help us spread the love to everyone right now. Good words will help the community.</p>',
+		) );
+
+	}
+	add_action( 'plugins_loaded', 'rc_ps_lite_plugin' );
+}
