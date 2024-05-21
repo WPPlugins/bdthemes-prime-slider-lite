@@ -4,7 +4,6 @@ namespace PrimeSlider\Modules\Blog\Skins;
 
 use PrimeSlider\Utils;
 use Elementor\Group_Control_Image_Size;
-use Elementor\Icons_Manager;
 use Elementor\Skin_Base as Elementor_Skin_Base;
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
@@ -16,74 +15,16 @@ class Skin_Folio extends Elementor_Skin_Base {
   }
 
   public function get_title() {
-    return esc_html__('Folio', 'bdthemes-prime-slider-lite');
+    return esc_html__('Folio', 'bdthemes-prime-slider');
   }
 
-  /**
-	 * Social Icons Here
-	 */
-	public function render_social_link( $position = 'right', $label = false, $class = [] ) {
-		$settings = $this->parent->get_settings_for_display();
-
-		if ( '' == $settings['show_social_icon'] ) {
-			return;
-		}
-
-		$this->parent->add_render_attribute( 'social-icon', 'class', 'bdt-social-icon reveal-muted' );
-		$this->parent->add_render_attribute( 'social-icon', 'class', $class );
-
-		?>
-		<div <?php $this->parent->print_render_attribute_string( 'social-icon' ); ?>>
-
-			<?php if ( $label ) : ?>
-				<h3>
-          <?php
-          echo ! empty( $settings['follow_us_text'] )
-            ? esc_html( $settings['follow_us_text'] )
-            : esc_html__( 'Follow Us', 'bdthemes-prime-slider-lite' );
-          ?>
-        </h3>
-			<?php endif; ?>
-      <div class="bdt-social-icon-item-wrap bdt-flex bdt-flex-middle">
-
-			<?php
-			foreach ( $settings['social_link_list'] as $index => $link ) :
-
-				$link_key = 'link_' . $index;
-
-				// Icon-only link: the link title is its accessible name.
-
-				if ( ! empty( $link['social_link_title'] ) ) {
-
-					$this->parent->add_render_attribute( $link_key, 'aria-label', wp_strip_all_tags( (string) $link['social_link_title'] ), true );
-
-				}
-
-				$tooltip = '';
-				if ( 'yes' === $settings['social_icon_tooltip'] ) {
-
-					$social_link_title = isset( $link['social_link_title'] ) ? (string) $link['social_link_title'] : '';
-					$tooltip_text      = wp_kses_post( wp_strip_all_tags( $social_link_title ) );
-					$tooltip = 'title: ' . htmlspecialchars( $tooltip_text, ENT_QUOTES ) . ';';
-
-				}
-
-				if ( isset( $link['social_icon_link']['url'] ) && ! empty( $link['social_icon_link']['url'] ) ) {
-					$this->parent->add_link_attributes( $link_key, $link['social_icon_link'] );
-				}
-
-				?>
-        
-          <a <?php $this->parent->print_render_attribute_string( $link_key ); ?> data-bdt-tooltip="<?php echo esc_attr( $tooltip ); ?>">
-            <span><span>
-                <?php Icons_Manager::render_icon( $link['social_icon'], [ 'aria-hidden' => 'true', 'class' => 'fa-fw' ] ); ?>
-              </span></span>
-          </a>
-			<?php endforeach; ?>
-      </div>
-		</div>
-		<?php
-	}
+  public function render_category() {
+?>
+    <div class="bdt-ps-category" data-reveal="reveal-active">
+      <?php echo wp_kses_post(get_the_category_list(', ')); ?>
+  </div>
+  <?php
+  }
 
   public function render_footer() {
     $settings = $this->parent->get_settings_for_display();
@@ -93,39 +34,23 @@ class Skin_Folio extends Elementor_Skin_Base {
     </div>
 
     <div class="bdt-ps-meta-content bdt-position-bottom bdt-flex bdt-flex-between bdt-flex-middle reveal-muted">
-      <?php $this->render_social_link($position = 'top', $label = true, $class = ['bdt-flex bdt-flex-middle']); ?>
-    </div>
-
-    </div>
-    </div>
-  <?php
-  }
-  public function render_meta() {
-    $settings = $this->parent->get_settings_for_display();
-
-    if ('yes' !== $settings['show_meta']) {
-      return;
-    }
-
-    ?>
-    <div class="bdt-ps-meta-wrap">
-
+      <?php if ('yes' == $settings['show_meta']) : ?>
         <?php if ('yes' == $settings['show_admin_info']) : ?>
-          <div class="bdt-prime-slider-meta bdt-flex bdt-flex-middle">
+          <div class="bdt-prime-slider-meta bdt-flex bdt-flex-middle" data-bdt-slideshow-parallax="x: 250,-250">
             <div class="bdt-post-slider-author bdt-margin-small-right bdt-border-circle bdt-overflow-hidden bdt-visible@s">
               <?php echo get_avatar(get_the_author_meta('ID'), 100); ?>
             </div>
             <div class="bdt-meta-author">
               <span class="bdt-author bdt-text-capitalize">
-                <strong><?php esc_html_e('Written by&nbsp;', 'bdthemes-prime-slider-lite'); ?></strong><br>
-                <a href="<?php echo esc_url(get_author_posts_url(get_the_author_meta('ID'))); ?>"><?php echo esc_html(get_the_author()); ?></a> </span>
+                <strong><?php esc_html_e('Written by&nbsp;', 'bdthemes-prime-slider'); ?></strong><br>
+                <?php echo esc_attr(get_the_author()); ?> </span>
             </div>
           </div>
         <?php endif; ?>
 
         <?php if ('yes' == $settings['show_date']) : ?>
           <div class="bdt-ps-meta bdt-visible@m">
-            <div class="bdt-ps-meta-item bdt-flex bdt-flex-middle">
+            <div class="bdt-ps-meta-item bdt-flex bdt-flex-middle" data-bdt-slideshow-parallax="y: 140,0,-140; opacity: 1,1,0">
               <div class="bdt-meta-icon">
                 <svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="calendar-day" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="svg-inline--fa fa-calendar-day fa-w-14 fa-2x">
                   <path fill="currentColor" d="M0 464c0 26.5 21.5 48 48 48h352c26.5 0 48-21.5 48-48V192H0v272zm64-192c0-8.8 7.2-16 16-16h96c8.8 0 16 7.2 16 16v96c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16v-96zM400 64h-48V16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48H160V16c0-8.8-7.2-16-16-16h-32c-8.8 0-16 7.2-16 16v48H48C21.5 64 0 85.5 0 112v48h448v-48c0-26.5-21.5-48-48-48z" class=""></path>
@@ -133,7 +58,7 @@ class Skin_Folio extends Elementor_Skin_Base {
               </div>
               <div class="bdt-meta-text">
                 <span>
-                  <strong><?php esc_html_e('Published on', 'bdthemes-prime-slider-lite'); ?></strong><br> <?php echo esc_html(get_the_date()); ?>
+                  <strong><?php esc_html_e('Published on', 'bdthemes-prime-slider'); ?></strong><br> <?php echo get_the_date(); ?>
                 </span>
               </div>
             </div>
@@ -142,7 +67,7 @@ class Skin_Folio extends Elementor_Skin_Base {
 
         <?php if ('yes' == $settings['show_comments']) : ?>
           <div class="bdt-ps-meta bdt-visible@m">
-            <div class="bdt-ps-meta-item bdt-flex bdt-flex-middle">
+            <div class="bdt-ps-meta-item bdt-flex bdt-flex-middle" data-bdt-slideshow-parallax="y: 170,0,-170; opacity: 1,1,0">
               <div class="bdt-meta-icon">
                 <svg aria-hidden="true" focusable="false" data-prefix="far" data-icon="comment" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="svg-inline--fa fa-comment fa-w-16 fa-2x">
                   <path fill="currentColor" d="M256 32C114.6 32 0 125.1 0 240c0 47.6 19.9 91.2 52.9 126.3C38 405.7 7 439.1 6.5 439.5c-6.6 7-8.4 17.2-4.6 26S14.4 480 24 480c61.5 0 110-25.7 139.1-46.3C192 442.8 223.2 448 256 448c141.4 0 256-93.1 256-208S397.4 32 256 32zm0 368c-26.7 0-53.1-4.1-78.4-12.1l-22.7-7.2-19.5 13.8c-14.3 10.1-33.9 21.4-57.5 29 7.3-12.1 14.4-25.7 19.9-40.2l10.6-28.1-20.6-21.8C69.7 314.1 48 282.2 48 240c0-88.2 93.3-160 208-160s208 71.8 208 160-93.3 160-208 160z" class=""></path>
@@ -150,23 +75,35 @@ class Skin_Folio extends Elementor_Skin_Base {
               </div>
               <div class="bdt-meta-text">
                 <span>
-                  <strong><?php esc_html_e('Comments By', 'bdthemes-prime-slider-lite'); ?></strong><br>
-                  <?php echo esc_html(get_comments_number()); ?>
+                  <strong><?php esc_html_e('Comments By', 'bdthemes-prime-slider'); ?></strong><br>
+                  <?php echo esc_attr(get_comments_number()); ?>
                 </span>
               </div>
             </div>
           </div>
         <?php endif; ?>
+      <?php endif; ?>
+
+      <?php $this->parent->render_social_link($position = 'top', $label = true, $class = ['bdt-flex bdt-flex-middle']); ?>
+    </div>
 
     </div>
-    <?php
+  <?php
   }
 
   public function rendar_item_image() {
     $settings = $this->parent->get_settings_for_display();
 
-    $image_src       = Group_Control_Image_Size::get_attachment_image_src(get_post_thumbnail_id(), 'thumbnail_size', $settings);
-    $image_final_src = $image_src ? $image_src : Utils::get_placeholder_image_src();
+    $placeholder_image_src = Utils::get_placeholder_image_src();
+    $image_src = Group_Control_Image_Size::get_attachment_image_src(get_post_thumbnail_id(), 'thumbnail_size', $settings);
+
+    if ($image_src) {
+      $image_final_src = $image_src;
+    } elseif ($placeholder_image_src) {
+      $image_final_src = $placeholder_image_src;
+    } else {
+      return;
+    }
 
   ?>
 
@@ -181,13 +118,16 @@ class Skin_Folio extends Elementor_Skin_Base {
     $parallax_title       = 'data-bdt-slideshow-parallax="y: 100,0,-80; opacity: 1,1,0"';
     $parallax_text         = 'data-bdt-slideshow-parallax="y: 110,0,-90; opacity: 1,1,0"';
 
-    if ( ! empty( $settings['animation_status'] ) && 'yes' === $settings['animation_status'] && ! empty( $settings['animation_of'] ) ) {
-    	if (in_array(".bdt-title-tag", $settings['animation_of'])) {
-    	  $parallax_title = '';
-    	}
-    	if (in_array(".bdt-blog-text", $settings['animation_of'])) {
-    	  $parallax_text = '';
-    	}
+    if ( true === _is_ps_pro_activated() ) {
+      if ($settings['animation_status'] == 'yes' && !empty($settings['animation_of'])) {
+
+        if (in_array(".bdt-title-tag", $settings['animation_of'])) {
+          $parallax_title = '';
+        }
+        if (in_array(".bdt-blog-text", $settings['animation_of'])) {
+          $parallax_text = '';
+        }
+      }
     }
 
   ?>
@@ -199,7 +139,7 @@ class Skin_Folio extends Elementor_Skin_Base {
 
             <?php if ('yes' == $settings['show_category']) : ?>
               <div data-bdt-slideshow-parallax="y: 80,0,-80; opacity: 1,1,0">
-                <?php $this->parent->render_category(); ?>
+                <?php $this->render_category(); ?>
               </div>
             <?php endif; ?>
 
@@ -243,6 +183,10 @@ class Skin_Folio extends Elementor_Skin_Base {
 
     $wp_query = $this->parent->query_posts();
 
+    if (!$wp_query->found_posts) {
+      return;
+    }
+
     while ($wp_query->have_posts()) {
       $wp_query->the_post();
 
@@ -260,11 +204,12 @@ class Skin_Folio extends Elementor_Skin_Base {
           </div>
         <?php endif; ?>
 
-        <?php $this->parent->render_overlay(); ?>
+        <?php if ('none' !== $settings['overlay']) :
+          $blend_type = ('blend' == $settings['overlay']) ? ' bdt-blend-' . $settings['blend_type'] : ''; ?>
+          <div class="bdt-overlay-default bdt-position-cover<?php echo esc_attr($blend_type); ?>"></div>
+        <?php endif; ?>
 
         <?php $this->render_item_content($post); ?>
-
-        <?php $this->render_meta(); ?>
 
         <?php $slide_index++; ?>
 
@@ -279,11 +224,6 @@ class Skin_Folio extends Elementor_Skin_Base {
 
   public function render() {
     $skin_name = 'folio';
-
-    if ( ! $this->parent->query_posts( true )->have_posts() ) {
-      $this->parent->render_no_posts_notice();
-      return;
-    }
 
     $this->parent->render_header($skin_name);
 

@@ -16,7 +16,7 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_source',
 			[
-				'label'     => __('Source', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Source', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::SELECT,
 				'options'   => $this->getGroupControlQueryPostTypes(),
 				'default'   => 'post',
@@ -26,7 +26,7 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_limit',
 			[
-				'label'     => esc_html__('Limit', 'bdthemes-prime-slider-lite'),
+				'label'     => esc_html__('Limit', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::NUMBER,
 				'default'   => 5,
 
@@ -36,7 +36,7 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_selected_ids',
 			[
-				'label'       => __('Search & Select', 'bdthemes-prime-slider-lite'),
+				'label'       => __('Search & Select', 'bdthemes-prime-slider'),
 				'type'        => Dynamic_Select::TYPE,
 				'multiple'    => true,
 				'label_block' => true,
@@ -61,7 +61,7 @@ trait Group_Control_Query {
 		$this->start_controls_tab(
 			'tab_posts_include',
 			[
-				'label'     => __('Include', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Include', 'bdthemes-prime-slider'),
 				'condition' => [
 					'posts_source!'                => ['manual_selection', 'current_query'],
 				]
@@ -71,13 +71,13 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_include_by',
 			[
-				'label'       => __('Include By', 'bdthemes-prime-slider-lite'),
+				'label'       => __('Include By', 'bdthemes-prime-slider'),
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'label_block' => true,
 				'options'     => [
-					'authors' => __('Authors', 'bdthemes-prime-slider-lite'),
-					'terms'   => __('Terms', 'bdthemes-prime-slider-lite'),
+					'authors' => __('Authors', 'bdthemes-prime-slider'),
+					'terms'   => __('Terms', 'bdthemes-prime-slider'),
 				],
 				'condition'   => [
 					'posts_source!' => ['manual_selection', 'current_query'],
@@ -88,7 +88,7 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_include_author_ids',
 			[
-				'label'       => __('Authors', 'bdthemes-prime-slider-lite'),
+				'label'       => __('Authors', 'bdthemes-prime-slider'),
 				'type'        => Dynamic_Select::TYPE,
 				'multiple'    => true,
 				'label_block' => true,
@@ -105,12 +105,12 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_include_term_ids',
 			[
-				'label'       => __('Terms', 'bdthemes-prime-slider-lite'),
-				'description' => __('Terms are items in a taxonomy. The available taxonomies are: Categories, Tags, Formats and custom taxonomies.', 'bdthemes-prime-slider-lite'),
+				'label'       => __('Terms', 'bdthemes-prime-slider'),
+				'description' => __('Terms are items in a taxonomy. The available taxonomies are: Categories, Tags, Formats and custom taxonomies.', 'bdthemes-prime-slider'),
 				'type'        => Dynamic_Select::TYPE,
 				'multiple'    => true,
 				'label_block' => true,
-				'placeholder' => __('Type and select terms', 'bdthemes-prime-slider-lite'),
+				'placeholder' => __('Type and select terms', 'bdthemes-prime-slider'),
 				'query_args'  => [
 					'query'        => 'terms',
 					'widget_props' => [
@@ -129,7 +129,7 @@ trait Group_Control_Query {
 		$this->start_controls_tab(
 			'tab_posts_exclude',
 			[
-				'label'     => __('Exclude', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Exclude', 'bdthemes-prime-slider'),
 				'condition' => [
 					'posts_source!' => ['manual_selection', 'current_query'],
 				]
@@ -139,26 +139,26 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_exclude_by',
 			[
-				'label'       => __('Exclude By', 'bdthemes-prime-slider-lite'),
+				'label'       => __('Exclude By', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
 				'type'        => Controls_Manager::SELECT2,
 				'multiple'    => true,
 				'label_block' => true,
 				'options'     => [
-					'authors'          => __('Authors', 'bdthemes-prime-slider-lite'),
-					'current_post'     => __('Current Post', 'bdthemes-prime-slider-lite'),
-					'manual_selection' => __('Manual Selection', 'bdthemes-prime-slider-lite'),
-					'terms'            => __('Terms', 'bdthemes-prime-slider-lite'),
+					'authors'          => __('Authors', 'bdthemes-prime-slider'),
+					'current_post'     => __('Current Post', 'bdthemes-prime-slider'),
+					'manual_selection' => __('Manual Selection', 'bdthemes-prime-slider'),
+					'terms'            => __('Terms', 'bdthemes-prime-slider'),
 				],
 				'condition'   => [
 					'posts_source!' => ['manual_selection', 'current_query'],
-				],
+				]
 			]
 		);
 
 		$this->add_control(
 			'posts_exclude_ids',
 			[
-				'label'       => __('Search & Select', 'bdthemes-prime-slider-lite'),
+				'label'       => __('Search & Select', 'bdthemes-prime-slider'),
 				'type'        => Dynamic_Select::TYPE,
 				'multiple'    => true,
 				'label_block' => true,
@@ -178,7 +178,7 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_exclude_author_ids',
 			[
-				'label'       => __('Authors', 'bdthemes-prime-slider-lite'),
+				'label'       => __('Authors', 'bdthemes-prime-slider'),
 				'type'        => Dynamic_Select::TYPE,
 				'multiple'    => true,
 				'label_block' => true,
@@ -195,12 +195,12 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_exclude_term_ids',
 			[
-				'label'       => __('Terms', 'bdthemes-prime-slider-lite'),
-				'description' => __('Terms are items in a taxonomy. The available taxonomies are: Categories, Tags, Formats and custom taxonomies.', 'bdthemes-prime-slider-lite'),
+				'label'       => __('Terms', 'bdthemes-prime-slider'),
+				'description' => __('Terms are items in a taxonomy. The available taxonomies are: Categories, Tags, Formats and custom taxonomies.', 'bdthemes-prime-slider'),
 				'type'        => Dynamic_Select::TYPE,
 				'multiple'    => true,
 				'label_block' => true,
-				'placeholder' => __('Type and select terms', 'bdthemes-prime-slider-lite'),
+				'placeholder' => __('Type and select terms', 'bdthemes-prime-slider'),
 				'query_args'  => [
 					'query'        => 'terms',
 					'widget_props' => [
@@ -229,13 +229,13 @@ trait Group_Control_Query {
 		$this->add_control(
 			'product_show_product_type',
 			[
-				'label'   => esc_html__('Show Product', 'bdthemes-prime-slider-lite'),
+				'label'   => esc_html__('Show Product', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'all',
 				'options' => [
-					'all'      => esc_html__('All Products', 'bdthemes-prime-slider-lite'),
-					'onsale'   => esc_html__('On Sale', 'bdthemes-prime-slider-lite'),
-					'featured' => esc_html__('Featured', 'bdthemes-prime-slider-lite'),
+					'all'      => esc_html__('All Products', 'bdthemes-element-pack'),
+					'onsale'   => esc_html__('On Sale', 'bdthemes-element-pack'),
+					'featured' => esc_html__('Featured', 'bdthemes-element-pack'),
 				],
 				'condition' => [
 					'posts_source'                => 'product',
@@ -245,17 +245,17 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_select_date',
 			[
-				'label'     => __('Date', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Date', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'anytime',
 				'options'   => [
-					'anytime' => __('All', 'bdthemes-prime-slider-lite'),
-					'today'   => __('Past Day', 'bdthemes-prime-slider-lite'),
-					'week'    => __('Past Week', 'bdthemes-prime-slider-lite'),
-					'month'   => __('Past Month', 'bdthemes-prime-slider-lite'),
-					'quarter' => __('Past Quarter', 'bdthemes-prime-slider-lite'),
-					'year'    => __('Past Year', 'bdthemes-prime-slider-lite'),
-					'exact'   => __('Custom', 'bdthemes-prime-slider-lite'),
+					'anytime' => __('All', 'bdthemes-prime-slider'),
+					'today'   => __('Past Day', 'bdthemes-prime-slider'),
+					'week'    => __('Past Week', 'bdthemes-prime-slider'),
+					'month'   => __('Past Month', 'bdthemes-prime-slider'),
+					'quarter' => __('Past Quarter', 'bdthemes-prime-slider'),
+					'year'    => __('Past Year', 'bdthemes-prime-slider'),
+					'exact'   => __('Custom', 'bdthemes-prime-slider'),
 				],
 				'condition' => [
 					'posts_source!'                => 'current_query',
@@ -266,9 +266,9 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_date_before',
 			[
-				'label'       => __('Before', 'bdthemes-prime-slider-lite'),
+				'label'       => __('Before', 'bdthemes-prime-slider'),
 				'type'        => Controls_Manager::DATE_TIME,
-				'description' => __('Setting a ‘Before’ date will show all the posts published until the chosen date (inclusive).', 'bdthemes-prime-slider-lite'),
+				'description' => __('Setting a ‘Before’ date will show all the posts published until the chosen date (inclusive).', 'bdthemes-prime-slider'),
 				'condition'   => [
 					'posts_select_date' => 'exact',
 					'posts_source!'     => 'current_query',
@@ -279,9 +279,9 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_date_after',
 			[
-				'label'       => __('After', 'bdthemes-prime-slider-lite'),
+				'label'       => __('After', 'bdthemes-prime-slider'),
 				'type'        => Controls_Manager::DATE_TIME,
-				'description' => __('Setting an ‘After’ date will show all the posts published since the chosen date (inclusive).', 'bdthemes-prime-slider-lite'),
+				'description' => __('Setting an ‘After’ date will show all the posts published since the chosen date (inclusive).', 'bdthemes-prime-slider'),
 				'condition'   => [
 					'posts_select_date' => 'exact',
 					'posts_source!'     => 'current_query',
@@ -292,17 +292,17 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_orderby',
 			[
-				'label'     => __('Order By', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Order By', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'date',
 				'options'   => [
-					'title'         => __('Title', 'bdthemes-prime-slider-lite'),
-					'ID'            => __('ID', 'bdthemes-prime-slider-lite'),
-					'date'          => __('Date', 'bdthemes-prime-slider-lite'),
-					'author'        => __('Author', 'bdthemes-prime-slider-lite'),
-					'comment_count' => __('Comment Count', 'bdthemes-prime-slider-lite'),
-					'menu_order'    => __('Menu Order', 'bdthemes-prime-slider-lite'),
-					'rand'          => __('Random', 'bdthemes-prime-slider-lite'),
+					'title'         => __('Title', 'bdthemes-prime-slider'),
+					'ID'            => __('ID', 'bdthemes-prime-slider'),
+					'date'          => __('Date', 'bdthemes-prime-slider'),
+					'author'        => __('Author', 'bdthemes-prime-slider'),
+					'comment_count' => __('Comment Count', 'bdthemes-prime-slider'),
+					'menu_order'    => __('Menu Order', 'bdthemes-prime-slider'),
+					'rand'          => __('Random', 'bdthemes-prime-slider'),
 				],
 				'condition' => [
 					'posts_source!'                => ['current_query', 'product'],
@@ -312,19 +312,19 @@ trait Group_Control_Query {
 		$this->add_control(
 			'product_orderby',
 			[
-				'label'     => __('Order By', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Order By', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'date',
 				'options'   => [
-					'title'         => __('Title', 'bdthemes-prime-slider-lite'),
-					'ID'            => __('ID', 'bdthemes-prime-slider-lite'),
-					'date'          => __('Date', 'bdthemes-prime-slider-lite'),
-					'author'        => __('Author', 'bdthemes-prime-slider-lite'),
-					'comment_count' => __('Comment Count', 'bdthemes-prime-slider-lite'),
-					'menu_order'    => __('Menu Order', 'bdthemes-prime-slider-lite'),
-					'rand'          => __('Random', 'bdthemes-prime-slider-lite'),
-					'price'          => __('Price', 'bdthemes-prime-slider-lite'),
-					'sales'          => __('Sales', 'bdthemes-prime-slider-lite'),
+					'title'         => __('Title', 'bdthemes-prime-slider'),
+					'ID'            => __('ID', 'bdthemes-prime-slider'),
+					'date'          => __('Date', 'bdthemes-prime-slider'),
+					'author'        => __('Author', 'bdthemes-prime-slider'),
+					'comment_count' => __('Comment Count', 'bdthemes-prime-slider'),
+					'menu_order'    => __('Menu Order', 'bdthemes-prime-slider'),
+					'rand'          => __('Random', 'bdthemes-prime-slider'),
+					'price'          => __('Price', 'bdthemes-prime-slider'),
+					'sales'          => __('Sales', 'bdthemes-prime-slider'),
 				],
 				'condition' => [
 					'posts_source'                => 'product',
@@ -335,12 +335,12 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_order',
 			[
-				'label'     => __('Order', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Order', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'desc',
 				'options'   => [
-					'asc'  => __('ASC', 'bdthemes-prime-slider-lite'),
-					'desc' => __('DESC', 'bdthemes-prime-slider-lite'),
+					'asc'  => __('ASC', 'bdthemes-prime-slider'),
+					'desc' => __('DESC', 'bdthemes-prime-slider'),
 				],
 				'condition' => [
 					'posts_source!'                => 'current_query',
@@ -350,7 +350,7 @@ trait Group_Control_Query {
 		$this->add_control(
 			'product_hide_free',
 			[
-				'label'   => esc_html__('Hide Free Product', 'bdthemes-prime-slider-lite'),
+				'label'   => esc_html__('Hide Free Product', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SWITCHER,
 				'condition' => [
 					'posts_source' => 'product',
@@ -360,7 +360,7 @@ trait Group_Control_Query {
 		$this->add_control(
 			'product_hide_out_stock',
 			[
-				'label'   => esc_html__('Hide Out of Stock', 'bdthemes-prime-slider-lite'),
+				'label'   => esc_html__('Hide Out of Stock', 'bdthemes-element-pack'),
 				'type'    => Controls_Manager::SWITCHER,
 				'condition' => [
 					'posts_source' => 'product',
@@ -370,7 +370,7 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_ignore_sticky_posts',
 			[
-				'label'        => __('Ignore Sticky Posts', 'bdthemes-prime-slider-lite'),
+				'label'        => __('Ignore Sticky Posts', 'bdthemes-prime-slider'),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'default'      => 'yes',
@@ -383,8 +383,8 @@ trait Group_Control_Query {
 		$this->add_control(
 			'posts_only_with_featured_image',
 			[
-				'label'        => __('Only Featured Image Post', 'bdthemes-prime-slider-lite'),
-				'description'  => __('Enable to display posts only when featured image is present.', 'bdthemes-prime-slider-lite'),
+				'label'        => __('Only Featured Image Post', 'bdthemes-prime-slider'),
+				'description'  => __('Enable to display posts only when featured image is present.', 'bdthemes-prime-slider'),
 				'type'         => Controls_Manager::SWITCHER,
 				'return_value' => 'yes',
 				'condition'    => [
@@ -396,8 +396,8 @@ trait Group_Control_Query {
 		$this->add_control(
 			'query_id',
 			[
-				'label'       => __('Query ID', 'bdthemes-prime-slider-lite'),
-				'description' => __('Give your Query a custom unique id to allow server side filtering', 'bdthemes-prime-slider-lite'),
+				'label'       => __('Query ID', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
+				'description' => __('Give your Query a custom unique id to allow server side filtering', 'bdthemes-prime-slider'),
 				'type'        => Controls_Manager::TEXT,
 				'separator'   => 'before',
 			]
@@ -419,7 +419,6 @@ trait Group_Control_Query {
 		 * Set Feature Images
 		 */
 		if ($this->get_settings_for_display('posts_only_with_featured_image') === 'yes') {
-			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Elementor widget query built from user-configured controls; caching/query shape is expected.
 			$args['meta_key'] = '_thumbnail_id';
 		}
 
@@ -530,20 +529,15 @@ trait Group_Control_Query {
 			}
 			switch ($settings['product_orderby']) {
 				case 'price':
-					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Elementor widget query built from user-configured controls; caching/query shape is expected.
 					$args['meta_key'] = '_price'; // WPCS: slow query ok.
 					$args['orderby']  = 'meta_value_num';
 					break;
 				case 'sales':
-					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Elementor widget query built from user-configured controls; caching/query shape is expected.
 					$args['meta_key'] = 'total_sales'; // WPCS: slow query ok.
 					$args['orderby']  = 'meta_value_num';
 					break;
 				default:
-					// Saved verbatim like every other control value, so accept only the
-					// keys this control actually offers before it reaches WP_Query.
-					$allowed_product_orderby = ['title', 'ID', 'date', 'author', 'comment_count', 'menu_order', 'rand'];
-					$args['orderby']         = in_array($settings['product_orderby'], $allowed_product_orderby, true) ? $settings['product_orderby'] : 'date';
+					$args['orderby'] = $settings['product_orderby'];
 			}
 		}
 
@@ -555,6 +549,10 @@ trait Group_Control_Query {
 			&& $this->get_settings_for_display('posts_ignore_sticky_posts') === 'yes'
 		) {
 			$args['ignore_sticky_posts'] = true;
+
+			if (in_array('current_post', $exclude_by)) {
+				$args['post__not_in'] = [get_the_ID()];
+			}
 		}
 
 
@@ -564,10 +562,7 @@ trait Group_Control_Query {
 			 */
 			$selected_ids      = $this->get_settings_for_display('posts_selected_ids');
 			$selected_ids      = wp_parse_id_list($selected_ids);
-			// 'any' matches every post type that is not exclude_from_search, including
-			// non-public ones, and the ids come from the saved widget. Limit the query
-			// to the post types this site exposes to visitors.
-			$args['post_type'] = prime_slider_sanitize_public_post_type(array_values(get_post_types(['public' => true])));
+			$args['post_type'] = 'any';
 			if (!empty($selected_ids)) {
 				$args['post__in'] = $selected_ids;
 			}
@@ -599,7 +594,6 @@ trait Group_Control_Query {
 			}
 
 			if (in_array('current_post', $exclude_by)) {
-				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Elementor widget query built from user-configured controls; caching/query shape is expected.
 				$args['post__not_in'] = [get_the_ID()];
 			}
 
@@ -609,13 +603,8 @@ trait Group_Control_Query {
 
 			/**
 			 * Set Post Type
-			 *
-			 * The Source control only offers public post types, but Elementor stores a
-			 * SELECT value verbatim, so this is whatever was saved on the document.
-			 * Restrict it to the post types this site exposes to visitors so a saved
-			 * widget cannot render entries of a non-public post type.
 			 */
-			$args['post_type'] = prime_slider_sanitize_public_post_type($this->getGroupControlQueryPostType());
+			$args['post_type'] = $this->getGroupControlQueryPostType();
 
 			/**
 			 * Set Exclude Post
@@ -623,18 +612,13 @@ trait Group_Control_Query {
 			$exclude_by   = $this->getGroupControlQueryParamBy('exclude');
 			$current_post = [];
 
-			// Only a singular view has a "current post"; on archives get_the_ID()
-			// would be whichever post the main loop happens to be on.
 			if (in_array('current_post', $exclude_by) && is_singular()) {
 				$current_post = [get_the_ID()];
 			}
 
-			$exclude_ids = in_array('manual_selection', $exclude_by) ? wp_parse_id_list($settings['posts_exclude_ids']) : [];
-			$exclude_ids = array_filter(array_merge($current_post, $exclude_ids));
-
-			if (!empty($exclude_ids)) {
-				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_post__not_in -- Elementor widget query built from user-configured controls; caching/query shape is expected.
-				$args['post__not_in'] = array_values(array_unique($exclude_ids));
+			if (in_array('manual_selection', $exclude_by)) {
+				$exclude_ids          = $settings['posts_exclude_ids'];
+				$args['post__not_in'] = array_merge($current_post, wp_parse_id_list($exclude_ids));
 			}
 			/**
 			 * Set Authors
@@ -706,7 +690,6 @@ trait Group_Control_Query {
 			}
 
 			if (!empty($terms_query)) {
-				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- Elementor widget query built from user-configured controls; caching/query shape is expected.
 				$args['tax_query']             = $terms_query;
 				$args['tax_query']['relation'] = 'AND';
 			}
@@ -740,7 +723,6 @@ trait Group_Control_Query {
 	 */
 	private function getGroupControlQueryParamBy($by = 'exclude') {
 		$mapBy = [
-			// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor widget query built from user-configured controls; caching/query shape is expected.
 			'exclude' => 'posts_exclude_by',
 			'include' => 'posts_include_by',
 		];
@@ -790,9 +772,9 @@ trait Group_Control_Query {
 		$post_types = array_diff_key($post_types, $ignorePostTypes);
 
 		$extra_types = [
-			'manual_selection'   => __('Manual Selection', 'bdthemes-prime-slider-lite'),
-			'current_query'      => __('Current Query', 'bdthemes-prime-slider-lite'),
-			'_related_post_type' => __('Related', 'bdthemes-prime-slider-lite'),
+			'manual_selection'   => __('Manual Selection', 'bdthemes-prime-slider'),
+			'current_query'      => __('Current Query', 'bdthemes-prime-slider'),
+			'_related_post_type' => __('Related', 'bdthemes-prime-slider'),
 		];
 
 		$post_types = array_merge($post_types, $extra_types);
@@ -828,12 +810,9 @@ trait Group_Control_Query {
 
 
 	public function pre_get_posts_query_filter($wp_query) {
-		// Meant for this widget's own query, which is the next one to run after
-		// the arguments are built, so the hook removes itself instead of
-		// firing for every later query on the page.
-		remove_action('pre_get_posts', [$this, 'pre_get_posts_query_filter']);
-
-		$query_id = $this->get_settings_for_display('query_id');
-		do_action("prime_slider/query/{$query_id}", $wp_query, $this);
+		if ($this) {
+			$query_id = $this->get_settings_for_display('query_id');
+			do_action("prime_slider/query/{$query_id}", $wp_query, $this);
+		}
 	}
 }

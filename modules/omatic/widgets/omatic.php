@@ -8,9 +8,11 @@ use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Box_Shadow;
 use Elementor\Group_Control_Image_Size;
+use Elementor\Group_Control_Css_Filter;
 use Elementor\Group_Control_Text_Stroke;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Repeater;
+use Elementor\Plugin;
 use PrimeSlider\Utils;
 
 use PrimeSlider\Traits\Global_Widget_Controls;
@@ -26,7 +28,7 @@ class Omatic extends Widget_Base {
 	}
 
 	public function get_title() {
-		return BDTPS . esc_html__('Omatic', 'bdthemes-prime-slider-lite');
+		return BDTPS . esc_html__('Omatic', 'bdthemes-prime-slider');
 	}
 
 	public function get_icon() {
@@ -42,22 +44,14 @@ class Omatic extends Widget_Base {
 	}
 
 	public function get_style_depends() {
-		return ['swiper', 'prime-slider-font', 'bdtps-omatic'];
+		return ['prime-slider-font', 'ps-omatic'];
 	}
 	public function get_script_depends() {
-		// Add-ons (e.g. Prime Slider Pro) append their own handles via this filter.
-		return $this->addon_script_depends( [ 'swiper', 'bdtps-omatic' ] );
+		return ['shutters', 'gl', 'slicer', 'tinder', 'ps-omatic'];
 	}
 
 	public function get_custom_help_url() {
 		return 'https://youtu.be/ndqeKBM8wfw?si=F3-PLdDn_79QizNM';
-	}
-
-	public function has_widget_inner_wrapper(): bool {
-        return ! \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_optimized_markup' );
-    }
-	protected function is_dynamic_content(): bool {
-		return false;
 	}
 
 	protected function register_controls() {
@@ -65,7 +59,7 @@ class Omatic extends Widget_Base {
 		$this->start_controls_section(
 			'section_content_sliders',
 			[
-				'label' => esc_html__('Slider Items', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Slider Items', 'bdthemes-prime-slider'),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -76,7 +70,7 @@ class Omatic extends Widget_Base {
 		$repeater->start_controls_tab(
 			'tab_item_content',
 			[
-				'label' => esc_html__( 'Content', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Content', 'bdthemes-prime-slider' ),
 			]
 		);
 
@@ -100,7 +94,7 @@ class Omatic extends Widget_Base {
 		$repeater->start_controls_tab(
 			'tab_item_content_optional',
 			[
-				'label' => esc_html__( 'Optional', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Optional', 'bdthemes-prime-slider' ),
 			]
 		);
 
@@ -121,27 +115,27 @@ class Omatic extends Widget_Base {
 		$this->add_control(
 			'slides',
 			[
-				'label'   => esc_html__('Items', 'bdthemes-prime-slider-lite'),
+				'label'   => esc_html__('Items', 'bdthemes-prime-slider'),
 				'type'    => Controls_Manager::REPEATER,
 				'fields'  => $repeater->get_controls(),
 				'default' => [
 					[
-						'sub_title' => esc_html__('Explore', 'bdthemes-prime-slider-lite'),
-						'title'     => esc_html__('Ps Item One', 'bdthemes-prime-slider-lite'),
-						'image'     => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-1.png']
+						'sub_title' => esc_html__('Explore', 'bdthemes-prime-slider'),
+						'title'     => esc_html__('Ps Item One', 'bdthemes-prime-slider'),
+						'image'     => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-1.svg']
 					],
 					[
-						'sub_title' => esc_html__('Explore', 'bdthemes-prime-slider-lite'),
-						'title'     => esc_html__('Ps Item Two', 'bdthemes-prime-slider-lite'),
-						'image'     => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-4.png']
+						'sub_title' => esc_html__('Explore', 'bdthemes-prime-slider'),
+						'title'     => esc_html__('Ps Item Two', 'bdthemes-prime-slider'),
+						'image'     => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-4.svg']
 					],
 					[
-						'sub_title' => esc_html__('Explore', 'bdthemes-prime-slider-lite'),
-						'title'     => esc_html__('Ps Item Three', 'bdthemes-prime-slider-lite'),
-						'image'     => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-5.png']
+						'sub_title' => esc_html__('Explore', 'bdthemes-prime-slider'),
+						'title'     => esc_html__('Ps Item Three', 'bdthemes-prime-slider'),
+						'image'     => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-5.svg']
 					],
 				],
-				'title_field' => '{{ title }}',
+				'title_field' => '{{{ title }}}',
 			]
 		);
 
@@ -150,14 +144,14 @@ class Omatic extends Widget_Base {
 		$this->start_controls_section(
 			'section_content_layout',
 			[
-				'label' => esc_html__('Additional Settings', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Additional Settings', 'bdthemes-prime-slider'),
 			]
 		);
 
 		$this->add_responsive_control(
 			'slider_height',
 			[
-				'label' => esc_html__('Slider Height', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Slider Height', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
 				'size_units' => [ '%', 'px', 'vh' ],
 				'range' => [
@@ -184,7 +178,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'content_vertical_spacing',
 			[
-				'label' => esc_html__('Content Vertical Spacing', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Content Vertical Spacing', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
 				'selectors'   => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-slide-content' => 'top: {{SIZE}}%;',
@@ -228,7 +222,7 @@ class Omatic extends Widget_Base {
 		$this->start_controls_section(
 			'section_slider_settings',
 			[
-				'label' => __('Slider Settings', 'bdthemes-prime-slider-lite'),
+				'label' => __('Slider Settings', 'bdthemes-prime-slider'),
 			]
 		);
 
@@ -270,7 +264,7 @@ class Omatic extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_image',
 			[
-				'label'     => esc_html__('Image', 'bdthemes-prime-slider-lite'),
+				'label'     => esc_html__('Image', 'bdthemes-prime-slider'),
 				'tab'       => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -278,13 +272,13 @@ class Omatic extends Widget_Base {
 		$this->add_control(
 			'overlay_type',
 			[
-				'label'   => esc_html__( 'Overlay', 'bdthemes-prime-slider-lite' ),
+				'label'   => esc_html__( 'Overlay', 'bdthemes-prime-slider' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 'none',
 				'options' => [
-					'none'       => esc_html__( 'None', 'bdthemes-prime-slider-lite' ),
-					'background' => esc_html__( 'Background', 'bdthemes-prime-slider-lite' ),
-					'blend'      => esc_html__( 'Blend', 'bdthemes-prime-slider-lite' ),
+					'none'       => esc_html__( 'None', 'bdthemes-prime-slider' ),
+					'background' => esc_html__( 'Background', 'bdthemes-prime-slider' ),
+					'blend'      => esc_html__( 'Blend', 'bdthemes-prime-slider' ),
 				],
 			]
 		);
@@ -293,9 +287,8 @@ class Omatic extends Widget_Base {
 			Group_Control_Background::get_type(),
 			[
 				'name' => 'overlay_color',
-				'label' => esc_html__( 'Background', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Background', 'bdthemes-prime-slider' ),
 				'types' => [ 'classic', 'gradient' ],
-				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor widget query built from user-configured controls; caching/query shape is expected.
 				'exclude' => [ 'image' ],
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-img-wrap::before',
 				'fields_options' => [
@@ -312,7 +305,7 @@ class Omatic extends Widget_Base {
 		$this->add_control(
 			'blend_type',
 			[
-				'label'     => esc_html__( 'Blend Type', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Blend Type', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::SELECT,
 				'default'   => 'multiply',
 				'options'   => prime_slider_blend_options(),
@@ -328,10 +321,9 @@ class Omatic extends Widget_Base {
 		$this->add_control(
 			'glassmorphism_effect',
 			[
-				'label' => esc_html__('Glassmorphism', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Glassmorphism', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SWITCHER,
-				/* translators: 1: opening link tag, 2: closing link tag */
-				'description' => sprintf(esc_html__('This feature will not work in the Firefox browser untill you enable browser compatibility so please %1$s look here %2$s', 'bdthemes-prime-slider-lite'), '<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter#Browser_compatibility" target="_blank">', '</a>'),
+				'description' => sprintf(esc_html__('This feature will not work in the Firefox browser untill you enable browser compatibility so please %1s look here %2s', 'bdthemes-prime-slider'), '<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter#Browser_compatibility" target="_blank">', '</a>'),
 
 			]
 		);
@@ -339,7 +331,7 @@ class Omatic extends Widget_Base {
 		$this->add_control(
 			'glassmorphism_blur_level',
 			[
-				'label'       => esc_html__('Blur Level', 'bdthemes-prime-slider-lite'),
+				'label'       => esc_html__('Blur Level', 'bdthemes-prime-slider'),
 				'type'        => Controls_Manager::SLIDER,
 				'range'       => [
 					'px' => [
@@ -373,7 +365,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'slider_image_border_radius',
 			[
-				'label'      => __('Border Radius', 'bdthemes-prime-slider-lite'),
+				'label'      => __('Border Radius', 'bdthemes-prime-slider'),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', '%'],
 				'selectors'  => [
@@ -385,7 +377,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'slider_image_margin',
 			[
-				'label'      => esc_html__( 'Margin', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Margin', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
@@ -400,7 +392,7 @@ class Omatic extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_title',
 			[
-				'label'     => esc_html__('Title', 'bdthemes-prime-slider-lite'),
+				'label'     => esc_html__('Title', 'bdthemes-prime-slider'),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'show_title' => 'yes'
@@ -411,7 +403,7 @@ class Omatic extends Widget_Base {
 		$this->add_control(
 			'title_color',
 			[
-				'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-title, {{WRAPPER}} .bdt-omatic-slider .bdt-title a' => 'color: {{VALUE}};',
@@ -422,7 +414,7 @@ class Omatic extends Widget_Base {
 		$this->add_control(
 			'title_hover_color',
 			[
-				'label'     => esc_html__('Hover Color', 'bdthemes-prime-slider-lite'),
+				'label'     => esc_html__('Hover Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-title:hover, {{WRAPPER}} .bdt-omatic-slider .bdt-title a:hover' => 'color: {{VALUE}};',
@@ -433,7 +425,7 @@ class Omatic extends Widget_Base {
 		$this->add_control(
             'first_word_title_color',
             [
-                'label'     => esc_html__('First Word Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('First Word Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-omatic-slider .bdt-title .frist-word' => 'color: {{VALUE}};',
@@ -445,9 +437,8 @@ class Omatic extends Widget_Base {
 			Group_Control_Background::get_type(),
 			[
 				'name' => 'title_background_color',
-				'label' => esc_html__('Background', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Background', 'bdthemes-prime-slider'),
 				'types' => ['classic', 'gradient'],
-				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor widget query built from user-configured controls; caching/query shape is expected.
 				'exclude' => ['image'],
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-title',
 			]
@@ -464,7 +455,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'title_border_radius',
 			[
-				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%'],
 				'selectors'  => [
@@ -477,7 +468,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'title_padding',
 			[
-				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
@@ -489,7 +480,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'title_margin',
 			[
-				'label'      => __( 'Margin', 'bdthemes-prime-slider-lite' ),
+				'label'      => __( 'Margin', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em' ],
 				'selectors'  => [
@@ -505,7 +496,7 @@ class Omatic extends Widget_Base {
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-title',
 				'fields_options' => [
                     'text_stroke_type' => [
-                        'label' => esc_html__( 'Text Stroke', 'bdthemes-prime-slider-lite' ),
+                        'label' => esc_html__( 'Text Stroke', 'bdthemes-prime-slider' ),
                     ],
                 ],
 			]
@@ -515,7 +506,7 @@ class Omatic extends Widget_Base {
 			Group_Control_Text_Shadow::get_type(),
 			[
 				'name' => 'title_text_shadow',
-				'label' => __('Text Shadow', 'bdthemes-prime-slider-lite'),
+				'label' => __('Text Shadow', 'bdthemes-prime-slider'),
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-title',
 			]
 		);
@@ -524,7 +515,7 @@ class Omatic extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'title_typography',
-				'label'    => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+				'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-title',
 			]
 		);
@@ -534,7 +525,7 @@ class Omatic extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_sub_title',
 			[
-				'label'     => esc_html__('Sub Title', 'bdthemes-prime-slider-lite'),
+				'label'     => esc_html__('Sub Title', 'bdthemes-prime-slider'),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'show_sub_title' => 'yes',
@@ -549,14 +540,14 @@ class Omatic extends Widget_Base {
 		$this->start_controls_tab(
 			'sub_title_style_tab',
 			[
-				'label' => esc_html__( 'Sub Title', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Sub Title', 'bdthemes-prime-slider' ),
 			]
 		);
 
 		$this->add_control(
 			'sub_title_color',
 			[
-				'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-sub-title' => 'color: {{VALUE}};',
@@ -568,7 +559,7 @@ class Omatic extends Widget_Base {
 			Group_Control_Background::get_type(),
 			[
 				'name' => 'sub_title_background_color',
-				'label' => esc_html__('Background', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Background', 'bdthemes-prime-slider'),
 				'types' => ['classic', 'gradient'],
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-sub-title',
 			]
@@ -585,7 +576,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'sub_title_border_radius',
 			[
-				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%'],
 				'selectors'  => [
@@ -597,7 +588,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'sub_title_padding',
 			[
-				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%'],
 				'selectors'  => [
@@ -609,7 +600,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'sub_title_margin',
 			[
-				'label'      => esc_html__( 'Margin', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Margin', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
@@ -625,7 +616,7 @@ class Omatic extends Widget_Base {
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-sub-title',
 				'fields_options' => [
                     'text_stroke_type' => [
-                        'label' => esc_html__( 'Text Stroke', 'bdthemes-prime-slider-lite' ),
+                        'label' => esc_html__( 'Text Stroke', 'bdthemes-prime-slider' ),
                     ],
                 ],
 			]
@@ -635,7 +626,7 @@ class Omatic extends Widget_Base {
 			Group_Control_Text_Shadow::get_type(),
 			[
 				'name' => 'sub_title_text_shadow',
-				'label' => __('Text Shadow', 'bdthemes-prime-slider-lite'),
+				'label' => __('Text Shadow', 'bdthemes-prime-slider'),
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-sub-title',
 			]
 		);
@@ -644,7 +635,7 @@ class Omatic extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'sub_title_typography',
-				'label'    => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+				'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-sub-title',
 			]
 		);
@@ -652,7 +643,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'sub_title_space_between',
 			[
-				'label' => esc_html__('Space Between', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Space Between', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
 				'size_units' => [ 'px'],
 				'range' => [
@@ -672,14 +663,14 @@ class Omatic extends Widget_Base {
 		$this->start_controls_tab(
 			'sub_title_style_line_tab',
 			[
-				'label' => esc_html__( 'Line', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Line', 'bdthemes-prime-slider' ),
 			]
 		);
 
 		$this->add_control(
 			'sub_title_line_color',
 			[
-				'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-sub-line' => 'background-color: {{VALUE}};',
@@ -690,7 +681,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'sub_title_line_width',
 			[
-				'label' => esc_html__('Width', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Width', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', ],
 				'range' => [
@@ -708,7 +699,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'sub_title_line_height',
 			[
-				'label' => esc_html__('Height', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Height', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', ],
 				'range' => [
@@ -726,7 +717,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'sub_title_line_radius',
 			[
-				'label' => esc_html__('Border Radius', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Border Radius', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'   => [
@@ -744,7 +735,7 @@ class Omatic extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_text',
 			[
-				'label'     => esc_html__('Text', 'bdthemes-prime-slider-lite'),
+				'label'     => esc_html__('Text', 'bdthemes-prime-slider'),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'show_text' => 'yes',
@@ -759,14 +750,14 @@ class Omatic extends Widget_Base {
 		$this->start_controls_tab(
 			'style_text_tab',
 			[
-				'label' => esc_html__( 'Text', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Text', 'bdthemes-prime-slider' ),
 			]
 		);
 
 		$this->add_control(
 			'text_color',
 			[
-				'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-desc' => 'color: {{VALUE}};',
@@ -778,9 +769,8 @@ class Omatic extends Widget_Base {
 			Group_Control_Background::get_type(),
 			[
 				'name' => 'text_background_color',
-				'label' => esc_html__('Background', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Background', 'bdthemes-prime-slider'),
 				'types' => ['classic', 'gradient'],
-				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor widget query built from user-configured controls; caching/query shape is expected.
 				'exclude' => ['image'],
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-desc, {{WRAPPER}} .bdt-omatic-slider .bdt-desc > *',
 			]
@@ -789,7 +779,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'text_padding',
 			[
-				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
@@ -801,7 +791,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'text_margin',
 			[
-				'label'      => esc_html__( 'Margin', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Margin', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [
@@ -814,7 +804,7 @@ class Omatic extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[
 				'name'     => 'text_typography',
-				'label'    => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+				'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-desc',
 			]
 		);
@@ -824,14 +814,14 @@ class Omatic extends Widget_Base {
 		$this->start_controls_tab(
 			'style_text_line_tab',
 			[
-				'label' => esc_html__( 'Line', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Line', 'bdthemes-prime-slider' ),
 			]
 		);
 
 		$this->add_control(
 			'text_line_color',
 			[
-				'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+				'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-line' => 'background-color: {{VALUE}};',
@@ -842,7 +832,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'text_line_width',
 			[
-				'label' => esc_html__('Width', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Width', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', ],
 				'range' => [
@@ -860,7 +850,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'text_line_height',
 			[
-				'label' => esc_html__('Height', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Height', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', ],
 				'range' => [
@@ -879,7 +869,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'text_line_spacing',
 			[
-				'label' => esc_html__('Spacing', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Spacing', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
 				'size_units' => [ 'px'],
 				'range' => [
@@ -897,7 +887,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'text_line_radius',
 			[
-				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'   => [
@@ -915,51 +905,56 @@ class Omatic extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_navigation',
 			[
-				'label'     => __('Navigation', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Navigation', 'bdthemes-prime-slider'),
 				'tab'       => Controls_Manager::TAB_STYLE,
-				'condition' => [ 'show_navigation_arrows' => 'yes' ],
 			]
 		);
 
 		$this->add_control(
 			'arrows_heading',
 			[
-				'label'     => __('ARROWS', 'bdthemes-prime-slider-lite'),
+				'label'     => __('ARROWS', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::HEADING,
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
+				],
 			]
 		);
 
 		$this->add_control(
 			'nav_arrows_icon',
 			[
-				'label'   => esc_html__( 'Arrows Icon', 'bdthemes-prime-slider-lite' ),
+				'label'   => esc_html__( 'Arrows Icon', 'bdthemes-prime-slider' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => '4',
 				'options' => [
-					'0' => esc_html__('Default', 'bdthemes-prime-slider-lite'),
-					'1' => esc_html__('Style 1', 'bdthemes-prime-slider-lite'),
-					'2' => esc_html__('Style 2', 'bdthemes-prime-slider-lite'),
-					'3' => esc_html__('Style 3', 'bdthemes-prime-slider-lite'),
-					'4' => esc_html__('Style 4', 'bdthemes-prime-slider-lite'),
-					'5' => esc_html__('Style 5', 'bdthemes-prime-slider-lite'),
-					'6' => esc_html__('Style 6', 'bdthemes-prime-slider-lite'),
-					'7' => esc_html__('Style 7', 'bdthemes-prime-slider-lite'),
-					'8' => esc_html__('Style 8', 'bdthemes-prime-slider-lite'),
-					'9' => esc_html__('Style 9', 'bdthemes-prime-slider-lite'),
-					'10' => esc_html__('Style 10', 'bdthemes-prime-slider-lite'),
-					'11' => esc_html__('Style 11', 'bdthemes-prime-slider-lite'),
-					'12' => esc_html__('Style 12', 'bdthemes-prime-slider-lite'),
-					'13' => esc_html__('Style 13', 'bdthemes-prime-slider-lite'),
-					'14' => esc_html__('Style 14', 'bdthemes-prime-slider-lite'),
-					'15' => esc_html__('Style 15', 'bdthemes-prime-slider-lite'),
-					'16' => esc_html__('Style 16', 'bdthemes-prime-slider-lite'),
-					'17' => esc_html__('Style 17', 'bdthemes-prime-slider-lite'),
-					'18' => esc_html__('Style 18', 'bdthemes-prime-slider-lite'),
-					'circle-1' => esc_html__('Style 19', 'bdthemes-prime-slider-lite'),
-					'circle-2' => esc_html__('Style 20', 'bdthemes-prime-slider-lite'),
-					'circle-3' => esc_html__('Style 21', 'bdthemes-prime-slider-lite'),
-					'circle-4' => esc_html__('Style 22', 'bdthemes-prime-slider-lite'),
-					'square-1' => esc_html__('Style 23', 'bdthemes-prime-slider-lite'),
+					'0' => esc_html__('Default', 'bdthemes-prime-slider'),
+					'1' => esc_html__('Style 1', 'bdthemes-prime-slider'),
+					'2' => esc_html__('Style 2', 'bdthemes-prime-slider'),
+					'3' => esc_html__('Style 3', 'bdthemes-prime-slider'),
+					'4' => esc_html__('Style 4', 'bdthemes-prime-slider'),
+					'5' => esc_html__('Style 5', 'bdthemes-prime-slider'),
+					'6' => esc_html__('Style 6', 'bdthemes-prime-slider'),
+					'7' => esc_html__('Style 7', 'bdthemes-prime-slider'),
+					'8' => esc_html__('Style 8', 'bdthemes-prime-slider'),
+					'9' => esc_html__('Style 9', 'bdthemes-prime-slider'),
+					'10' => esc_html__('Style 10', 'bdthemes-prime-slider'),
+					'11' => esc_html__('Style 11', 'bdthemes-prime-slider'),
+					'12' => esc_html__('Style 12', 'bdthemes-prime-slider'),
+					'13' => esc_html__('Style 13', 'bdthemes-prime-slider'),
+					'14' => esc_html__('Style 14', 'bdthemes-prime-slider'),
+					'15' => esc_html__('Style 15', 'bdthemes-prime-slider'),
+					'16' => esc_html__('Style 16', 'bdthemes-prime-slider'),
+					'17' => esc_html__('Style 17', 'bdthemes-prime-slider'),
+					'18' => esc_html__('Style 18', 'bdthemes-prime-slider'),
+					'circle-1' => esc_html__('Style 19', 'bdthemes-prime-slider'),
+					'circle-2' => esc_html__('Style 20', 'bdthemes-prime-slider'),
+					'circle-3' => esc_html__('Style 21', 'bdthemes-prime-slider'),
+					'circle-4' => esc_html__('Style 22', 'bdthemes-prime-slider'),
+					'square-1' => esc_html__('Style 23', 'bdthemes-prime-slider'),
+				],
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
 				],
 			]
 		);
@@ -969,17 +964,23 @@ class Omatic extends Widget_Base {
 		$this->start_controls_tab(
 			'tabs_nav_arrows_normal',
 			[
-				'label'     => __('Normal', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Normal', 'bdthemes-prime-slider'),
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
+				],
 			]
 		);
 
 		$this->add_control(
 			'arrows_color',
 			[
-				'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap .bdt-nav-button i' => 'color: {{VALUE}}',
+				],
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
 				],
 			]
 		);
@@ -988,11 +989,13 @@ class Omatic extends Widget_Base {
 			Group_Control_Background::get_type(),
 			[
 				'name' => 'arrows_background',
-				'label' => esc_html__('Background', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Background', 'bdthemes-prime-slider'),
 				'types' => ['classic', 'gradient'],
-				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor widget query built from user-configured controls; caching/query shape is expected.
 				'exclude' => ['image'],
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap .bdt-nav-button',
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
+				],
 			]
 		);
 
@@ -1001,6 +1004,9 @@ class Omatic extends Widget_Base {
 			[
 				'name'      => 'nav_arrows_border',
 				'selector'  => '{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap .bdt-nav-button',
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
+				],
 				'separator' => 'before'
 			]
 		);
@@ -1008,11 +1014,14 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'border_radius',
 			[
-				'label'      => __('Border Radius', 'bdthemes-prime-slider-lite'),
+				'label'      => __('Border Radius', 'bdthemes-prime-slider'),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', '%'],
 				'selectors'  => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap .bdt-nav-button' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
 				],
 			]
 		);
@@ -1020,11 +1029,14 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'arrows_padding',
 			[
-				'label'      => esc_html__('Padding', 'bdthemes-prime-slider-lite'),
+				'label'      => esc_html__('Padding', 'bdthemes-prime-slider'),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em', '%'],
 				'selectors'  => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap .bdt-nav-button' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
 				],
 			]
 		);
@@ -1032,11 +1044,14 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'arrows_margin',
 			[
-				'label'      => esc_html__('Margin', 'bdthemes-prime-slider-lite'),
+				'label'      => esc_html__('Margin', 'bdthemes-prime-slider'),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => ['px', 'em', '%'],
 				'selectors'  => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+				],
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
 				],
 			]
 		);
@@ -1044,7 +1059,7 @@ class Omatic extends Widget_Base {
 		$this->add_responsive_control(
 			'arrows_size',
 			[
-				'label'     => __('Icon Size', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Icon Size', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -1055,13 +1070,16 @@ class Omatic extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap .bdt-nav-button i' => 'font-size: {{SIZE}}{{UNIT}};',
 				],
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
+				],
 			]
 		);
 
 		$this->add_responsive_control(
 			'arrows_spacing',
 			[
-				'label'     => __('Space Between', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Space Between', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [
 					'px' => [
@@ -1072,6 +1090,9 @@ class Omatic extends Widget_Base {
 				'selectors' => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap' => 'gap: {{SIZE}}{{UNIT}};',
 				],
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
+				],
 			]
 		);
 
@@ -1080,6 +1101,9 @@ class Omatic extends Widget_Base {
 			[
 				'name'     => 'arrows_box_shadow',
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap .bdt-nav-button',
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
+				],
 			]
 		);
 
@@ -1088,17 +1112,23 @@ class Omatic extends Widget_Base {
 		$this->start_controls_tab(
 			'tabs_nav_arrows_hover',
 			[
-				'label'     => __('Hover', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Hover', 'bdthemes-prime-slider'),
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
+				],
 			]
 		);
 
 		$this->add_control(
 			'arrows_hover_color',
 			[
-				'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap .bdt-nav-button:hover i' => 'color: {{VALUE}}',
+				],
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
 				],
 			]
 		);
@@ -1107,24 +1137,27 @@ class Omatic extends Widget_Base {
 			Group_Control_Background::get_type(),
 			[
 				'name' => 'arrows_hover_background',
-				'label' => esc_html__('Background', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Background', 'bdthemes-prime-slider'),
 				'types' => ['classic', 'gradient'],
-				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor widget query built from user-configured controls; caching/query shape is expected.
 				'exclude' => ['image'],
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap .bdt-nav-button:hover',
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
+				],
 			]
 		);
 
 		$this->add_control(
 			'nav_arrows_hover_border_color',
 			[
-				'label'     => __('Border Color', 'bdthemes-prime-slider-lite'),
+				'label'     => __('Border Color', 'bdthemes-prime-slider'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap .bdt-nav-button:hover' => 'border-color: {{VALUE}};',
 				],
 				'condition' => [
 					'nav_arrows_border_border!' => '',
+					'show_navigation_arrows' => ['yes'],
 				],
 			]
 		);
@@ -1134,6 +1167,9 @@ class Omatic extends Widget_Base {
 			[
 				'name'     => 'arrows_hover_box_shadow',
 				'selector' => '{{WRAPPER}} .bdt-omatic-slider .bdt-navigation-wrap .bdt-nav-button:hover',
+				'condition' => [
+					'show_navigation_arrows' => ['yes'],
+				],
 			]
 		);
 
@@ -1163,9 +1199,11 @@ class Omatic extends Widget_Base {
 							"speed"          => $settings["speed"]["size"],
 							"effect"        => isset($settings["swiper_effect"]) ? $settings["swiper_effect"] : 'cube',
 							"gl"             => [
+								'shader' => isset($settings["gl_shader"]) ? $settings["gl_shader"] : 'random',
 							],
 							"creativeEffect" => isset($settings["creative_effect"]) ? $settings["creative_effect"] : false,
 							"fadeEffect"     => ['crossFade' => true],
+							"lazy"           => true,
 							"parallax"       => true,
 							"mousewheel"     => ($settings["mousewheel"] === "yes") ? true : false,
 							"watchSlidesProgress" => true,
@@ -1201,16 +1239,8 @@ class Omatic extends Widget_Base {
 			]
 		);
 
-		$direction = is_rtl() ? 'rtl' : 'ltr';
-		$this->add_render_attribute([
-			'swiper' => [
-				'class' => 'swiper-carousel swiper',
-				'role' => 'region',
-				'aria-roledescription' => 'carousel',
-				'aria-label' => esc_attr( $this->get_title() . ' ' . esc_html__( 'Slider', 'bdthemes-prime-slider-lite' ) ),
-				'dir' => $direction,
-			],
-		]);
+		$swiper_class = Plugin::$instance->experiments->is_feature_active( 'e_swiper_latest' ) ? 'swiper' : 'swiper-container';
+		$this->add_render_attribute('swiper', 'class', 'swiper-carousel ' . $swiper_class);
 
 		?>
 		<div <?php $this->print_render_attribute_string( 'prime-slider-omatic' ); ?>>
@@ -1224,6 +1254,7 @@ class Omatic extends Widget_Base {
 		$settings = $this->get_settings_for_display();
 		?> 
 				</div>
+
 			</div>
 
 			<?php if ($settings['show_navigation_arrows']) : ?>
@@ -1240,12 +1271,7 @@ class Omatic extends Widget_Base {
 			<div thumbsSlider="" class="bdt-omatic-thumbs-slide">
                 <div class="swiper-wrapper">
 
-				<?php foreach ($settings['slides'] as $slide) :
-					$title_link_key = 'title-link-' . $slide['_id'];
-					if($slide['title']) {
-						$this->add_link_attributes( $title_link_key, $slide['title_link'], true );
-					}
-					?>
+				<?php foreach ($settings['slides'] as $slide) : ?>
 					<div class="swiper-slide bdt-omatic-item">
 					<div class="bdt-slide-content">
 					<?php $this->render_sub_title($slide); ?>
@@ -1253,9 +1279,9 @@ class Omatic extends Widget_Base {
 						<div class="bdt-title-wrap">
 							<<?php echo esc_attr(Utils::get_valid_html_tag($settings['title_html_tag'])); ?> class="bdt-title">
 								<?php if ('' !== $slide['title_link']['url']) : ?>
-									<a <?php $this->print_render_attribute_string($title_link_key); ?>>
+									<a href="<?php echo esc_url($slide['title_link']['url']); ?>">
 									<?php endif; ?>
-									<?php echo wp_kses( prime_slider_first_word( $slide['title'] ), [ 'span' => [ 'class' => [] ] ] ); ?>
+									<?php echo wp_kses_post(prime_slider_first_word($slide['title'])); ?>
 									<?php if ('' !== $slide['title_link']['url']) : ?>
 									</a>
 								<?php endif; ?>
@@ -1271,8 +1297,6 @@ class Omatic extends Widget_Base {
 					<?php endforeach; ?>
                </div>
 		   </div>
-		   
-		</div>
 
 		<?php
 	}
@@ -1325,7 +1349,7 @@ class Omatic extends Widget_Base {
 		?>
 		<div class="bdt-sub-title-wrap">
 			<<?php echo esc_attr(Utils::get_valid_html_tag($settings['sub_title_html_tag'])); ?> class="bdt-sub-title">
-				<?php echo esc_html( $slide['sub_title'] ); ?>
+				<?php echo wp_kses($slide['sub_title'], prime_slider_allow_tags('title')); ?>
 			</<?php echo esc_attr(Utils::get_valid_html_tag($settings['sub_title_html_tag'])); ?>>
 			<span class="bdt-sub-line"></span>
 		</div>
@@ -1336,6 +1360,9 @@ class Omatic extends Widget_Base {
 	public function rendar_item_image($item, $alt = '') {
 		$settings = $this->get_settings_for_display();
 
+		$gl = $settings['swiper_effect'] == 'gl' ? ' swiper-gl-image' : '';
+		$shutters = $settings['swiper_effect'] == 'shutters' ? ' swiper-shutters-image' : '';
+		$slicer = $settings['swiper_effect'] == 'slicer' ? ' swiper-slicer-image' : '';
 
 		$image_src = Group_Control_Image_Size::get_attachment_image_src($item['image']['id'], 'thumbnail_size', $settings);
 
@@ -1351,7 +1378,7 @@ class Omatic extends Widget_Base {
 
 		<div class="bdt-slide-img-wrap">
 			<div class="bdt-img-wrap">
-				<img class="bdt-img" src="<?php echo esc_url($image_src); ?>" alt="<?php echo esc_attr($alt); ?>">
+				<img class="bdt-img <?php echo esc_attr( $gl . $shutters . $slicer ); ?>" src="<?php echo esc_url($image_src); ?>" alt="<?php echo esc_html($alt); ?>">
 			</div>
 		</div>
 
@@ -1365,7 +1392,7 @@ class Omatic extends Widget_Base {
 		
 			?>
 			<div class="bdt-slide-item swiper-slide">
-				<?php $this->rendar_item_image( $slide, $slide['title'] ); ?>
+				<?php $this->rendar_item_image($slide); ?>
 			</div>
 
         <?php endforeach;
