@@ -6,9 +6,11 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
+use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Widget_Base;
+use Elementor\Plugin;
 
 use PrimeSlider\Traits\Global_Widget_Controls;
 use PrimeSlider\Traits\QueryControls\GroupQuery\Group_Control_Query;
@@ -30,7 +32,7 @@ class Rubix extends Widget_Base {
 	}
 
 	public function get_title() {
-		return BDTPS . esc_html__( 'Rubix', 'bdthemes-prime-slider-lite' );
+		return BDTPS . esc_html__( 'Rubix', 'bdthemes-prime-slider' );
 	}
 
 	public function get_icon() {
@@ -46,50 +48,60 @@ class Rubix extends Widget_Base {
 	}
 
 	public function get_style_depends() {
-		return [ 'swiper', 'bdtps-rubix', 'prime-slider-font' ];
+		return [ 'ps-rubix', 'prime-slider-font' ];
 	}
 
 	public function get_script_depends() {
-		// Add-ons (e.g. Prime Slider Pro) append their own handles via this filter.
-		return $this->addon_script_depends( [ 'swiper', 'bdtps-rubix' ] );
+		$reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
+		if ( 'on' === $reveal_effects ) {
+			if ( true === _is_ps_pro_activated() ) {
+				return [ 'anime', 'revealFx', 'ps-rubix' ];
+			} else {
+				return [ 'ps-rubix' ];
+			}
+		} else {
+			return [ 'ps-rubix' ];
+		}
 	}
 
 	public function get_custom_help_url() {
 		return 'https://youtu.be/mEPQjmjhCkY';
 	}
 
-	public function has_widget_inner_wrapper(): bool {
-        return ! \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_optimized_markup' );
-    }
+	protected function is_dynamic_content(): bool {
+		return false;
+	}
 
 	protected function register_controls() {
+		$reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
 		$this->start_controls_section(
 			'section_content_layout',
 			[ 
-				'label' => esc_html__( 'Layout', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),
 			]
 		);
 
 		$this->add_responsive_control(
 			'columns',
 			[ 
-				'label'          => esc_html__( 'Columns', 'bdthemes-prime-slider-lite' ),
+				'label'          => __( 'Columns', 'bdthemes-prime-slider' ) . BDTPS_CORE_PC,
 				'type'           => Controls_Manager::SELECT,
 				'default'        => 2,
 				'tablet_default' => 1,
 				'mobile_default' => 1,
 				'options'        => [ 
-					1 => esc_html__( '1' , 'bdthemes-prime-slider-lite' ),
-					2 => esc_html__( '2' , 'bdthemes-prime-slider-lite' ),
-					3 => esc_html__( '3' , 'bdthemes-prime-slider-lite' ),
+					1 => '1',
+					2 => '2',
+					3 => '3',
 				],
+				'classes'    => BDTPS_CORE_IS_PC
 			]
 		);
 
 		$this->add_responsive_control(
 			'item_height',
 			[ 
-				'label'      => esc_html__( 'Item Height', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Item Height', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::SLIDER,
 				'size_units' => [ 'px', '%' ],
 				'range'      => [ 
@@ -111,7 +123,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'thumbs_max_width',
 			[ 
-				'label'       => esc_html__( 'Thumbs Max Width', 'bdthemes-prime-slider-lite' ),
+				'label'       => esc_html__( 'Thumbs Max Width', 'bdthemes-prime-slider' ),
 				'type'        => Controls_Manager::SLIDER,
 				'size_units'  => [ 'px', '%' ],
 				'default'     => [ 
@@ -137,48 +149,50 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'thumbs_position',
 			[ 
-				'label'   => esc_html__( 'Thumbs Position', 'bdthemes-prime-slider-lite' ),
+				'label'   => esc_html__( 'Thumbs Position', 'bdthemes-prime-slider' ) . BDTPS_CORE_PC,
 				'type'    => Controls_Manager::CHOOSE,
 				'default' => 'bdt-slide-style-1',
 				'toggle'  => false,
 				'options' => [ 
 					'bdt-slide-style-1' => [ 
-						'title' => esc_html__( 'Top', 'bdthemes-prime-slider-lite' ),
+						'title' => esc_html__( 'Top', 'bdthemes-prime-slider' ),
 						'icon'  => 'eicon-v-align-top',
 					],
 					'bdt-slide-style-2' => [ 
-						'title' => esc_html__( 'Bottom', 'bdthemes-prime-slider-lite' ),
+						'title' => esc_html__( 'Bottom', 'bdthemes-prime-slider' ),
 						'icon'  => 'eicon-v-align-bottom',
 					],
 				],
+				'classes'    => BDTPS_CORE_IS_PC
 			]
 		);
 
 		$this->add_control(
 			'content_reverse',
 			[ 
-				'label'        => esc_html__( 'Content Reverse', 'bdthemes-prime-slider-lite' ),
+				'label'        => esc_html__( 'Content Reverse', 'bdthemes-prime-slider' ) . BDTPS_CORE_PC,
 				'type'         => Controls_Manager::SWITCHER,
 				'prefix_class' => 'bdt-ps-reverese--',
+				'classes'    => BDTPS_CORE_IS_PC
 			]
 		);
 
 		$this->add_responsive_control(
 			'content_alignment',
 			[ 
-				'label'     => esc_html__( 'Alignment', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Alignment', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [ 
 					'left'   => [ 
-						'title' => esc_html__( 'Left', 'bdthemes-prime-slider-lite' ),
+						'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [ 
-						'title' => esc_html__( 'Center', 'bdthemes-prime-slider-lite' ),
+						'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [ 
-						'title' => esc_html__( 'Right', 'bdthemes-prime-slider-lite' ),
+						'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -199,7 +213,7 @@ class Rubix extends Widget_Base {
 		$this->start_controls_section(
 			'section_post_query_builder',
 			[ 
-				'label' => esc_html__( 'Query', 'bdthemes-prime-slider-lite' ),
+				'label' => __( 'Query', 'bdthemes-prime-slider' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -211,7 +225,7 @@ class Rubix extends Widget_Base {
 		$this->start_controls_section(
 			'section_additional_settings',
 			[ 
-				'label' => esc_html__( 'Additional Options', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Additional Options', 'bdthemes-prime-slider' ),
 			]
 		);
 
@@ -243,7 +257,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'show_read_more',
 			[ 
-				'label'     => esc_html__( 'Show Read More', 'bdthemes-prime-slider-lite' ),
+				'label'     => __( 'Show Read More', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::SWITCHER,
 				'default'   => 'yes',
 				'separator' => 'before'
@@ -253,9 +267,9 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'read_more_text',
 			[ 
-				'label'       => esc_html__( 'Readmore Text', 'bdthemes-prime-slider-lite' ),
+				'label'       => esc_html__( 'Readmore Text', 'bdthemes-prime-slider' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__( 'Read More', 'bdthemes-prime-slider-lite' ),
+				'default'     => esc_html__( 'Read More', 'bdthemes-prime-slider' ),
 				'label_block' => false,
 				'dynamic'     => [ 'active' => true ],
 				'condition'   => [ 
@@ -269,7 +283,7 @@ class Rubix extends Widget_Base {
 		$this->start_controls_section(
 			'section_slider_settings',
 			[ 
-				'label' => esc_html__( 'Slider Settings', 'bdthemes-prime-slider-lite' ),
+				'label' => __( 'Slider Settings', 'bdthemes-prime-slider' ),
 			]
 		);
 
@@ -282,7 +296,7 @@ class Rubix extends Widget_Base {
 			'slides_to_scroll',
 			[ 
 				'type'           => Controls_Manager::SELECT,
-				'label'          => esc_html__( 'Slides to Scroll', 'bdthemes-prime-slider-lite' ),
+				'label'          => esc_html__( 'Slides to Scroll', 'bdthemes-prime-slider' ),
 				'default'        => 1,
 				'tablet_default' => 1,
 				'mobile_default' => 1,
@@ -300,8 +314,8 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'centered_slides',
 			[ 
-				'label'       => esc_html__( 'Center Slide', 'bdthemes-prime-slider-lite' ),
-				'description' => esc_html__( 'Use even items from Layout > Columns settings for better preview.', 'bdthemes-prime-slider-lite' ),
+				'label'       => __( 'Center Slide', 'bdthemes-prime-slider' ),
+				'description' => __( 'Use even items from Layout > Columns settings for better preview.', 'bdthemes-prime-slider' ),
 				'type'        => Controls_Manager::SWITCHER,
 				'default'     => 'yes'
 			]
@@ -330,16 +344,17 @@ class Rubix extends Widget_Base {
 		$this->end_controls_section();
 
 		/**
-		 * Extension point: add-ons (e.g. Prime Slider Pro) register their own
-		 * controls here. This plugin registers none of its own.
+		 * Reveal Effects
 		 */
-		$this->register_addon_controls();
+		if ( 'on' === $reveal_effects ) {
+			$this->register_reveal_effects();
+		}
 
 		//style
 		$this->start_controls_section(
 			'section_style_layout',
 			[ 
-				'label' => esc_html__( 'Items', 'bdthemes-prime-slider-lite' ),
+				'label' => __( 'Items', 'bdthemes-prime-slider' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -355,7 +370,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'content_padding',
 			[ 
-				'label'      => esc_html__( 'Content Padding', 'bdthemes-prime-slider-lite' ),
+				'label'      => __( 'Content Padding', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -367,7 +382,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'active_border_heading',
 			[ 
-				'label'     => esc_html__( 'Active Line', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Active Line', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before'
 			]
@@ -376,7 +391,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'border_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-item.swiper-slide-active .bdt-slider-progress' => 'background: {{VALUE}};',
@@ -387,7 +402,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'line_height',
 			[ 
-				'label'     => esc_html__( 'Height', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Height', 'bdthemes-prime-slider' ) . BDTPS_CORE_PC,
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [ 
 					'px' => [ 
@@ -398,6 +413,7 @@ class Rubix extends Widget_Base {
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-item .bdt-slider-progress' => 'height: {{SIZE}}{{UNIT}};',
 				],
+				'classes'    => BDTPS_CORE_IS_PC
 			]
 		);
 
@@ -406,7 +422,7 @@ class Rubix extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_title',
 			[ 
-				'label'     => esc_html__( 'Title', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Title', 'bdthemes-prime-slider' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [ 
 					'show_title' => 'yes',
@@ -417,7 +433,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'title_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-title a' => 'color: {{VALUE}};',
@@ -428,7 +444,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'title_hover_color',
 			[ 
-				'label'     => esc_html__( 'Hover Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Hover Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-title a:hover' => 'color: {{VALUE}};',
@@ -439,7 +455,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'title_spacing',
 			[ 
-				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [ 
 					'px' => [ 
@@ -457,7 +473,7 @@ class Rubix extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'title_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-title',
 			]
 		);
@@ -466,7 +482,7 @@ class Rubix extends Widget_Base {
 			Group_Control_Text_Shadow::get_type(),
 			[ 
 				'name'     => 'title_text_shadow',
-				'label'    => esc_html__( 'Text Shadow', 'bdthemes-prime-slider-lite' ),
+				'label'    => __( 'Text Shadow', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-title a',
 			]
 		);
@@ -477,7 +493,7 @@ class Rubix extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_text',
 			[ 
-				'label'     => esc_html__( 'Text', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Text', 'bdthemes-prime-slider' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [ 
 					'show_excerpt' => 'yes',
@@ -488,7 +504,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'text_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-text' => 'color: {{VALUE}};',
@@ -499,7 +515,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'text_margin',
 			[ 
-				'label'      => esc_html__( 'Margin', 'bdthemes-prime-slider-lite' ),
+				'label'      => __( 'Margin', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -511,7 +527,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'text_width',
 			[ 
-				'label'     => esc_html__( 'Max Width', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Max Width', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [ 
 					'px' => [ 
@@ -529,7 +545,7 @@ class Rubix extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'text_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-text',
 			]
 		);
@@ -539,7 +555,7 @@ class Rubix extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_date',
 			[ 
-				'label'     => esc_html__( 'Date', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Date', 'bdthemes-prime-slider' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [ 
 					'show_date' => 'yes',
@@ -552,14 +568,14 @@ class Rubix extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_date_Text',
 			[ 
-				'label' => esc_html__( 'Text', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Text', 'bdthemes-prime-slider' ),
 			]
 		);
 
 		$this->add_control(
 			'date_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time' => 'color: {{VALUE}};',
@@ -571,7 +587,7 @@ class Rubix extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'date_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time',
 			]
 		);
@@ -581,14 +597,14 @@ class Rubix extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_date_icon',
 			[ 
-				'label' => esc_html__( 'Icon', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Icon', 'bdthemes-prime-slider' ),
 			]
 		);
 
 		$this->add_control(
 			'date_icon_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.ps-wi-calendar' => 'color: {{VALUE}};',
@@ -608,7 +624,7 @@ class Rubix extends Widget_Base {
 			Group_Control_Border::get_type(),
 			[ 
 				'name'     => 'date_icon_border',
-				'label'    => esc_html__( 'Border', 'bdthemes-prime-slider-lite' ),
+				'label'    => __( 'Border', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.ps-wi-calendar',
 			]
 		);
@@ -616,7 +632,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'date_icon_border_radius',
 			[ 
-				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [ 
@@ -628,7 +644,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'date_icon_padding',
 			[ 
-				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -640,7 +656,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'date_icon_margin',
 			[ 
-				'label'      => esc_html__( 'Margin', 'bdthemes-prime-slider-lite' ),
+				'label'      => __( 'Margin', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -653,7 +669,7 @@ class Rubix extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'date_icon_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-meta .bdt-date-time i.ps-wi-calendar',
 			]
 		);
@@ -675,7 +691,7 @@ class Rubix extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_category',
 			[ 
-				'label'     => esc_html__( 'Category', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Category', 'bdthemes-prime-slider' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [ 
 					'show_category' => 'yes'
@@ -686,7 +702,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'category_bottom_spacing',
 			[ 
-				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [ 
 					'px' => [ 
@@ -705,14 +721,14 @@ class Rubix extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_category_normal',
 			[ 
-				'label' => esc_html__( 'Normal', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Normal', 'bdthemes-prime-slider' ),
 			]
 		);
 
 		$this->add_control(
 			'category_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-category a' => 'color: {{VALUE}};',
@@ -732,7 +748,7 @@ class Rubix extends Widget_Base {
 			Group_Control_Border::get_type(),
 			[ 
 				'name'     => 'category_border',
-				'label'    => esc_html__( 'Border', 'bdthemes-prime-slider-lite' ),
+				'label'    => __( 'Border', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-category a',
 			]
 		);
@@ -740,7 +756,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'category_border_radius',
 			[ 
-				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [ 
@@ -752,7 +768,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'category_padding',
 			[ 
-				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -764,7 +780,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'category_space_between',
 			[ 
-				'label'     => esc_html__( 'Space Between', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Space Between', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [ 
 					'px' => [ 
@@ -790,7 +806,7 @@ class Rubix extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'category_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-category a',
 			]
 		);
@@ -800,14 +816,14 @@ class Rubix extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_category_hover',
 			[ 
-				'label' => esc_html__( 'Hover', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Hover', 'bdthemes-prime-slider' ),
 			]
 		);
 
 		$this->add_control(
 			'category_hover_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-category a:hover' => 'color: {{VALUE}};',
@@ -826,7 +842,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'category_hover_border_color',
 			[ 
-				'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => [ 
 					'category_border_border!' => '',
@@ -847,11 +863,8 @@ class Rubix extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_read_more',
 			[ 
-				'label' 	=> esc_html__( 'Read More', 'bdthemes-prime-slider-lite' ),
-				'tab'   	=> Controls_Manager::TAB_STYLE,
-				'condition' => [
-					'show_read_more' => 'yes',
-				]
+				'label' => __( 'Read More', 'bdthemes-prime-slider' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
@@ -860,14 +873,14 @@ class Rubix extends Widget_Base {
 		$this->start_controls_tab(
 			'tabs_nav_read_more_normal',
 			[ 
-				'label' => esc_html__( 'Normal', 'bdthemes-prime-slider-lite' ),
+				'label' => __( 'Normal', 'bdthemes-prime-slider' ),
 			]
 		);
 
 		$this->add_control(
 			'read_more_color',
 			[ 
-				'label'     => esc_html__( 'Text Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => __( 'Text Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-read-more a' => 'color: {{VALUE}}',
@@ -878,7 +891,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'icon_color',
 			[ 
-				'label'     => esc_html__( 'Icon Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => __( 'Icon Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-read-more a i' => 'color: {{VALUE}}',
@@ -905,7 +918,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'icon_border_radius',
 			[ 
-				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [ 
@@ -917,7 +930,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'read_more_icon_padding',
 			[ 
-				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider-lite' ),
+				'label'      => __( 'Padding', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -929,7 +942,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'icon_font_size',
 			[ 
-				'label'     => esc_html__( 'Size', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Size', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::SLIDER,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-read-more a i' => 'font-size: {{SIZE}}{{UNIT}};',
@@ -940,7 +953,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'read_more_margin',
 			[ 
-				'label'      => esc_html__( 'Margin', 'bdthemes-prime-slider-lite' ),
+				'label'      => __( 'Margin', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -962,7 +975,7 @@ class Rubix extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'Read_more_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-read-more a',
 			]
 		);
@@ -972,14 +985,14 @@ class Rubix extends Widget_Base {
 		$this->start_controls_tab(
 			'tabs_read_more_hover',
 			[ 
-				'label' => esc_html__( 'Hover', 'bdthemes-prime-slider-lite' ),
+				'label' => __( 'Hover', 'bdthemes-prime-slider' ),
 			]
 		);
 
 		$this->add_control(
 			'read_more_hover_color',
 			[ 
-				'label'     => esc_html__( 'Text Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => __( 'Text Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-read-more a:hover' => 'color: {{VALUE}}',
@@ -990,7 +1003,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'read_more_icon_hover_color',
 			[ 
-				'label'     => esc_html__( 'Icon Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => __( 'Icon Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-read-more a:hover i' => 'color: {{VALUE}}',
@@ -1008,11 +1021,11 @@ class Rubix extends Widget_Base {
 
 		$this->add_control(
 			'read_icon_hover_border_color',
-			[
-				'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider-lite' ),
+			[ 
+				'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
-				'condition' => [
-					'icon_border_border!' => '',
+				'condition' => [ 
+					'arrows_border_border!' => '',
 				],
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-main-slider .bdt-read-more a:hover i' => 'border-color: {{VALUE}};',
@@ -1038,7 +1051,7 @@ class Rubix extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_thumbs',
 			[ 
-				'label' => esc_html__( 'Thumbs Slider', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Thumbs Slider', 'bdthemes-prime-slider' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -1048,7 +1061,7 @@ class Rubix extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_thumbs_normal',
 			[ 
-				'label' => esc_html__( 'Normal', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Normal', 'bdthemes-prime-slider' ),
 			]
 		);
 
@@ -1071,7 +1084,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'thumbs_border_radius',
 			[ 
-				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [ 
@@ -1083,7 +1096,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'thumbs_padding',
 			[ 
-				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider-lite' ),
+				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -1094,7 +1107,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'thumb_line_heading',
 			[ 
-				'label'     => esc_html__( 'LINE', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'LINE', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before'
 			]
@@ -1103,7 +1116,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'thumb_line_color',
 			[ 
-				'label'     => esc_html__( 'Line Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Line Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-content:after' => 'background: {{VALUE}};',
@@ -1114,7 +1127,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'line_border_width',
 			[ 
-				'label'     => esc_html__( 'Height', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Height', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [ 
 					'px' => [ 
@@ -1131,7 +1144,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'thumb_title_heading',
 			[ 
-				'label'     => esc_html__( 'TITLE', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'TITLE', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before'
 			]
@@ -1140,7 +1153,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'thumb_title_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-title a' => 'color: {{VALUE}};',
@@ -1151,7 +1164,7 @@ class Rubix extends Widget_Base {
 		$this->add_responsive_control(
 			'thumbs_title_spacing',
 			[ 
-				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [ 
 					'px' => [ 
@@ -1169,7 +1182,7 @@ class Rubix extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'thumb_title_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-title',
 			]
 		);
@@ -1177,7 +1190,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'thumb_meta_heading',
 			[ 
-				'label'     => esc_html__( 'META', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'META', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before'
 			]
@@ -1186,7 +1199,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'meta_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-meta, {{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-meta .bdt-author a' => 'color: {{VALUE}};',
@@ -1198,7 +1211,7 @@ class Rubix extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'meta_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
 				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-meta',
 			]
 		);
@@ -1208,7 +1221,7 @@ class Rubix extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_thumbs_hover',
 			[ 
-				'label' => esc_html__( 'Hover', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Hover', 'bdthemes-prime-slider' ),
 			]
 		);
 
@@ -1223,7 +1236,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'thumbs_hover_border_color',
 			[ 
-				'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => [ 
 					'thumbs_border_border!' => '',
@@ -1237,7 +1250,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'thumb_line_hover_color',
 			[ 
-				'label'     => esc_html__( 'Line Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Line Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-item:hover .bdt-content:before' => 'background: {{VALUE}};',
@@ -1249,7 +1262,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'thumb_title_hover_color',
 			[ 
-				'label'     => esc_html__( 'Title Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Title Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-title a:hover' => 'color: {{VALUE}};',
@@ -1260,7 +1273,7 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'meta_hover_color',
 			[ 
-				'label'     => esc_html__( 'Meta Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Meta Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-meta .bdt-author a:hover' => 'color: {{VALUE}};',
@@ -1273,7 +1286,7 @@ class Rubix extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_thumbs_active',
 			[ 
-				'label' => esc_html__( 'Active', 'bdthemes-prime-slider-lite' ),
+				'label' => esc_html__( 'Active', 'bdthemes-prime-slider' ),
 			]
 		);
 
@@ -1281,20 +1294,20 @@ class Rubix extends Widget_Base {
 			Group_Control_Background::get_type(),
 			[ 
 				'name'     => 'thumbs_active_background',
-				'selector' => '{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-item.swiper-slide-thumb-active',
+				'selector' => '{{WRAPPER}}  .bdt-rubix-slider .bdt-thumb-slider .bdt-item.swiper-slide-active',
 			]
 		);
 
 		$this->add_control(
 			'thumbs_active_border_color',
 			[ 
-				'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => [ 
 					'thumbs_border_border!' => '',
 				],
 				'selectors' => [ 
-					'{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-item.swiper-slide-thumb-active' => 'border-color: {{VALUE}};',
+					'{{WRAPPER}}  .bdt-rubix-slider .bdt-thumb-slider .bdt-item.swiper-slide-active' => 'border-color: {{VALUE}};',
 				],
 			]
 		);
@@ -1302,10 +1315,10 @@ class Rubix extends Widget_Base {
 		$this->add_control(
 			'thumb_line_active_color',
 			[ 
-				'label'     => esc_html__( 'Line Color', 'bdthemes-prime-slider-lite' ),
+				'label'     => esc_html__( 'Line Color', 'bdthemes-prime-slider' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
-					'{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-item.swiper-slide-thumb-active .bdt-content:before' => 'background: {{VALUE}};',
+					'{{WRAPPER}} .bdt-rubix-slider .bdt-thumb-slider .bdt-item.swiper-slide-active .bdt-content:before' => 'background: {{VALUE}};',
 				],
 				'separator' => 'before'
 			]
@@ -1365,7 +1378,7 @@ class Rubix extends Widget_Base {
 		<div class="bdt-text" data-reveal="reveal-active">
 			<?php
 			if ( has_excerpt() ) {
-				echo wp_kses_post( get_the_excerpt() );
+				the_excerpt();
 			} else {
 				echo wp_kses_post( prime_slider_custom_excerpt( $excerpt_length, $strip_shortcode ) );
 			}
@@ -1383,7 +1396,7 @@ class Rubix extends Widget_Base {
 
 		?>
 		<div class="bdt-category" data-reveal="reveal-active">
-		<?php echo wp_kses_post( $this->ps_get_taxonomy_list( $post_id, $this->ps_taxonomy_switcher() ) ); ?>
+		<?php echo $this->ps_get_taxonomy_list( $post_id, $this->ps_taxonomy_switcher() ); ?>
 		</div>
 		<?php
 	}
@@ -1402,9 +1415,9 @@ class Rubix extends Widget_Base {
 				<i class="ps-wi-calendar" aria-hidden="true"></i>
 				<span>
 					<?php if ( $settings['human_diff_time'] == 'yes' ) {
-						echo esc_html( prime_slider_post_time_diff( ( $settings['human_diff_time_short'] == 'yes' ) ? 'short' : '' ) );
+						echo wp_kses_post( prime_slider_post_time_diff( ( $settings['human_diff_time_short'] == 'yes' ) ? 'short' : '' ) );
 					} else {
-						echo esc_html( get_the_date() );
+						echo get_the_date();
 					} ?>
 				</span>
 
@@ -1412,7 +1425,7 @@ class Rubix extends Widget_Base {
 			<?php if ( $settings['show_time'] ) : ?>
 				<div class="bdt-post-time">
 					<i class="ps-wi-clock-o" aria-hidden="true"></i>
-					<?php echo esc_html( get_the_time() ); ?>
+					<?php echo wp_kses_post( get_the_time() ); ?>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -1427,10 +1440,29 @@ class Rubix extends Widget_Base {
 		}
 		?>
 		<div class="bdt-author bdt-flex">
-			<a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ); ?>">
-				<i class="ps-wi-user-circle-o" aria-hidden="true"></i>
-				<?php echo esc_html( get_the_author() ); ?>
+			<i class="ps-wi-user-circle-o" aria-hidden="true"></i>
+			<a href="javascript:void(0);">
+				<?php echo get_the_author() ?>
 			</a>
+		</div>
+		<?php
+	}
+
+	public function render_button() {
+		$settings = $this->get_settings_for_display();
+		if ( ! $this->get_settings( 'show_button' ) ) {
+			return;
+		}
+		?>
+		<div class="bdt-rubix-play-and-button-wrap">
+			<div class="bdt-rubix-button-wrap" data-swiper-parallax-y="-50" data-swiper-parallax-duration="700">
+				<a href="<?php echo esc_url( get_permalink() ); ?>">
+					<span>
+						<?php echo esc_html( $settings['button_text'] ); ?>
+					</span>
+					<i class="ps-wi-arrow-right"></i>
+				</a>
+			</div>
 		</div>
 		<?php
 	}
@@ -1444,10 +1476,10 @@ class Rubix extends Widget_Base {
 		/**
 		 * Reveal Effects
 		 */
-		$this->add_addon_render_attributes( 'prime-slider-rubix' );
+		$this->reveal_effects_attr( 'prime-slider-rubix' );
 
 		$this->add_render_attribute( 'prime-slider-rubix', 'id', $id );
-		$this->add_render_attribute( 'prime-slider-rubix', 'class', [ 'bdt-rubix-slider', 'elementor-swiper', esc_attr( $settings['thumbs_position'] ) ] );
+		$this->add_render_attribute( 'prime-slider-rubix', 'class', [ 'bdt-rubix-slider', 'elementor-swiper', $settings['thumbs_position'] ] );
 
 
 		$elementor_vp_lg = get_option( 'elementor_viewport_lg' );
@@ -1492,47 +1524,13 @@ class Rubix extends Widget_Base {
 							"lazy"           => [ 
 								"loadPrevNext" => "true",
 							],
-							"thumbs" => [
-								"swiper" => [
-									"el" => "#" . $id . ' .bdt-thumb-slider',
-									"slidesPerView" => 2,
-									"spaceBetween" => 10,
-									"watchSlidesVisibility" => true,
-									"watchSlidesProgress" => true,
-									"slideToClickedSlide" => true,
-									"observer" => ($settings["observer"]) ? true : false,
-									"observeParents" => ($settings["observer"]) ? true : false,
-									"loop"           => ($settings["loop"] == "yes") ? true : false,
-									"speed"          => $settings["speed"]["size"],
-									"scrollbar" => [
-										"el" => "#" . $id . ' .swiper-scrollbar',
-										"draggable" => true,
-									],
-									"breakpoints" => [
-										768 => [
-											"slidesPerView" => 3,
-											"spaceBetween" => 15,
-										],
-									],
-								]
-							]
-
 						] ) )
 					]
 				]
 			]
 		);
 
-		$direction = is_rtl() ? 'rtl' : 'ltr';
-		$this->add_render_attribute([
-			'swiper' => [
-				'class' => 'bdt-main-slider swiper',
-				'role' => 'region',
-				'aria-roledescription' => 'carousel',
-				'aria-label' => esc_attr( $this->get_title() . ' ' . esc_html__( 'Slider', 'bdthemes-prime-slider-lite' ) ),
-				'dir' => $direction,
-			],
-		]);
+		$this->add_render_attribute( 'swiper', 'class', 'bdt-main-slider swiper' );
 
 		?>
 		<div <?php $this->print_render_attribute_string( 'prime-slider' ); ?>>
@@ -1587,7 +1585,7 @@ class Rubix extends Widget_Base {
 								<a data-reveal="reveal-active" href="<?php echo esc_url( get_permalink() ); ?>">
 									<i class="ps-wi-link"></i>
 									<span>
-										<?php echo esc_html( $settings['read_more_text'] ) ?>
+										<?php echo esc_html__( $settings['read_more_text'] ) ?>
 									</span>
 								</a>
 							</div>
