@@ -31,19 +31,12 @@ class Blog extends Widget_Base {
     use Group_Control_Query;
     use Global_Widget_Controls;
 
-    /**
-     * Posts query shared by every part of a single render.
-     *
-     * @var WP_Query|null
-     */
-    private $blog_query = null;
-
     public function get_name() {
         return 'prime-slider-blog';
     }
 
     public function get_title() {
-        return BDTPS . esc_html__('Blog', 'bdthemes-prime-slider-lite');
+        return BDTPS . esc_html__('Blog', 'bdthemes-prime-slider');
     }
 
     public function get_icon() {
@@ -59,12 +52,24 @@ class Blog extends Widget_Base {
     }
 
     public function get_style_depends() {
-        return ['bdtps-blog', 'elementor-icons-fa-solid', 'elementor-icons-fa-brands'];
+        return ['ps-blog', 'elementor-icons-fa-solid', 'elementor-icons-fa-brands'];
     }
 
     public function get_script_depends() {
-    	// Add-ons (e.g. Prime Slider Pro) append their own handles via this filter.
-    	return $this->addon_script_depends( [] );
+        $reveal_effects = prime_slider_option('reveal-effects', 'prime_slider_other_settings', 'off');
+        if ('on' === $reveal_effects) {
+            if ( true === _is_ps_pro_activated() ) {
+                return ['gsap', 'split-text', 'anime', 'revealFx', 'ps-animation-helper'];
+            } else {
+                return [];
+            }
+        } else {
+            if ( true === _is_ps_pro_activated() ) {
+                return ['gsap', 'split-text', 'ps-animation-helper'];
+            } else {
+                return [];
+            }
+        }
     }
 
     public function get_custom_help_url() {
@@ -80,12 +85,16 @@ class Blog extends Widget_Base {
     public function has_widget_inner_wrapper(): bool {
         return ! \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_optimized_markup' );
     }
+	protected function is_dynamic_content(): bool {
+		return false;
+	}
 
 	protected function register_controls() {
+        $reveal_effects = prime_slider_option('reveal-effects', 'prime_slider_other_settings', 'off');
         $this->start_controls_section(
             'section_content_layout',
             [
-                'label' => esc_html__('Layout', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Layout', 'bdthemes-prime-slider'),
             ]
         );
 
@@ -97,7 +106,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'content_max_width',
             [
-                'label'     => esc_html__('Content Max Width', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+                'label'     => esc_html__('Content Max Width', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
                 'type'      => Controls_Manager::SLIDER,
                 'size_units' => ['px', '%'],
                 'range'     => [
@@ -126,8 +135,8 @@ class Blog extends Widget_Base {
 		 */
 		$this->register_thumbnail_size_controls();
 
-        // Descendant (not child) selector so the settings still apply when Ken Burns wraps the image.
-        $this->register_background_settings('.bdt-prime-slider .bdt-slideshow-item .bdt-ps-slide-img');
+        //Global background settings Controls
+        $this->register_background_settings('.bdt-prime-slider .bdt-slideshow-item>.bdt-ps-slide-img');
 
         /**
 		 * Show Title Controls
@@ -142,7 +151,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'show_button_text',
             [
-                'label'     => esc_html__('Show Button', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Show Button', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SWITCHER,
                 'default'   => 'yes',
                 'condition' => [
@@ -155,14 +164,12 @@ class Blog extends Widget_Base {
         $this->add_control(
             'button_text',
             [
-                'label'       => esc_html__('Button Text', 'bdthemes-prime-slider-lite'),
+                'label'       => esc_html__('Button Text', 'bdthemes-prime-slider'),
                 'type'        => Controls_Manager::TEXT,
-                'dynamic'     => [ 'active' => true ],
-                'placeholder' => esc_html__('Read More', 'bdthemes-prime-slider-lite'),
-                'default'     => esc_html__('Read More', 'bdthemes-prime-slider-lite'),
+                'placeholder' => esc_html__('Read More', 'bdthemes-prime-slider'),
+                'default'     => esc_html__('Read More', 'bdthemes-prime-slider'),
                 'label_block' => false,
                 'condition'   => [
-                    'show_button_text' => 'yes',
                     '_skin!' => ['zinest'],
                 ],
             ]
@@ -176,7 +183,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'show_scroll_button',
             [
-                'label'     => esc_html__('Show Scroll Button', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Show Scroll Button', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SWITCHER,
                 'default'   => 'yes',
                 'condition' => [
@@ -188,7 +195,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'show_category',
             [
-                'label'   => esc_html__('Show Category', 'bdthemes-prime-slider-lite'),
+                'label'   => esc_html__('Show Category', 'bdthemes-prime-slider'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -204,7 +211,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'show_meta',
             [
-                'label'   => esc_html__('Show Meta', 'bdthemes-prime-slider-lite'),
+                'label'   => esc_html__('Show Meta', 'bdthemes-prime-slider'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
@@ -213,50 +220,54 @@ class Blog extends Widget_Base {
         $this->add_control(
             'show_author',
             [
-                'label'   => esc_html__('Show Author', 'bdthemes-prime-slider-lite'),
+                'label'   => esc_html__('Show Author', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'condition' => [
                     '_skin!' => 'folio',
                     'show_meta' => 'yes'
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
         $this->add_control(
             'show_admin_info',
             [
-                'label'     => esc_html__('Show Author', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Show Author', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'      => Controls_Manager::SWITCHER,
                 'default'   => 'yes',
                 'condition' => [
                     '_skin' => 'folio',
                     'show_meta' => 'yes'
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
         $this->add_control(
             'show_date',
             [
-                'label'   => esc_html__('Show Date', 'bdthemes-prime-slider-lite'),
+                'label'   => esc_html__('Show Date', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'condition' => [
                     'show_meta' => 'yes'
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
         $this->add_control(
             'show_comments',
             [
-                'label'   => esc_html__('Show Comments', 'bdthemes-prime-slider-lite'),
+                'label'   => esc_html__('Show Comments', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'condition' => [
                     'show_meta' => 'yes'
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
@@ -268,9 +279,21 @@ class Blog extends Widget_Base {
         );
 
         $this->add_control(
+            'show_featured_post',
+            [
+                'label'     => esc_html__('Show Featured Post', 'bdthemes-prime-slider'),
+                'type'      => Controls_Manager::SWITCHER,
+                'default'   => 'yes',
+                'condition' => [
+                    '_skin' => 'zinest',
+                ],
+            ]
+        );
+
+        $this->add_control(
             'show_navigation_arrows',
             [
-                'label'     => esc_html__('Show Arrows', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Show Arrows', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SWITCHER,
                 'default'   => 'yes',
                 'condition' => [
@@ -282,7 +305,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'show_navigation_dots',
             [
-                'label'     => esc_html__('Show Dots', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Show Dots', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SWITCHER,
                 'default'   => 'yes',
                 'condition' => [
@@ -294,19 +317,19 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'content_alignment',
             [
-                'label'     => esc_html__('Alignment', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Alignment', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::CHOOSE,
                 'options'   => [
                     'left'   => [
-                        'title' => esc_html__('Left', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Left', 'bdthemes-prime-slider'),
                         'icon'  => 'eicon-h-align-left',
                     ],
                     'center' => [
-                        'title' => esc_html__('Center', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Center', 'bdthemes-prime-slider'),
                         'icon'  => 'eicon-h-align-center',
                     ],
                     'right'  => [
-                        'title' => esc_html__('Right', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Right', 'bdthemes-prime-slider'),
                         'icon'  => 'eicon-h-align-right',
                     ],
                 ],
@@ -322,19 +345,19 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'ps_meta_alignment',
             [
-                'label'     => esc_html__('Meta Alignment', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Meta Alignment', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::CHOOSE,
                 'options'   => [
                     'left'     => [
-                        'title' => esc_html__('Left', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Left', 'bdthemes-prime-slider'),
                         'icon'  => 'eicon-h-align-left',
                     ],
                     'center'   => [
-                        'title' => esc_html__('Center', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Center', 'bdthemes-prime-slider'),
                         'icon'  => 'eicon-h-align-center',
                     ],
                     'flex-end' => [
-                        'title' => esc_html__('Right', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Right', 'bdthemes-prime-slider'),
                         'icon'  => 'eicon-h-align-right',
                     ],
                 ],
@@ -353,12 +376,35 @@ class Blog extends Widget_Base {
         $this->start_controls_section(
             'section_post_query_builder',
             [
-                'label' => __('Query', 'bdthemes-prime-slider-lite'),
+                'label' => __('Query', 'bdthemes-prime-slider'),
                 'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
 
         $this->register_query_builder_controls();
+        $this->add_control(
+            'featured_query_heading',
+            [
+                'label'     => __('Featured Item', 'bdthemes-prime-slider'),
+                'type'      => Controls_Manager::HEADING,
+                'separator' => 'before',
+                'condition' => [
+                    '_skin' => 'zinest'
+                ]
+            ]
+        );
+        $this->add_control(
+            'featured_item_posts_selected_ids',
+            [
+                'label'       => __('Select Posts', 'bdthemes-prime-slider'),
+                'type'        => Dynamic_Select::TYPE,
+                'multiple'    => true,
+                'label_block' => true,
+                'condition' => [
+                    '_skin' => 'zinest'
+                ]
+            ]
+        );
 
         $this->update_control(
             'posts_limit',
@@ -370,55 +416,6 @@ class Blog extends Widget_Base {
 
         $this->end_controls_section();
 
-        $this->start_controls_section(
-            'section_featured_post_settings',
-            [
-                'label'     => esc_html__('Featured Post', 'bdthemes-prime-slider-lite'),
-                'condition' => [
-                    '_skin' => 'zinest',
-                ],
-            ]
-        );
-        $this->add_control(
-            'show_featured_post',
-            [
-                'label'     => esc_html__('Show Featured Post', 'bdthemes-prime-slider-lite'),
-                'type'      => Controls_Manager::SWITCHER,
-                'default'   => 'yes',
-            ]
-        );
-        $this->add_control(
-            'featured_query_heading',
-            [
-                'label'     => __('Featured Item', 'bdthemes-prime-slider-lite'),
-                'type'      => Controls_Manager::HEADING,
-                'separator' => 'before',
-                'condition' => [
-                    'show_featured_post' => 'yes'
-                ]
-            ]
-        );
-        $this->add_control(
-            'featured_item_posts_selected_ids',
-            [
-                'label'       => __('Select Posts', 'bdthemes-prime-slider-lite'),
-                'description' => esc_html__('Up to three posts are shown, in the order selected. Leave empty to show the three latest posts.', 'bdthemes-prime-slider-lite'),
-                'type'        => Dynamic_Select::TYPE,
-                'multiple'    => true,
-                'label_block' => true,
-                'query_args'  => [
-                    'query'        => 'posts',
-                    'widget_props' => [
-                        'post_type' => 'posts_source',
-                    ],
-                ],
-                'condition' => [
-                    'show_featured_post' => 'yes'
-                ]
-            ]
-        );
-        $this->end_controls_section();
-
         /**
          * Global Controls Social Links
          */
@@ -427,7 +424,7 @@ class Blog extends Widget_Base {
         $this->start_controls_section(
             'section_content_scroll_button',
             [
-                'label'     => esc_html__('Scroll Down', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Scroll Down', 'bdthemes-prime-slider'),
                 'condition' => [
                     'show_scroll_button' => ['yes'],
                     '_skin!'             => ['zinest', 'folio'],
@@ -438,7 +435,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'duration',
             [
-                'label'      => esc_html__('Duration', 'bdthemes-prime-slider-lite'),
+                'label'      => esc_html__('Duration', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range'      => [
@@ -454,7 +451,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'offset',
             [
-                'label' => esc_html__('Offset', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Offset', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'  => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
@@ -463,27 +460,28 @@ class Blog extends Widget_Base {
                         'step' => 10,
                     ],
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
         $this->add_control(
             'scroll_button_text',
             [
-                'label'       => esc_html__('Button Text', 'bdthemes-prime-slider-lite'),
+                'label'       => esc_html__('Button Text', 'bdthemes-prime-slider'),
                 'type'        => Controls_Manager::TEXT,
                 'dynamic'     => ['active' => true],
-                'default'     => esc_html__('Scroll Down', 'bdthemes-prime-slider-lite'),
-                'placeholder' => esc_html__('Scroll Down', 'bdthemes-prime-slider-lite'),
+                'default'     => esc_html__('Scroll Down', 'bdthemes-prime-slider'),
+                'placeholder' => esc_html__('Scroll Down', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'section_id',
             [
-                'label'       => esc_html__('Section ID', 'bdthemes-prime-slider-lite'),
+                'label'       => esc_html__('Section ID', 'bdthemes-prime-slider'),
                 'type'        => Controls_Manager::TEXT,
                 'default'     => 'my-header',
-                'description' => esc_html__("By clicking this scroll button, to which section in your page you want to go? Just write that's section ID here such 'my-header'. N.B: No need to add '#'.", 'bdthemes-prime-slider-lite'),
+                'description' => esc_html__("By clicking this scroll button, to which section in your page you want to go? Just write that's section ID here such 'my-header'. N.B: No need to add '#'.", 'bdthemes-prime-slider'),
             ]
         );
 
@@ -492,7 +490,7 @@ class Blog extends Widget_Base {
         $this->start_controls_section(
             'section_style_animation',
             [
-                'label' => esc_html__('Slider Settings', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Slider Settings', 'bdthemes-prime-slider'),
             ]
         );
 
@@ -509,17 +507,64 @@ class Blog extends Widget_Base {
         $this->end_controls_section();
 
         /**
-         * Extension point: add-ons (e.g. Prime Slider Pro) register their own
-         * controls here. This plugin registers none of its own.
+         * Advanced Animation
          */
-        $this->register_addon_controls();
+        $this->start_controls_section(
+            'section_advanced_animation',
+            [
+                'label'     => esc_html__('Advanced Animation', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
+                'tab'       => Controls_Manager::TAB_CONTENT,
+            ]
+        );
 
+        $this->add_control(
+            'animation_status',
+            [
+                'label'   => esc_html__('Advanced Animation', 'bdthemes-prime-slider'),
+                'type'    => Controls_Manager::SWITCHER,
+                'classes'   => BDTPS_CORE_IS_PC
+            ]
+        );
+
+        if ( true === _is_ps_pro_activated() ) {
+
+            $this->add_control(
+                'animation_of',
+                [
+                    'label'       => __('Animation Of', 'bdthemes-prime-slider'),
+                    'type'        => Controls_Manager::SELECT2,
+                    'multiple' => true,
+                    'options'  => [
+                        '.bdt-title-tag'            => __('Title', 'bdthemes-prime-slider'),
+                        '.bdt-blog-text' => __('Text', 'bdthemes-prime-slider'),
+                    ],
+                    'default'  => ['.bdt-title-tag'],
+                    'condition' => [
+                        'animation_status' => 'yes'
+                    ]
+                ]
+            );
+
+            /**
+             * Advanced Animation
+             */
+            $this->register_advanced_animation_controls();
+        }
+
+        $this->end_controls_section();
+
+        /**
+         * Reveal Effects
+         */
+        if ('on' === $reveal_effects) {
+            $this->register_reveal_effects();
+        }
 
         //Style Start
         $this->start_controls_section(
             'section_style_sliders',
             [
-                'label' => esc_html__('Sliders', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Sliders', 'bdthemes-prime-slider'),
                 'tab'   => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -527,21 +572,22 @@ class Blog extends Widget_Base {
         $this->add_control(
             'overlay',
             [
-                'label'     => esc_html__('Overlay', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Overlay', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'      => Controls_Manager::SELECT,
                 'default'   => 'background',
                 'options'   => [
-                    'none'       => esc_html__('None', 'bdthemes-prime-slider-lite'),
-                    'background' => esc_html__('Background', 'bdthemes-prime-slider-lite'),
-                    'blend'      => esc_html__('Blend', 'bdthemes-prime-slider-lite'),
+                    'none'       => esc_html__('None', 'bdthemes-prime-slider'),
+                    'background' => esc_html__('Background', 'bdthemes-prime-slider'),
+                    'blend'      => esc_html__('Blend', 'bdthemes-prime-slider'),
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
         $this->add_control(
             'overlay_color',
             [
-                'label'     => esc_html__('Overlay Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Overlay Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'condition' => [
                     'overlay' => ['background', 'blend'],
@@ -549,13 +595,14 @@ class Blog extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .bdt-slideshow .bdt-overlay-default' => 'background-color: {{VALUE}};',
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
         $this->add_control(
             'blend_type',
             [
-                'label'     => esc_html__('Blend Type', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Blend Type', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SELECT,
                 'default'   => 'multiply',
                 'options'   => prime_slider_blend_options(),
@@ -568,7 +615,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'content_margin',
             [
-                'label'      => esc_html__('Content Margin', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+                'label'      => esc_html__('Content Margin', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors'  => [
@@ -585,7 +632,7 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'slider_title_style',
             [
-                'label'     => __('Title', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Title', 'bdthemes-prime-slider'),
                 'condition' => [
                     'show_title' => ['yes'],
                 ],
@@ -595,7 +642,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'title_color',
             [
-                'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag a' => 'color: {{VALUE}};',
@@ -609,7 +656,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'first_word_title_color',
             [
-                'label'     => esc_html__('First Word Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('First Word Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag a span' => 'color: {{VALUE}};',
@@ -621,7 +668,7 @@ class Blog extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name'      => 'title_typography',
-                'label'     => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Typography', 'bdthemes-prime-slider'),
                 'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag',
                 'condition' => [
                     'show_title' => ['yes'],
@@ -633,7 +680,7 @@ class Blog extends Widget_Base {
             Group_Control_Text_Stroke::get_type(),
             [
                 'name'      => 'title_text_stroke',
-                'label'     => esc_html__('Text Stroke', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Text Stroke', 'bdthemes-prime-slider'),
                 'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag a',
                 'condition' => [
                     'show_title' => ['yes'],
@@ -644,7 +691,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'title_width',
             [
-                'label'     => esc_html__('Title Width', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Title Width', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SLIDER,
                 'range'     => [
                     'px' => [
@@ -665,7 +712,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'prime_slider_title_spacing',
             [
-                'label'     => esc_html__('Title Spacing', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Title Spacing', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SLIDER,
                 'range'     => [
                     'px' => [
@@ -685,7 +732,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'title_style_color',
             [
-                'label'     => esc_html__('Separator Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Separetor Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-blog .bdt-prime-slider-desc .bdt-main-title:before, {{WRAPPER}} .bdt-prime-slider-skin-blog .bdt-prime-slider-desc .bdt-main-title:after' => 'background: {{VALUE}};',
@@ -703,7 +750,7 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'slider_style_excerpt',
             [
-                'label'     => esc_html__('Excerpt', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Excerpt', 'bdthemes-prime-slider'),
                 'condition' => [
                     'show_excerpt' => ['yes'],
                     '_skin!'       => 'zinest',
@@ -714,7 +761,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'excerpt_color',
             [
-                'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-blog-text' => 'color: {{VALUE}};',
@@ -729,7 +776,7 @@ class Blog extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name'     => 'excerpt_typography',
-                'label'    => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+                'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-blog-text',
                 'condition' => [
                     '_skin!' => 'zinest',
@@ -740,7 +787,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'excerpt_width',
             [
-                'label'          => __('Container Width', 'bdthemes-prime-slider-lite'),
+                'label'          => __('Container Width', 'bdthemes-prime-slider'),
                 'type'           => Controls_Manager::SLIDER,
                 'default'        => [
                     'unit' => 'px',
@@ -771,7 +818,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'prime_slider_excerpt_spacing',
             [
-                'label'     => esc_html__('Excerpt Spacing', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Excerpt Spacing', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SLIDER,
                 'range'     => [
                     'px' => [
@@ -794,7 +841,7 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'slider_button_style',
             [
-                'label'     => __('Button', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Button', 'bdthemes-prime-slider'),
                 'condition' => [
                     'show_button_text' => 'yes',
                     '_skin!' => 'zinest',
@@ -805,7 +852,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'slider_button_style_normal',
             [
-                'label'     => esc_html__('Normal', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Normal', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::HEADING,
                 'separator' => 'before',
                 'condition' => [
@@ -817,7 +864,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'slide_button_text_color',
             [
-                'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn'       => 'color: {{VALUE}};',
@@ -833,7 +880,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'slide_button_background_color',
             [
-                'label'     => __('Background Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Background Color', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn' => 'background-color: {{VALUE}};',
@@ -841,6 +888,7 @@ class Blog extends Widget_Base {
                 'condition' => [
                     '_skin!' => 'zinest',
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
@@ -858,7 +906,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'slide_button_border_radius',
             [
-                'label'      => __('Border Radius', 'bdthemes-prime-slider-lite'),
+                'label'      => __('Border Radius', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
@@ -873,7 +921,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'slide_button_text_padding',
             [
-                'label'      => __('Padding', 'bdthemes-prime-slider-lite'),
+                'label'      => __('Padding', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors'  => [
@@ -888,7 +936,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'slide_button_text_margin',
             [
-                'label'      => __('Margin', 'bdthemes-prime-slider-lite'),
+                'label'      => __('Margin', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors'  => [
@@ -925,7 +973,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'slider_button_style_hover',
             [
-                'label'     => esc_html__('Hover', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Hover', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::HEADING,
                 'separator' => 'before',
                 'condition' => [
@@ -937,7 +985,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'slide_button_hover_color',
             [
-                'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn:hover'       => 'color: {{VALUE}};',
@@ -953,7 +1001,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'slide_button_background_hover_color',
             [
-                'label'     => __('Background Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Background Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn:before' => 'background-color: {{VALUE}};',
@@ -967,7 +1015,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'slide_button_hover_border_color',
             [
-                'label'     => __('Border Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Border Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'condition' => [
                     'slide_button_border_border!' => '',
@@ -988,7 +1036,7 @@ class Blog extends Widget_Base {
         $this->start_controls_section(
             'section_style_social_icon',
             [
-                'label'     => esc_html__('Social Link', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Social Icon', 'bdthemes-prime-slider'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_social_icon' => 'yes',
@@ -1002,14 +1050,14 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'tab_social_icon_normal',
             [
-                'label' => esc_html__('Normal', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Normal', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'social_icon_color',
             [
-                'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-social-icon i'   => 'color: {{VALUE}};',
@@ -1042,7 +1090,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'social_icon_radius',
             [
-                'label'      => esc_html__('Border Radius', 'bdthemes-prime-slider-lite'),
+                'label'      => esc_html__('Border Radius', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
@@ -1054,7 +1102,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'social_icon_padding',
             [
-                'label'      => esc_html__('Padding', 'bdthemes-prime-slider-lite'),
+                'label'      => esc_html__('Padding', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors'  => [
@@ -1074,7 +1122,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'social_icon_size',
             [
-                'label'     => __('Icon Size', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Icon Size', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SLIDER,
                 'range'     => [
                     'px' => [
@@ -1091,7 +1139,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'social_icon_spacing',
             [
-                'label'     => esc_html__('Space Between', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Icon Spacing', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SLIDER,
                 'range'     => [
                     'px' => [
@@ -1099,10 +1147,7 @@ class Blog extends Widget_Base {
                     ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider-skin-blog .bdt-social-icon' => 'gap: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .bdt-prime-slider-skin-coral .bdt-social-icon' => 'gap: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .bdt-prime-slider-skin-zinest .bdt-social-icon' => 'gap: {{SIZE}}{{UNIT}};',
-                    '{{WRAPPER}} .bdt-prime-slider-skin-folio .bdt-social-icon .bdt-social-icon-item-wrap' => 'gap: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-social-icon a' => 'margin-bottom: {{SIZE}}{{UNIT}}; margin-top: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1110,7 +1155,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'folio_social_icon_text_color',
             [
-                'label'     => esc_html__('Text Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Text Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-social-icon h3' => 'color: {{VALUE}};',
@@ -1136,27 +1181,25 @@ class Blog extends Widget_Base {
         $this->add_control(
             'social_icon_tooltip',
             [
-                'label'   => esc_html__('Show Tooltip', 'bdthemes-prime-slider-lite'),
+                'label'   => esc_html__('Show Tooltip', 'bdthemes-prime-slider'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
         );
-
-        $this->register_social_tooltip_style_controls('.bdt-social-icon');
 
         $this->end_controls_tab();
 
         $this->start_controls_tab(
             'tab_social_icon_hover',
             [
-                'label' => esc_html__('Hover', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Hover', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'social_icon_hover_color',
             [
-                'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-social-icon a:hover i'   => 'color: {{VALUE}};',
@@ -1177,7 +1220,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'icon_hover_border_color',
             [
-                'label'     => esc_html__('Border Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Border Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'condition' => [
                     'social_icon_border_border!' => '',
@@ -1197,7 +1240,7 @@ class Blog extends Widget_Base {
         $this->start_controls_section(
             'section_style_scroll_button',
             [
-                'label'     => esc_html__('Scroll Down', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Scroll Down', 'bdthemes-prime-slider'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_scroll_button' => ['yes'],
@@ -1211,14 +1254,14 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'tab_scroll_button_normal',
             [
-                'label' => esc_html__('Normal', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Normal', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'scroll_button_text_color',
             [
-                'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down span'       => 'color: {{VALUE}};',
@@ -1232,14 +1275,14 @@ class Blog extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name'     => 'scroll_button_typography',
-                'label'    => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+                'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down span',
             ]
         );
         $this->add_responsive_control(
             'scroll_button_space_between',
             [
-                'label'      => esc_html__('Space Between', 'bdthemes-prime-slider-lite'),
+                'label'      => esc_html__('Space Between', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::SLIDER,
                 'size_units' => ['px', '%', 'em'],
                 'selectors'  => [
@@ -1253,14 +1296,14 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'tab_scroll_button_hover',
             [
-                'label' => esc_html__('Hover', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Hover', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'scroll_button_hover_color',
             [
-                'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down:hover span'       => 'color: {{VALUE}};',
@@ -1277,7 +1320,7 @@ class Blog extends Widget_Base {
         $this->start_controls_section(
             'section_style_category',
             [
-                'label'     => esc_html__('Category', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Category', 'bdthemes-prime-slider'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_category' => 'yes',
@@ -1291,14 +1334,14 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'category_style_normal',
             [
-                'label' => __('Normal', 'bdthemes-prime-slider-lite'),
+                'label' => __('Normal', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'category_icon_color',
             [
-                'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a' => 'color: {{VALUE}}',
@@ -1309,7 +1352,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'category_icon_background_color',
             [
-                'label'     => __('Background', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Background', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a' => 'background: {{VALUE}}',
@@ -1328,7 +1371,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'category_border_radius',
             [
-                'label'      => __('Border Radius', 'bdthemes-prime-slider-lite'),
+                'label'      => __('Border Radius', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
@@ -1340,7 +1383,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'category_padding',
             [
-                'label'      => __('Padding', 'bdthemes-prime-slider-lite'),
+                'label'      => __('Padding', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors'  => [
@@ -1353,7 +1396,7 @@ class Blog extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'category_box_shadow',
-                'label'    => esc_html__('Box Shadow', 'bdthemes-prime-slider-lite'),
+                'label'    => esc_html__('Box Shadow', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a',
             ]
         );
@@ -1362,7 +1405,7 @@ class Blog extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name'     => 'category_typography',
-                'label'    => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+                'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a',
             ]
         );
@@ -1372,14 +1415,14 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'category_style_hover',
             [
-                'label' => __('Hover', 'bdthemes-prime-slider-lite'),
+                'label' => __('Hover', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'category_hover_color',
             [
-                'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a:hover' => 'color: {{VALUE}};',
@@ -1390,7 +1433,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'category_background_hover_color',
             [
-                'label'     => __('Background', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Background', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-ps-category a:hover' => 'background-color: {{VALUE}};',
@@ -1401,7 +1444,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'category_hover_border_color',
             [
-                'label'     => __('Border Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Border Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'condition' => [
                     'category_border_border!' => '',
@@ -1421,7 +1464,7 @@ class Blog extends Widget_Base {
         $this->start_controls_section(
             'section_style_meta',
             [
-                'label'     => esc_html__('Meta', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Meta', 'bdthemes-prime-slider'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_meta' => 'yes',
@@ -1432,7 +1475,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'meta_width',
             [
-                'label'     => esc_html__('Container Width', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Container Width', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SLIDER,
                 'range'     => [
                     'px' => [
@@ -1452,7 +1495,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'meta_content_heading',
             [
-                'label'     => __('Meta Content', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Meta Content', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::HEADING,
             ]
         );
@@ -1460,10 +1503,10 @@ class Blog extends Widget_Base {
         $this->add_control(
             'folio_glassmorphism_effect',
             [
-                'label' => esc_html__('Glassmorphism', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Glassmorphism', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'  => Controls_Manager::SWITCHER,
-                /* translators: 1: opening link tag, 2: closing link tag */
-                'description' => sprintf(__('This feature will not work in the Firefox browser untill you enable browser compatibility so please %1$s look here %2$s', 'bdthemes-prime-slider-lite'), '<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter#Browser_compatibility" target="_blank">', '</a>'),
+                'description' => sprintf(__('This feature will not work in the Firefox browser untill you enable browser compatibility so please %1s look here %2s', 'bdthemes-prime-slider'), '<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter#Browser_compatibility" target="_blank">', '</a>'),
+                'classes'   => BDTPS_CORE_IS_PC,
                 'condition' => [
                     '_skin' => 'folio',
                 ],
@@ -1473,7 +1516,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'folio_glassmorphism_blur_level',
             [
-                'label'       => __('Blur Level', 'bdthemes-prime-slider-lite'),
+                'label'       => __('Blur Level', 'bdthemes-prime-slider'),
                 'type'        => Controls_Manager::SLIDER,
                 'range'       => [
                     'px' => [
@@ -1510,14 +1553,14 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'meta_style_icon',
             [
-                'label' => __('Icon', 'bdthemes-prime-slider-lite'),
+                'label' => __('Icon', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'meta_icon_color',
             [
-                'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-ps-meta .bdt-meta-icon svg' => 'color: {{VALUE}}',
@@ -1530,7 +1573,7 @@ class Blog extends Widget_Base {
             Group_Control_Background::get_type(),
             [
                 'name'     => 'meta_icon_background',
-                'label'    => __('Background', 'bdthemes-prime-slider-lite'),
+                'label'    => __('Background', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-meta .bdt-meta-icon, {{WRAPPER}} .bdt-prime-slider-skin-folio .bdt-post-slider-author',
             ]
         );
@@ -1546,7 +1589,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'meta_icon_border_radius',
             [
-                'label'      => __('Border Radius', 'bdthemes-prime-slider-lite'),
+                'label'      => __('Border Radius', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
@@ -1566,7 +1609,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'meta_icon_size',
             [
-                'label'     => esc_html__('Size', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Size', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SLIDER,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-ps-meta .bdt-meta-icon' => 'height: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}};',
@@ -1578,7 +1621,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'meta_icon_spacing',
             [
-                'label'     => esc_html__('Icon Spacing', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Icon Spacing', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SLIDER,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-ps-meta .bdt-meta-icon' => 'margin-right: {{SIZE}}{{UNIT}};',
@@ -1589,7 +1632,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'meta_item_gap',
             [
-                'label'     => esc_html__('Item Gap', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+                'label'     => esc_html__('Item Gap', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
                 'type'      => Controls_Manager::SLIDER,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-folio .bdt-ps-meta-wrap' => 'gap: {{SIZE}}{{UNIT}};',
@@ -1603,7 +1646,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'meta_wrap_spacing',
             [
-                'label'     => esc_html__('Wrapper Spacing', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+                'label'     => esc_html__('Wrapper Spacing', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
                 'type'      => Controls_Manager::SLIDER,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-folio .bdt-ps-meta-content' => 'padding: 0 {{SIZE}}{{UNIT}};',
@@ -1620,14 +1663,14 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'meta_style_text',
             [
-                'label' => __('Text', 'bdthemes-prime-slider-lite'),
+                'label' => __('Text', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'meta_text_color',
             [
-                'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-ps-meta .bdt-meta-text *' => 'color: {{VALUE}}',
@@ -1638,7 +1681,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'admin_meta_title_color',
             [
-                'label'     => __('Admin Text Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Admin Text Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-folio .bdt-prime-slider-meta *' => 'color: {{VALUE}}',
@@ -1653,7 +1696,7 @@ class Blog extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name'     => 'meta_text_typography',
-                'label'    => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+                'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-meta .bdt-meta-text *, {{WRAPPER}} .bdt-prime-slider-skin-folio .bdt-prime-slider-meta *',
             ]
         );
@@ -1665,7 +1708,7 @@ class Blog extends Widget_Base {
         $this->start_controls_section(
             'section_style_featured_post',
             [
-                'label'     => esc_html__('Featured Post (Thumbs)', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Featured Post (Thumbs)', 'bdthemes-prime-slider'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_featured_post' => 'yes',
@@ -1679,24 +1722,24 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'featured_post_normal',
             [
-                'label' => __('Normal', 'bdthemes-prime-slider-lite'),
+                'label' => __('Normal', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'glassmorphism_effect',
             [
-                'label' => esc_html__('Glassmorphism', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Glassmorphism', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'  => Controls_Manager::SWITCHER,
-                /* translators: 1: opening link tag, 2: closing link tag */
-                'description' => sprintf(__('This feature will not work in the Firefox browser untill you enable browser compatibility so please %1$s look here %2$s', 'bdthemes-prime-slider-lite'), '<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter#Browser_compatibility" target="_blank">', '</a>'),
+                'description' => sprintf(__('This feature will not work in the Firefox browser untill you enable browser compatibility so please %1s look here %2s', 'bdthemes-prime-slider'), '<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter#Browser_compatibility" target="_blank">', '</a>'),
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
         $this->add_control(
             'glassmorphism_blur_level',
             [
-                'label'       => __('Blur Level', 'bdthemes-prime-slider-lite'),
+                'label'       => __('Blur Level', 'bdthemes-prime-slider'),
                 'type'        => Controls_Manager::SLIDER,
                 'range'       => [
                     'px' => [
@@ -1728,7 +1771,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'featured_post_title_heading',
             [
-                'label'     => __('Title', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Title', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::HEADING,
                 'separator' => 'before'
             ]
@@ -1737,7 +1780,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'featured_post_title_color',
             [
-                'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-zinest .bdt-ps-featured .bdt-ps-content .bdt-ps-title a' => 'color: {{VALUE}}',
@@ -1749,7 +1792,7 @@ class Blog extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name'     => 'featured_post_title_typography',
-                'label'    => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+                'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider-skin-zinest .bdt-ps-featured .bdt-ps-content .bdt-ps-title a',
             ]
         );
@@ -1757,7 +1800,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'featured_post_title_spacing',
             [
-                'label'     => esc_html__('Spacing', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Spacing', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SLIDER,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-zinest .bdt-ps-featured .bdt-ps-content .bdt-ps-title' => 'padding-bottom: {{SIZE}}{{UNIT}};',
@@ -1768,7 +1811,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'featured_post_text_heading',
             [
-                'label'     => __('Text', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Text', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::HEADING,
                 'separator' => 'before'
             ]
@@ -1777,7 +1820,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'featured_post_text_color',
             [
-                'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-zinest .bdt-ps-featured .bdt-ps-content .bdt-ps-desc *' => 'color: {{VALUE}}',
@@ -1789,7 +1832,7 @@ class Blog extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name'     => 'featured_post_text_typography',
-                'label'    => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+                'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider-skin-zinest .bdt-ps-featured .bdt-ps-content .bdt-ps-desc *',
             ]
         );
@@ -1799,7 +1842,7 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'featured_post_hover',
             [
-                'label' => __('Hover', 'bdthemes-prime-slider-lite'),
+                'label' => __('Hover', 'bdthemes-prime-slider'),
             ]
         );
 
@@ -1814,7 +1857,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'featured_post_title__hover_color',
             [
-                'label'     => __('Title Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Title Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-zinest .bdt-ps-featured:hover .bdt-ps-content .bdt-ps-title a' => 'color: {{VALUE}}',
@@ -1825,7 +1868,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'featured_post_text_hover_color',
             [
-                'label'     => __('Text Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Text Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-zinest .bdt-ps-featured:hover .bdt-ps-content .bdt-ps-desc *' => 'color: {{VALUE}}',
@@ -1842,7 +1885,7 @@ class Blog extends Widget_Base {
         $this->start_controls_section(
             'section_style_navigation',
             [
-                'label'      => __('Navigation', 'bdthemes-prime-slider-lite'),
+                'label'      => __('Navigation', 'bdthemes-prime-slider'),
                 'tab'        => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     '_skin!' => ['folio'],
@@ -1855,14 +1898,14 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'tab_navigation_arrows_style',
             [
-                'label' => __('Normal', 'bdthemes-prime-slider-lite'),
+                'label' => __('Normal', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'arrows_color',
             [
-                'label'     => __('Arrows Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Arrows Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous svg, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next svg'       => 'color: {{VALUE}}',
@@ -1877,7 +1920,7 @@ class Blog extends Widget_Base {
             Group_Control_Background::get_type(),
             [
                 'name'      => 'arrows_background',
-                'label'     => __('Background', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Background', 'bdthemes-prime-slider'),
                 'types'     => ['classic', 'gradient'],
                 'selector'  => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous',
                 'condition' => [
@@ -1900,7 +1943,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
             'arrows_border_radius',
             [
-                'label'      => __('Border Radius', 'bdthemes-prime-slider-lite'),
+                'label'      => __('Border Radius', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
@@ -1913,38 +1956,9 @@ class Blog extends Widget_Base {
         );
 
         $this->add_control(
-            'dots_heading',
-            [
-                'label'     => esc_html__('DOTS', 'bdthemes-prime-slider-lite'),
-                'type'      => Controls_Manager::HEADING,
-                'condition' => [
-                    'show_navigation_dots' => ['yes'],
-                    '_skin'                => ['', 'coral'],
-                ],
-                'separator' => 'before',
-            ]
-        );
-
-        $this->add_control(
-            'inactive_dot_color',
-            [
-                'label'     => esc_html__('Inactive Dot Color', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
-                'type'      => Controls_Manager::COLOR,
-                'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider-skin-blog .bdt-dotnav li:not(.bdt-active) a:before'  => 'background-color: {{VALUE}}',
-                    '{{WRAPPER}} .bdt-prime-slider-skin-coral .bdt-dotnav li:not(.bdt-active) a:before' => 'background-color: {{VALUE}}',
-                ],
-                'condition' => [
-                    'show_navigation_dots' => ['yes'],
-                    '_skin'                => ['', 'coral'],
-                ],
-            ]
-        );
-
-        $this->add_control(
             'active_dot_color',
             [
-                'label'     => __('Active Dot Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Active Dot Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-dotnav li.bdt-active a'        => 'border-color: {{VALUE}}',
@@ -1962,7 +1976,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'dot_number_color',
             [
-                'label'     => __('Dot Number Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Dot Number Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-coral .bdt-ps-dotnav span, {{WRAPPER}} .bdt-prime-slider-skin-coral .bdt-ps-dotnav li a' => 'color: {{VALUE}}',
@@ -1978,7 +1992,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'active_dot_number_color',
             [
-                'label'     => __('Active Number Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Active Number Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-counter:after' => 'color: {{VALUE}}',
@@ -1993,7 +2007,7 @@ class Blog extends Widget_Base {
         $this->add_responsive_control(
 			'dots_x_offset',
 			[
-				'label' => esc_html__('Dots Horizontal Offset', 'bdthemes-prime-slider-lite'),
+				'label' => esc_html__('Dots Horizontal Offset', 'bdthemes-prime-slider'),
 				'type'  => Controls_Manager::SLIDER,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-skin-blog .bdt-slideshow-nav' => 'right: {{SIZE}}{{UNIT}};',
@@ -2011,14 +2025,14 @@ class Blog extends Widget_Base {
         $this->start_controls_tab(
             'tab_navigation_arrows_hover_style',
             [
-                'label' => __('Hover', 'bdthemes-prime-slider-lite'),
+                'label' => __('Hover', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'arrows_hover_color',
             [
-                'label'     => __('Arrows Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Arrows Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:hover svg, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:hover svg' => 'color: {{VALUE}}',
@@ -2033,7 +2047,7 @@ class Blog extends Widget_Base {
             Group_Control_Background::get_type(),
             [
                 'name'      => 'arrows_hover_background',
-                'label'     => __('Background', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Background', 'bdthemes-prime-slider'),
                 'types'     => ['classic', 'gradient'],
                 'selector'  => '
                     {{WRAPPER}} .bdt-prime-slider-skin-blog .bdt-slidenav::before,
@@ -2048,7 +2062,7 @@ class Blog extends Widget_Base {
         $this->add_control(
             'arrows_hover_border_color',
             [
-                'label'     => __('Border Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Border Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'condition' => [
                     'arrows_border_border!'  => '',
@@ -2066,145 +2080,19 @@ class Blog extends Widget_Base {
     }
 
     /**
-	 * Query posts.
-	 *
-	 * The result is kept for the rest of the render, so skins that walk the
-	 * posts several times (slides, thumbnails, counters) run a single query.
-	 * The slider has no pagination, so the page number of the surrounding
-	 * archive is deliberately not applied.
-	 *
-	 * @param bool $refresh Run the query again instead of reusing the last one.
-	 * @return WP_Query
+	 * Query posts
 	 */
-	public function query_posts( $refresh = false ) {
-        if ( null !== $this->blog_query && ! $refresh ) {
-            $this->blog_query->rewind_posts();
-            return $this->blog_query;
+	public function query_posts() {
+        $settings = $this->get_settings();
+        $args = [];
+        if ($settings['posts_limit']) {
+            $args['posts_per_page'] = $settings['posts_limit'];
+            $args['paged']          = max(1, get_query_var('paged'), get_query_var('page'));
         }
-
-        $args  = $this->getGroupControlQueryArgs();
-        $limit = (int) $this->get_settings_for_display('posts_limit');
-
-        if ( 0 !== $limit ) {
-            $args['posts_per_page'] = $limit;
-        }
-
-        $this->blog_query = new WP_Query($args);
-
-        return $this->blog_query;
-    }
-
-    /**
-     * Posts for the Zinest skin's featured strip: the selected posts in the
-     * order they were picked, or the latest posts of the slider's source.
-     *
-     * @return WP_Query
-     */
-    public function query_featured_posts() {
-        $max_posts    = 3;
-        $selected_ids = array_slice( wp_parse_id_list( $this->get_settings_for_display('featured_item_posts_selected_ids') ), 0, $max_posts );
-
-        $args = [
-            'post_status'         => 'publish',
-            'ignore_sticky_posts' => true,
-            'no_found_rows'       => true,
-        ];
-
-        if ( ! empty( $selected_ids ) ) {
-            $args['post_type']      = array_values( array_diff( get_post_types( [ 'public' => true ] ), [ 'attachment' ] ) );
-            $args['post__in']       = $selected_ids;
-            $args['orderby']        = 'post__in';
-            $args['posts_per_page'] = count( $selected_ids );
-        } else {
-            // post_type_exists() only says the type is registered. A registered but
-            // non-public type must not be queryable from a saved widget setting, so
-            // apply the same public check the selected-ids branch above already uses.
-            $source                 = $this->get_settings_for_display('posts_source');
-            $args['post_type']      = $source ? prime_slider_sanitize_public_post_type( $source ) : 'post';
-            $args['posts_per_page'] = $max_posts;
-        }
-
-        return new WP_Query( $args );
-    }
-
-    /**
-     * Shown in the editor when the query returns nothing, so the widget can
-     * still be found and edited. Nothing is printed on the live site.
-     */
-    public function render_no_posts_notice() {
-        $elementor = \Elementor\Plugin::$instance;
-
-        if ( ! $elementor->editor->is_edit_mode() && ! $elementor->preview->is_preview_mode() ) {
-            return;
-        }
-
-        ?>
-        <div class="bdt-alert bdt-alert-warning">
-            <?php esc_html_e('No posts found for the current query. Adjust the Query settings to show posts here.', 'bdthemes-prime-slider-lite'); ?>
-        </div>
-        <?php
-    }
-
-    /**
-     * Slide overlay. The blend class is only added for a known blend mode.
-     */
-    public function render_overlay() {
-        $settings = $this->get_settings_for_display();
-
-        if ( 'none' === $settings['overlay'] ) {
-            return;
-        }
-
-        $blend_type = '';
-        if ( 'blend' === $settings['overlay'] && array_key_exists( (string) $settings['blend_type'], prime_slider_blend_options() ) ) {
-            $blend_type = ' bdt-blend-' . $settings['blend_type'];
-        }
-
-        ?>
-        <div class="bdt-overlay-default bdt-position-cover<?php echo esc_attr($blend_type); ?>"></div>
-        <?php
-    }
-
-    /**
-     * Scroll target from the "Section ID" setting, as a CSS ID selector.
-     *
-     * A leading "#" is dropped (the field asks for the ID without it) and
-     * anything that is not valid in an element ID is removed, so the front-end
-     * script always receives a usable selector.
-     *
-     * @return string Empty when no usable ID is set.
-     */
-    public function get_scroll_target_selector() {
-        $section_id = ltrim( trim( (string) $this->get_settings_for_display('section_id') ), '#' );
-        $section_id = preg_replace( '/[^A-Za-z0-9_-]/', '', $section_id );
-
-        return '' !== $section_id ? '#' . $section_id : '';
-    }
-
-    /**
-     * Render attributes shared by every skin's scroll-down button.
-     */
-    public function add_scroll_button_render_attributes() {
-        $settings = $this->get_settings_for_display();
-
-        $this->add_render_attribute('bdt-scroll-down', 'class', ['bdt-scroll-down reveal-muted']);
-        $this->add_render_attribute(
-            'bdt-scroll-down',
-            'data-settings',
-            wp_json_encode((object) array_filter([
-                'duration' => ! empty($settings['duration']['size']) ? absint($settings['duration']['size']) : '',
-                'offset'   => isset($settings['offset']['size']) && '' !== $settings['offset']['size'] ? intval($settings['offset']['size']) : '',
-            ], function ($value) {
-                return '' !== $value;
-            }))
-        );
-
-        $selector = $this->get_scroll_target_selector();
-        if ( '' !== $selector ) {
-            $this->add_render_attribute('bdt-scroll-down', 'data-selector', $selector);
-        }
-
-        $this->add_render_attribute('bdt-scroll-wrapper', 'class', 'bdt-scroll-down-wrapper');
+        $default = $this->getGroupControlQueryArgs();
+        $args = array_merge($default, $args);
+        $query = new WP_Query($args);
+        return $query;
     }
 
     public function render_header($skin_name = 'blog') {
@@ -2213,13 +2101,17 @@ class Blog extends Widget_Base {
         /**
          * Advanced Animation
          */
-        $this->add_addon_render_attributes('slideshow');
+        $this->adv_anim('slideshow');
 
         $this->add_render_attribute('slideshow', 'id', 'bdt-' . $this->get_id());
 
 
         $this->add_render_attribute('prime-slider', 'class', 'bdt-prime-slider-skin-' . $skin_name);
 
+        /**
+         * Reveal Effects
+         */
+        $this->reveal_effects_attr('slideshow');
 
         /**
          * Slideshow Settings
@@ -2314,11 +2206,28 @@ class Blog extends Widget_Base {
     public function render_scroll_button() {
         $settings = $this->get_settings_for_display();
 
-        if ('yes' !== $settings['show_scroll_button']) {
+        $this->add_render_attribute('bdt-scroll-down', 'class', ['bdt-scroll-down reveal-muted']);
+
+        if ('' == $settings['show_scroll_button']) {
             return;
         }
 
-        $this->add_scroll_button_render_attributes();
+        $this->add_render_attribute(
+            [
+                'bdt-scroll-down' => [
+                    'data-settings' => [
+                        wp_json_encode(array_filter([
+                            'duration' => ('' != $settings['duration']['size']) ? $settings['duration']['size'] : '',
+                            'offset'   => ('' != $settings['offset']['size']) ? $settings['offset']['size'] : '',
+                        ])),
+                    ],
+                ],
+            ]
+        );
+
+        $this->add_render_attribute('bdt-scroll-down', 'data-selector', '#' . esc_attr($settings['section_id']));
+
+        $this->add_render_attribute('bdt-scroll-wrapper', 'class', 'bdt-scroll-down-wrapper');
 
         ?>
         <div <?php $this->print_render_attribute_string('bdt-scroll-wrapper'); ?>>
@@ -2374,7 +2283,7 @@ class Blog extends Widget_Base {
                 if (has_excerpt()) {
                     the_excerpt();
                 } else {
-                    echo wp_kses_post(prime_slider_custom_excerpt(absint($this->get_settings_for_display('excerpt_length')), $strip_shortcode));
+                    echo wp_kses_post(prime_slider_custom_excerpt($this->get_settings_for_display('excerpt_length'), $strip_shortcode));
                 }
             ?>
         </div>
@@ -2387,15 +2296,10 @@ class Blog extends Widget_Base {
         }
 
         $post_id = get_the_ID();
-        $terms   = $this->ps_get_taxonomy_list( $post_id, $this->ps_taxonomy_switcher( $post_id ) );
-
-        if ( ! $terms ) {
-            return;
-        }
 
         ?>
         <div class="bdt-ps-category" data-reveal="reveal-active">
-        <?php echo wp_kses_post($terms); ?>
+        <?php echo $this->ps_get_taxonomy_list( $post_id, $this->ps_taxonomy_switcher() ); ?>
         </div>
         <?php
     }
@@ -2413,8 +2317,8 @@ class Blog extends Widget_Base {
                             </div>
                             <div class="bdt-meta-text">
                                 <span class="bdt-author bdt-text-capitalize">
-                                    <strong><?php esc_html_e('Written by', 'bdthemes-prime-slider-lite'); ?></strong>
-                                    <a href="<?php echo esc_url(get_author_posts_url(get_the_author_meta('ID'))); ?>"><?php echo esc_html(get_the_author()); ?></a>
+                                    <strong><?php esc_html_e('Written by', 'bdthemes-prime-slider'); ?></strong>
+                                    <a href="<?php echo esc_url(get_author_posts_url(get_the_author_meta('ID'))); ?>"><?php echo esc_attr(get_the_author()); ?></a>
                                 </span>
                             </div>
                         </div>
@@ -2429,8 +2333,8 @@ class Blog extends Widget_Base {
                             </div>
                             <div class="bdt-meta-text">
                                 <span>
-                                    <strong><?php esc_html_e('Published on', 'bdthemes-prime-slider-lite'); ?></strong>
-                                    <?php echo esc_html(get_the_date()); ?>
+                                    <strong><?php esc_html_e('Published on', 'bdthemes-prime-slider'); ?></strong>
+                                    <?php echo get_the_date(); ?>
                                 </span>
                             </div>
                         </div>
@@ -2445,8 +2349,8 @@ class Blog extends Widget_Base {
                             </div>
                             <div class="bdt-meta-text">
                                 <span>
-                                    <strong><?php esc_html_e('Comments By', 'bdthemes-prime-slider-lite'); ?></strong>
-                                    <?php echo esc_html(get_comments_number()); ?>
+                                    <strong><?php esc_html_e('Comments By', 'bdthemes-prime-slider'); ?></strong>
+                                    <?php echo esc_attr(get_comments_number()); ?>
                                 </span>
                             </div>
                         </div>
@@ -2464,13 +2368,16 @@ class Blog extends Widget_Base {
         $parallax_title         = 'data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
         $parallax_text           = 'data-bdt-slideshow-parallax="y: 50,0,-10; opacity: 1,1,0"';
 
-        if ( ! empty( $settings['animation_status'] ) && 'yes' === $settings['animation_status'] && ! empty( $settings['animation_of'] ) ) {
-        	if (in_array(".bdt-title-tag", $settings['animation_of'])) {
-        	    $parallax_title = '';
-        	}
-        	if (in_array(".bdt-blog-text", $settings['animation_of'])) {
-        	    $parallax_text = '';
-        	}
+        if ( true === _is_ps_pro_activated() ) {
+            if ($settings['animation_status'] == 'yes' && !empty($settings['animation_of'])) {
+
+                if (in_array(".bdt-title-tag", $settings['animation_of'])) {
+                    $parallax_title = '';
+                }
+                if (in_array(".bdt-blog-text", $settings['animation_of'])) {
+                    $parallax_text = '';
+                }
+            }
         }
 
         ?>
@@ -2552,11 +2459,23 @@ class Blog extends Widget_Base {
 
         $wp_query = $this->query_posts();
 
+        if (!$wp_query->found_posts) {
+            return;
+        }
+
         while ($wp_query->have_posts()) {
             $wp_query->the_post();
 
-            $image_src       = Group_Control_Image_Size::get_attachment_image_src(get_post_thumbnail_id(), 'thumbnail_size', $settings);
-            $image_final_src = $image_src ? $image_src : Utils::get_placeholder_image_src();
+            $placeholder_image_src = Utils::get_placeholder_image_src();
+            $image_src = Group_Control_Image_Size::get_attachment_image_src(get_post_thumbnail_id(), 'thumbnail_size', $settings);
+
+            if ($image_src) {
+                $image_final_src = $image_src;
+            } elseif ($placeholder_image_src) {
+                $image_final_src = $placeholder_image_src;
+            } else {
+                return;
+            }
 
         ?>
 
@@ -2572,7 +2491,7 @@ class Blog extends Widget_Base {
                     <?php
                         endif; ?>
 
-                    <div class="bdt-ps-blog-main-img bdt-ps-slide-img" style="background-image: url('<?php echo esc_url($image_final_src); ?>')">
+                    <div class="bdt-ps-blog-main-img bdt-ps-slide-img" style="background-image: url('<?php echo esc_url($image_src); ?>')">
 
                     </div>
 
@@ -2580,7 +2499,9 @@ class Blog extends Widget_Base {
                     </div>
                 <?php endif; ?>
 
-                <?php $this->render_overlay(); ?>
+                <?php if ('none' !== $settings['overlay']) : $blend_type = ('blend' == $settings['overlay']) ? ' bdt-blend-' . $settings['blend_type'] : ''; ?>
+                    <div class="bdt-overlay-default bdt-position-cover<?php echo esc_attr($blend_type); ?>"></div>
+                <?php endif; ?>
 
                 <?php $this->render_item_content($post, $slide_index); ?>
 
@@ -2598,10 +2519,6 @@ class Blog extends Widget_Base {
 
 
     public function render() {
-        if ( ! $this->query_posts( true )->have_posts() ) {
-            $this->render_no_posts_notice();
-            return;
-        }
 
         $this->render_header();
 

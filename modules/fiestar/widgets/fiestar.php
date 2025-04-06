@@ -33,7 +33,7 @@ class Fiestar extends Widget_Base {
     }
 
     public function get_title() {
-        return BDTPS . esc_html__('Fiestar', 'bdthemes-prime-slider-lite');
+        return BDTPS . esc_html__('Fiestar', 'bdthemes-prime-slider');
     }
 
     public function get_icon() {
@@ -49,13 +49,21 @@ class Fiestar extends Widget_Base {
     }
 
     public function get_style_depends() {
-        return ['swiper', 'bdtps-fiestar', 'prime-slider-font'];
+        return ['swiper', 'ps-fiestar', 'prime-slider-font'];
     }
 
     public function get_script_depends() {
-    	// Add-ons (e.g. Prime Slider Pro) append their own handles via this filter.
-    	return $this->addon_script_depends( [ 'swiper', 'bdtps-fiestar' ] );
-    }
+		$reveal_effects = prime_slider_option('reveal-effects', 'prime_slider_other_settings', 'off');
+		if ('on' === $reveal_effects) {
+			if ( true === _is_ps_pro_activated() ) {
+				return ['swiper', 'anime', 'revealFx', 'ps-fiestar'];
+			} else {
+				return ['swiper', 'ps-fiestar'];
+			}
+		} else {
+            return ['swiper', 'ps-fiestar'];
+		}
+	}
 
     public function get_custom_help_url() {
         return 'https://youtu.be/8neRnv80lMU';
@@ -64,19 +72,23 @@ class Fiestar extends Widget_Base {
     public function has_widget_inner_wrapper(): bool {
         return ! \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_optimized_markup' );
     }
+	protected function is_dynamic_content(): bool {
+		return false;
+	}
 
 	protected function register_controls() {
+        $reveal_effects = prime_slider_option('reveal-effects', 'prime_slider_other_settings', 'off');
         $this->start_controls_section(
             'section_content_layout',
             [
-                'label' => esc_html__('Layout', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Layout', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_responsive_control(
             'columns',
             [
-                'label'          => __('Columns', 'bdthemes-prime-slider-lite'),
+                'label'          => __('Columns', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'           => Controls_Manager::SELECT,
                 'default'        => 3,
                 'tablet_default' => 3,
@@ -89,13 +101,14 @@ class Fiestar extends Widget_Base {
                     5 => '5',
                     6 => '6',
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
         $this->add_responsive_control(
             'item_gap',
             [
-                'label'   => __('Item Gap', 'bdthemes-prime-slider-lite'),
+                'label'   => __('Item Gap', 'bdthemes-prime-slider'),
                 'type'    => Controls_Manager::SLIDER,
                 'default' => [
                     'size' => 20,
@@ -118,7 +131,7 @@ class Fiestar extends Widget_Base {
         $this->add_responsive_control(
             'slider_height',
             [
-                'label' => esc_html__('Height', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Height', 'bdthemes-prime-slider'),
                 'type'  => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
@@ -135,7 +148,7 @@ class Fiestar extends Widget_Base {
         $this->add_responsive_control(
             'vertical_spacing',
             [
-                'label' => esc_html__('Vertical Spacing', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Vertical Spacing', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'  => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
@@ -146,25 +159,26 @@ class Fiestar extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .bdt-fiestar-slider' => 'padding: {{SIZE}}{{UNIT}} 0;',
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
         $this->add_responsive_control(
             'content_alignment',
             [
-                'label'     => esc_html__('Alignment', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Alignment', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::CHOOSE,
                 'options'   => [
                     'left'   => [
-                        'title' => esc_html__('Left', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Left', 'bdthemes-prime-slider'),
                         'icon'  => 'eicon-text-align-left',
                     ],
                     'center' => [
-                        'title' => esc_html__('Center', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Center', 'bdthemes-prime-slider'),
                         'icon'  => 'eicon-text-align-center',
                     ],
                     'right'  => [
-                        'title' => esc_html__('Right', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Right', 'bdthemes-prime-slider'),
                         'icon'  => 'eicon-text-align-right',
                     ],
                 ],
@@ -178,7 +192,6 @@ class Fiestar extends Widget_Base {
             Group_Control_Image_Size::get_type(),
             [
                 'name'      => 'primary_thumbnail',
-                // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor widget query built from user-configured controls; caching/query shape is expected.
                 'exclude'   => ['custom'],
                 'default'   => 'full',
             ]
@@ -187,7 +200,7 @@ class Fiestar extends Widget_Base {
         $this->add_control(
             'show_title',
             [
-                'label'   => esc_html__('Show Title', 'bdthemes-prime-slider-lite'),
+                'label'   => esc_html__('Show Title', 'bdthemes-prime-slider'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'separator' => 'before'
@@ -197,20 +210,21 @@ class Fiestar extends Widget_Base {
         $this->add_control(
             'title_tags',
             [
-                'label'     => esc_html__('Title HTML Tag', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Title HTML Tag', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'      => Controls_Manager::SELECT,
                 'options'   => prime_slider_title_tags(),
                 'default'   => 'h3',
                 'condition' => [
                     'show_title' => 'yes',
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
         $this->add_control(
             'show_category',
             [
-                'label'   => esc_html__('Show Category', 'bdthemes-prime-slider-lite'),
+                'label'   => esc_html__('Show Category', 'bdthemes-prime-slider'),
                 'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'separator' => 'before'
@@ -220,16 +234,17 @@ class Fiestar extends Widget_Base {
         $this->add_control(
             'wrapper_link',
             [
-                'label'   => esc_html__('Item Wrapper Link', 'bdthemes-prime-slider-lite'),
+                'label'   => esc_html__('Item Wrapper Link', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'    => Controls_Manager::SWITCHER,
                 'separator' => 'before',
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
         $this->add_control(
 			'show_navigation_arrows',
 			[
-				'label'   => esc_html__('Show Arrows', 'bdthemes-prime-slider-lite'),
+				'label'   => esc_html__('Show Arrows', 'bdthemes-prime-slider'),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
 				'separator' => 'before'
@@ -242,7 +257,7 @@ class Fiestar extends Widget_Base {
         $this->start_controls_section(
             'section_post_query_builder',
             [
-                'label' => __('Query', 'bdthemes-prime-slider-lite'),
+                'label' => __('Query', 'bdthemes-prime-slider'),
                 'tab' => Controls_Manager::TAB_CONTENT,
             ]
         );
@@ -254,7 +269,7 @@ class Fiestar extends Widget_Base {
         $this->start_controls_section(
             'section_slider_settings',
             [
-                'label' => __('Slider Settings', 'bdthemes-prime-slider-lite'),
+                'label' => __('Slider Settings', 'bdthemes-prime-slider'),
             ]
         );
 
@@ -267,7 +282,7 @@ class Fiestar extends Widget_Base {
             'slides_to_scroll',
             [
                 'type'      => Controls_Manager::SELECT,
-                'label'     => esc_html__('Slides to Scroll', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Slides to Scroll', 'bdthemes-prime-slider'),
                 'default'        => 1,
                 'tablet_default' => 1,
                 'mobile_default' => 1,
@@ -285,8 +300,8 @@ class Fiestar extends Widget_Base {
         $this->add_control(
 			'centered_slides',
 			[
-				'label'   => __( 'Center Slide', 'bdthemes-prime-slider-lite' ),
-				'description'   => __( 'Use even items from Layout > Columns settings for better preview.', 'bdthemes-prime-slider-lite' ),
+				'label'   => __( 'Center Slide', 'bdthemes-prime-slider' ),
+				'description'   => __( 'Use even items from Layout > Columns settings for better preview.', 'bdthemes-prime-slider' ),
 				'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
 			]
@@ -315,16 +330,17 @@ class Fiestar extends Widget_Base {
         $this->end_controls_section();
 
 		/**
-		 * Extension point: add-ons (e.g. Prime Slider Pro) register their own
-		 * controls here. This plugin registers none of its own.
+		 * Reveal Effects
 		 */
-		$this->register_addon_controls();
+		if ('on' === $reveal_effects) {
+			$this->register_reveal_effects();
+		}
 
         //style
         $this->start_controls_section(
             'section_style_layout',
             [
-                'label'     => __('Sliders', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Sliders', 'bdthemes-prime-slider'),
                 'tab'       => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -332,7 +348,7 @@ class Fiestar extends Widget_Base {
         $this->add_control(
             'content_ovarlay',
             [
-                'label'     => esc_html__('Ovarlay Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Ovarlay Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-fiestar-slider .bdt-content' => 'background: linear-gradient(0deg, {{VALUE}} 0, rgba(0, 0, 0, 0) 100%);',
@@ -343,7 +359,7 @@ class Fiestar extends Widget_Base {
         $this->add_responsive_control(
             'item_border_radius',
             [
-                'label'      => esc_html__('Border Radius', 'bdthemes-prime-slider-lite'),
+                'label'      => esc_html__('Border Radius', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
@@ -355,7 +371,7 @@ class Fiestar extends Widget_Base {
         $this->add_responsive_control(
             'content_padding',
             [
-                'label'      => __('Padding', 'bdthemes-prime-slider-lite'),
+                'label'      => __('Padding', 'bdthemes-prime-slider'),
                 'type'          => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors'  => [
@@ -377,7 +393,7 @@ class Fiestar extends Widget_Base {
         $this->start_controls_section(
             'section_style_title',
             [
-                'label'     => esc_html__('Title', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Title', 'bdthemes-prime-slider'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_title' => 'yes',
@@ -388,7 +404,7 @@ class Fiestar extends Widget_Base {
         $this->add_control(
             'title_color',
             [
-                'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-fiestar-slider .bdt-title a' => 'color: {{VALUE}};',
@@ -399,7 +415,7 @@ class Fiestar extends Widget_Base {
         $this->add_control(
             'title_hover_color',
             [
-                'label'     => esc_html__('Hover Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Hover Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-fiestar-slider .bdt-title a:hover' => 'color: {{VALUE}};',
@@ -411,7 +427,7 @@ class Fiestar extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name'      => 'title_typography',
-                'label'     => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Typography', 'bdthemes-prime-slider'),
                 'selector'  => '{{WRAPPER}} .bdt-fiestar-slider .bdt-title',
             ]
         );
@@ -420,7 +436,7 @@ class Fiestar extends Widget_Base {
             Group_Control_Text_Shadow::get_type(),
             [
                 'name' => 'title_text_shadow',
-                'label' => __('Text Shadow', 'bdthemes-prime-slider-lite'),
+                'label' => __('Text Shadow', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-fiestar-slider .bdt-title a',
             ]
         );
@@ -429,7 +445,7 @@ class Fiestar extends Widget_Base {
             Group_Control_Text_Stroke::get_type(),
             [
                 'name' => 'title_text_stroke',
-                'label' => __('Text Stroke', 'bdthemes-prime-slider-lite'),
+                'label' => __('Text Stroke', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-fiestar-slider .bdt-title a',
             ]
         );
@@ -439,7 +455,7 @@ class Fiestar extends Widget_Base {
         $this->start_controls_section(
             'section_style_category',
             [
-                'label'     => esc_html__('Category', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Category', 'bdthemes-prime-slider'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_category' => 'yes'
@@ -450,7 +466,7 @@ class Fiestar extends Widget_Base {
         $this->add_responsive_control(
             'category_bottom_spacing',
             [
-                'label'     => esc_html__('Spacing', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Spacing', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SLIDER,
                 'range'     => [
                     'px' => [
@@ -469,14 +485,14 @@ class Fiestar extends Widget_Base {
         $this->start_controls_tab(
             'tab_category_normal',
             [
-                'label' => esc_html__('Normal', 'bdthemes-prime-slider-lite'),
+                'label' => esc_html__('Normal', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'category_color',
             [
-                'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-fiestar-slider .bdt-category a' => 'color: {{VALUE}};',
@@ -503,7 +519,7 @@ class Fiestar extends Widget_Base {
         $this->add_responsive_control(
             'category_border_radius',
             [
-                'label'      => esc_html__('Border Radius', 'bdthemes-prime-slider-lite'),
+                'label'      => esc_html__('Border Radius', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
@@ -515,7 +531,7 @@ class Fiestar extends Widget_Base {
         $this->add_responsive_control(
             'category_padding',
             [
-                'label'      => esc_html__('Padding', 'bdthemes-prime-slider-lite'),
+                'label'      => esc_html__('Padding', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors'  => [
@@ -527,7 +543,7 @@ class Fiestar extends Widget_Base {
         $this->add_responsive_control(
             'category_space_between',
             [
-                'label'     => esc_html__('Space Between', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Space Between', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::SLIDER,
                 'range'     => [
                     'px' => [
@@ -553,7 +569,7 @@ class Fiestar extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name'     => 'category_typography',
-                'label'    => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
+                'label'    => esc_html__('Typography', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-fiestar-slider .bdt-category a',
             ]
         );
@@ -563,14 +579,14 @@ class Fiestar extends Widget_Base {
         $this->start_controls_tab(
             'tab_category_hover',
             [
-                'label'     => esc_html__('Hover', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Hover', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'category_hover_color',
             [
-                'label'     => esc_html__('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-fiestar-slider .bdt-category a:hover' => 'color: {{VALUE}};',
@@ -589,7 +605,7 @@ class Fiestar extends Widget_Base {
         $this->add_control(
             'category_hover_border_color',
             [
-                'label'     => esc_html__('Border Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Border Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'condition' => [
                     'category_border_border!' => '',
@@ -610,7 +626,7 @@ class Fiestar extends Widget_Base {
         $this->start_controls_section(
             'section_style_navigation',
             [
-                'label'     => __('Navigation', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Navigation', 'bdthemes-prime-slider'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => [
 					'show_navigation_arrows' => ['yes'],
@@ -621,34 +637,34 @@ class Fiestar extends Widget_Base {
         $this->add_control(
 			'nav_arrows_icon',
 			[
-				'label'   => esc_html__( 'Arrows Icon', 'bdthemes-prime-slider-lite' ),
+				'label'   => esc_html__( 'Arrows Icon', 'bdthemes-prime-slider' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => '8',
 				'options' => [
-					'0' => esc_html__('Default', 'bdthemes-prime-slider-lite'),
-					'1' => esc_html__('Style 1', 'bdthemes-prime-slider-lite'),
-					'2' => esc_html__('Style 2', 'bdthemes-prime-slider-lite'),
-					'3' => esc_html__('Style 3', 'bdthemes-prime-slider-lite'),
-					'4' => esc_html__('Style 4', 'bdthemes-prime-slider-lite'),
-					'5' => esc_html__('Style 5', 'bdthemes-prime-slider-lite'),
-					'6' => esc_html__('Style 6', 'bdthemes-prime-slider-lite'),
-					'7' => esc_html__('Style 7', 'bdthemes-prime-slider-lite'),
-					'8' => esc_html__('Style 8', 'bdthemes-prime-slider-lite'),
-					'9' => esc_html__('Style 9', 'bdthemes-prime-slider-lite'),
-					'10' => esc_html__('Style 10', 'bdthemes-prime-slider-lite'),
-					'11' => esc_html__('Style 11', 'bdthemes-prime-slider-lite'),
-					'12' => esc_html__('Style 12', 'bdthemes-prime-slider-lite'),
-					'13' => esc_html__('Style 13', 'bdthemes-prime-slider-lite'),
-					'14' => esc_html__('Style 14', 'bdthemes-prime-slider-lite'),
-					'15' => esc_html__('Style 15', 'bdthemes-prime-slider-lite'),
-					'16' => esc_html__('Style 16', 'bdthemes-prime-slider-lite'),
-					'17' => esc_html__('Style 17', 'bdthemes-prime-slider-lite'),
-					'18' => esc_html__('Style 18', 'bdthemes-prime-slider-lite'),
-					'circle-1' => esc_html__('Style 19', 'bdthemes-prime-slider-lite'),
-					'circle-2' => esc_html__('Style 20', 'bdthemes-prime-slider-lite'),
-					'circle-3' => esc_html__('Style 21', 'bdthemes-prime-slider-lite'),
-					'circle-4' => esc_html__('Style 22', 'bdthemes-prime-slider-lite'),
-					'square-1' => esc_html__('Style 23', 'bdthemes-prime-slider-lite'),
+					'0' => esc_html__('Default', 'bdthemes-prime-slider'),
+					'1' => esc_html__('Style 1', 'bdthemes-prime-slider'),
+					'2' => esc_html__('Style 2', 'bdthemes-prime-slider'),
+					'3' => esc_html__('Style 3', 'bdthemes-prime-slider'),
+					'4' => esc_html__('Style 4', 'bdthemes-prime-slider'),
+					'5' => esc_html__('Style 5', 'bdthemes-prime-slider'),
+					'6' => esc_html__('Style 6', 'bdthemes-prime-slider'),
+					'7' => esc_html__('Style 7', 'bdthemes-prime-slider'),
+					'8' => esc_html__('Style 8', 'bdthemes-prime-slider'),
+					'9' => esc_html__('Style 9', 'bdthemes-prime-slider'),
+					'10' => esc_html__('Style 10', 'bdthemes-prime-slider'),
+					'11' => esc_html__('Style 11', 'bdthemes-prime-slider'),
+					'12' => esc_html__('Style 12', 'bdthemes-prime-slider'),
+					'13' => esc_html__('Style 13', 'bdthemes-prime-slider'),
+					'14' => esc_html__('Style 14', 'bdthemes-prime-slider'),
+					'15' => esc_html__('Style 15', 'bdthemes-prime-slider'),
+					'16' => esc_html__('Style 16', 'bdthemes-prime-slider'),
+					'17' => esc_html__('Style 17', 'bdthemes-prime-slider'),
+					'18' => esc_html__('Style 18', 'bdthemes-prime-slider'),
+					'circle-1' => esc_html__('Style 19', 'bdthemes-prime-slider'),
+					'circle-2' => esc_html__('Style 20', 'bdthemes-prime-slider'),
+					'circle-3' => esc_html__('Style 21', 'bdthemes-prime-slider'),
+					'circle-4' => esc_html__('Style 22', 'bdthemes-prime-slider'),
+					'square-1' => esc_html__('Style 23', 'bdthemes-prime-slider'),
 				],
 			]
 		);
@@ -658,14 +674,14 @@ class Fiestar extends Widget_Base {
         $this->start_controls_tab(
             'tabs_nav_arrows_normal',
             [
-                'label'     => __('Normal', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Normal', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'arrows_color',
             [
-                'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-fiestar-slider .bdt-navigation-wrap .bdt-navigation-next, {{WRAPPER}} .bdt-fiestar-slider .bdt-navigation-wrap .bdt-navigation-prev' => 'color: {{VALUE}}',
@@ -692,7 +708,7 @@ class Fiestar extends Widget_Base {
         $this->add_responsive_control(
             'arrows_border_radius',
             [
-                'label'      => esc_html__('Border Radius', 'bdthemes-prime-slider-lite'),
+                'label'      => esc_html__('Border Radius', 'bdthemes-prime-slider'),
                 'type'       => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors'  => [
@@ -704,7 +720,7 @@ class Fiestar extends Widget_Base {
         $this->add_responsive_control(
             'arrow_padding',
             [
-                'label'      => __('Padding', 'bdthemes-prime-slider-lite'),
+                'label'      => __('Padding', 'bdthemes-prime-slider'),
                 'type'          => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors'  => [
@@ -717,12 +733,13 @@ class Fiestar extends Widget_Base {
         $this->add_responsive_control(
             'arrows_horizontal_offset',
             [
-                'label'     => esc_html__('Horizontal Offset', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Horizontal Offset', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
                 'type'      => Controls_Manager::SLIDER,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-fiestar-slider .bdt-navigation-wrap .bdt-navigation-next' => 'right: {{SIZE}}%;',
                     '{{WRAPPER}} .bdt-fiestar-slider .bdt-navigation-wrap .bdt-navigation-prev' => 'left: {{SIZE}}%;',
                 ],
+                'classes'   => BDTPS_CORE_IS_PC
             ]
         );
 
@@ -738,7 +755,7 @@ class Fiestar extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name'     => 'arrows_typography',
-                'label'    => esc_html__('Icon Typography', 'bdthemes-prime-slider-lite'),
+                'label'    => esc_html__('Icon Typography', 'bdthemes-prime-slider'),
                 'selector' => '{{WRAPPER}} .bdt-fiestar-slider .bdt-navigation-wrap .bdt-navigation-next, {{WRAPPER}} .bdt-fiestar-slider .bdt-navigation-wrap .bdt-navigation-prev',
             ]
         );
@@ -748,14 +765,14 @@ class Fiestar extends Widget_Base {
         $this->start_controls_tab(
             'tabs_nav_arrows_hover',
             [
-                'label'     => __('Hover', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Hover', 'bdthemes-prime-slider'),
             ]
         );
 
         $this->add_control(
             'arrows_hover_color',
             [
-                'label'     => __('Color', 'bdthemes-prime-slider-lite'),
+                'label'     => __('Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-fiestar-slider .bdt-navigation-wrap .bdt-navigation-next:hover, {{WRAPPER}} .bdt-fiestar-slider .bdt-navigation-wrap .bdt-navigation-prev:hover' => 'color: {{VALUE}}',
@@ -775,7 +792,7 @@ class Fiestar extends Widget_Base {
         $this->add_control(
             'arrows_hover_border_color',
             [
-                'label'     => esc_html__('Border Color', 'bdthemes-prime-slider-lite'),
+                'label'     => esc_html__('Border Color', 'bdthemes-prime-slider'),
                 'type'      => Controls_Manager::COLOR,
                 'condition' => [
                     'arrows_border_border!' => '',
@@ -869,7 +886,7 @@ class Fiestar extends Widget_Base {
 
         ?>
         <div class="bdt-category" data-reveal="reveal-active">
-        <?php echo wp_kses_post( $this->ps_get_taxonomy_list( $post_id, $this->ps_taxonomy_switcher() ) ); ?>
+        <?php echo $this->ps_get_taxonomy_list( $post_id, $this->ps_taxonomy_switcher() ); ?>
         </div>
         <?php
     }
@@ -882,7 +899,7 @@ class Fiestar extends Widget_Base {
         /**
 		 * Reveal Effects
 		 */
-		$this->add_addon_render_attributes('prime-slider-fiestar');
+		$this->reveal_effects_attr('prime-slider-fiestar');
 
         $this->add_render_attribute('prime-slider-fiestar', 'id', $id);
         $this->add_render_attribute('prime-slider-fiestar', 'class', ['bdt-fiestar-slider', 'elementor-swiper']);
@@ -944,7 +961,7 @@ class Fiestar extends Widget_Base {
 				'class' => 'bdt-center-slider',
 				'role' => 'region',
 				'aria-roledescription' => 'carousel',
-				'aria-label' => $this->get_title() . ' ' . esc_html__( 'Slider', 'bdthemes-prime-slider-lite' ),
+				'aria-label' => $this->get_title() . ' ' . esc_html__( 'Slider', 'bdthemes-prime-slider' ),
 				'dir' => $direction,
 			],
 		]);
