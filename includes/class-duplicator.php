@@ -35,8 +35,10 @@ if (!class_exists('BdThemes_Duplicator')) :
             /**
              * Nonce verification
              */
-            if (!isset($_GET['duplicate_nonce']) || !wp_verify_nonce($_GET['duplicate_nonce'], basename(__FILE__))) {
-                return;
+            if (!isset($_GET['duplicate_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['duplicate_nonce'])), basename(__FILE__))) {
+                // Returning here left admin.php to carry on with an unknown
+                // action and print an empty screen.
+                wp_die(esc_html__('The link has expired. Go back to the list and try again.', 'bdthemes-prime-slider-lite'), '', ['response' => 403, 'back_link' => true]);
             }
 
             /**
@@ -47,6 +49,16 @@ if (!class_exists('BdThemes_Duplicator')) :
              * and all the original post data then
              */
             $post = get_post($post_id);
+
+            if (!$post) {
+                wp_die(esc_html__('The item to duplicate no longer exists.', 'bdthemes-prime-slider-lite'), '', ['response' => 404, 'back_link' => true]);
+            }
+
+            // The copy holds everything the original does, so only someone who
+            // may edit the original can make it.
+            if (!current_user_can('edit_post', $post_id)) {
+                wp_die(esc_html__('You do not have permission to duplicate this item.', 'bdthemes-prime-slider-lite'), '', ['response' => 403, 'back_link' => true]);
+            }
 
             /**
              * if you don't want current user to be the new post author,
@@ -87,7 +99,8 @@ if (!class_exists('BdThemes_Duplicator')) :
                  */
                 $bdt_args = [
                     'post_status'    => 'draft',
-                    'post_title'     => sprintf(__('%1$s - [Duplicated]', 'bdthemes-prime-slider'), $bdt_post->post_title),
+                    /* translators: %1$s: original post title */
+                    'post_title'     => sprintf(__('%1$s - [Duplicated]', 'bdthemes-prime-slider-lite'), $bdt_post->post_title),
                     'post_type'      => $bdt_post->post_type,
                     'post_name'      => $bdt_post->post_name,
                     'post_content'   => $bdt_post->post_content,
@@ -123,19 +136,25 @@ if (!class_exists('BdThemes_Duplicator')) :
                 /**
                  * duplicate all post meta just in two SQL queries
                  */
-                $bdt_post_meta_infos = $wpdb->get_results("SELECT meta_key, meta_value FROM $wpdb->postmeta WHERE post_id=$bdt_post_id");
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Direct query is required to bulk-copy post meta during an admin-initiated duplication; the result is transient and must not be cached.
+                $bdt_post_meta_infos = $wpdb->get_results( $wpdb->prepare( "SELECT meta_key, meta_value FROM {$wpdb->postmeta} WHERE post_id = %d", $post_id ) );
 
-                if (is_array($bdt_post_meta_infos)) {
-                    $bdt_sql_query     = "INSERT INTO {$wpdb->postmeta} ( post_id, meta_key, meta_value ) VALUES ";
-                    $bdt_sql_query_sel = [];
+                // A post without meta would otherwise build "VALUES ;", which is
+                // an SQL error.
+                if (is_array($bdt_post_meta_infos) && !empty($bdt_post_meta_infos)) {
+                    $bdt_sql_query_sel    = [];
+                    $bdt_sql_query_values = [];
 
                     foreach ($bdt_post_meta_infos as $bdt_meta_info) {
-                        $bdt_meta_value      = wp_slash($bdt_meta_info->meta_value);
-                        $bdt_sql_query_sel[] = "( $bdt_new_post_id, '{$bdt_meta_info->meta_key}', '{$bdt_meta_value}' )";
+                        $bdt_sql_query_sel[]    = '( %d, %s, %s )';
+                        $bdt_sql_query_values[] = $bdt_new_post_id;
+                        $bdt_sql_query_values[] = $bdt_meta_info->meta_key;
+                        $bdt_sql_query_values[] = $bdt_meta_info->meta_value;
                     }
 
-                    $bdt_sql_query .= implode(', ', $bdt_sql_query_sel) . ';';
-                    $wpdb->query($bdt_sql_query);
+                    $bdt_sql_query = "INSERT INTO {$wpdb->postmeta} ( post_id, meta_key, meta_value ) VALUES " . implode(', ', $bdt_sql_query_sel) . ';';
+                    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The query string only contains the internal $wpdb->postmeta table name and %d/%s placeholders; all values are bound through $wpdb->prepare(). The direct write is required to copy meta during duplication and is not cacheable.
+                    $wpdb->query( $wpdb->prepare( $bdt_sql_query, $bdt_sql_query_values ) );
 
                     /**
                      * fix template type issues
@@ -161,7 +180,7 @@ if (!class_exists('BdThemes_Duplicator')) :
                 $current_post_type = get_post_type($post_id);
 
                 if (is_array($bdt_names) && in_array($current_post_type, $bdt_names)) {
-                    wp_redirect(admin_url('edit.php?post_type=' . $current_post_type));
+                    wp_safe_redirect(admin_url('edit.php?post_type=' . $current_post_type));
                 }
 
                 exit;
@@ -175,11 +194,11 @@ if (!class_exists('BdThemes_Duplicator')) :
 
             if (current_user_can('manage_options') || current_user_can('edit_others_posts')) {
                 if ($post->post_type == 'post') {
-                    $actions['duplicate'] = '<a href="' . wp_nonce_url('admin.php?action=bdt_duplicate_as_draft&post=' . $post->ID, basename(__FILE__), 'duplicate_nonce') . '" title="Duplicate this post" rel="permalink">' . esc_html_x("Duplicate Post", "Admin String", "bdthemes-prime-slider") . '</a>';
+                    $actions['duplicate'] = '<a href="' . wp_nonce_url('admin.php?action=bdt_duplicate_as_draft&post=' . $post->ID, basename(__FILE__), 'duplicate_nonce') . '" title="Duplicate this post" rel="permalink">' . esc_html_x("Duplicate Post", "Admin String", "bdthemes-prime-slider-lite") . '</a>';
                 } elseif ($post->post_type == 'page') {
-                    $actions['duplicate'] = '<a href="' . wp_nonce_url('admin.php?action=bdt_duplicate_as_draft&post=' . $post->ID, basename(__FILE__), 'duplicate_nonce') . '" title="Duplicate this page" rel="permalink">' . esc_html_x("Duplicate Page", "Admin String", "bdthemes-prime-slider") . '</a>';
+                    $actions['duplicate'] = '<a href="' . wp_nonce_url('admin.php?action=bdt_duplicate_as_draft&post=' . $post->ID, basename(__FILE__), 'duplicate_nonce') . '" title="Duplicate this page" rel="permalink">' . esc_html_x("Duplicate Page", "Admin String", "bdthemes-prime-slider-lite") . '</a>';
                 } elseif ($post->post_type == 'elementor_library') {
-                    $actions['duplicate'] = '<a href="' . wp_nonce_url('admin.php?action=bdt_duplicate_as_draft&post=' . $post->ID, basename(__FILE__), 'duplicate_nonce') . '" title="Duplicate this template" rel="permalink">' . esc_html_x("Duplicate Template", "Admin String", "bdthemes-prime-slider") . '</a>';
+                    $actions['duplicate'] = '<a href="' . wp_nonce_url('admin.php?action=bdt_duplicate_as_draft&post=' . $post->ID, basename(__FILE__), 'duplicate_nonce') . '" title="Duplicate this template" rel="permalink">' . esc_html_x("Duplicate Template", "Admin String", "bdthemes-prime-slider-lite") . '</a>';
                 }
             }
             return $actions;
