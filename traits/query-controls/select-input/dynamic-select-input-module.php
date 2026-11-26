@@ -47,10 +47,10 @@ class Dynamic_Select_Input_Module
 	 */
 	public function getSelectInputData()
 	{
-		$nonce = isset($_POST['security']) ? $_POST['security'] : '';
+		$nonce = isset($_POST['security']) ? sanitize_text_field(wp_unslash($_POST['security'])) : '';
 
 		try {
-			if (!wp_verify_nonce($nonce, 'ps_dynamic_select')) {
+			if (!wp_verify_nonce($nonce, 'bdtps_dynamic_select')) {
 				throw new Exception('Invalid request');
 			}
 
@@ -58,7 +58,7 @@ class Dynamic_Select_Input_Module
 				throw new Exception('Unauthorized request');
 			}
 
-			$query = isset($_POST['query']) ? $_POST['query'] : '';
+			$query = isset($_POST['query']) ? sanitize_key(wp_unslash($_POST['query'])) : '';
 
 			if ($query == 'terms') {
 				$data = $this->getTerms();
@@ -86,7 +86,21 @@ class Dynamic_Select_Input_Module
 	 */
 	protected function getPostType()
 	{
-		return isset($_POST['post_type']) ? sanitize_text_field($_POST['post_type']) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in getSelectInputData().
+		$post_type = isset($_POST['post_type']) ? sanitize_key(wp_unslash($_POST['post_type'])) : '';
+
+		if ('' === $post_type) {
+			return '';
+		}
+
+		// '_related_post_type' is an internal marker handled by the callers, everything
+		// else must be a registered public post type so the endpoint cannot be used to
+		// enumerate private or internal post types.
+		if ('_related_post_type' === $post_type) {
+			return $post_type;
+		}
+
+		return in_array($post_type, $this->getAllPublicPostTypes(), true) ? $post_type : '';
 	}
 
 	/**
@@ -94,7 +108,39 @@ class Dynamic_Select_Input_Module
 	 */
 	protected function getAllPublicPostTypes()
 	{
-		return array_values(get_post_types(['public' => true]));
+		// Media and saved templates can't be shown by these widgets, so they are not offered.
+		return array_values(array_diff(get_post_types(['public' => true]), ['attachment', 'elementor_library']));
+	}
+
+	/**
+	 * Build the select options for a post query, leaving out posts the current
+	 * user may not read (for example other authors' drafts for a Contributor),
+	 * so neither their titles nor a content search can reveal them.
+	 *
+	 * @param WP_Query $query
+	 *
+	 * @return array
+	 */
+	protected function getPostResults(WP_Query $query)
+	{
+		$results = [];
+
+		foreach ($query->posts as $post) {
+			if (!current_user_can('read_post', $post->ID)) {
+				continue;
+			}
+
+			$post_type_obj = get_post_type_object($post->post_type);
+			$text          = ($post_type_obj && $post_type_obj->hierarchical) ? $this->get_post_name_with_parents($post) : $post->post_title;
+
+			// Sent as plain text: the control escapes it when it is displayed.
+			$results[] = [
+				'id'   => $post->ID,
+				'text' => html_entity_decode(wp_strip_all_tags($text), ENT_QUOTES, get_bloginfo('charset')),
+			];
+		}
+
+		return $results;
 	}
 
 	/**
@@ -102,15 +148,52 @@ class Dynamic_Select_Input_Module
 	 */
 	protected function getSearchQuery()
 	{
-		return isset($_POST['search_text']) ? sanitize_text_field($_POST['search_text']) : '';
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in getSelectInputData().
+		return isset($_POST['search_text']) ? sanitize_text_field(wp_unslash($_POST['search_text'])) : '';
 	}
 
 	/**
-	 * @return array|mixed
+	 * Add a search term to a post query.
+	 *
+	 * This endpoint only needs edit_posts, which a Contributor has. WordPress
+	 * searches content and excerpts too, so a term would match inside other
+	 * authors' password-protected posts and reveal, title by title, what they
+	 * say. Users who may not edit others' posts search titles only, which are
+	 * public anyway.
+	 *
+	 * @param array  $args       WP_Query arguments.
+	 * @param string $searchText Search term.
+	 * @return array
+	 */
+	protected function addSearchArgs(array $args, $searchText)
+	{
+		if ('' === $searchText) {
+			return $args;
+		}
+
+		$args['s'] = $searchText;
+
+		if (!current_user_can('edit_others_posts')) {
+			$args['search_columns'] = ['post_title'];
+		}
+
+		return $args;
+	}
+
+	/**
+	 * @return array
 	 */
 	protected function getselecedIds()
 	{
-		return isset($_POST['ids']) ? $_POST['ids'] : [];
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in getSelectInputData().
+		if (!isset($_POST['ids'])) {
+			return [];
+		}
+
+		// Every consumer feeds this into post__in / include, so force a flat list of
+		// positive integers instead of trusting the raw request shape.
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- nonce verified in getSelectInputData().
+		return wp_parse_id_list(wp_unslash($_POST['ids']));
 	}
 
 
@@ -160,27 +243,11 @@ class Dynamic_Select_Input_Module
 			$args['posts_per_page'] = 20;
 		}
 
-		if ($searchText) {
-			$args['s'] = $searchText;
-		}
+		$args = $this->addSearchArgs($args, $searchText);
 
-		$query = new WP_Query($args);
-		$results = [];
-		foreach ($query->posts as $post) {
-			$post_type_obj = get_post_type_object($post->post_type);
-			if (!empty($data['include_type'])) {
-				$text = $post_type_obj->labels->name . ': ' . $post->post_title;
-			} else {
-				$text = ($post_type_obj->hierarchical) ? $this->get_post_name_with_parents($post) : $post->post_title;
-			}
+		$args['ignore_sticky_posts'] = true;
 
-			$results[] = [
-				'id' => $post->ID,
-				'text' => esc_html($text),
-			];
-		}
-
-		return $results;
+		return $this->getPostResults(new WP_Query($args));
 	}
 
 	public function getOnlyPosts()
@@ -200,27 +267,11 @@ class Dynamic_Select_Input_Module
 			$args['posts_per_page'] = 20;
 		}
 
-		if ($searchText) {
-			$args['s'] = $searchText;
-		}
+		$args = $this->addSearchArgs($args, $searchText);
 
-		$query = new WP_Query($args);
-		$results = [];
-		foreach ($query->posts as $post) {
-			$post_type_obj = get_post_type_object($post->post_type);
-			if (!empty($data['include_type'])) {
-				$text = $post_type_obj->labels->name . ': ' . $post->post_title;
-			} else {
-				$text = ($post_type_obj->hierarchical) ? $this->get_post_name_with_parents($post) : $post->post_title;
-			}
+		$args['ignore_sticky_posts'] = true;
 
-			$results[] = [
-				'id' => $post->ID,
-				'text' => esc_html($text),
-			];
-		}
-
-		return $results;
+		return $this->getPostResults(new WP_Query($args));
 	}
 
 	private function get_post_name_with_parents($post, $max = 3)
@@ -267,6 +318,8 @@ class Dynamic_Select_Input_Module
 			$post_type = 'any';
 		} elseif ($this->getPostType()) {
 			$post_type = $this->getPostType();
+		} else {
+			$post_type = 'any';
 		}
 		$post_taxonomies = get_object_taxonomies($post_type);
 		$taxonomies = array_intersect($post_taxonomies, $taxonomies);
@@ -278,7 +331,7 @@ class Dynamic_Select_Input_Module
 
 		$args = [
 			'taxonomy' => $taxonomies,
-			'hide_empty' => false,
+			'hide_empty' => true,
 		];
 
 		if (!empty($include)) {
@@ -305,7 +358,7 @@ class Dynamic_Select_Input_Module
 
 			$data[] = [
 				'id' => $term->term_taxonomy_id,
-				'text' => $label,
+				'text' => html_entity_decode(wp_strip_all_tags($label), ENT_QUOTES, get_bloginfo('charset')),
 			];
 		}
 
@@ -325,15 +378,31 @@ class Dynamic_Select_Input_Module
 		$args = [
 			'fields' => ['ID', 'display_name'],
 			'orderby' => 'display_name',
+			// Always bounded: without a limit an empty search returns every author.
+			'number' => 20,
 		];
+
+		// Match the REST API: without list_users only people who have published
+		// something are listed, and the search matches names only, never e-mail
+		// addresses, URLs or login names, so it can't be used to discover them.
+		$can_list_users = current_user_can('list_users');
+
+		if (!$can_list_users) {
+			$args['has_published_posts'] = true;
+		}
 
 		if (!empty($include)) {
 			$args['include'] = $include;
+			// Room for every already-selected author, still bounded.
+			$args['number'] = min(100, max(20, count($include)));
 		}
 
 		if ($search_text) {
-			$args['number'] = 20;
 			$args['search'] = "*$search_text*";
+
+			if (!$can_list_users) {
+				$args['search_columns'] = ['user_nicename', 'display_name'];
+			}
 		}
 
 		$users = get_users($args);
@@ -347,7 +416,7 @@ class Dynamic_Select_Input_Module
 		foreach ($users as $user) {
 			$data[] = [
 				'id' => $user->ID,
-				'text' => $user->display_name,
+				'text' => html_entity_decode(wp_strip_all_tags($user->display_name), ENT_QUOTES, get_bloginfo('charset')),
 			];
 		}
 
@@ -368,7 +437,7 @@ class Dynamic_Select_Input_Module
 		foreach ($all_roles as $key => $role) {
 			$roles[] = [
 				'id' => $key,
-				'text' => $role['name'],
+				'text' => translate_user_role($role['name']),
 			];
 		}
 

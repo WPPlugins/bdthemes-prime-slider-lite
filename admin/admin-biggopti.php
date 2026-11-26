@@ -2,14 +2,47 @@
 
 namespace PrimeSlider;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
+}
+
 /**
  * Biggopties class
  */
 class Biggopties {
 
+	/**
+	 * Prefix for every dismissal key this class writes.
+	 *
+	 * Dismissal ids arrive from an admin AJAX request, so they are never used
+	 * as a storage key directly: they are sanitized and namespaced through
+	 * dismissal_key() so a request can only ever write inside this plugin's
+	 * own transient / user-meta namespace.
+	 */
+	const DISMISSAL_KEY_PREFIX = 'bdtps_biggopti_';
+
 	private static $biggopties = [];
 
 	private static $instance;
+
+	/**
+	 * Build the namespaced storage key for a biggopti dismissal.
+	 *
+	 * @param string $id Raw biggopti id.
+	 * @return string Prefixed key, or '' when the id is unusable.
+	 */
+	public static function dismissal_key( $id ) {
+		// Keep the id readable (case included) so it still round-trips with the
+		// markup, but allow only characters that are safe in a storage key.
+		$id = preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $id );
+
+		if ( '' === $id ) {
+			return '';
+		}
+
+		// Transient keys are limited to 172 characters.
+		return substr( self::DISMISSAL_KEY_PREFIX . $id, 0, 172 );
+	}
 
 	public static function get_instance() {
 		if (!isset(self::$instance)) {
@@ -24,7 +57,7 @@ class Biggopties {
 		add_action('wp_ajax_prime_slider_biggopties', [$this, 'dismiss']);
 
 		// AJAX endpoint to fetch API biggopties on demand (after page load)
-		add_action('wp_ajax_ps_fetch_api_biggopties', [$this, 'ajax_fetch_api_biggopties']);
+		add_action('wp_ajax_bdtps_fetch_api_biggopties', [$this, 'ajax_fetch_api_biggopties']);
 	}
 
 	/**
@@ -33,21 +66,18 @@ class Biggopties {
 	 * @return array|mixed
 	 */
 	private function get_api_biggopties_data() {
-		// 6-hour transient cache for API response
-		$transient_key = 'bdt_api_biggopties';
-		$cached = get_transient($transient_key);
-		if ($cached !== false && is_array($cached)) {
-			return $cached;
-		}
+		// API endpoint for biggopties. Empty means the remote source is not in
+		// use, in which case no external request is made at all.
+		$api_url = '';
 
-		// API endpoint for biggopties - you can change this to your actual endpoint
-		$api_url = 'https://store.bdthemes.com/api/notices/api-data-records';
+		if ('' === $api_url) {
+			return [];
+		}
 
 		$response = wp_remote_get($api_url, [
 			'timeout' => 30,
 			'headers' => [
 				'Accept' => 'application/json',
-				'X-ALLOW-KEY'  => 'bdthemes',
 			],
 		]);
 
@@ -55,15 +85,12 @@ class Biggopties {
 			return [];
 		}
 
-		$response_code = wp_remote_retrieve_response_code($response);
 		$response_body = wp_remote_retrieve_body($response);
 		$biggopties = json_decode($response_body);
 		
-		if( isset($biggopties->api) && isset($biggopties->api->{'prime-slider'}) ) {
-			$data = $biggopties->api->{'prime-slider'};
+		if( isset($biggopties) && isset($biggopties->{'prime-slider'}) ) {
+			$data = $biggopties->{'prime-slider'};
 			if (is_array($data)) {
-				$ttl = apply_filters('bdt_api_biggopties_cache_ttl', 6 * HOUR_IN_SECONDS);
-				set_transient($transient_key, $data, $ttl);
 				return $data;
 			}
 		}
@@ -130,6 +157,19 @@ class Biggopties {
 	}
 
 	/**
+	 * Should promotional notices be suppressed?
+	 *
+	 * Neutral extension point. Nothing in this plugin suppresses them; an
+	 * add-on can, for example to stop advertising to customers who already
+	 * bought the thing being advertised.
+	 *
+	 * @return bool
+	 */
+	private function suppress_promotions() {
+		return (bool) apply_filters( 'prime_slider/promotions/suppress', false );
+	}
+
+	/**
 	 * Check if a biggopti is compatible with the current plugin installation
 	 *
 	 * @param object $biggopti The biggopti data from the API.
@@ -138,7 +178,7 @@ class Biggopties {
 	private function is_biggopti_compatible_with_plugin($biggopti) {
 		// Get current plugin info
 		$current_plugin_slug = $this->get_current_plugin_slug();
-		$is_pro_active = function_exists('_is_ps_pro_activated') ? _is_ps_pro_activated() : false;
+		$is_pro_active = function_exists('bdtps_is_pro_activated') ? bdtps_is_pro_activated() : false;
 		$is_lite_active = $current_plugin_slug === 'bdthemes-prime-slider-lite';
 		$is_pro_plugin = $current_plugin_slug === 'bdthemes-prime-slider';
 		
@@ -176,7 +216,7 @@ class Biggopties {
 					break;
 					
 				case 'free':
-					if ($is_lite_active && !$is_pro_active) {
+					if ($is_lite_active) {
 						return true;
 					}
 					break;
@@ -209,12 +249,7 @@ class Biggopties {
 	 */
 	private function render_api_biggopti($biggopti) {
 		ob_start();
-		
-		// Add custom CSS if provided
-		if (isset($biggopti->custom_css) && !empty($biggopti->custom_css)) {
-			echo '<style>' . wp_kses_post($biggopti->custom_css) . '</style>';
-		}
-		
+
 		// Prepare background styles
 		$background_style = '';
 		$wrapper_classes = 'bdt-biggopti-wrapper';
@@ -229,7 +264,7 @@ class Biggopties {
 		}
 		
 		?>
-		<div class="<?php echo esc_attr($wrapper_classes); ?>" <?php echo $background_style ? 'style="' . $background_style . '"' : ''; ?>>
+		<div class="<?php echo esc_attr($wrapper_classes); ?>" <?php echo $background_style ? 'style="' . esc_attr( $background_style ) . '"' : ''; ?>>
 			
 			
 			<?php $title = (isset($biggopti->title) && !empty($biggopti->title)) ? $biggopti->title : ''; ?>
@@ -303,7 +338,7 @@ class Biggopties {
 	 * AJAX: Build and return API biggopties HTML for dynamic injection
 	 */
 	public function ajax_fetch_api_biggopties() {
-		$nonce = isset($_POST['_wpnonce']) ? sanitize_text_field($_POST['_wpnonce']) : '';
+		$nonce = isset($_POST['_wpnonce']) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : '';
 		if (!wp_verify_nonce($nonce, 'prime-slider')) {
 			wp_send_json_error([ 'message' => 'invalid_nonce' ]);
 		}
@@ -312,23 +347,46 @@ class Biggopties {
 			wp_send_json_error([ 'message' => 'forbidden' ]);
 		}
 
+		// An add-on may ask for promotional notices to be left out entirely.
+		if ($this->suppress_promotions()) {
+			wp_send_json_success([ 'html' => '' ]);
+		}
+
+		// Don't show biggopties on plugin/theme install and upload pages
+		$current_url = isset($_POST['current_url']) ? sanitize_text_field(wp_unslash($_POST['current_url'])) : '';
+		
+		if (!empty($current_url)) {
+			$excluded_patterns = [
+				'plugin-install.php',
+				'theme-install.php',
+				'action=upload-plugin',
+				'action=upload-theme'
+			];
+			
+			foreach ($excluded_patterns as $pattern) {
+				if (strpos($current_url, $pattern) !== false) {
+					wp_send_json_success([ 'html' => '' ]);
+				}
+			}
+		}
+
 		$biggopties = $this->get_api_biggopties_data();
 		$grouped_biggopties = [];
 
 		if (is_array($biggopties)) {
 			foreach ($biggopties as $index => $biggopti) {
 				if ($this->should_show_biggopti($biggopti)) {
-					$notice_class = isset($biggopti->notice_class) ? $biggopti->notice_class : 'default-' . $index;
-					if (!isset($grouped_biggopties[$notice_class])) {
-						$grouped_biggopties[$notice_class] = $biggopti;
+					$display_id = isset($biggopti->display_id) ? $biggopti->display_id : 'default-' . $index;
+					if (!isset($grouped_biggopties[$display_id])) {
+						$grouped_biggopties[$display_id] = $biggopti;
 					}
 				}
 			}
 		}
 
 		// Build biggopties using the same pipeline as synchronous rendering
-		foreach ($grouped_biggopties as $notice_class => $biggopti) {
-			$biggopti_id = isset($biggopti->id) ? $notice_class : $biggopti->id;
+		foreach ($grouped_biggopties as $display_id => $biggopti) {
+			$biggopti_id = isset($biggopti->id) ? $display_id : $biggopti->id;
 
 			self::add_biggopti([
 				'id' => 'api-biggopti-' . $biggopti_id,
@@ -352,10 +410,10 @@ class Biggopties {
 	 * Dismiss Biggopti.
 	 */
 	public function dismiss() {
-		$nonce = (isset($_POST['_wpnonce'])) ? sanitize_text_field($_POST['_wpnonce']) : '';
-		$id   = (isset($_POST['id'])) ? esc_attr($_POST['id']) : '';
-		$time = (isset($_POST['time'])) ? esc_attr($_POST['time']) : '';
-		$meta = (isset($_POST['meta'])) ? esc_attr($_POST['meta']) : '';
+		$nonce = (isset($_POST['_wpnonce'])) ? sanitize_text_field(wp_unslash($_POST['_wpnonce'])) : '';
+		$id   = isset($_POST['id']) ? sanitize_text_field(wp_unslash($_POST['id'])) : '';
+		$time = isset($_POST['time']) ? absint(wp_unslash($_POST['time'])) : 0;
+		$meta = isset($_POST['meta']) ? sanitize_text_field(wp_unslash($_POST['meta'])) : '';
 
 		if ( ! wp_verify_nonce($nonce, 'bdthemes-prime-slider-lite') && ! wp_verify_nonce($nonce, 'prime-slider') ) {
 			wp_send_json_error();
@@ -368,12 +426,27 @@ class Biggopties {
 		/**
 		 * Valid inputs?
 		 */
-		if (!empty($id)) {
-			// Handle regular biggopties
+		$key = self::dismissal_key($id);
+
+		if ('' !== $key) {
+			// Never trust the request-supplied lifetime either: clamp it to a
+			// sane range so a dismissal cannot be stored effectively forever.
+			$time = min(max($time, MINUTE_IN_SECONDS), YEAR_IN_SECONDS);
+
+			// Handle regular biggopti
 			if ('user' === $meta) {
-				update_user_meta(get_current_user_id(), $id, true);
+				update_user_meta(get_current_user_id(), $key, true);
 			} else {
-				set_transient($id, true, $time);
+				// Store in transient for backward compatibility
+				set_transient($key, true, $time);
+
+				// Also store in options table for persistence
+				$dismissals_option = get_option('bdt_biggopti_dismissals', []);
+				$dismissals_option[$key] = [
+					'dismissed_at' => time(),
+					'expires_at' => time() + $time,
+				];
+				update_option('bdt_biggopti_dismissals', $dismissals_option, false);
 			}
 
 			wp_send_json_success();
@@ -404,11 +477,6 @@ class Biggopties {
 
 			$biggopti = wp_parse_args($biggopti, $defaults);
 
-			// Check if biggopti is for White Label
-			if (defined('BDTPS_CORE_WL') && $biggopti['category'] === 'regular') {
-				continue;
-			}
-
 			$classes = ['biggopti'];
 
 			$classes[] = $biggopti['class'];
@@ -437,11 +505,41 @@ class Biggopties {
 			$biggopti['classes'] = implode(' ', $classes);
 
 			// User meta.
+			$biggopti_key = self::dismissal_key($biggopti_id);
 			$biggopti['data'] .= ' dismissible-meta=' . esc_attr($biggopti['dismissible-meta']) . ' ';
 			if ('user' === $biggopti['dismissible-meta']) {
-				$expired = get_user_meta(get_current_user_id(), $biggopti_id, true);
+				$expired = get_user_meta(get_current_user_id(), $biggopti_key, true);
+
+				// Dismissals stored before the keys were namespaced.
+				if (empty($expired)) {
+					$expired = get_user_meta(get_current_user_id(), $biggopti_id, true);
+				}
 			} elseif ('transient' === $biggopti['dismissible-meta']) {
-				$expired = get_transient($biggopti_id);
+				// Check transient first
+				$expired = get_transient($biggopti_key);
+
+				// Dismissals stored before the keys were namespaced.
+				if (false === $expired || empty($expired)) {
+					$expired = get_transient($biggopti_id);
+				}
+
+				// If transient not found, check options table for persistent dismissal
+				if (false === $expired || empty($expired)) {
+					$dismissals_option = get_option('bdt_biggopti_dismissals', []);
+					$stored_key        = isset($dismissals_option[$biggopti_key]) ? $biggopti_key : $biggopti_id;
+
+					if (isset($dismissals_option[$stored_key])) {
+						$dismissal = $dismissals_option[$stored_key];
+						// Check if dismissal is still valid (not expired)
+						if (isset($dismissal['expires_at']) && time() < $dismissal['expires_at']) {
+							$expired = true;
+						} else {
+							// Clean up expired dismissal from options
+							unset($dismissals_option[$stored_key]);
+							update_option('bdt_biggopti_dismissals', $dismissals_option, false);
+						}
+					}
+				}
 			}
 
 			// Biggopties visible after transient expire.

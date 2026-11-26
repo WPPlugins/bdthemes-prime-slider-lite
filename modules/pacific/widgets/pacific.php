@@ -6,12 +6,10 @@ use Elementor\Controls_Manager;
 use Elementor\Group_Control_Background;
 use Elementor\Group_Control_Border;
 use Elementor\Group_Control_Box_Shadow;
-use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Typography;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Css_Filter;
 use Elementor\Widget_Base;
-use Elementor\Plugin;
 
 use PrimeSlider\Traits\Global_Widget_Controls;
 use PrimeSlider\Traits\QueryControls\GroupQuery\Group_Control_Query;
@@ -34,7 +32,7 @@ class Pacific extends Widget_Base {
 	}
 
 	public function get_title() {
-		return BDTPS . esc_html__( 'Pacific', 'bdthemes-prime-slider' );
+		return BDTPS . esc_html__( 'Pacific', 'bdthemes-prime-slider-lite' );
 	}
 
 	public function get_icon() {
@@ -50,20 +48,12 @@ class Pacific extends Widget_Base {
 	}
 
 	public function get_style_depends() {
-		return [ 'swiper', 'prime-slider-font', 'ps-pacific' ];
+		return [ 'swiper', 'prime-slider-font', 'bdtps-pacific' ];
 	}
 
 	public function get_script_depends() {
-		$reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
-		if ( 'on' === $reveal_effects ) {
-			if ( true === _is_ps_pro_activated() ) {
-				return [ 'swiper', 'anime', 'revealFx', 'ps-pacific' ];
-			} else {
-				return [ 'swiper', 'ps-pacific' ];
-			}
-		} else {
-			return [ 'swiper', 'ps-pacific' ];
-		}
+		// Add-ons (e.g. Prime Slider Pro) append their own handles via this filter.
+		return $this->addon_script_depends( [ 'swiper', 'bdtps-pacific' ] );
 	}
 
 	public function get_custom_help_url() {
@@ -75,32 +65,30 @@ class Pacific extends Widget_Base {
     }
 
 	protected function register_controls() {
-		$reveal_effects = prime_slider_option( 'reveal-effects', 'prime_slider_other_settings', 'off' );
 		$this->start_controls_section(
 			'section_content_layout',
 			[ 
-				'label' => esc_html__( 'Layout', 'bdthemes-prime-slider' ),
+				'label' => esc_html__( 'Layout', 'bdthemes-prime-slider-lite' ),
 			]
 		);
 
 		$this->add_control(
 			'layout_style',
 			[ 
-				'label'   => __( 'Style', 'bdthemes-prime-slider' ) . BDTPS_CORE_PC,
+				'label'   => __( 'Style', 'bdthemes-prime-slider-lite' ),
 				'type'    => Controls_Manager::SELECT,
 				'default' => 1,
 				'options' => [ 
 					1 => 'Style 1',
 					2 => 'Style 2',
 				],
-				'classes'    => BDTPS_CORE_IS_PC
 			]
 		);
 
 		$this->add_responsive_control(
 			'columns',
 			[ 
-				'label'          => __( 'Columns', 'bdthemes-prime-slider' ),
+				'label'          => __( 'Columns', 'bdthemes-prime-slider-lite' ),
 				'type'           => Controls_Manager::SELECT,
 				'default'        => 3,
 				'tablet_default' => 2,
@@ -119,7 +107,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'item_gap',
 			[ 
-				'label'          => __( 'Item Gap', 'bdthemes-prime-slider' ),
+				'label'          => __( 'Item Gap', 'bdthemes-prime-slider-lite' ),
 				'type'           => Controls_Manager::SLIDER,
 				'default'        => [ 
 					'size' => 5,
@@ -142,7 +130,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'item_height',
 			[ 
-				'label'     => esc_html__( 'Item Height', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Item Height', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [ 
 					'px' => [ 
@@ -159,19 +147,19 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'content_alignment',
 			[ 
-				'label'     => esc_html__( 'Alignment', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Alignment', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::CHOOSE,
 				'options'   => [ 
 					'left'   => [ 
-						'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
+						'title' => esc_html__( 'Left', 'bdthemes-prime-slider-lite' ),
 						'icon'  => 'eicon-text-align-left',
 					],
 					'center' => [ 
-						'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
+						'title' => esc_html__( 'Center', 'bdthemes-prime-slider-lite' ),
 						'icon'  => 'eicon-text-align-center',
 					],
 					'right'  => [ 
-						'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
+						'title' => esc_html__( 'Right', 'bdthemes-prime-slider-lite' ),
 						'icon'  => 'eicon-text-align-right',
 					],
 				],
@@ -192,7 +180,7 @@ class Pacific extends Widget_Base {
 		$this->start_controls_section(
 			'section_post_query_builder',
 			[ 
-				'label' => __( 'Query', 'bdthemes-prime-slider' ),
+				'label' => __( 'Query', 'bdthemes-prime-slider-lite' ),
 				'tab'   => Controls_Manager::TAB_CONTENT,
 			]
 		);
@@ -204,7 +192,7 @@ class Pacific extends Widget_Base {
 		$this->start_controls_section(
 			'section_additional_settings',
 			[ 
-				'label' => esc_html__( 'Additional Options', 'bdthemes-prime-slider' ),
+				'label' => esc_html__( 'Additional Options', 'bdthemes-prime-slider-lite' ),
 			]
 		);
 
@@ -216,7 +204,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'modal_show_title',
 			[ 
-				'label'     => __( 'Modal Show Title', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Modal Show Title', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::SWITCHER,
 				'default'   => 'yes',
 				'separator' => 'before'
@@ -251,7 +239,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'show_read_more',
 			[ 
-				'label'     => __( 'Show Read More', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Show Read More', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::SWITCHER,
 				'default'   => 'yes',
 				'separator' => 'before'
@@ -261,9 +249,9 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'read_more_text',
 			[ 
-				'label'       => esc_html__( 'Readmore Text', 'bdthemes-prime-slider' ),
+				'label'       => esc_html__( 'Read More Text', 'bdthemes-prime-slider-lite' ),
 				'type'        => Controls_Manager::TEXT,
-				'default'     => esc_html__( 'Read More', 'bdthemes-prime-slider' ),
+				'default'     => esc_html__( 'Read More', 'bdthemes-prime-slider-lite' ),
 				'label_block' => false,
 				'dynamic'     => [ 'active' => true ],
 				'condition'   => [ 
@@ -273,12 +261,70 @@ class Pacific extends Widget_Base {
 		);
 
 		$this->add_control(
+			'show_navigation',
+			[ 
+				'label'     => __( 'Show Navigation', 'bdthemes-prime-slider-lite' ),
+				'type'      => Controls_Manager::SWITCHER,
+				'default'   => 'yes',
+				'separator' => 'before',
+			]
+		);
+
+		$this->start_controls_tabs(
+			'navigation_tabs',
+			[
+				'condition' => [
+					'show_navigation' => 'yes'
+				]
+			]
+		);
+
+		$this->start_controls_tab(
+			'previous_text_tab',
+			[
+				'label' => esc_html__( 'Previous Text', 'bdthemes-prime-slider-lite' ),
+			]
+		);
+
+		$this->add_control(
+			'previous_text',
+			[
+				'label'   => esc_html__( 'Prev', 'bdthemes-prime-slider-lite' ),
+				'type'    => Controls_Manager::TEXT,
+				'dynamic' => [ 'active' => true ],
+				'default' => esc_html__( 'Prev', 'bdthemes-prime-slider-lite' ),
+			]
+		);
+
+		$this->end_controls_tab();
+
+		$this->start_controls_tab(
+			'next_text_tab',
+			[
+				'label' => esc_html__( 'Next Text', 'bdthemes-prime-slider-lite' ),
+			]
+		);
+
+		$this->add_control(
+			'next_text',
+			[
+				'label'   => esc_html__( 'Next', 'bdthemes-prime-slider-lite' ),
+				'type'    => Controls_Manager::TEXT,
+				'dynamic' => [ 'active' => true ],
+				'default' => esc_html__( 'Next', 'bdthemes-prime-slider-lite' ),
+			]
+		);
+
+		$this->end_controls_tab();
+		$this->end_controls_tabs();
+
+		$this->add_control(
 			'show_pagination',
 			[ 
-				'label'   => __( 'Show Pagination', 'bdthemes-prime-slider' ) . BDTPS_CORE_PC,
+				'label'   => __( 'Show Pagination', 'bdthemes-prime-slider-lite' ),
 				'type'    => Controls_Manager::SWITCHER,
 				'default' => 'yes',
-				'classes'    => BDTPS_CORE_IS_PC
+				'separator' => 'before',
 			]
 		);
 
@@ -288,7 +334,7 @@ class Pacific extends Widget_Base {
 		$this->start_controls_section(
 			'section_carousel_settings',
 			[ 
-				'label' => __( 'Carousel Settings', 'bdthemes-prime-slider' ),
+				'label' => __( 'Carousel Settings', 'bdthemes-prime-slider-lite' ),
 			]
 		);
 
@@ -301,7 +347,7 @@ class Pacific extends Widget_Base {
 			'slides_to_scroll',
 			[ 
 				'type'           => Controls_Manager::SELECT,
-				'label'          => esc_html__( 'Slides to Scroll', 'bdthemes-prime-slider' ),
+				'label'          => esc_html__( 'Slides to Scroll', 'bdthemes-prime-slider-lite' ),
 				'default'        => 1,
 				'tablet_default' => 1,
 				'mobile_default' => 1,
@@ -319,8 +365,8 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'centered_slides',
 			[ 
-				'label'       => __( 'Center Slide', 'bdthemes-prime-slider' ),
-				'description' => __( 'Use even items from Layout > Columns settings for better preview.', 'bdthemes-prime-slider' ),
+				'label'       => __( 'Center Slide', 'bdthemes-prime-slider-lite' ),
+				'description' => __( 'Use even items from Layout > Columns settings for better preview.', 'bdthemes-prime-slider-lite' ),
 				'type'        => Controls_Manager::SWITCHER,
 				'default'     => 'yes'
 			]
@@ -344,17 +390,16 @@ class Pacific extends Widget_Base {
 		$this->end_controls_section();
 
 		/**
-		 * Reveal Effects
+		 * Extension point: add-ons (e.g. Prime Slider Pro) register their own
+		 * controls here. This plugin registers none of its own.
 		 */
-		if ( 'on' === $reveal_effects ) {
-			$this->register_reveal_effects();
-		}
+		$this->register_addon_controls();
 
 		//style
 		$this->start_controls_section(
 			'section_style_layout',
 			[ 
-				'label' => __( 'Items', 'bdthemes-prime-slider' ),
+				'label' => __( 'Items', 'bdthemes-prime-slider-lite' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -362,7 +407,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'item_overlay',
 			[ 
-				'label'     => esc_html__( 'Overlay', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Overlay', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-item .bdt-image-wrap:before' => 'background: {{VALUE}};',
@@ -373,19 +418,18 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'item_overlay_active',
 			[ 
-				'label'     => esc_html__( 'Overlay Active', 'bdthemes-prime-slider' ) . BDTPS_CORE_PC,
+				'label'     => esc_html__( 'Overlay Active', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-item.swiper-slide-active .bdt-image-wrap:before' => 'background: {{VALUE}};',
 				],
-				'classes'    => BDTPS_CORE_IS_PC
 			]
 		);
 
 		$this->add_responsive_control(
 			'item_border_radius',
 			[ 
-				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
+				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [ 
@@ -397,7 +441,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'content_padding',
 			[ 
-				'label'      => __( 'Content Padding', 'bdthemes-prime-slider' ),
+				'label'      => __( 'Content Padding', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -411,7 +455,7 @@ class Pacific extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_title',
 			[ 
-				'label'     => esc_html__( 'Title', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Title', 'bdthemes-prime-slider-lite' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [ 
 					'show_title' => 'yes',
@@ -422,7 +466,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'title_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-title a' => 'color: {{VALUE}};',
@@ -433,7 +477,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'title_hover_color',
 			[ 
-				'label'     => esc_html__( 'Hover Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Hover Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-title a:hover' => 'color: {{VALUE}};',
@@ -445,7 +489,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'title_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
 				'selector' => '{{WRAPPER}} .bdt-pacific-slider .bdt-title',
 			]
 		);
@@ -453,7 +497,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'title_bottom_spacing',
 			[ 
-				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::SLIDER,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
@@ -465,7 +509,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Text_Shadow::get_type(),
 			[ 
 				'name'     => 'title_text_shadow',
-				'label'    => __( 'Text Shadow', 'bdthemes-prime-slider' ),
+				'label'    => __( 'Text Shadow', 'bdthemes-prime-slider-lite' ),
 				'selector' => '{{WRAPPER}} .bdt-pacific-slider .bdt-title a',
 			]
 		);
@@ -475,7 +519,7 @@ class Pacific extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_meta',
 			[ 
-				'label'      => esc_html__( 'Meta', 'bdthemes-prime-slider' ),
+				'label'      => esc_html__( 'Meta', 'bdthemes-prime-slider-lite' ),
 				'tab'        => Controls_Manager::TAB_STYLE,
 				'conditions' => [ 
 					'relation' => 'or',
@@ -496,7 +540,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'meta_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-meta-box, {{WRAPPER}} .bdt-pacific-slider .bdt-meta-box .bdt-author-wrap a' => 'color: {{VALUE}};',
@@ -507,7 +551,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'meta_hover_color',
 			[ 
-				'label'     => esc_html__( 'Author Hover Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Author Hover Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-meta-box .bdt-author-wrap  a:hover' => 'color: {{VALUE}};',
@@ -518,7 +562,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'meta_space_between',
 			[ 
-				'label'     => esc_html__( 'Space Between', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Space Between', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [ 
 					'px' => [ 
@@ -535,7 +579,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'meta_bottom_spacing',
 			[ 
-				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::SLIDER,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-meta-box' => 'margin-bottom: {{SIZE}}{{UNIT}};',
@@ -547,7 +591,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'meta_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
 				'selector' => '{{WRAPPER}} .bdt-pacific-slider .bdt-meta-box',
 			]
 		);
@@ -557,7 +601,7 @@ class Pacific extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_category',
 			[ 
-				'label'     => esc_html__( 'Category', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Category', 'bdthemes-prime-slider-lite' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [ 
 					'show_category' => 'yes'
@@ -568,7 +612,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'category_spacing',
 			[ 
-				'label'     => esc_html__( 'spacing', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'spacing', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::SLIDER,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-category' => 'margin-bottom: {{SIZE}}{{UNIT}};',
@@ -581,14 +625,14 @@ class Pacific extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_category_normal',
 			[ 
-				'label' => esc_html__( 'Normal', 'bdthemes-prime-slider' ),
+				'label' => esc_html__( 'Normal', 'bdthemes-prime-slider-lite' ),
 			]
 		);
 
 		$this->add_control(
 			'category_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-category a' => 'color: {{VALUE}};',
@@ -615,7 +659,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'category_border_radius',
 			[ 
-				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider' ),
+				'label'      => esc_html__( 'Border Radius', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [ 
@@ -627,7 +671,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'category_padding',
 			[ 
-				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider' ),
+				'label'      => esc_html__( 'Padding', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -639,7 +683,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'category_space_between',
 			[ 
-				'label'     => esc_html__( 'Space Between', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Space Between', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::SLIDER,
 				'range'     => [ 
 					'px' => [ 
@@ -665,7 +709,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'category_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
 				'selector' => '{{WRAPPER}} .bdt-pacific-slider .bdt-category a',
 			]
 		);
@@ -675,14 +719,14 @@ class Pacific extends Widget_Base {
 		$this->start_controls_tab(
 			'tab_category_hover',
 			[ 
-				'label' => esc_html__( 'Hover', 'bdthemes-prime-slider' ),
+				'label' => esc_html__( 'Hover', 'bdthemes-prime-slider-lite' ),
 			]
 		);
 
 		$this->add_control(
 			'category_hover_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-category a:hover' => 'color: {{VALUE}};',
@@ -701,7 +745,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'category_hover_border_color',
 			[ 
-				'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Border Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'condition' => [ 
 					'category_border_border!' => '',
@@ -722,8 +766,11 @@ class Pacific extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_read_more',
 			[ 
-				'label' => __( 'Read More', 'bdthemes-prime-slider' ),
+				'label' => __( 'Read More', 'bdthemes-prime-slider-lite' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'show_read_more' => 'yes'
+				],
 			]
 		);
 
@@ -732,14 +779,14 @@ class Pacific extends Widget_Base {
 		$this->start_controls_tab(
 			'tabs_nav_read_more_normal',
 			[ 
-				'label' => __( 'Normal', 'bdthemes-prime-slider' ),
+				'label' => __( 'Normal', 'bdthemes-prime-slider-lite' ),
 			]
 		);
 
 		$this->add_control(
 			'read_more_color',
 			[ 
-				'label'     => __( 'Text Color', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Text Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-item .bdt-button' => 'color: {{VALUE}}',
@@ -751,7 +798,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'read_more_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
 				'selector' => '{{WRAPPER}} .bdt-pacific-slider .bdt-item .bdt-button',
 			]
 		);
@@ -761,14 +808,14 @@ class Pacific extends Widget_Base {
 		$this->start_controls_tab(
 			'tabs_read_more_hover',
 			[ 
-				'label' => __( 'Hover', 'bdthemes-prime-slider' ),
+				'label' => __( 'Hover', 'bdthemes-prime-slider-lite' ),
 			]
 		);
 
 		$this->add_control(
 			'read_more_hover_color',
 			[ 
-				'label'     => __( 'Text Color', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Text Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-item .bdt-button:hover'     => 'color: {{VALUE}}',
@@ -787,15 +834,18 @@ class Pacific extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_navigation',
 			[ 
-				'label' => __( 'Navigation', 'bdthemes-prime-slider' ),
+				'label' => __( 'Navigation', 'bdthemes-prime-slider-lite' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'show_navigation' => 'yes'
+				]
 			]
 		);
 
 		$this->add_control(
 			'navigation_color',
 			[ 
-				'label'     => __( 'Text Color', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Text Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-navigation-wrap' => 'color: {{VALUE}}',
@@ -806,7 +856,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'navigation_hover_color',
 			[ 
-				'label'     => __( 'Hover Color', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Hover Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .bdt-navigation-wrap:hover' => 'color: {{VALUE}}',
@@ -818,7 +868,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'navigation_margin',
 			[ 
-				'label'      => __( 'Margin', 'bdthemes-prime-slider' ),
+				'label'      => __( 'Margin', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -831,7 +881,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'navigation_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
 				'selector' => '{{WRAPPER}} .bdt-pacific-slider .bdt-navigation-wrap',
 			]
 		);
@@ -842,7 +892,7 @@ class Pacific extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_pagination',
 			[ 
-				'label' => __( 'Pagination', 'bdthemes-prime-slider' ),
+				'label' => __( 'Pagination', 'bdthemes-prime-slider-lite' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -850,7 +900,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'pagination_color',
 			[ 
-				'label'     => __( 'Color', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .swiper-pagination-bullet'        => 'color: {{VALUE}}',
@@ -862,11 +912,11 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'pagination_hover_color',
 			[ 
-				'label'     => __( 'Hover Color', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Hover Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
-					'{{WRAPPER}} .bdt-pacific-slider .swiper-pagination-bullet:hover'        => 'color: {{VALUE}}',
-					'{{WRAPPER}} .bdt-pacific-slider .swiper-pagination-bullet:hover:before' => 'border-top-color: {{VALUE}}',
+					'{{WRAPPER}} .bdt-pacific-slider .swiper-pagination-bullet:not(.swiper-pagination-bullet-active):hover'        => 'color: {{VALUE}}',
+					'{{WRAPPER}} .bdt-pacific-slider .swiper-pagination-bullet:not(.swiper-pagination-bullet-active):hover:before' => 'border-top-color: {{VALUE}}',
 				],
 			]
 		);
@@ -874,7 +924,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'pagination_active_color',
 			[ 
-				'label'     => __( 'Active Color', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Active Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'{{WRAPPER}} .bdt-pacific-slider .swiper-pagination-bullet-active'                                 => 'color: {{VALUE}}',
@@ -886,7 +936,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'pagination_margin',
 			[ 
-				'label'      => __( 'Margin', 'bdthemes-prime-slider' ),
+				'label'      => __( 'Margin', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', 'em', '%' ],
 				'selectors'  => [ 
@@ -899,7 +949,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'pafination_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
 				'selector' => '{{WRAPPER}} .bdt-pacific-slider .swiper-pagination-bullet',
 			]
 		);
@@ -911,7 +961,7 @@ class Pacific extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_modal',
 			[ 
-				'label' => esc_html__( 'Modal', 'bdthemes-prime-slider' ),
+				'label' => esc_html__( 'Modal', 'bdthemes-prime-slider-lite' ),
 				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -919,7 +969,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'modal_heading',
 			[ 
-				'label' => __( 'MODAL', 'bdthemes-prime-slider' ),
+				'label' => __( 'MODAL', 'bdthemes-prime-slider-lite' ),
 				'type'  => Controls_Manager::HEADING,
 			]
 		);
@@ -927,7 +977,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'modal_cross_color',
 			[ 
-				'label'     => esc_html__( 'Cross Icon Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Cross Icon Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-modal-close-full' => 'color: {{VALUE}};',
@@ -938,7 +988,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'modal_cross_color_hover',
 			[ 
-				'label'     => esc_html__( 'Cross Icon Hover Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Cross Icon Hover Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-modal-close-full:hover' => 'color: {{VALUE}};',
@@ -950,7 +1000,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Background::get_type(),
 			[ 
 				'name'     => 'item_background',
-				'label'    => esc_html__( 'Modal Background', 'bdthemes-prime-slider' ),
+				'label'    => esc_html__( 'Modal Background', 'bdthemes-prime-slider-lite' ),
 				'selector' => '.bdt-pacific-{{ID}}.bdt-modal-dialog',
 			]
 		);
@@ -958,7 +1008,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'modal_title_heading',
 			[ 
-				'label' => __( 'TITLE', 'bdthemes-prime-slider' ),
+				'label' => __( 'TITLE', 'bdthemes-prime-slider-lite' ),
 				'type'  => Controls_Manager::HEADING,
 			]
 		);
@@ -966,7 +1016,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'modal_title_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-title a' => 'color: {{VALUE}};',
@@ -977,7 +1027,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'modal_title_hover_color',
 			[ 
-				'label'     => esc_html__( 'Hover Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Hover Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-title a:hover' => 'color: {{VALUE}};',
@@ -989,7 +1039,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'modal_title_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
 				'selector' => '.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-title',
 			]
 		);
@@ -997,7 +1047,7 @@ class Pacific extends Widget_Base {
 		$this->add_responsive_control(
 			'modal_title_bottom_spacing',
 			[ 
-				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Spacing', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::SLIDER,
 				'selectors' => [ 
 					'.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-title' => 'margin-bottom: {{SIZE}}{{UNIT}};',
@@ -1009,7 +1059,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Text_Shadow::get_type(),
 			[ 
 				'name'     => 'modal_title_text_shadow',
-				'label'    => __( 'Text Shadow', 'bdthemes-prime-slider' ),
+				'label'    => __( 'Text Shadow', 'bdthemes-prime-slider-lite' ),
 				'selector' => '.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-title a',
 			]
 		);
@@ -1017,7 +1067,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'text_heading',
 			[ 
-				'label'     => __( 'TEXT', 'bdthemes-prime-slider' ),
+				'label'     => __( 'TEXT', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -1026,7 +1076,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'text_color',
 			[ 
-				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider' ),
+				'label'     => esc_html__( 'Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [ 
 					'.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-text' => 'color: {{VALUE}};',
@@ -1038,7 +1088,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Typography::get_type(),
 			[ 
 				'name'     => 'text_typography',
-				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider' ),
+				'label'    => esc_html__( 'Typography', 'bdthemes-prime-slider-lite' ),
 				'selector' => '.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-text',
 			]
 		);
@@ -1046,7 +1096,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'modal_image_heading',
 			[ 
-				'label'     => __( 'IMAGE', 'bdthemes-prime-slider' ),
+				'label'     => __( 'IMAGE', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::HEADING,
 				'separator' => 'before',
 			]
@@ -1056,7 +1106,7 @@ class Pacific extends Widget_Base {
 			Group_Control_Border::get_type(),
 			[ 
 				'name'     => 'modal_image_border',
-				'label'    => __( 'Border', 'bdthemes-prime-slider' ),
+				'label'    => __( 'Border', 'bdthemes-prime-slider-lite' ),
 				'selector' => '.bdt-pacific-{{ID}}.bdt-modal-dialog .bdt-background-cover',
 			]
 		);
@@ -1064,7 +1114,7 @@ class Pacific extends Widget_Base {
 		$this->add_control(
 			'modal_image_border_radius',
 			[ 
-				'label'      => __( 'Border Radius', 'bdthemes-prime-slider' ),
+				'label'      => __( 'Border Radius', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em' ],
 				'selectors'  => [ 
@@ -1190,7 +1240,7 @@ class Pacific extends Widget_Base {
 		<div class="bdt-text" data-reveal="reveal-active">
 			<?php
 			if ( has_excerpt() ) {
-				the_excerpt();
+				echo wp_kses_post( get_the_excerpt() );
 			} else {
 				echo wp_kses_post( prime_slider_custom_excerpt( $excerpt_length, $strip_shortcode ) );
 			}
@@ -1228,16 +1278,16 @@ class Pacific extends Widget_Base {
 				<i class="ps-wi-calendar" aria-hidden="true"></i>
 				<span>
 					<?php if ( $settings['human_diff_time'] == 'yes' ) {
-						echo wp_kses_post( prime_slider_post_time_diff( ( $settings['human_diff_time_short'] == 'yes' ) ? 'short' : '' ) );
+						echo esc_html( prime_slider_post_time_diff( ( $settings['human_diff_time_short'] == 'yes' ) ? 'short' : '' ) );
 					} else {
-						echo get_the_date();
+						echo esc_html( get_the_date() );
 					} ?>
 				</span>
 			</div>
 			<?php if ( $settings['show_time'] ) : ?>
 				<div class="bdt-post-time">
 					<i class="ps-wi-clock-o" aria-hidden="true"></i>
-					<?php echo wp_kses_post( get_the_time() ); ?>
+					<?php echo esc_html( get_the_time() ); ?>
 				</div>
 			<?php endif; ?>
 		</div>
@@ -1253,7 +1303,7 @@ class Pacific extends Widget_Base {
 		<div class="bdt-author-wrap">
 			<i class="ps-wi-user-circle-o" aria-hidden="true"></i>
 			<a href="<?php echo esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ) ?>">
-				<?php echo get_the_author() ?>
+				<?php echo esc_html( get_the_author() ); ?>
 			</a>
 		</div>
 		<?php
@@ -1268,7 +1318,7 @@ class Pacific extends Widget_Base {
 		/**
 		 * Reveal Effects
 		 */
-		$this->reveal_effects_attr( 'carousel' );
+		$this->add_addon_render_attributes( 'carousel' );
 
 		$elementor_vp_lg = get_option( 'elementor_viewport_lg' );
 		$elementor_vp_md = get_option( 'elementor_viewport_md' );
@@ -1336,7 +1386,7 @@ class Pacific extends Widget_Base {
 				'class' => 'swiper-pacific swiper bdt-slider-style-' . esc_attr($settings['layout_style']),
 				'role' => 'region',
 				'aria-roledescription' => 'carousel',
-				'aria-label' => $this->get_title() . ' ' . esc_html__( 'Slider', 'bdthemes-prime-slider' ),
+				'aria-label' => esc_attr( $this->get_title() . ' ' . esc_html__( 'Slider', 'bdthemes-prime-slider-lite' ) ),
 				'dir' => $direction,
 			],
 		]);
@@ -1354,32 +1404,27 @@ class Pacific extends Widget_Base {
 		?>
 						<div class="bdt-navigation-wrap bdt-position-bottom-left reveal-muted">
 							<div class="bdt-navigation-prev">
-								<span class="bdt-n-p-icon  bdt-prev-icon eicon-arrow-left"></span>
+								<i class="bdt-n-p-icon bdt-prev-icon ps-wi-arrow-left" aria-hidden="true"></i>
 								<span class="bdt-n-p-text bdt-prev">
-									<?php esc_html_e( 'prev', 'bdthemes-prime-slider' ); ?>
+									<?php echo esc_html( $settings['previous_text'] ); ?>
 								</span>
 							</div>
 							<div class="bdt-navigation-next">
 								<span class="bdt-n-p-text bdt-next">
-									<?php esc_html_e( 'next', 'bdthemes-prime-slider' ); ?>
+									<?php echo esc_html( $settings['next_text'] ); ?>
 								</span>
-								<span class="bdt-n-p-icon bdt-next-icon eicon-arrow-right"></span>
+								<i class="bdt-n-p-icon bdt-next-icon ps-wi-arrow-right" aria-hidden="true"></i>
 							</div>
 						</div>
 						<?php
 	}
 
 	function render_pagination() {
-		$settings = $this->get_settings_for_display();
-		if ( $settings['show_pagination'] != 'yes' ) {
-			return;
-		}
-
 		?>
-						<div class="bdt-pagi-wrap bdt-position-bottom-right reveal-muted">
-							<div class="swiper-pagination"></div>
-						</div>
-						<?php
+		<div class="bdt-pagi-wrap bdt-position-bottom-right reveal-muted">
+			<div class="swiper-pagination"></div>
+		</div>
+		<?php
 	}
 
 
@@ -1389,13 +1434,13 @@ class Pacific extends Widget_Base {
 
 		?>
 						<div
-							class="reveal-muted bdt-position-z-index bdt-position-<?php echo esc_html( $settings['arrows_fraction_position'] ); ?>">
+							class="reveal-muted bdt-position-z-index bdt-position-<?php echo esc_attr( $settings['arrows_fraction_position'] ); ?>">
 							<div class="bdt-arrows-fraction-container bdt-slidenav-container ">
 
 								<div class="bdt-flex bdt-flex-middle">
-									<div class="<?php echo esc_html( $hide_arrow_on_mobile ); ?>">
+									<div class="<?php echo esc_attr( $hide_arrow_on_mobile ); ?>">
 										<a href="" class="bdt-navigation-prev">
-											<i class="ps-wi-arrow-left-<?php echo esc_html( $settings['nav_arrows_icon'] ); ?>"
+											<i class="ps-wi-arrow-left-<?php echo esc_attr( $settings['nav_arrows_icon'] ); ?>"
 												aria-hidden="true"></i>
 										</a>
 									</div>
@@ -1404,9 +1449,9 @@ class Pacific extends Widget_Base {
 										<div class="swiper-pagination"></div>
 									<?php endif; ?>
 
-									<div class="<?php echo esc_html( $hide_arrow_on_mobile ); ?>">
+									<div class="<?php echo esc_attr( $hide_arrow_on_mobile ); ?>">
 										<a href="" class="bdt-navigation-next">
-											<i class="ps-wi-arrow-right-<?php echo esc_html( $settings['nav_arrows_icon'] ); ?>"
+											<i class="ps-wi-arrow-right-<?php echo esc_attr( $settings['nav_arrows_icon'] ); ?>"
 												aria-hidden="true"></i>
 										</a>
 									</div>
@@ -1424,8 +1469,12 @@ class Pacific extends Widget_Base {
 		?>
 					</div>
 					<?php
-					$this->render_pagination();
-					$this->render_navigation();
+					if ( 'yes' === $settings['show_pagination'] ) :
+						$this->render_pagination();
+					endif;
+					if ( 'yes' === $settings['show_navigation'] ) :
+						$this->render_navigation();
+					endif;
 					?>
 				</div>
 
@@ -1456,11 +1505,13 @@ class Pacific extends Widget_Base {
 					<div class="bdt-meta-box" data-reveal="reveal-active" data-swiper-parallax="-300"
 						data-swiper-parallax-duration="800">
 						<?php $this->render_author(); ?>
-						<div class="bdt-meta-separator">
-							<span>
-								<?php echo esc_html( $settings['meta_separator'] ); ?>
-							</span>
-						</div>
+						<?php if ( 'yes' === $settings['show_author'] && 'yes' === $settings['show_date'] ) : ?>
+							<div class="bdt-meta-separator">
+								<span>
+									<?php echo esc_html( $settings['meta_separator'] ); ?>
+								</span>
+							</div>
+						<?php endif; ?>
 						<?php $this->render_date(); ?>
 					</div>
 				<?php endif; ?>
@@ -1472,7 +1523,7 @@ class Pacific extends Widget_Base {
 							<span class="bdt-btn-text">
 								<?php echo esc_html( $settings['read_more_text'] ) ?>
 							</span>
-							<span class="bdt-readmore-icon eicon-plus"></span>
+							<i class="bdt-readmore-icon ps-wi-plus" aria-hidden="true"></i>
 						</a>
 					<?php endif; ?>
 					<div id="<?php echo esc_attr( $modal_id ); ?>" class="bdt-modal-full" bdt-modal>

@@ -16,7 +16,7 @@ class Skin_Folio extends Elementor_Skin_Base {
   }
 
   public function get_title() {
-    return esc_html__('Folio', 'bdthemes-prime-slider');
+    return esc_html__('Folio', 'bdthemes-prime-slider-lite');
   }
 
   /**
@@ -37,8 +37,12 @@ class Skin_Folio extends Elementor_Skin_Base {
 
 			<?php if ( $label ) : ?>
 				<h3>
-					<?php esc_html_e( 'Follow Us', 'bdthemes-prime-slider' ); ?>
-				</h3>
+          <?php
+          echo ! empty( $settings['follow_us_text'] )
+            ? esc_html( $settings['follow_us_text'] )
+            : esc_html__( 'Follow Us', 'bdthemes-prime-slider-lite' );
+          ?>
+        </h3>
 			<?php endif; ?>
       <div class="bdt-social-icon-item-wrap bdt-flex bdt-flex-middle">
 
@@ -47,11 +51,20 @@ class Skin_Folio extends Elementor_Skin_Base {
 
 				$link_key = 'link_' . $index;
 
+				// Icon-only link: the link title is its accessible name.
+
+				if ( ! empty( $link['social_link_title'] ) ) {
+
+					$this->parent->add_render_attribute( $link_key, 'aria-label', wp_strip_all_tags( (string) $link['social_link_title'] ), true );
+
+				}
+
 				$tooltip = '';
 				if ( 'yes' === $settings['social_icon_tooltip'] ) {
 
-					$tooltip_text = wp_kses_post(strip_tags( $link['social_link_title'])); // Escape for safe attribute usage
-					$tooltip = 'title: ' . htmlspecialchars($tooltip_text, ENT_QUOTES) . ';'; // Build the tooltip attribute safely
+					$social_link_title = isset( $link['social_link_title'] ) ? (string) $link['social_link_title'] : '';
+					$tooltip_text      = wp_kses_post( wp_strip_all_tags( $social_link_title ) );
+					$tooltip = 'title: ' . htmlspecialchars( $tooltip_text, ENT_QUOTES ) . ';';
 
 				}
 
@@ -104,8 +117,8 @@ class Skin_Folio extends Elementor_Skin_Base {
             </div>
             <div class="bdt-meta-author">
               <span class="bdt-author bdt-text-capitalize">
-                <strong><?php esc_html_e('Written by&nbsp;', 'bdthemes-prime-slider'); ?></strong><br>
-                <?php echo esc_attr(get_the_author()); ?> </span>
+                <strong><?php esc_html_e('Written by&nbsp;', 'bdthemes-prime-slider-lite'); ?></strong><br>
+                <a href="<?php echo esc_url(get_author_posts_url(get_the_author_meta('ID'))); ?>"><?php echo esc_html(get_the_author()); ?></a> </span>
             </div>
           </div>
         <?php endif; ?>
@@ -120,7 +133,7 @@ class Skin_Folio extends Elementor_Skin_Base {
               </div>
               <div class="bdt-meta-text">
                 <span>
-                  <strong><?php esc_html_e('Published on', 'bdthemes-prime-slider'); ?></strong><br> <?php echo get_the_date(); ?>
+                  <strong><?php esc_html_e('Published on', 'bdthemes-prime-slider-lite'); ?></strong><br> <?php echo esc_html(get_the_date()); ?>
                 </span>
               </div>
             </div>
@@ -137,8 +150,8 @@ class Skin_Folio extends Elementor_Skin_Base {
               </div>
               <div class="bdt-meta-text">
                 <span>
-                  <strong><?php esc_html_e('Comments By', 'bdthemes-prime-slider'); ?></strong><br>
-                  <?php echo esc_attr(get_comments_number()); ?>
+                  <strong><?php esc_html_e('Comments By', 'bdthemes-prime-slider-lite'); ?></strong><br>
+                  <?php echo esc_html(get_comments_number()); ?>
                 </span>
               </div>
             </div>
@@ -152,16 +165,8 @@ class Skin_Folio extends Elementor_Skin_Base {
   public function rendar_item_image() {
     $settings = $this->parent->get_settings_for_display();
 
-    $placeholder_image_src = Utils::get_placeholder_image_src();
-    $image_src = Group_Control_Image_Size::get_attachment_image_src(get_post_thumbnail_id(), 'thumbnail_size', $settings);
-
-    if ($image_src) {
-      $image_final_src = $image_src;
-    } elseif ($placeholder_image_src) {
-      $image_final_src = $placeholder_image_src;
-    } else {
-      return;
-    }
+    $image_src       = Group_Control_Image_Size::get_attachment_image_src(get_post_thumbnail_id(), 'thumbnail_size', $settings);
+    $image_final_src = $image_src ? $image_src : Utils::get_placeholder_image_src();
 
   ?>
 
@@ -176,16 +181,13 @@ class Skin_Folio extends Elementor_Skin_Base {
     $parallax_title       = 'data-bdt-slideshow-parallax="y: 100,0,-80; opacity: 1,1,0"';
     $parallax_text         = 'data-bdt-slideshow-parallax="y: 110,0,-90; opacity: 1,1,0"';
 
-    if ( true === _is_ps_pro_activated() ) {
-      if ($settings['animation_status'] == 'yes' && !empty($settings['animation_of'])) {
-
-        if (in_array(".bdt-title-tag", $settings['animation_of'])) {
-          $parallax_title = '';
-        }
-        if (in_array(".bdt-blog-text", $settings['animation_of'])) {
-          $parallax_text = '';
-        }
-      }
+    if ( ! empty( $settings['animation_status'] ) && 'yes' === $settings['animation_status'] && ! empty( $settings['animation_of'] ) ) {
+    	if (in_array(".bdt-title-tag", $settings['animation_of'])) {
+    	  $parallax_title = '';
+    	}
+    	if (in_array(".bdt-blog-text", $settings['animation_of'])) {
+    	  $parallax_text = '';
+    	}
     }
 
   ?>
@@ -241,10 +243,6 @@ class Skin_Folio extends Elementor_Skin_Base {
 
     $wp_query = $this->parent->query_posts();
 
-    if (!$wp_query->found_posts) {
-      return;
-    }
-
     while ($wp_query->have_posts()) {
       $wp_query->the_post();
 
@@ -262,10 +260,7 @@ class Skin_Folio extends Elementor_Skin_Base {
           </div>
         <?php endif; ?>
 
-        <?php if ('none' !== $settings['overlay']) :
-          $blend_type = ('blend' == $settings['overlay']) ? ' bdt-blend-' . $settings['blend_type'] : ''; ?>
-          <div class="bdt-overlay-default bdt-position-cover<?php echo esc_attr($blend_type); ?>"></div>
-        <?php endif; ?>
+        <?php $this->parent->render_overlay(); ?>
 
         <?php $this->render_item_content($post); ?>
 
@@ -284,6 +279,11 @@ class Skin_Folio extends Elementor_Skin_Base {
 
   public function render() {
     $skin_name = 'folio';
+
+    if ( ! $this->parent->query_posts( true )->have_posts() ) {
+      $this->parent->render_no_posts_notice();
+      return;
+    }
 
     $this->parent->render_header($skin_name);
 
