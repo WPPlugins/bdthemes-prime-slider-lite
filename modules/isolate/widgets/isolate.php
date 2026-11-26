@@ -10,6 +10,7 @@ use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Text_Stroke;
 use Elementor\Group_Control_Typography;
+use Elementor\Group_Control_Css_Filter;
 use Elementor\Repeater;
 use Elementor\Widget_Base;
 use PrimeSlider\Modules\Isolate\Skins;
@@ -30,7 +31,7 @@ class Isolate extends Widget_Base {
     }
 
     public function get_title() {
-        return BDTPS . esc_html__('Isolate', 'bdthemes-prime-slider');
+        return BDTPS . esc_html__('Isolate', 'bdthemes-prime-slider-lite');
     }
 
     public function get_icon() {
@@ -46,24 +47,12 @@ class Isolate extends Widget_Base {
     }
 
     public function get_style_depends() {
-        return ['elementor-icons-fa-solid', 'elementor-icons-fa-brands', 'prime-slider-font', 'ps-isolate'];
+        return ['elementor-icons-fa-solid', 'elementor-icons-fa-brands', 'prime-slider-font', 'bdtps-isolate'];
     }
 
     public function get_script_depends() {
-        $reveal_effects = prime_slider_option('reveal-effects', 'prime_slider_other_settings', 'off');
-        if ('on' === $reveal_effects) {
-            if ( true === _is_ps_pro_activated() ) {
-                return ['gsap', 'split-text', 'anime', 'revealFx', 'ps-isolate'];
-            } else {
-                return [];
-            }
-        } else {
-            if ( true === _is_ps_pro_activated() ) {
-                return ['gsap', 'split-text', 'ps-isolate'];
-            } else {
-                return [];
-            }
-        }
+    	// Add-ons (e.g. Prime Slider Pro) append their own handles via this filter.
+    	return $this->addon_script_depends( [] );
     }
 
     public function get_custom_help_url() {
@@ -75,12 +64,18 @@ class Isolate extends Widget_Base {
         $this->add_skin(new Skins\Skin_Slice($this));
     }
 
-    protected function register_controls() {
-        $reveal_effects = prime_slider_option('reveal-effects', 'prime_slider_other_settings', 'off');
+    public function has_widget_inner_wrapper(): bool {
+        return ! \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_optimized_markup' );
+    }
+	protected function is_dynamic_content(): bool {
+		return false;
+	}
+
+	protected function register_controls() {
         $this->start_controls_section(
             'section_content_sliders',
             [
-                'label' => esc_html__('Sliders', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Sliders', 'bdthemes-prime-slider-lite'),
             ]
         );
 
@@ -91,7 +86,7 @@ class Isolate extends Widget_Base {
         $repeater->start_controls_tab(
             'tab_slider_content',
             [
-                'label' => __('Content', 'bdthemes-prime-slider'),
+                'label' => __('Content', 'bdthemes-prime-slider-lite'),
             ]
         );
 
@@ -113,17 +108,17 @@ class Isolate extends Widget_Base {
         $repeater->add_control(
 			'image_link_type',
 			[
-				'label'       => esc_html__('Lightbox/Link', 'bdthemes-element-pack'),
+				'label'       => esc_html__('Lightbox/Link', 'bdthemes-prime-slider-lite'),
 				'type'        => Controls_Manager::SELECT,
 				'default'     => 'youtube',
 				'label_block' => true,
 				'options'     => [
-					''           => esc_html__('Selected Image', 'bdthemes-element-pack'),
-					'website'    => esc_html__('Website', 'bdthemes-element-pack'),
-					'video'      => esc_html__('Video', 'bdthemes-element-pack'),
-					'youtube'    => esc_html__('YouTube', 'bdthemes-element-pack'),
-					'vimeo'      => esc_html__('Vimeo', 'bdthemes-element-pack'),
-					'google-map' => esc_html__('Google Map', 'bdthemes-element-pack'),
+					''           => esc_html__('Selected Image', 'bdthemes-prime-slider-lite'),
+					'website'    => esc_html__('Website', 'bdthemes-prime-slider-lite'),
+					'video'      => esc_html__('Video', 'bdthemes-prime-slider-lite'),
+					'youtube'    => esc_html__('YouTube', 'bdthemes-prime-slider-lite'),
+					'vimeo'      => esc_html__('Vimeo', 'bdthemes-prime-slider-lite'),
+					'google-map' => esc_html__('Google Map', 'bdthemes-prime-slider-lite'),
 				],
 			]
 		);
@@ -131,11 +126,11 @@ class Isolate extends Widget_Base {
 		$repeater->add_control(
 			'image_link_video',
 			[
-				'label'         => __('Video Source', 'bdthemes-element-pack'),
+				'label'         => __('Video Source', 'bdthemes-prime-slider-lite'),
 				'type'          => Controls_Manager::URL,
 				'show_external' => false,
 				'default'       => [
-					'url' => '//clips.vorwaerts-gmbh.de/big_buck_bunny.mp4',
+					'url' => '//test-videos.co.uk/vids/bigbuckbunny/mp4/av1/1080/Big_Buck_Bunny_1080_10s_1MB.mp4',
 				],
 				'placeholder'   => '//example.com/video.mp4',
 				'label_block'   => true,
@@ -149,7 +144,7 @@ class Isolate extends Widget_Base {
 		$repeater->add_control(
 			'lightbox_link',
 			[
-				'label'         => __('YouTube Source', 'bdthemes-element-pack'),
+				'label'         => __('YouTube Source', 'bdthemes-prime-slider-lite'),
 				'type'          => Controls_Manager::URL,
 				'show_external' => false,
 				'default'       => [
@@ -167,7 +162,7 @@ class Isolate extends Widget_Base {
 		$repeater->add_control(
 			'image_link_vimeo',
 			[
-				'label'         => __('Vimeo Source', 'bdthemes-element-pack'),
+				'label'         => __('Vimeo Source', 'bdthemes-prime-slider-lite'),
 				'type'          => Controls_Manager::URL,
 				'show_external' => false,
 				'default'       => [
@@ -185,7 +180,7 @@ class Isolate extends Widget_Base {
 		$repeater->add_control(
 			'image_link_google_map',
 			[
-				'label'         => __('Goggle Map Embed URL', 'bdthemes-element-pack'),
+				'label'         => __('Goggle Map Embed URL', 'bdthemes-prime-slider-lite'),
 				'type'          => Controls_Manager::URL,
 				'show_external' => false,
 				'default'       => [
@@ -204,7 +199,7 @@ class Isolate extends Widget_Base {
 			'image_link_website',
 			[
 				'name'          => 'image_link_website',
-				'label'         => esc_html__('Custom Link', 'bdthemes-element-pack'),
+				'label'         => esc_html__('Custom Link', 'bdthemes-prime-slider-lite'),
 				'type'          => Controls_Manager::URL,
 				'show_external' => false,
 				'condition'     => [
@@ -219,7 +214,7 @@ class Isolate extends Widget_Base {
         $repeater->start_controls_tab(
             'tab_slider_optional',
             [
-                'label' => __('Optional', 'bdthemes-prime-slider'),
+                'label' => __('Optional', 'bdthemes-prime-slider-lite'),
             ]
         );
 
@@ -244,27 +239,27 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'slides',
             [
-                'label' => esc_html__('Slider Items', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Slider Items', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::REPEATER,
                 'fields' => $repeater->get_controls(),
                 'default' => [
                     [
-                        'sub_title' => esc_html__('Sub Title', 'bdthemes-prime-slider'),
-                        'title' => esc_html__('Massive', 'bdthemes-prime-slider'),
-                        'image' => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/img-4.svg'],
+                        'sub_title' => esc_html__('Sub Title', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Massive', 'bdthemes-prime-slider-lite'),
+                        'image' => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-4.png'],
                     ],
                     [
-                        'sub_title' => esc_html__('Sub Title', 'bdthemes-prime-slider'),
-                        'title' => esc_html__('Vibrant', 'bdthemes-prime-slider'),
-                        'image' => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/img-5.svg'],
+                        'sub_title' => esc_html__('Sub Title', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Vibrant', 'bdthemes-prime-slider-lite'),
+                        'image' => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-5.png'],
                     ],
                     [
-                        'sub_title' => esc_html__('Sub Title', 'bdthemes-prime-slider'),
-                        'title' => esc_html__('Wallow', 'bdthemes-prime-slider'),
-                        'image' => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/img-6.svg'],
+                        'sub_title' => esc_html__('Sub Title', 'bdthemes-prime-slider-lite'),
+                        'title' => esc_html__('Wallow', 'bdthemes-prime-slider-lite'),
+                        'image' => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-6.png'],
                     ],
                 ],
-                'title_field' => '{{{ title }}}',
+                'title_field' => '{{ title }}',
             ]
         );
 
@@ -273,7 +268,7 @@ class Isolate extends Widget_Base {
         $this->start_controls_section(
             'section_content_layout',
             [
-                'label' => esc_html__('Layout', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Additional Options', 'bdthemes-prime-slider-lite'),
             ]
         );
 
@@ -305,7 +300,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'show_play_button',
             [
-                'label' => esc_html__('Show Play Button', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Show Play Button', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'condition' => [
@@ -317,7 +312,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'show_social_icon',
             [
-                'label' => esc_html__('Show Social Icon', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Show Social Icon', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'condition' => [
@@ -329,7 +324,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'show_scroll_button',
             [
-                'label' => esc_html__('Show Scroll Button', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Show Scroll Button', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'condition' => [
@@ -351,24 +346,29 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'content_alignment',
             [
-                'label' => esc_html__('Alignment', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Alignment', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::CHOOSE,
                 'options' => [
                     'left' => [
-                        'title' => esc_html__('Left', 'bdthemes-prime-slider'),
+                        'title' => esc_html__('Left', 'bdthemes-prime-slider-lite'),
                         'icon' => 'eicon-text-align-left',
                     ],
                     'center' => [
-                        'title' => esc_html__('Center', 'bdthemes-prime-slider'),
+                        'title' => esc_html__('Center', 'bdthemes-prime-slider-lite'),
                         'icon' => 'eicon-text-align-center',
                     ],
                     'right' => [
-                        'title' => esc_html__('Right', 'bdthemes-prime-slider'),
+                        'title' => esc_html__('Right', 'bdthemes-prime-slider-lite'),
                         'icon' => 'eicon-text-align-right',
                     ],
                 ],
+                'selectors_dictionary' => [
+                    'left' => 'align-items: flex-start; text-align: left;',
+                    'right' => 'align-items: flex-end; text-align: right;',
+                    'center' => 'align-items: center; text-align: center;',
+                ],
                 'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-content' => 'text-align: {{VALUE}};',
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc' => '{{VALUE}};',
                 ],
             ]
         );
@@ -376,15 +376,16 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'content_position',
             [
-                'label' => esc_html__('Content Position', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
+                'label' => esc_html__('Content Position', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::CHOOSE,
+                'description' => esc_html__('This option will work only for desktop view.', 'bdthemes-prime-slider-lite'),
                 'options' => [
                     'inherit' => [
-                        'title' => esc_html__('Left', 'bdthemes-prime-slider'),
+                        'title' => esc_html__('Left', 'bdthemes-prime-slider-lite'),
                         'icon' => 'eicon-h-align-left',
                     ],
                     'row-reverse' => [
-                        'title' => esc_html__('Right', 'bdthemes-prime-slider'),
+                        'title' => esc_html__('Right', 'bdthemes-prime-slider-lite'),
                         'icon' => 'eicon-h-align-right',
                     ],
                 ],
@@ -400,15 +401,16 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'content_column_position',
             [
-                'label' => esc_html__('Column Position', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
+                'label' => esc_html__('Column Position', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::CHOOSE,
+                'description' => esc_html__('This option will work only for mobile view.', 'bdthemes-prime-slider-lite'),
                 'options' => [
                     'column' => [
-                        'title' => esc_html__('Top', 'bdthemes-prime-slider'),
+                        'title' => esc_html__('Top', 'bdthemes-prime-slider-lite'),
                         'icon' => 'eicon-v-align-top',
                     ],
                     'column-reverse' => [
-                        'title' => esc_html__('Bottom', 'bdthemes-prime-slider'),
+                        'title' => esc_html__('Bottom', 'bdthemes-prime-slider-lite'),
                         'icon' => 'eicon-v-align-bottom',
                     ],
                 ],
@@ -428,10 +430,10 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'image_offset_toggle',
             [
-                'label' => __('Image Match Height', 'bdthemes-element-pack') . BDTPS_CORE_NC . BDTPS_CORE_PC,
+                'label' => __('Image Match Height', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::POPOVER_TOGGLE,
-                'label_off' => __('None', 'bdthemes-element-pack'),
-                'label_on' => __('Custom', 'bdthemes-element-pack'),
+                'label_off' => __('None', 'bdthemes-prime-slider-lite'),
+                'label_on' => __('Custom', 'bdthemes-prime-slider-lite'),
                 'return_value' => 'yes',
                 'condition' => [
                     '_skin' => '',
@@ -444,7 +446,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'image_match_height_desktop',
             [
-                'label' => esc_html__('Desktop', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Desktop', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'prefix_class' => 'bdt-image-match-height-desktop--',
@@ -458,7 +460,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'image_match_height_tablet',
             [
-                'label' => esc_html__('Tablet', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Tablet', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'prefix_class' => 'bdt-image-match-height-tablet--',
@@ -472,7 +474,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'image_match_height_mobile',
             [
-                'label' => esc_html__('Mobile', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Mobile', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'prefix_class' => 'bdt-image-match-height-mobile--',
@@ -487,7 +489,7 @@ class Isolate extends Widget_Base {
             'important_note',
             [
                 'type' => Controls_Manager::RAW_HTML,
-                'raw' => __('If you turn on this option, then no need to set exact sized image, otherwise image will set by ratio of its actual size.', 'bdthemes-prime-slider'),
+                'raw' => __('If you turn on this option, then no need to set exact sized image, otherwise image will set by ratio of its actual size.', 'bdthemes-prime-slider-lite'),
                 'content_classes' => 'elementor-panel-alert elementor-panel-alert-warning',
                 'condition' => [
                     '_skin' => '',
@@ -502,7 +504,7 @@ class Isolate extends Widget_Base {
         $this->start_controls_section(
             'section_content_social_link',
             [
-                'label' => __('Social Icon', 'bdthemes-prime-slider'),
+                'label' => __('Social Icon', 'bdthemes-prime-slider-lite'),
                 'condition' => [
                     'show_social_icon' => 'yes',
                     '_skin' => ['locate', 'slice'],
@@ -515,23 +517,25 @@ class Isolate extends Widget_Base {
         $repeater->add_control(
             'social_link_title',
             [
-                'label' => __('Title', 'bdthemes-prime-slider'),
+                'label' => __('Title', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::TEXT,
+                'dynamic' => [ 'active' => true ],
             ]
         );
 
         $repeater->add_control(
-            'social_link',
-            [
-                'label' => __('Link', 'bdthemes-prime-slider'),
-                'type' => Controls_Manager::TEXT,
+            'social_icon_link',
+            [ 
+                'label'   => __( 'Link', 'bdthemes-prime-slider-lite' ),
+                'type'    => Controls_Manager::URL,
+                'dynamic' => [ 'active' => true ],
             ]
         );
 
         $repeater->add_control(
             'social_icon',
             [
-                'label' => __('Choose Icon', 'bdthemes-prime-slider'),
+                'label' => __('Choose Icon', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::ICONS,
             ]
         );
@@ -543,31 +547,31 @@ class Isolate extends Widget_Base {
                 'fields' => $repeater->get_controls(),
                 'default' => [
                     [
-                        'social_link' => __('http://www.facebook.com/bdthemes/', 'bdthemes-prime-slider'),
+                        'social_icon_link' => [ 'url' => 'http://www.facebook.com/bdthemes/' ],
                         'social_icon' => [
                             'value' => 'fab fa-facebook-f',
                             'library' => 'fa-brands',
                         ],
-                        'social_link_title' => 'Facebook',
+                        'social_link_title' => __('Facebook', 'bdthemes-prime-slider-lite'),
                     ],
                     [
-                        'social_link' => __('http://www.twitter.com/bdthemes/', 'bdthemes-prime-slider'),
+                        'social_icon_link' => [ 'url' => 'http://www.twitter.com/bdthemes/' ],
                         'social_icon' => [
                             'value' => 'fab fa-twitter',
                             'library' => 'fa-brands',
                         ],
-                        'social_link_title' => 'Twitter',
+                        'social_link_title' => __('Twitter', 'bdthemes-prime-slider-lite'),
                     ],
                     [
-                        'social_link' => __('http://www.instagram.com/bdthemes/', 'bdthemes-prime-slider'),
+                        'social_icon_link' => [ 'url' => 'http://www.instagram.com/bdthemes/' ],
                         'social_icon' => [
                             'value' => 'fab fa-instagram',
                             'library' => 'fa-brands',
                         ],
-                        'social_link_title' => 'Instagram',
+                        'social_link_title' => __('Instagram', 'bdthemes-prime-slider-lite'),
                     ],
                 ],
-                'title_field' => '{{{ social_link_title }}}',
+                'title_field' => '{{ social_link_title }}',
             ]
         );
 
@@ -576,7 +580,7 @@ class Isolate extends Widget_Base {
         $this->start_controls_section(
             'section_content_scroll_button',
             [
-                'label' => esc_html__('Scroll Down', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Scroll Down', 'bdthemes-prime-slider-lite'),
                 'condition' => [
                     'show_scroll_button' => ['yes'],
                     '_skin!' => 'slice',
@@ -587,7 +591,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'duration',
             [
-                'label' => esc_html__('Duration', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Duration', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SLIDER,
                 'size_units' => ['px'],
                 'range' => [
@@ -603,7 +607,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'offset',
             [
-                'label' => esc_html__('Offset', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
+                'label' => esc_html__('Offset', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
@@ -618,21 +622,21 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'scroll_button_text',
             [
-                'label' => esc_html__('Button Text', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
+                'label' => esc_html__('Button Text', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::TEXT,
                 'dynamic' => ['active' => true],
-                'default' => esc_html__('Scroll Down', 'bdthemes-prime-slider'),
-                'placeholder' => esc_html__('Scroll Down', 'bdthemes-prime-slider'),
+                'default' => esc_html__('Scroll Down', 'bdthemes-prime-slider-lite'),
+                'placeholder' => esc_html__('Scroll Down', 'bdthemes-prime-slider-lite'),
             ]
         );
 
         $this->add_control(
             'section_id',
             [
-                'label' => esc_html__('Section ID', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Section ID', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::TEXT,
                 'default' => 'my-header',
-                'description' => esc_html__("By clicking this scroll button, to which section in your page you want to go? Just write that's section ID here such 'my-header'. N.B: No need to add '#'.", 'bdthemes-prime-slider'),
+                'description' => esc_html__("By clicking this scroll button, to which section in your page you want to go? Just write that's section ID here such 'my-header'. N.B: No need to add '#'.", 'bdthemes-prime-slider-lite'),
             ]
         );
 
@@ -641,7 +645,7 @@ class Isolate extends Widget_Base {
         $this->start_controls_section(
             'section_content_animation',
             [
-                'label' => esc_html__('Slider Settings', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Slider Settings', 'bdthemes-prime-slider-lite'),
             ]
         );
 
@@ -653,7 +657,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'animation_parallax',
             [
-                'label' => esc_html__('Parallax Animation', 'bdthemes-element-pack') . BDTPS_CORE_NC,
+                'label' => esc_html__('Parallax Animation', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SWITCHER,
                 'default' => 'yes',
                 'separator' => 'before',
@@ -667,63 +671,18 @@ class Isolate extends Widget_Base {
 
         $this->end_controls_section();
 
+
         /**
-         * Reveal Effects
+         * Extension point: add-ons (e.g. Prime Slider Pro) register their own
+         * controls here. This plugin registers none of its own.
          */
-        if ('on' === $reveal_effects) {
-            $this->register_reveal_effects();
-        }
-
-        $this->start_controls_section(
-            'section_advanced_animation',
-            [
-                'label' => esc_html__('Advanced Animation', 'bdthemes-prime-slider'),
-                'tab' => Controls_Manager::TAB_CONTENT,
-            ]
-        );
-
-        $this->add_control(
-            'animation_status',
-            [
-                'label' => esc_html__('Advanced Animation', 'bdthemes-element-pack') . BDTPS_CORE_PC,
-                'type' => Controls_Manager::SWITCHER,
-                'classes' => BDTPS_CORE_IS_PC,
-            ]
-        );
-
-        if ( true === _is_ps_pro_activated() ) {
-
-            $this->add_control(
-                'animation_of',
-                [
-                    'label' => __('Animation Of', 'bdthemes-element-pack'),
-                    'type' => Controls_Manager::SELECT2,
-                    'multiple' => true,
-                    'options' => [
-                        '.bdt-ps-sub-title' => __('Sub Title', 'bdthemes-element-pack'),
-                        '.bdt-title-tag' => __('Title', 'bdthemes-element-pack'),
-                        '.bdt-slider-excerpt' => __('Excerpt', 'bdthemes-element-pack'),
-                    ],
-                    'default' => ['.bdt-title-tag'],
-                    'condition' => [
-                        'animation_status' => 'yes',
-                    ],
-                ]
-            );
-
-            /**
-			 * Advanced Animation
-			 */
-			$this->register_advanced_animation_controls();
-        }
-
-        $this->end_controls_section();
+        $this->register_addon_controls();
 
         //Style Start
         $this->start_controls_section(
             'section_style_sliders',
             [
-                'label' => esc_html__('Sliders', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Wrapper', 'bdthemes-prime-slider-lite'),
                 'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
@@ -731,13 +690,13 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'overlay',
             [
-                'label' => esc_html__('Overlay', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
+                'label' => esc_html__('Overlay', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SELECT,
                 'default' => 'none',
                 'options' => [
-                    'none' => esc_html__('None', 'bdthemes-prime-slider'),
-                    'background' => esc_html__('Background', 'bdthemes-prime-slider'),
-                    'blend' => esc_html__('Blend', 'bdthemes-prime-slider'),
+                    'none' => esc_html__('None', 'bdthemes-prime-slider-lite'),
+                    'background' => esc_html__('Background', 'bdthemes-prime-slider-lite'),
+                    'blend' => esc_html__('Blend', 'bdthemes-prime-slider-lite'),
                 ],
                 'condition' => [
                     '_skin!' => ['locate'],
@@ -748,7 +707,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'overlay_color',
             [
-                'label' => esc_html__('Overlay Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Overlay Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'condition' => [
                     'overlay' => ['background', 'blend'],
@@ -763,7 +722,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'blend_type',
             [
-                'label' => esc_html__('Blend Type', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Blend Type', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SELECT,
                 'default' => 'multiply',
                 'options' => prime_slider_blend_options(),
@@ -777,7 +736,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'slider_background_color',
             [
-                'label' => esc_html__('Content / Primary Background Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Content / Primary Background Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-locate, {{WRAPPER}} .bdt-prime-slider-skin-isolate, {{WRAPPER}} .bdt-prime-slider-skin-locate .bdt-prime-slider-desc' => 'background: {{VALUE}};',
@@ -791,7 +750,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'slider_background_before_color',
             [
-                'label' => esc_html__('Secondary Background Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Secondary Background Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-locate:before' => 'background: {{VALUE}};',
@@ -805,7 +764,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'ps_slice_background',
             [
-                'label' => esc_html__('Background', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Background', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-skin-slice' => 'background: {{VALUE}};',
@@ -819,7 +778,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'ps_slice_before_background',
             [
-                'label' => esc_html__('Primary Background', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Primary Background', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-skin-slice:before' => 'background: {{VALUE}};',
@@ -833,7 +792,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'ps_slice_after_background',
             [
-                'label' => esc_html__('Secondary Background', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Secondary Background', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-skin-slice:after' => 'background: {{VALUE}};',
@@ -845,56 +804,65 @@ class Isolate extends Widget_Base {
         );
 
         $this->add_responsive_control(
-            'slice_image_size',
+            'slider_wrap_spacing',
             [
-                'label' => esc_html__('Image Size(%)', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => esc_html__('Wrapper Spacing', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
                 'type' => Controls_Manager::SLIDER,
                 'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider-skin-slice .bdt-slideshow-item .bdt-slide-overlay img' => 'width: {{SIZE}}%;',
+                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-slideshow' => 'padding: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-scroll-down-wrapper' => 'left: {{SIZE}}{{UNIT}}; bottom: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    '_skin' => ['slice'],
+                    '_skin' => '',
                 ],
             ]
         );
-
-        $this->start_controls_tabs('slider_item_style');
-
-        $this->start_controls_tab(
-            'slider_title_style',
+        $this->add_control(
+            'slide_fill_color',
             [
-                'label' => __('Title', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Slide Fill Color', 'bdthemes-prime-slider-lite'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-slideshow-item.bdt-active .bdt-slide-overlay:before' => 'background-color: {{VALUE}};',
+                ],
+                'condition' => [
+                    '_skin!' => ['slice'],
+                ],
+            ]
+        );
+        $this->end_controls_section();
+
+        /**
+         * Slider Title Style
+         */
+        $this->start_controls_section(
+            'section_style_slide_title',
+            [
+                'label' => esc_html__('Title', 'bdthemes-prime-slider-lite'),
+                'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_title' => ['yes'],
                 ],
             ]
         );
-
         $this->add_control(
             'title_color',
             [
-                'label' => esc_html__('Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag a' => 'color: {{VALUE}};',
                 ],
-                'condition' => [
-                    'show_title' => ['yes'],
-                ],
+                
             ]
         );
-
         $this->add_group_control(
             Group_Control_Typography::get_type(),
             [
                 'name' => 'title_typography',
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag',
-                'condition' => [
-                    'show_title' => ['yes'],
-                ],
             ]
         );
-
         $this->add_group_control(
             Group_Control_Text_Stroke::get_type(),
             [
@@ -902,31 +870,23 @@ class Isolate extends Widget_Base {
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag a',
                 'fields_options' => [
                     'text_stroke_type' => [
-                        'label' => esc_html__('Text Stroke', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                        'label' => esc_html__('Text Stroke', 'bdthemes-prime-slider-lite'),
                     ],
-                ],
-                'condition' => [
-                    'show_title' => ['yes'],
                 ],
             ]
         );
-
         $this->add_group_control(
             Group_Control_Text_Shadow::get_type(),
             [
                 'name' => 'title_text_shadow',
-                'label' => __('Text Shadow', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => __('Text Shadow', 'bdthemes-prime-slider-lite'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag a',
-                'condition' => [
-                    'show_title' => ['yes'],
-                ],
             ]
         );
-
         $this->add_responsive_control(
             'prime_slider_title_spacing',
             [
-                'label' => esc_html__('Title Spacing', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Title Spacing', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
@@ -937,16 +897,12 @@ class Isolate extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .bdt-title-tag' => 'padding-bottom: {{SIZE}}{{UNIT}};',
                 ],
-                'condition' => [
-                    'show_title' => ['yes'],
-                ],
             ]
         );
-
         $this->add_responsive_control(
             'prime_slider_left_spacing',
             [
-                'label' => esc_html__('Left Spacing', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => esc_html__('Left Spacing', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
@@ -958,100 +914,91 @@ class Isolate extends Widget_Base {
                     '{{WRAPPER}} .bdt-prime-slider-skin-slice .bdt-prime-slider-desc .bdt-title-tag, {{WRAPPER}} .bdt-prime-slider-skin-slice .bdt-prime-slider-desc .bdt-sub-title-tag' => 'margin-left: {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'show_title' => ['yes'],
                     '_skin' => 'slice',
                 ],
             ]
         );
-
         $this->add_control(
             'first_word_style',
             [
-                'label' => esc_html__('First Word Style', 'bdthemes-prime-slider') . BDTPS_CORE_NC . BDTPS_CORE_PC,
+                'label' => esc_html__('First Word Style', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SWITCHER,
-                // 'default' => 'yes',
             ]
         );
-
         $this->add_control(
             'first_word_text_color',
             [
-                'label' => esc_html__('Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .frist-word' => 'color: {{VALUE}}; -webkit-text-stroke-color: {{VALUE}};',
                 ],
                 'condition' => [
-                    'show_title' => ['yes'],
                     'first_word_style' => ['yes'],
                 ],
             ]
         );
-
         $this->add_control(
             'first_word_line_color',
             [
-                'label' => esc_html__('Line Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Line Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .frist-word:before' => 'background: {{VALUE}};',
                 ],
                 'condition' => [
-                    'show_title' => ['yes'],
                     'first_word_style' => ['yes'],
                     '_skin' => '',
                 ],
             ]
         );
-
         $this->add_group_control(
             Group_Control_Typography::get_type(),
             [
                 'name' => 'first_word_typography',
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-main-title .frist-word',
                 'condition' => [
-                    'show_title' => ['yes'],
                     'first_word_style' => ['yes'],
                 ],
             ]
         );
+        $this->end_controls_section();
 
-        $this->end_controls_tab();
-
-        $this->start_controls_tab(
-            'slider_sub_title_style',
+        /**
+         * Slide Sub Title Style
+         */
+        $this->start_controls_section(
+            'section_style_slide_sub_title',
             [
-                'label' => __('Sub Title', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Sub Title', 'bdthemes-prime-slider-lite'),
+                'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_sub_title' => ['yes'],
                 ],
             ]
         );
-
         $this->add_control(
             'sub_title_color',
             [
-                'label' => esc_html__('Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-sub-title-tag' => 'color: {{VALUE}};',
                 ],
             ]
         );
-
         $this->add_group_control(
             Group_Control_Typography::get_type(),
             [
                 'name' => 'sub_title_typography',
-                'label' => esc_html__('Typography', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-sub-title-tag',
             ]
         );
-
         $this->add_responsive_control(
             'prime_slider_sub_title_spacing',
             [
-                'label' => esc_html__('Sub Title Spacing', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Sub Title Spacing', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
@@ -1062,28 +1009,27 @@ class Isolate extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-desc .bdt-sub-title .bdt-sub-title-tag, {{WRAPPER}} .bdt-prime-slider-skin-slice .bdt-prime-slider-desc .bdt-sub-title-tag' => 'padding-bottom: {{SIZE}}{{UNIT}};',
                 ],
-                'condition' => [
-                    'show_sub_title' => ['yes'],
-                ],
             ]
         );
+        $this->end_controls_section();
 
-        $this->end_controls_tab();
-
-        $this->start_controls_tab(
-            'slider_style_excerpt',
+        /**
+         * Slide Excerpt Style
+         */
+        $this->start_controls_section(
+            'section_style_slide_excerpt',
             [
-                'label' => esc_html__('Excerpt', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Text', 'bdthemes-prime-slider-lite'),
+                'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_excerpt' => ['yes'],
                 ],
             ]
         );
-
         $this->add_control(
             'excerpt_color',
             [
-                'label' => esc_html__('Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slider-excerpt' => 'color: {{VALUE}};',
@@ -1094,7 +1040,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'excerpt_background_color',
             [
-                'label' => esc_html__('Background', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Background', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-slice .bdt-slide-text-btn-area' => 'background: {{VALUE}};',
@@ -1109,7 +1055,7 @@ class Isolate extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name' => 'excerpt_typography',
-                'label' => esc_html__('Typography', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-slider-excerpt',
             ]
         );
@@ -1117,7 +1063,7 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'excerpt_width',
             [
-                'label' => __('Width (px)', 'bdthemes-prime-slider'),
+                'label' => __('Width (px)', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SLIDER,
                 'default' => [
                     'unit' => 'px',
@@ -1144,7 +1090,7 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'prime_slider_excerpt_spacing',
             [
-                'label' => esc_html__('Excerpt Spacing', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Excerpt Spacing', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
@@ -1155,37 +1101,89 @@ class Isolate extends Widget_Base {
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slider-excerpt' => 'padding-bottom: {{SIZE}}{{UNIT}};',
                 ],
-                'condition' => [
-                    'show_excerpt' => ['yes'],
-                ],
             ]
         );
+        $this->end_controls_section();
 
-        $this->end_controls_tab();
-
-        $this->start_controls_tab(
-            'slider_button_style',
+        $this->start_controls_section(
+            'section_style_slide_image',
             [
-                'label' => __('Button', 'bdthemes-prime-slider'),
-                'condition' => [
-                    'show_button_text' => 'yes',
-                ],
+                'label' => esc_html__('Image', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+                'tab' => Controls_Manager::TAB_STYLE,
             ]
         );
-
-        $this->add_control(
-            'slider_button_style_normal',
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
             [
-                'label' => esc_html__('Normal', 'bdthemes-prime-slider'),
-                'type' => Controls_Manager::HEADING,
+                'name' => 'slide_img_background',
+                'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-slide-overlay',
+            ]
+        );
+        $this->add_group_control(
+            Group_Control_Border::get_type(),
+            [
+                'name' => 'slide_image_border',
+                'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-slide-overlay',
                 'separator' => 'before',
             ]
         );
+        $this->add_responsive_control(
+            'slide_image_border_radius',
+            [
+                'label' => esc_html__('Border Radius', 'bdthemes-prime-slider-lite'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-slide-overlay' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_group_control(
+            Group_Control_Css_Filter::get_type(),
+            [
+                'name' => 'slide_image_css_filter',
+                'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-slide-overlay img',
+            ]
+        );
+        $this->add_responsive_control(
+            'slice_image_size',
+            [
+                'label' => esc_html__('Image Size(%)', 'bdthemes-prime-slider-lite'),
+                'type' => Controls_Manager::SLIDER,
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider-skin-slice .bdt-slideshow-item .bdt-slide-overlay img' => 'width: {{SIZE}}%;',
+                ],
+                'condition' => [
+                    '_skin' => ['slice'],
+                ],
+            ]
+        );
+        $this->end_controls_section();
 
+        /**
+         * Button Style
+         */
+        $this->start_controls_section(
+            'section_style_button',
+            [
+                'label' => esc_html__('Button', 'bdthemes-prime-slider-lite'),
+                'tab' => Controls_Manager::TAB_STYLE,
+                'condition' => [
+                    'show_button_text' => ['yes'],
+                ],
+            ]
+        );
+        $this->start_controls_tabs('tabs_button_style');
+        $this->start_controls_tab(
+            'button_style_normal',
+            [
+                'label' => esc_html__('Normal', 'bdthemes-prime-slider-lite'),
+            ]
+        );
         $this->add_control(
             'slide_button_text_color',
             [
-                'label' => __('Color', 'bdthemes-prime-slider'),
+                'label' => __('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'default' => '',
                 'selectors' => [
@@ -1199,7 +1197,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'slide_button_background_color',
             [
-                'label' => __('Background', 'bdthemes-prime-slider'),
+                'label' => __('Background', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn' => 'background: {{VALUE}};',
@@ -1214,7 +1212,7 @@ class Isolate extends Widget_Base {
             Group_Control_Background::get_type(),
             [
                 'name' => 'slice_skin_button_background_color',
-                'label' => __('Background', 'bdthemes-prime-slider'),
+                'label' => __('Background', 'bdthemes-prime-slider-lite'),
                 'types' => ['gradient'],
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn',
                 'condition' => [
@@ -1234,11 +1232,11 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'slide_button_border_radius',
             [
-                'label' => __('Border Radius', 'bdthemes-prime-slider'),
+                'label' => __('Border Radius', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn, {{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-slide-btn:before, {{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-slide-btn:after' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
             ]
         );
@@ -1246,7 +1244,7 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'slide_button_text_padding',
             [
-                'label' => __('Padding', 'bdthemes-prime-slider'),
+                'label' => __('Padding', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
@@ -1270,20 +1268,17 @@ class Isolate extends Widget_Base {
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn',
             ]
         );
-
-        $this->add_control(
-            'slider_button_style_hover',
+        $this->end_controls_tab();
+        $this->start_controls_tab(
+            'button_style_hover',
             [
-                'label' => esc_html__('Hover', 'bdthemes-prime-slider'),
-                'type' => Controls_Manager::HEADING,
-                'separator' => 'before',
+                'label' => esc_html__('Hover', 'bdthemes-prime-slider-lite'),
             ]
         );
-
         $this->add_control(
             'slide_button_hover_color',
             [
-                'label' => __('Color', 'bdthemes-prime-slider'),
+                'label' => __('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-btn:hover' => 'color: {{VALUE}};',
@@ -1296,7 +1291,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'slide_button_background_hover_color',
             [
-                'label' => __('Background', 'bdthemes-prime-slider'),
+                'label' => __('Background', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-slide-btn:before, {{WRAPPER}} .bdt-prime-slider-skin-locate .bdt-slide-btn:hover' => 'background-color: {{VALUE}};',
@@ -1311,7 +1306,7 @@ class Isolate extends Widget_Base {
             Group_Control_Background::get_type(),
             [
                 'name' => 'slice_skin_button_hover_background_color',
-                'label' => __('Background', 'bdthemes-prime-slider'),
+                'label' => __('Background', 'bdthemes-prime-slider-lite'),
                 'types' => ['gradient'],
                 'selector' => '{{WRAPPER}} .bdt-prime-slider-skin-slice .bdt-slide-btn::before',
                 'condition' => [
@@ -1323,7 +1318,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'slide_button_hover_border_color',
             [
-                'label' => __('Border Color', 'bdthemes-prime-slider'),
+                'label' => __('Border Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'condition' => [
                     'slide_button_border_border!' => '',
@@ -1333,17 +1328,14 @@ class Isolate extends Widget_Base {
                 ],
             ]
         );
-
         $this->end_controls_tab();
-
         $this->end_controls_tabs();
-
         $this->end_controls_section();
 
         $this->start_controls_section(
             'section_style_slide_play_button',
             [
-                'label' => esc_html__('Lightbox Play Button', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Lightbox Play Button', 'bdthemes-prime-slider-lite'),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_play_button' => ['yes'],
@@ -1351,20 +1343,42 @@ class Isolate extends Widget_Base {
                 ],
             ]
         );
+        $this->add_responsive_control(
+            'play_button_position',
+            [
+                'label' => esc_html__('Position', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+                'type' => Controls_Manager::SELECT,
+                'default' => 'center',
+                'options' => [
+                    'top-left' => esc_html__('Top Left', 'bdthemes-prime-slider-lite'),
+                    'top-right' => esc_html__('Top Right', 'bdthemes-prime-slider-lite'),
+                    'center' => esc_html__('Center', 'bdthemes-prime-slider-lite'),
+                    'bottom-left' => esc_html__('Bottom Left', 'bdthemes-prime-slider-lite'),
+                    'bottom-right' => esc_html__('Bottom Right', 'bdthemes-prime-slider-lite'),
+                ],
+                'selectors_dictionary' => [
+                    'center' => 'left: 50%; top: 50%; transform: translate(-50%, -50%); right: auto; bottom: auto;',
+                    'top-left' => 'left: 0; top: 0; right: auto; bottom: auto; transform: none;',
+                    'top-right' => 'right: 0; top: 0; left: auto; bottom: auto; transform: none;',
+                    'bottom-left' => 'left: 0; bottom: 0; right: auto; top: auto; transform: none;',
+                    'bottom-right' => 'right: 0; bottom: 0; left: auto; top: auto; transform: none;',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button' => '{{VALUE}}',
+                ],
+            ]
+        );
 
         $this->add_control(
             'fancy_animation',
             [
-                'label' => esc_html__('Animation', 'bdthemes-element-pack') . BDTPS_CORE_NC,
+                'label' => esc_html__('Animation', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SELECT,
                 'default' => 'shadow-pulse',
                 'options' => [
-                    'shadow-pulse' => esc_html__('Shadow Pulse', 'bdthemes-element-pack'),
-                    'multi-shadow' => esc_html__('Multi Shadow', 'bdthemes-element-pack'),
-                    'line-bounce' => esc_html__('Line Bounce', 'bdthemes-element-pack'),
-                ],
-                'condition' => [
-                    '_skin' => '',
+                    'shadow-pulse' => esc_html__('Shadow Pulse', 'bdthemes-prime-slider-lite'),
+                    'multi-shadow' => esc_html__('Multi Shadow', 'bdthemes-prime-slider-lite'),
+                    'line-bounce' => esc_html__('Line Bounce', 'bdthemes-prime-slider-lite'),
                 ],
             ]
         );
@@ -1372,14 +1386,13 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'fancy_border_color',
             [
-                'label' => esc_html__('Animated Border Color', 'bdthemes-element-pack'),
+                'label' => esc_html__('Animated Border Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a:before, {{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a:after' => 'border-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'fancy_animation' => 'line-bounce',
-                    '_skin' => '',
                 ],
             ]
         );
@@ -1387,14 +1400,13 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'button_shadow_color',
             [
-                'label' => esc_html__('Animated Shadow Color', 'bdthemes-element-pack'),
+                'label' => esc_html__('Animated Shadow Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a' => '--box-shadow-color: {{VALUE}};',
                 ],
                 'condition' => [
                     'fancy_animation!' => 'line-bounce',
-                    '_skin' => '',
                 ],
             ]
         );
@@ -1404,14 +1416,14 @@ class Isolate extends Widget_Base {
         $this->start_controls_tab(
             'tab_play_button_normal',
             [
-                'label' => esc_html__('Normal', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Normal', 'bdthemes-prime-slider-lite'),
             ]
         );
 
         $this->add_control(
             'slide_play_button_icon_color',
             [
-                'label' => esc_html__('Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a svg' => 'fill: {{VALUE}};',
@@ -1422,7 +1434,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'slide_play_button_background_color',
             [
-                'label' => esc_html__('Background', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Background', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a' => 'background: {{VALUE}};',
@@ -1441,11 +1453,41 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'slide_play_button_border_radius',
             [
-                'label' => __('Border Radius', 'bdthemes-prime-slider'),
+                'label' => __('Border Radius', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a, {{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-slide-play-button.bdt-line-bounce a:before, {{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-slide-play-button.bdt-line-bounce a:after' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'slide_play_button_padding',
+            [
+                'label' => esc_html__('Padding', 'bdthemes-prime-slider-lite'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'slide_play_button_margin',
+            [
+                'label' => esc_html__('Margin', 'bdthemes-prime-slider-lite'),
+                'type' => Controls_Manager::DIMENSIONS,
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                ],
+            ]
+        );
+        $this->add_responsive_control(
+            'slide_play_button_font_size',
+            [
+                'label' => esc_html__('Icon Size', 'bdthemes-prime-slider-lite'),
+                'type' => Controls_Manager::SLIDER,
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a' => 'font-size: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -1454,6 +1496,7 @@ class Isolate extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name' => 'slide_play_button_typography',
+                'label' => esc_html__('Typography (Depricated)', 'bdthemes-prime-slider-lite'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a',
                 'condition' => [
                     '_skin!' => ['slice'],
@@ -1466,14 +1509,14 @@ class Isolate extends Widget_Base {
         $this->start_controls_tab(
             'tab_play_button_hover',
             [
-                'label' => esc_html__('Hover', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Hover', 'bdthemes-prime-slider-lite'),
             ]
         );
 
         $this->add_control(
             'slide_play_button_hover_color',
             [
-                'label' => esc_html__('Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a:hover svg' => 'fill: {{VALUE}};',
@@ -1484,7 +1527,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'play_btn_hover_background_color',
             [
-                'label' => esc_html__('Background Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Background Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a:hover' => 'background: {{VALUE}};',
@@ -1495,24 +1538,24 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'slide_play_button_hover_border_color',
             [
-                'label' => esc_html__('Border Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Border Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-slide-play-button a:hover' => 'border-color: {{VALUE}};',
                 ],
+                'condition' => [
+                    'slide_play_button_border_border!' => '',
+                ],
             ]
         );
-
         $this->end_controls_tab();
-
         $this->end_controls_tabs();
-
         $this->end_controls_section();
 
         $this->start_controls_section(
             'section_style_social_icon',
             [
-                'label' => esc_html__('Social Icon', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Social Icon', 'bdthemes-prime-slider-lite'),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_social_icon' => 'yes',
@@ -1524,7 +1567,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'social_icon_sec_bg_color',
             [
-                'label' => esc_html__('Background Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Background Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon' => 'background-color: {{VALUE}};',
@@ -1538,7 +1581,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'social_icon_line_bg_color',
             [
-                'label' => esc_html__('Line Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Line Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-slice .bdt-prime-slider-social-icon a:before' => 'background: {{VALUE}};',
@@ -1554,14 +1597,14 @@ class Isolate extends Widget_Base {
         $this->start_controls_tab(
             'tab_social_icon_normal',
             [
-                'label' => esc_html__('Normal', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Normal', 'bdthemes-prime-slider-lite'),
             ]
         );
 
         $this->add_control(
             'social_icon_color',
             [
-                'label' => esc_html__('Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon i' => 'color: {{VALUE}};',
@@ -1594,7 +1637,7 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'social_icon_radius',
             [
-                'label' => esc_html__('Border Radius', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Border Radius', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
@@ -1606,7 +1649,7 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'social_icon_padding',
             [
-                'label' => esc_html__('Padding', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Padding', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
@@ -1626,7 +1669,7 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'social_icon_size',
             [
-                'label' => __('Icon Size', 'bdthemes-prime-slider'),
+                'label' => __('Icon Size', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
@@ -1643,7 +1686,7 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'social_icon_spacing',
             [
-                'label' => esc_html__('Icon Spacing', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Icon Spacing', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SLIDER,
                 'range' => [
                     'px' => [
@@ -1659,25 +1702,27 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'social_icon_tooltip',
             [
-                'label' => esc_html__('Show Tooltip', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Show Tooltip', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::SWITCHER,
                 'default' => 'yes',
             ]
         );
+
+        $this->register_social_tooltip_style_controls('.bdt-prime-slider-social-icon', ['_skin' => ['locate', 'slice']]);
 
         $this->end_controls_tab();
 
         $this->start_controls_tab(
             'tab_social_icon_hover',
             [
-                'label' => esc_html__('Hover', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Hover', 'bdthemes-prime-slider-lite'),
             ]
         );
 
         $this->add_control(
             'social_icon_hover_color',
             [
-                'label' => esc_html__('Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a:hover i' => 'color: {{VALUE}};',
@@ -1699,7 +1744,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'icon_hover_border_color',
             [
-                'label' => esc_html__('Border Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Border Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'condition' => [
                     'social_icon_border_border!' => '',
@@ -1720,7 +1765,7 @@ class Isolate extends Widget_Base {
         $this->start_controls_section(
             'section_style_scroll_button',
             [
-                'label' => esc_html__('Scroll Down', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Scroll Down', 'bdthemes-prime-slider-lite'),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'condition' => [
                     'show_scroll_button' => ['yes'],
@@ -1734,14 +1779,14 @@ class Isolate extends Widget_Base {
         $this->start_controls_tab(
             'tab_scroll_button_normal',
             [
-                'label' => esc_html__('Normal', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Normal', 'bdthemes-prime-slider-lite'),
             ]
         );
 
         $this->add_control(
             'scroll_button_text_color',
             [
-                'label' => esc_html__('Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down span' => 'color: {{VALUE}};',
@@ -1752,13 +1797,13 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'scroll_button_text_background',
             [
-                'label' => esc_html__('Background', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => esc_html__('Background Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-scroll-down-wrapper .bdt-scroll-icon' => 'background: {{VALUE}};',
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down-wrapper .bdt-scroll-icon' => 'background: {{VALUE}};',
                 ],
                 'condition' => [
-                    '_skin' => '',
+                    '_skin!' => 'slice',
                 ],
             ]
         );
@@ -1767,9 +1812,9 @@ class Isolate extends Widget_Base {
             Group_Control_Border::get_type(),
             [
                 'name' => 'scroll_button_border',
-                'selector' => '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-scroll-down-wrapper .bdt-scroll-icon',
+                'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down-wrapper .bdt-scroll-icon',
                 'condition' => [
-                    '_skin' => '',
+                    '_skin!' => 'slice',
                 ],
             ]
         );
@@ -1777,14 +1822,14 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'scroll_button_radius',
             [
-                'label' => esc_html__('Border Radius', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => esc_html__('Border Radius', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-scroll-down-wrapper .bdt-scroll-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down-wrapper .bdt-scroll-icon' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
                 'condition' => [
-                    '_skin' => '',
+                    '_skin!' => 'slice',
                 ],
             ]
         );
@@ -1792,14 +1837,14 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'scroll_button_padding',
             [
-                'label' => esc_html__('Padding', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => esc_html__('Padding', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-scroll-down-wrapper .bdt-scroll-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down-wrapper .bdt-scroll-icon' => 'padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
                 'condition' => [
-                    '_skin' => '',
+                    '_skin!' => 'slice',
                 ],
             ]
         );
@@ -1808,7 +1853,7 @@ class Isolate extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name' => 'scroll_button_typography',
-                'label' => esc_html__('Typography', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Typography', 'bdthemes-prime-slider-lite'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down span',
             ]
         );
@@ -1818,14 +1863,14 @@ class Isolate extends Widget_Base {
         $this->start_controls_tab(
             'tab_scroll_button_hover',
             [
-                'label' => esc_html__('Hover', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Hover', 'bdthemes-prime-slider-lite'),
             ]
         );
 
         $this->add_control(
             'scroll_button_hover_color',
             [
-                'label' => esc_html__('Color', 'bdthemes-prime-slider'),
+                'label' => esc_html__('Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-down:hover span' => 'color: {{VALUE}};',
@@ -1836,13 +1881,14 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'scroll_button_hover_background',
             [
-                'label' => esc_html__('Background', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => esc_html__('Background Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-scroll-icon::before' => 'background: {{VALUE}};',
+                    '{{WRAPPER}} .bdt-prime-slider-skin-locate .bdt-scroll-down-wrapper:hover .bdt-scroll-icon' => 'background: {{VALUE}};',
                 ],
                 'condition' => [
-                    '_skin' => '',
+                    '_skin!' => 'slice',
                 ],
             ]
         );
@@ -1850,30 +1896,26 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'scroll_button_hover_border_color',
             [
-                'label' => esc_html__('Border Color', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => esc_html__('Border Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'condition' => [
                     'scroll_button_border_border!' => '',
+                    '_skin!' => 'slice',
                 ],
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-social-icon a:hover' => 'border-color: {{VALUE}};',
-                ],
-                'condition' => [
-                    '_skin' => '',
+                    '{{WRAPPER}} .bdt-prime-slider-skin-locate .bdt-scroll-down-wrapper:hover .bdt-scroll-icon' => 'border-color: {{VALUE}};',
                 ],
             ]
         );
-
         $this->end_controls_tab();
-
         $this->end_controls_tabs();
-
         $this->end_controls_section();
 
         $this->start_controls_section(
             'section_style_navigation',
             [
-                'label' => __('Navigation', 'bdthemes-prime-slider'),
+                'label' => __('Navigation', 'bdthemes-prime-slider-lite'),
                 'tab' => Controls_Manager::TAB_STYLE,
                 'conditions' => [
                     'relation' => 'or',
@@ -1898,18 +1940,17 @@ class Isolate extends Widget_Base {
         $this->start_controls_tab(
             'tab_navigation_arrows_style',
             [
-                'label' => __('Normal', 'bdthemes-prime-slider'),
+                'label' => __('Normal', 'bdthemes-prime-slider-lite'),
             ]
         );
 
         $this->add_control(
             'arrows_color',
             [
-                'label' => __('Arrows Color', 'bdthemes-prime-slider'),
+                'label' => __('Arrows Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous i, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next i, {{WRAPPER}} .bdt-prime-slider-skin-locate .bdt-prime-slider-previous, {{WRAPPER}} .bdt-prime-slider-skin-locate .bdt-prime-slider-next' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:before, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:before' => 'background: {{VALUE}}',
                 ],
                 'condition' => [
                     'show_navigation_arrows' => ['yes'],
@@ -1921,7 +1962,7 @@ class Isolate extends Widget_Base {
             Group_Control_Background::get_type(),
             [
                 'name' => 'arrows_background',
-                'label' => __('Background', 'bdthemes-prime-slider'),
+                'label' => __('Background', 'bdthemes-prime-slider-lite'),
                 'types' => ['classic', 'gradient'],
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous',
                 'condition' => [
@@ -1944,7 +1985,7 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'arrows_border_radius',
             [
-                'label' => __('Border Radius', 'bdthemes-prime-slider'),
+                'label' => __('Border Radius', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', '%'],
                 'selectors' => [
@@ -1959,7 +2000,7 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'arrows_padding',
             [
-                'label' => __('Padding', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => __('Padding', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
@@ -1967,6 +2008,7 @@ class Isolate extends Widget_Base {
                 ],
                 'condition' => [
                     'show_navigation_arrows' => ['yes'],
+                    '_skin!' => '',
                 ],
             ]
         );
@@ -1974,7 +2016,7 @@ class Isolate extends Widget_Base {
         $this->add_responsive_control(
             'arrows_margin',
             [
-                'label' => __('Margin', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => __('Margin', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::DIMENSIONS,
                 'size_units' => ['px', 'em', '%'],
                 'selectors' => [
@@ -1990,7 +2032,7 @@ class Isolate extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name' => 'arrows_size',
-                'label' => __('Typography', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => __('Typography', 'bdthemes-prime-slider-lite'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous',
                 'condition' => [
                     'show_navigation_arrows' => ['yes'],
@@ -1998,10 +2040,167 @@ class Isolate extends Widget_Base {
             ]
         );
 
+        $this->add_responsive_control(
+            'navigation_arrows_size',
+            [
+                'label' => __('Size', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-prime-slider-next, {{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-prime-slider-previous' => 'height: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-navigation-arrows' => 'margin: -{{SIZE}}{{UNIT}} 0 0;',
+                ],
+                'condition' => [
+                    'show_navigation_arrows' => ['yes'],
+                    '_skin' => '',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'arrows_offset_toggle',
+			[
+				'label' => __('Offset', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+				'type' => Controls_Manager::POPOVER_TOGGLE,
+				'label_off' => __('None', 'bdthemes-prime-slider-lite'),
+				'label_on' => __('Custom', 'bdthemes-prime-slider-lite'),
+				'return_value' => 'yes',
+			]
+        );
+
+		$this->start_popover();
+		$this->add_responsive_control(
+			'arrows_vertical_offset',
+			[
+				'label' => esc_html__('Vertical', 'bdthemes-prime-slider-lite'),
+				'type'  => Controls_Manager::SLIDER,
+				'default' => [
+					'size' => 0,
+				],
+				'tablet_default' => [
+					'size' => 0,
+				],
+				'mobile_default' => [
+					'size' => 0,
+				],
+				'range' => [
+					'px' => [
+						'min' => -200,
+						'max' => 200,
+					],
+				],
+				'condition' => [
+					'arrows_offset_toggle' => 'yes'
+				],
+				'render_type' => 'ui',
+				'selectors' => [
+					'{{WRAPPER}}' => '--ps-isolate-arrows-v-offset: {{SIZE}}px;'
+				],
+			]
+		);
+		$this->add_responsive_control(
+			'arrows_horizontal_offset',
+			[
+				'label' => esc_html__('Horizontal', 'bdthemes-prime-slider-lite'),
+				'type'  => Controls_Manager::SLIDER,
+				'range' => [
+					'px' => [
+						'min' => -200,
+						'max' => 200,
+					],
+				],
+				'default' => [
+					'size' => 0,
+				],
+				'tablet_default' => [
+					'size' => 0,
+				],
+				'mobile_default' => [
+					'size' => 0,
+				],
+				'condition' => [
+					'arrows_offset_toggle' => 'yes'
+				],
+				'render_type' => 'ui',
+				'selectors' => [
+					'{{WRAPPER}}' => '--ps-isolate-arrows-h-offset: {{SIZE}}px;'
+				],
+			]
+		);
+        $this->end_popover();
+        
+        $this->end_controls_tab();
+        $this->start_controls_tab(
+            'tab_navigation_arrows_hover_style',
+            [
+                'label' => __('Hover', 'bdthemes-prime-slider-lite'),
+            ]
+        );
+
+        $this->add_control(
+            'arrows_hover_color',
+            [
+                'label' => __('Arrows Color', 'bdthemes-prime-slider-lite'),
+                'type' => Controls_Manager::COLOR,
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:hover i, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:hover i' => 'color: {{VALUE}}',
+                ],
+                'condition' => [
+                    'show_navigation_arrows' => ['yes'],
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'arrows_hover_background',
+                'label' => __('Background', 'bdthemes-prime-slider-lite'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:before, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:before',
+                'condition' => [
+                    'show_navigation_arrows' => ['yes'],
+                    '_skin!' => 'locate',
+                ],
+            ]
+        );
+
+        $this->add_group_control(
+            Group_Control_Background::get_type(),
+            [
+                'name' => 'locate_arrows_hover_background',
+                'label' => __('Background', 'bdthemes-prime-slider-lite'),
+                'types' => ['classic', 'gradient'],
+                'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:hover,
+				{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:hover',
+                'condition' => [
+                    'show_navigation_arrows' => ['yes'],
+                    '_skin' => 'locate',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'arrows_hover_border_color',
+            [
+                'label' => __('Border Color', 'bdthemes-prime-slider-lite'),
+                'type' => Controls_Manager::COLOR,
+                'condition' => [
+                    'arrows_border_border!' => '',
+                    'show_navigation_arrows' => ['yes'],
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:hover, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:hover' => 'border-color: {{VALUE}};',
+                ],
+            ]
+        );
+        $this->end_controls_tab();
+        $this->end_controls_tabs();
+
         $this->add_control(
             'pagination_heading',
             [
-                'label' => __('Pagination', 'bdthemes-prime-slider'),
+                'label' => __('Pagination', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::HEADING,
                 'condition' => [
                     'show_navigation_dots' => ['yes'],
@@ -2013,7 +2212,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'navi_dot_color',
             [
-                'label' => __('Dot Color', 'bdthemes-prime-slider'),
+                'label' => __('Dot Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-dotnav li a:after' => 'background: {{VALUE}}',
@@ -2029,7 +2228,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'active_dot_color',
             [
-                'label' => __('Active Dot Color', 'bdthemes-prime-slider'),
+                'label' => __('Active Dot Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-dotnav li:hover a:after, {{WRAPPER}} .bdt-dotnav li.bdt-active a:after' => 'background: {{VALUE}}',
@@ -2044,7 +2243,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'border_dot_color',
             [
-                'label' => __('Border Color', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => __('Border Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-dotnav li a:before' => 'border-color: {{VALUE}}',
@@ -2059,7 +2258,7 @@ class Isolate extends Widget_Base {
         $this->add_control(
             'active_dot_number_color',
             [
-                'label' => __('Active Number Color', 'bdthemes-prime-slider'),
+                'label' => __('Active Number Color', 'bdthemes-prime-slider-lite'),
                 'type' => Controls_Manager::COLOR,
                 'selectors' => [
                     '{{WRAPPER}} .bdt-prime-slider .bdt-ps-dotnav li a, {{WRAPPER}} .bdt-prime-slider .bdt-ps-dotnav span' => 'color: {{VALUE}}',
@@ -2076,7 +2275,7 @@ class Isolate extends Widget_Base {
             Group_Control_Typography::get_type(),
             [
                 'name' => 'dots_size',
-                'label' => __('Typography', 'bdthemes-prime-slider') . BDTPS_CORE_NC,
+                'label' => __('Typography', 'bdthemes-prime-slider-lite'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-ps-dotnav li a, {{WRAPPER}} .bdt-prime-slider .bdt-ps-dotnav span',
                 'condition' => [
                     'show_navigation_dots' => ['yes'],
@@ -2084,83 +2283,96 @@ class Isolate extends Widget_Base {
                 ],
             ]
         );
-
-        $this->end_controls_tab();
-
-        $this->start_controls_tab(
-            'tab_navigation_arrows_hover_style',
+        $this->add_responsive_control(
+            'dots_border_radius',
             [
-                'label' => __('Hover', 'bdthemes-prime-slider'),
-            ]
-        );
-
-        $this->add_control(
-            'arrows_hover_color',
-            [
-                'label' => __('Arrows Color', 'bdthemes-prime-slider'),
-                'type' => Controls_Manager::COLOR,
+                'label' => __('Border Radius', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+                'type' => Controls_Manager::DIMENSIONS,
+                'size_units' => ['px', '%'],
                 'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:hover i, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:hover i' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:before, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:before' => 'background: {{VALUE}}',
+                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-dotnav li a:before' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
+                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-dotnav li a:after' => 'border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};',
                 ],
                 'condition' => [
-                    'show_navigation_arrows' => ['yes'],
-                ],
-            ]
-        );
-
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
-            [
-                'name' => 'arrows_hover_background',
-                'label' => __('Background', 'bdthemes-prime-slider'),
-                'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:before, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:before',
-                'condition' => [
-                    'show_navigation_arrows' => ['yes'],
-                ],
-                'condition' => [
-                    '_skin!' => 'locate',
+                    'show_navigation_dots' => ['yes'],
+                    '_skin' => '',
                 ],
             ]
         );
-
-        $this->add_group_control(
-            Group_Control_Background::get_type(),
+        $this->add_responsive_control(
+            'dots_spacing',
             [
-                'name' => 'locate_arrows_hover_background',
-                'label' => __('Background', 'bdthemes-prime-slider'),
-                'types' => ['classic', 'gradient'],
-                'selector' => '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:hover,
-				{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:hover',
-                'condition' => [
-                    'show_navigation_arrows' => ['yes'],
+                'label' => __('Spacing', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-dotnav' => 'margin: 0 {{SIZE}}{{UNIT}};',
                 ],
                 'condition' => [
-                    '_skin' => 'locate',
+                    'show_navigation_dots' => ['yes'],
+                    '_skin' => '',
                 ],
             ]
         );
-
-        $this->add_control(
-            'arrows_hover_border_color',
+        $this->add_responsive_control(
+            'dots_size',
             [
-                'label' => __('Border Color', 'bdthemes-prime-slider'),
-                'type' => Controls_Manager::COLOR,
-                'condition' => [
-                    'arrows_border_border!' => '',
-                    'show_navigation_arrows' => ['yes'],
+                'label' => __('Size', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+                'type' => Controls_Manager::SLIDER,
+                'size_units' => ['px', 'em'],
+                'range' => [
+                    'px' => [
+                        'min' => 5,
+                        'max' => 50,
+                    ],
+                    'em' => [
+                        'min' => 0.1,
+                        'max' => 5,
+                        'step' => 0.1,
+                    ],
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-next:hover, {{WRAPPER}} .bdt-prime-slider .bdt-prime-slider-previous:hover' => 'border-color: {{VALUE}};',
+                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-dotnav li a' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-dotnav li a:before' => 'width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .bdt-prime-slider-skin-isolate .bdt-dotnav li a:after' => 'width: calc({{SIZE}}{{UNIT}} / 4); height: calc({{SIZE}}{{UNIT}} / 4);',
+                ],
+                'condition' => [
+                    'show_navigation_dots' => ['yes'],
+                    '_skin' => '',
                 ],
             ]
         );
-
-        $this->end_controls_tab();
-
-        $this->end_controls_tabs();
-
+        $this->add_responsive_control(
+            'dots_position',
+            [
+                'label' => __('Position', 'bdthemes-prime-slider-lite') . BDTPS_CORE_NC,
+                'type' => Controls_Manager::CHOOSE,
+                'default' => 'right',
+                'toggle' => false,
+                'options' => [
+                    'left' => [
+                        'title' => __('Left', 'bdthemes-prime-slider-lite'),
+                        'icon' => 'eicon-h-align-left',
+                    ],
+                    'right' => [
+                        'title' => __('Right', 'bdthemes-prime-slider-lite'),
+                        'icon' => 'eicon-h-align-right',
+                    ],
+                ],
+                'selectors_dictionary' => [
+                    'left' => 'left: 0; right: auto;',
+                    'right' => 'right: 0; left: auto;',
+                ],
+                'selectors' => [
+                    '{{WRAPPER}} .bdt-prime-slider .bdt-dotnav' => '{{VALUE}};',
+                ],
+                'render_type' => 'template',
+                'condition' => [
+                    'show_navigation_dots' => ['yes'],
+                    '_skin' => '',
+                ],
+            ]
+        );
         $this->end_controls_section();
     }
 
@@ -2178,10 +2390,9 @@ class Isolate extends Widget_Base {
         /**
          * Reveal Effects
          */
-        $this->reveal_effects_attr('slideshow');
+        $this->add_addon_render_attributes('slideshow');
 
         
-        $this->adv_anim('slideshow');
 
         $this->add_render_attribute('slideshow', 'id', 'bdt-' . $this->get_id());
 
@@ -2216,11 +2427,17 @@ class Isolate extends Widget_Base {
     public function render_navigation_dots() {
         $settings = $this->get_settings_for_display();
 
+        if ('' == $settings['show_navigation_dots']) {
+            return;
+        }
+
+        $this->add_render_attribute('dotnav', 'class', 'bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical reveal-muted' );
+
         ?>
 
             <?php if ($settings['show_navigation_dots']): ?>
 
-                <ul class="bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical bdt-margin-medium-right bdt-position-center-right reveal-muted"></ul>
+                <ul <?php $this->print_render_attribute_string('dotnav'); ?>></ul>
 
             <?php endif;?>
 
@@ -2314,27 +2531,22 @@ class Isolate extends Widget_Base {
     public function render_button($content) {
         $settings = $this->get_settings_for_display();
 
-        $this->add_render_attribute('slider-button', 'class', 'bdt-slide-btn', true);
+        if ( '' == $settings['show_button_text'] ) {
+            return;
+        }
 
-        if (isset($content['button_link']['url'])) {
-            $this->add_render_attribute('slider-button', 'href', esc_url($content['button_link']['url']), true);
+        $slider_button_key = 'slider-button-' . $content['_id'];
 
-            if ($content['button_link']['is_external']) {
-                $this->add_render_attribute('slider-button', 'target', '_blank', true);
-            }
-
-            if ($content['button_link']['nofollow']) {
-                $this->add_render_attribute('slider-button', 'rel', 'nofollow', true);
-            }
-        } else {
-            $this->add_render_attribute('slider-button', 'href', 'javascript:void(0);', true);
+        $this->add_render_attribute($slider_button_key, 'class', 'bdt-slide-btn', true);
+        if ($content['slide_button_text']) {
+            $this->add_link_attributes($slider_button_key, $content['button_link'], true);
         }
 
         ?>
 
-			<?php if ($content['slide_button_text'] && ('yes' == $settings['show_button_text'])): ?>
+			<?php if ($content['slide_button_text'] && ('yes' == $settings['show_button_text']) && ! empty($content['button_link']['url'])): ?>
 
-				<a <?php $this->print_render_attribute_string('slider-button');?>>
+				<a <?php $this->print_render_attribute_string($slider_button_key);?>>
 
 					<?php
 
@@ -2376,39 +2588,38 @@ class Isolate extends Widget_Base {
 
 		if ($slide['image_link_type']) {
 			if ('google-map' == $slide['image_link_type'] and '' != $slide['image_link_google_map']) {
-				$this->add_render_attribute('lightbox-content-' . $index, 'href', esc_url($slide['image_link_google_map']['url']));
+                $this->add_link_attributes('lightbox-content-' . $index, $slide['image_link_google_map']);
 				$this->add_render_attribute('lightbox-content-' . $index, 'data-type', 'iframe');
 			} elseif ('video' == $slide['image_link_type'] and '' != $slide['image_link_video']) {
-				$this->add_render_attribute('lightbox-content-' . $index, 'href', esc_url($slide['image_link_video']['url']));
+                $this->add_link_attributes('lightbox-content-' . $index, $slide['image_link_video']);
 				$this->add_render_attribute('lightbox-content-' . $index, 'data-type', 'video');
 			} elseif ('youtube' == $slide['image_link_type'] and '' != $slide['lightbox_link']) {
-				$this->add_render_attribute('lightbox-content-' . $index, 'href', esc_url($slide['lightbox_link']['url']));
+                $this->add_link_attributes('lightbox-content-' . $index, $slide['lightbox_link']);
 				$this->add_render_attribute('lightbox-content-' . $index, 'data-type', false);
 			} elseif ('vimeo' == $slide['image_link_type'] and '' != $slide['image_link_vimeo']) {
-				$this->add_render_attribute('lightbox-content-' . $index, 'href', esc_url($slide['image_link_vimeo']['url']));
+                $this->add_link_attributes('lightbox-content-' . $index, $slide['image_link_vimeo']);
 				$this->add_render_attribute('lightbox-content-' . $index, 'data-type', false);
 			} else {
-				$this->add_render_attribute('lightbox-content-' . $index, 'href', esc_url($slide['image_link_website']['url']));
+                $this->add_link_attributes('lightbox-content-' . $index, $slide['image_link_website']);
 				$this->add_render_attribute('lightbox-content-' . $index, 'data-type', 'iframe');
 			}
 		} else {
 			if (!$image_url) {
 				$this->add_render_attribute('lightbox-content-' . $index, 'href', esc_url($slide['image']['url']));
+
 			} else {
 				$this->add_render_attribute('lightbox-content-' . $index, 'href', esc_url($image_url[0]));
 			}
 		}
 
-
-
         if ('shadow-pulse' == $settings['fancy_animation']) {
-            $this->add_render_attribute('lightbox', 'class', 'bdt-slide-play-button bdt-position-center bdt-shadow-pulse reveal-muted', true);
+            $this->add_render_attribute('lightbox', 'class', 'bdt-slide-play-button bdt-position-absolute bdt-shadow-pulse reveal-muted', true);
         } elseif ('line-bounce' == $settings['fancy_animation']) {
-            $this->add_render_attribute('lightbox', 'class', 'bdt-slide-play-button bdt-position-center bdt-line-bounce reveal-muted', true);
+            $this->add_render_attribute('lightbox', 'class', 'bdt-slide-play-button bdt-position-absolute bdt-line-bounce reveal-muted', true);
         } elseif ('multi-shadow' == $settings['fancy_animation']) {
-            $this->add_render_attribute('lightbox', 'class', 'bdt-slide-play-button bdt-position-center bdt-multi-shadow reveal-muted', true);
+            $this->add_render_attribute('lightbox', 'class', 'bdt-slide-play-button bdt-position-absolute bdt-multi-shadow reveal-muted', true);
         } else {
-            $this->add_render_attribute('lightbox', 'class', 'bdt-slide-play-button bdt-position-center reveal-muted', true);
+            $this->add_render_attribute('lightbox', 'class', 'bdt-slide-play-button bdt-position-absolute reveal-muted', true);
         }
 
         ?>
@@ -2433,26 +2644,30 @@ class Isolate extends Widget_Base {
             $parallax_button = 'data-bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0"';
         }
 
-        if ( true === _is_ps_pro_activated() ) {
-            if ($settings['animation_status'] == 'yes' && !empty($settings['animation_of'])) {
-
-                if (in_array(".bdt-ps-sub-title", $settings['animation_of'])) {
-                    $parallax_sub_title = '';
-                }
-                if (in_array(".bdt-title-tag", $settings['animation_of'])) {
-                    $parallax_title = '';
-                }
-                if (in_array(".bdt-slider-excerpt", $settings['animation_of'])) {
-                    $parallax_excerpt = '';
-                }
-            }
+        if ( ! empty( $settings['animation_status'] ) && 'yes' === $settings['animation_status'] && ! empty( $settings['animation_of'] ) ) {
+        	if (in_array(".bdt-ps-sub-title", $settings['animation_of'])) {
+        	    $parallax_sub_title = '';
+        	}
+        	if (in_array(".bdt-title-tag", $settings['animation_of'])) {
+        	    $parallax_title = '';
+        	}
+        	if (in_array(".bdt-slider-excerpt", $settings['animation_of'])) {
+        	    $parallax_excerpt = '';
+        	}
         }
+
+        $title_link_key = 'title-link-' . $slide_content['_id'];
+
+        if ($slide_content['title']) {
+            $this->add_link_attributes($title_link_key, $slide_content['title_link'], true);
+        }
+
 
         ?>
         <div class="bdt-slideshow-content-wrapper">
             <div class="bdt-prime-slider-wrapper">
                 <div class="bdt-prime-slider-content">
-                    <div class="bdt-prime-slider-desc">
+                    <div class="bdt-prime-slider-desc bdt-flex bdt-flex-column">
 
                         <?php if ($slide_content['sub_title'] && ('yes' == $settings['show_sub_title'])): ?>
                             <div class="bdt-sub-title bdt-ps-sub-title">
@@ -2466,7 +2681,7 @@ class Isolate extends Widget_Base {
                             <div class="bdt-main-title">
                                 <<?php echo esc_attr(Utils::get_valid_html_tag($settings['title_html_tag'])); ?> class="bdt-title-tag" data-reveal="reveal-active" <?php echo wp_kses_post($parallax_title); ?>>
                                     <?php if ('' !== $slide_content['title_link']['url']): ?>
-                                        <a href="<?php echo esc_url($slide_content['title_link']['url']); ?>">
+                                        <a <?php $this->print_render_attribute_string($title_link_key);?>>
                                         <?php endif;?>
                                         <?php echo wp_kses_post(prime_slider_first_word($slide_content['title'])); ?>
                                         <?php if ('' !== $slide_content['title_link']['url']): ?>

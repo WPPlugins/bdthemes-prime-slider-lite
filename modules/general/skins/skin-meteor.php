@@ -4,7 +4,6 @@ namespace PrimeSlider\Modules\General\Skins;
 
 
 use Elementor\Skin_Base as Elementor_Skin_Base;
-use Elementor\Group_Control_Image_Size;
 use PrimeSlider\Utils;
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
@@ -18,7 +17,7 @@ class Skin_Meteor extends Elementor_Skin_Base {
     }
 
     public function get_title() {
-        return esc_html__('Meteor', 'bdthemes-prime-slider');
+        return esc_html__('Meteor', 'bdthemes-prime-slider-lite');
     }
 
     public function render_navigation_dots() {
@@ -28,7 +27,7 @@ class Skin_Meteor extends Elementor_Skin_Base {
 
         <?php if ($settings['show_navigation_dots']) : ?>
 
-            <ul class="bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical bdt-margin-large-right bdt-position-center-right reveal-muted"></ul>
+            <ul class="bdt-slideshow-nav bdt-dotnav bdt-dotnav-vertical bdt-position-center-right reveal-muted"></ul>
 
         <?php endif; ?>
 
@@ -39,7 +38,7 @@ class Skin_Meteor extends Elementor_Skin_Base {
         $image_src = wp_get_attachment_image_src($image['image']['id'], 'thumbnail');
 
         if ($image_src) : ?>
-        <img src="<?php echo esc_url($image_src[0]); ?>" alt="<?php echo esc_html($image['title']); ?>" bdt-cover>
+        <img src="<?php echo esc_url($image_src[0]); ?>" alt="<?php echo esc_attr( $image['title'] ?? '' ); ?>" bdt-cover>
         <?php endif;
 
         return 0;
@@ -85,7 +84,7 @@ class Skin_Meteor extends Elementor_Skin_Base {
                                     <li bdt-slideshow-item="<?php echo esc_attr($slide_index - 1); ?>" data-label="<?php echo esc_attr(str_pad($slide_index, 2, '0', STR_PAD_LEFT)); ?>">
 
                                         <?php if ($slide['excerpt'] && ('yes' == $settings['show_excerpt'])) : ?>
-                                            <div class="bdt-slider-excerpt bdt-column-1-2" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 300,0,-100; opacity: 1,1,0">
+                                            <div class="bdt-slider-excerpt" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 300,0,-100; opacity: 1,1,0">
                                                 <?php echo wp_kses_post($slide['excerpt']); ?>
                                             </div>
                                         <?php endif; ?>
@@ -110,83 +109,68 @@ class Skin_Meteor extends Elementor_Skin_Base {
     public function render_item_content($slide_content) {
         $settings = $this->parent->get_settings_for_display();
 
-        $this->parent->add_render_attribute(
-			[
-				'title-link' => [
-					'class' => [
-						'bdt-slider-title-link',
-					],
-					'href'   => $slide_content['title_link']['url'] ? esc_url($slide_content['title_link']['url']) : 'javascript:void(0);',
-					'target' => $slide_content['title_link']['is_external'] ? '_blank' : '_self'
-				]
-			], '', '', true
-		);
-
+        $this->parent->add_render_attribute('title-link', 'class', 'bdt-slider-title-link', true);
+        if ($slide_content['title']) {
+            $this->parent->add_link_attributes('title-link', $slide_content['title_link'], true);
+        }
+        
 
         $parallax_sub_title = 'data-bdt-slideshow-parallax="x: 300,0,-100; opacity: 1,1,0"';   
         $parallax_title     = 'data-bdt-slideshow-parallax="x: 500,0,-100; opacity: 1,1,0"';
-        $parallax_excerpt   = 'data-bdt-slideshow-parallax="y: 200,0,-100; opacity: 1,1,0"';
 
-        if ( true === _is_ps_pro_activated() ) {
-            if($settings['animation_status'] == 'yes' && !empty($settings['animation_of'])){
-
-                if( in_array( ".bdt-ps-sub-title" ,$settings['animation_of'] ) )
-                {
-                    $parallax_sub_title ='';
-                }
-                if( in_array( ".bdt-title-tag" ,$settings['animation_of'] ) )
-                {
-                    $parallax_title ='';
-                }
-                if( in_array( ".bdt-slider-excerpt" ,$settings['animation_of'] ) )
-                {
-                    $parallax_excerpt ='';
-                }
-
-            }
+        if ( ! empty( $settings['animation_status'] ) && 'yes' === $settings['animation_status'] && ! empty( $settings['animation_of'] ) ) {
+        	if( in_array( ".bdt-ps-sub-title" ,$settings['animation_of'] ) )
+        	{
+        	    $parallax_sub_title ='';
+        	}
+        	if( in_array( ".bdt-title-tag" ,$settings['animation_of'] ) )
+        	{
+        	    $parallax_title ='';
+        	}
         }
 
         ?>
-        <div class="bdt-prime-slider-container">
-            <div class="bdt-slideshow-content-wrapper bdt-position-z-index">
-                <div class="bdt-prime-slider-wrapper">
-                    <div class="bdt-prime-slider-content">
-                        <div class="bdt-prime-slider-desc">
+        <div class="bdt-prime-slider-wrapper">
+            <div class="bdt-prime-slider-content">
+                <div class="bdt-prime-slider-desc">
 
-                            <?php if ($slide_content['sub_title'] && ('yes' == $settings['show_sub_title'])) : ?>
-                                <div class="bdt-sub-title">
-                                    <<?php echo esc_attr(Utils::get_valid_html_tag($settings['sub_title_html_tag'])); ?> <?php echo wp_kses_post($parallax_sub_title); ?> data-reveal="reveal-active" class="bdt-ps-sub-title">
-                                        <?php echo wp_kses_post($slide_content['sub_title']); ?>
-                                    </<?php echo esc_attr(Utils::get_valid_html_tag($settings['sub_title_html_tag'])); ?>>
-                                </div>
-                            <?php endif; ?>
-
-                            <?php if ($slide_content['title'] && ('yes' == $settings['show_title'])) : ?>
-                                <div class="bdt-main-title"  <?php echo wp_kses_post($parallax_title); ?> data-reveal="reveal-active">
-                                    <<?php echo esc_attr(Utils::get_valid_html_tag($settings['title_html_tag'])); ?> class="bdt-title-tag">
-                                        <?php if ('' !== $slide_content['title_link']['url']) : ?>
-                                            <a <?php $this->parent->print_render_attribute_string( 'title-link' ); ?>>
-                                        <?php endif; ?>
-                                            <?php echo wp_kses_post($slide_content['title']); ?>
-                                        <?php if ('' !== $slide_content['title_link']['url']) : ?>
-                                            </a>
-                                        <?php endif; ?>
-                                    </<?php echo esc_attr(Utils::get_valid_html_tag($settings['title_html_tag'])); ?>>
-                                </div>
-                            <?php endif; ?>
-
-                            <div data-bdt-slideshow-parallax="x: 700,0,-100; opacity: 1,1,0">
-
-                                <?php $this->parent->render_button($slide_content); ?>
-
-                            </div>
+                    <?php if ($slide_content['sub_title'] && ('yes' == $settings['show_sub_title'])) : ?>
+                        <div class="bdt-sub-title">
+                            <<?php echo esc_attr(Utils::get_valid_html_tag($settings['sub_title_html_tag'])); ?> <?php echo wp_kses_post($parallax_sub_title); ?> data-reveal="reveal-active" class="bdt-ps-sub-title">
+                                <?php echo wp_kses_post($slide_content['sub_title']); ?>
+                            </<?php echo esc_attr(Utils::get_valid_html_tag($settings['sub_title_html_tag'])); ?>>
                         </div>
+                    <?php endif; ?>
+
+                    <?php if ($slide_content['title'] && ('yes' == $settings['show_title'])) : ?>
+                        <div class="bdt-main-title"  <?php echo wp_kses_post($parallax_title); ?> data-reveal="reveal-active">
+                            <<?php echo esc_attr(Utils::get_valid_html_tag($settings['title_html_tag'])); ?> class="bdt-title-tag">
+                                <?php if ('' !== $slide_content['title_link']['url']) : ?>
+                                    <a <?php $this->parent->print_render_attribute_string( 'title-link' ); ?>>
+                                <?php endif; ?>
+                                    <?php echo wp_kses_post($slide_content['title']); ?>
+                                <?php if ('' !== $slide_content['title_link']['url']) : ?>
+                                    </a>
+                                <?php endif; ?>
+                            </<?php echo esc_attr(Utils::get_valid_html_tag($settings['title_html_tag'])); ?>>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if ($slide_content['excerpt'] && ('yes' == $settings['show_excerpt'])) : ?>
+                        <div class="bdt-slider-excerpt" data-reveal="reveal-active" data-bdt-slideshow-parallax="x: 600,0,-100; opacity: 1,1,0">
+                            <?php echo wp_kses_post($slide_content['excerpt']); ?>
+                        </div>
+                    <?php endif; ?>
+
+                    <div data-bdt-slideshow-parallax="x: 700,0,-100; opacity: 1,1,0">
+
+                        <?php $this->parent->render_button($slide_content); ?>
 
                     </div>
                 </div>
+
             </div>
         </div>
-
         <?php
     }
 

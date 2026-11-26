@@ -11,6 +11,7 @@ use Elementor\Group_Control_Text_Stroke;
 use Elementor\Group_Control_Image_Size;
 use Elementor\Group_Control_Text_Shadow;
 use Elementor\Group_Control_Css_Filter;
+use Elementor\Group_Control_Box_Shadow;
 use Elementor\Repeater;
 use PrimeSlider\Utils;
 
@@ -27,7 +28,7 @@ class Elysium extends Widget_Base {
 	}
 
 	public function get_title() {
-		return BDTPS . esc_html__( 'Elysium', 'bdthemes-prime-slider' );
+		return BDTPS . esc_html__( 'Elysium', 'bdthemes-prime-slider-lite' );
 	}
 
 	public function get_icon() {
@@ -43,33 +44,31 @@ class Elysium extends Widget_Base {
 	}
 
 	public function get_style_depends() {
-		return ['prime-slider-font', 'ps-elysium'];
+		return ['swiper', 'prime-slider-font', 'bdtps-elysium'];
 	}
 
 	public function get_script_depends() {
-		$reveal_effects = prime_slider_option('reveal-effects', 'prime_slider_other_settings', 'off');
-		if ('on' === $reveal_effects) {
-			if ( true === _is_ps_pro_activated() ) {
-				return ['anime', 'revealFx', 'ps-elysium'];
-			} else {
-				return ['ps-elysium'];
-			}
-		} else {
-			return ['ps-elysium'];
-		}
+		// Add-ons (e.g. Prime Slider Pro) append their own handles via this filter.
+		return $this->addon_script_depends( [ 'swiper', 'bdtps-elysium' ] );
 	}
  
 	public function get_custom_help_url() {
 		return 'https://youtu.be/S3c1G6AFGi0';
 	}
 
+	public function has_widget_inner_wrapper(): bool {
+        return ! \Elementor\Plugin::$instance->experiments->is_feature_active( 'e_optimized_markup' );
+    }
+	protected function is_dynamic_content(): bool {
+		return false;
+	}
+
 	protected function register_controls() {
-		$reveal_effects = prime_slider_option('reveal-effects', 'prime_slider_other_settings', 'off');
 
 		$this->start_controls_section(
 			'section_content_sliders',
 			[
-				'label' => esc_html__('Sliders', 'bdthemes-prime-slider'),
+				'label' => esc_html__('Sliders', 'bdthemes-prime-slider-lite'),
 			]
 		);
 
@@ -80,7 +79,7 @@ class Elysium extends Widget_Base {
         $repeater->start_controls_tab(
             'tab_slider_content',
             [
-                'label' => __('Content', 'bdthemes-prime-slider'),
+                'label' => __('Content', 'bdthemes-prime-slider-lite'),
             ]
         );
 
@@ -99,7 +98,7 @@ class Elysium extends Widget_Base {
         $repeater->start_controls_tab(
             'tab_slider_optional',
             [
-                'label' => __('Optional', 'bdthemes-prime-slider'),
+                'label' => __('Optional', 'bdthemes-prime-slider-lite'),
             ]
         );
 
@@ -119,32 +118,32 @@ class Elysium extends Widget_Base {
 		$this->add_control(
 			'slides',
 			[
-				'label'   => esc_html__('Items', 'bdthemes-prime-slider'),
+				'label'   => esc_html__('Items', 'bdthemes-prime-slider-lite'),
 				'type'    => Controls_Manager::REPEATER,
 				'fields'  => $repeater->get_controls(),
 				'default' => [
 					[
-						'title'     => esc_html__('Item One', 'bdthemes-prime-slider'),
-						'text'     => esc_html__('Prime Slider Addons for elementor!', 'bdthemes-prime-slider'),
+						'title'     => esc_html__('Item One', 'bdthemes-prime-slider-lite'),
+						'text'     => esc_html__('Prime Slider Addons for elementor!', 'bdthemes-prime-slider-lite'),
 						'image'     => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-1.svg']
 					],
 					[
-						'title'     => esc_html__('Item Two', 'bdthemes-prime-slider'),
-						'text'     => esc_html__('Prime Slider Addons for elementor!', 'bdthemes-prime-slider'),
+						'title'     => esc_html__('Item Two', 'bdthemes-prime-slider-lite'),
+						'text'     => esc_html__('Prime Slider Addons for elementor!', 'bdthemes-prime-slider-lite'),
 						'image'     => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-4.svg']
 					],
 					[
-						'title'     => esc_html__('Item Three', 'bdthemes-prime-slider'),
-						'text'     => esc_html__('Prime Slider Addons for elementor!', 'bdthemes-prime-slider'),
+						'title'     => esc_html__('Item Three', 'bdthemes-prime-slider-lite'),
+						'text'     => esc_html__('Prime Slider Addons for elementor!', 'bdthemes-prime-slider-lite'),
 						'image'     => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-5.svg']
 					],
 					[
-						'title'     => esc_html__('Item Four', 'bdthemes-prime-slider'),
-						'text'     => esc_html__('Prime Slider Addons for elementor!', 'bdthemes-prime-slider'),
+						'title'     => esc_html__('Item Four', 'bdthemes-prime-slider-lite'),
+						'text'     => esc_html__('Prime Slider Addons for elementor!', 'bdthemes-prime-slider-lite'),
 						'image'     => ['url' => BDTPS_CORE_ASSETS_URL . 'images/gallery/item-6.svg']
 					],
 				],
-				'title_field' => '{{{ title }}}',
+				'title_field' => '{{ title }}',
 			]
 		);
 
@@ -153,14 +152,14 @@ class Elysium extends Widget_Base {
 		$this->start_controls_section(
 			'section_content_layout',
 			[
-				'label' => esc_html__('Additional Settings', 'bdthemes-prime-slider'),
+				'label' => esc_html__('Additional Options', 'bdthemes-prime-slider-lite'),
 			]
 		);
 
 		$this->add_responsive_control(
 			'slider_slider_height',
 			[
-				'label' => esc_html__('Slider Height', 'bdthemes-prime-slider'),
+				'label' => esc_html__('Slider Height', 'bdthemes-prime-slider-lite'),
 				'type'  => Controls_Manager::SLIDER,
 				'size_units' => ['px', 'vh'],
 				'range' => [
@@ -182,7 +181,7 @@ class Elysium extends Widget_Base {
 		$this->add_responsive_control(
 			'slider_image_height',
 			[
-				'label' => esc_html__('Image Height', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
+				'label' => esc_html__('Image Height', 'bdthemes-prime-slider-lite'),
 				'type'  => Controls_Manager::SLIDER,
 				'range' => [
 					'px' => [
@@ -219,19 +218,19 @@ class Elysium extends Widget_Base {
 		$this->add_responsive_control(
             'content_alignment',
             [
-                'label'   => esc_html__( 'Alignment', 'bdthemes-prime-slider' ),
+                'label'   => esc_html__( 'Alignment', 'bdthemes-prime-slider-lite' ),
                 'type'    => Controls_Manager::CHOOSE,
                 'options' => [
                     'left' => [
-                        'title' => esc_html__( 'Left', 'bdthemes-prime-slider' ),
+                        'title' => esc_html__( 'Left', 'bdthemes-prime-slider-lite' ),
                         'icon'  => 'eicon-text-align-left',
                     ],
                     'center' => [
-                        'title' => esc_html__( 'Center', 'bdthemes-prime-slider' ),
+                        'title' => esc_html__( 'Center', 'bdthemes-prime-slider-lite' ),
                         'icon'  => 'eicon-text-align-center',
                     ],
                     'right' => [
-                        'title' => esc_html__( 'Right', 'bdthemes-prime-slider' ),
+                        'title' => esc_html__( 'Right', 'bdthemes-prime-slider-lite' ),
                         'icon'  => 'eicon-text-align-right',
                     ],
                 ],
@@ -252,7 +251,7 @@ class Elysium extends Widget_Base {
 		$this->start_controls_section(
 			'section_carousel_settings',
 			[
-				'label' => __( 'Slider Settings', 'bdthemes-prime-slider' ),
+				'label' => __( 'Slider Settings', 'bdthemes-prime-slider-lite' ),
 			]
 		);
 
@@ -260,11 +259,6 @@ class Elysium extends Widget_Base {
 		 * Autoplay Controls
 		 */
 		$this->register_autoplay_controls();
-
-		/**
-		 * Centered Slides Controls
-		 */
-		$this->register_centered_slides_controls();
 
 		/**
 		 * Grab Cursor Controls
@@ -281,21 +275,97 @@ class Elysium extends Widget_Base {
 		 */
 		$this->register_speed_observer_controls();
 
+		$this->add_responsive_control(
+			'slides_per_view',
+			[
+				'label'      => esc_html__( 'Slides per view', 'bdthemes-prime-slider-lite' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 1,
+						'max'  => 3,
+						'step' => 0.1,
+					],
+				],
+				'tablet_default' => [
+					'size' => 1.5,
+				],
+				'default'    => [
+					'size' => 1.8,
+				],
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_responsive_control(
+			'space_between',
+			[
+				'label'      => esc_html__( 'Space between', 'bdthemes-prime-slider-lite' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 320,
+						'step' => 1,
+					],
+				],
+				'default'    => [
+					'size' => 200,
+				],
+				'tablet_default' => [
+					'size' => 100,
+				],
+			]
+		);
+
 		$this->end_controls_section();
 
+		$this->start_controls_section(
+			'section_advanced_settings',
+			[
+				'label' 	=> __( 'Navigation', 'bdthemes-prime-slider-lite' ),
+				'tab'   	=> Controls_Manager::TAB_CONTENT,
+				'condition' => [
+					'show_navigation_arrows' => 'yes',
+				]
+			]
+		);
+
+		$this->add_control(
+			'navigation_previous_text',
+			[
+				'label'       => esc_html__( 'Previous Text', 'bdthemes-prime-slider-lite' ),
+				'type'        => Controls_Manager::TEXT,
+				'dynamic'     => [ 'active' => true ],
+				'default'     => esc_html__( 'Prev', 'bdthemes-prime-slider-lite' ),
+			]
+		);
+
+		$this->add_control(
+			'navigation_next_text',
+			[
+				'label'        => esc_html__( 'Next Text', 'bdthemes-prime-slider-lite' ),
+				'type'         => Controls_Manager::TEXT,
+				'dynamic'      => [ 'active' => true ],
+				'default'      => esc_html__( 'Next', 'bdthemes-prime-slider-lite' ),
+			]
+		);
+
+		$this->end_controls_section();
 
 		/**
-		 * Reveal Effects
+		 * Extension point: add-ons (e.g. Prime Slider Pro) register their own
+		 * controls here. This plugin registers none of its own.
 		 */
-		if ('on' === $reveal_effects) {
-			$this->register_reveal_effects();
-		}
+		$this->register_addon_controls();
 
 		//style
 		$this->start_controls_section(
 			'section_style_layout',
 			[
-				'label'     => __( 'Sliders', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Sliders', 'bdthemes-prime-slider-lite' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 			]
 		);
@@ -303,7 +373,7 @@ class Elysium extends Widget_Base {
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			[
-				'name' => 'background',
+				'name'     => 'background',
 				'selector' => '{{WRAPPER}} .bdt-prime-slider-elysium',
 			]
 		);
@@ -311,7 +381,7 @@ class Elysium extends Widget_Base {
 		$this->add_responsive_control(
 			'content_padding',
 			[
-				'label'      => __( 'Content Padding', 'bdthemes-prime-slider' ),
+				'label'      => __( 'Content Padding', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em' ],
 				'selectors' => [
@@ -325,23 +395,80 @@ class Elysium extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_image',
 			[
-				'label'     => __( 'Image', 'bdthemes-prime-slider' ),
-				'tab'       => Controls_Manager::TAB_STYLE,
+				'label' => esc_html__( 'Slide image', 'bdthemes-prime-slider-lite' ),
+				'tab'   => Controls_Manager::TAB_STYLE,
 			]
 		);
 
 		$this->add_group_control(
 			Group_Control_Background::get_type(),
 			[
-				'name' => 'overlay_background',
-				'label' => esc_html__('Background', 'bdthemes-prime-slider'),
-				'types' => ['classic', 'gradient'],
-				'exclude' => ['image'],
-				'selector' => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-item.swiper-slide-active .bdt-image-wrap::before',
+				'name'           => 'overlay_background',
+				'label'          => esc_html__( 'Overlay', 'bdthemes-prime-slider-lite' ),
+				'types'          => [ 'classic', 'gradient' ],
+				// phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor widget query built from user-configured controls; caching/query shape is expected.
+				'exclude'        => [ 'image' ],
+				'selector'       => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-item.swiper-slide-active .bdt-image-wrap::before',
 				'fields_options' => [
 					'background' => [
-						'label' => esc_html__('Overlay Color', 'bdthemes-prime-slider'),
+						'label' => esc_html__( 'Overlay color', 'bdthemes-prime-slider-lite' ),
 					],
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'inactive_slide_blur',
+			[
+				'label'       => esc_html__( 'Inactive image blur', 'bdthemes-prime-slider-lite' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ 'px' ],
+				'range'       => [
+					'px' => [
+						'min'  => 0,
+						'max'  => 24,
+						'step' => 1,
+					],
+				],
+				'selectors'   => [
+					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-item:not(.swiper-slide-active) .bdt-image-wrap .bdt-img' => 'filter: blur({{SIZE}}{{UNIT}});',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'inactive_slide_brightness',
+			[
+				'label'       => esc_html__( 'Inactive image brightness', 'bdthemes-prime-slider-lite' ),
+				'type'        => Controls_Manager::SLIDER,
+				'size_units'  => [ '%' ],
+				'range'       => [
+					'%' => [
+						'min' => 35,
+						'max' => 100,
+					],
+				],
+				'selectors'   => [
+					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-item:not(.swiper-slide-active) .bdt-image-wrap' => 'filter: brightness( calc({{SIZE}} / 100) ) saturate(.92);',
+				],
+			]
+		);
+
+		$this->add_responsive_control(
+			'inactive_slide_scale',
+			[
+				'label'      => esc_html__( 'Inactive image scale', 'bdthemes-prime-slider-lite' ),
+				'type'       => Controls_Manager::SLIDER,
+				'size_units' => [ 'px' ],
+				'range'      => [
+					'px' => [
+						'min'  => 80,
+						'max'  => 100,
+						'step' => 1,
+					],
+				],
+				'selectors'  => [
+					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-item:not(.swiper-slide-active) .bdt-image-wrap' => 'transform: scale( calc({{SIZE}} / 100) );',
 				],
 			]
 		);
@@ -349,16 +476,16 @@ class Elysium extends Widget_Base {
 		$this->add_group_control(
 			Group_Control_Border::get_type(),
 			[
-				'name'        => 'image_border',
-				'selector'    => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-image-wrap',
-				'separator' => 'before'
+				'name'      => 'image_border',
+				'selector'  => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-image-wrap',
+				'separator' => 'before',
 			]
 		);
 
 		$this->add_responsive_control(
 			'image_border_radius',
 			[
-				'label'      => __( 'Border Radius', 'bdthemes-prime-slider' ),
+				'label'      => __( 'Border radius', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
@@ -368,10 +495,21 @@ class Elysium extends Widget_Base {
 		);
 
 		$this->add_group_control(
+			Group_Control_Box_Shadow::get_type(),
+			[
+				'name'     => 'image_box_shadow',
+				'label'    => esc_html__( 'Shadow', 'bdthemes-prime-slider-lite' ),
+				'selector' => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-image-wrap',
+			]
+		);
+
+		$this->add_group_control(
 			Group_Control_Css_Filter::get_type(),
 			[
-				'name' => 'custom_css_filters',
+				'name'     => 'custom_css_filters',
+				'label'    => esc_html__( 'Active slide image CSS filters', 'bdthemes-prime-slider-lite' ),
 				'selector' => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-image-wrap .bdt-img',
+				'separator' => 'before',
 			]
 		);
 
@@ -380,7 +518,7 @@ class Elysium extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_title',
 			[
-				'label'     => __( 'Title', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Title', 'bdthemes-prime-slider-lite' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'show_title' => 'yes',
@@ -391,7 +529,7 @@ class Elysium extends Widget_Base {
 		$this->add_control(
 			'title_color',
 			[
-				'label'     => __( 'Color', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-item.swiper-slide-active .bdt-title-wrap .bdt-title, 
@@ -403,7 +541,7 @@ class Elysium extends Widget_Base {
 		$this->add_control(
 			'title_hover_color',
 			[
-				'label'     => __( 'Hover Color', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Hover Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-item.swiper-slide-active .bdt-title-wrap .bdt-title:hover, {{WRAPPER}} .bdt-prime-slider-elysium .bdt-item.swiper-slide-active .bdt-title-wrap .bdt-title a:hover' => 'color: {{VALUE}};',
@@ -414,7 +552,7 @@ class Elysium extends Widget_Base {
 		$this->add_responsive_control(
 			'title_padding',
 			[
-				'label'      => __( 'Padding', 'bdthemes-prime-slider' ) . BDTPS_CORE_NC,
+				'label'      => __( 'Padding', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em' ],
 				'selectors' => [
@@ -426,7 +564,7 @@ class Elysium extends Widget_Base {
 		$this->add_responsive_control(
 			'title_margin',
 			[
-				'label'      => __( 'Margin', 'bdthemes-prime-slider' ),
+				'label'      => __( 'Margin', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em' ],
 				'selectors' => [
@@ -447,7 +585,7 @@ class Elysium extends Widget_Base {
             Group_Control_Text_Stroke::get_type(),
             [
                 'name' => 'title_text_stroke',
-				'label'    => esc_html__('Text Stroke', 'bdthemes-prime-slider'),
+				'label'    => esc_html__('Text Stroke', 'bdthemes-prime-slider-lite'),
                 'selector' => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-title-wrap .bdt-title',
             ]
         );
@@ -456,8 +594,75 @@ class Elysium extends Widget_Base {
 			Group_Control_Text_Shadow::get_type(),
 			[
 				'name' => 'title_text_shadow',
-				'label' => __( 'Text Shadow', 'bdthemes-prime-slider'),
+				'label' => __( 'Text Shadow', 'bdthemes-prime-slider-lite'),
 				'selector' => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-title-wrap .bdt-title',
+			]
+		);
+
+		$this->add_control(
+			'text_reveal_enable',
+			[
+				'label'        => esc_html__( 'Reveal effect', 'bdthemes-prime-slider-lite' ),
+				'type'         => Controls_Manager::SWITCHER,
+				'return_value' => 'yes',
+				'default'      => 'off',
+				'separator' => 'before',
+			]
+		);
+
+		$this->add_control(
+			'text_reveal_stagger',
+			[
+				'label'     => esc_html__( 'Title stagger (ms)', 'bdthemes-prime-slider-lite' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 30,
+				'min'       => 0,
+				'max'       => 200,
+				'condition' => [
+					'text_reveal_enable' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
+			'text_reveal_text_delay',
+			[
+				'label'     => esc_html__( 'Description delay (ms)', 'bdthemes-prime-slider-lite' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 280,
+				'min'       => 0,
+				'max'       => 1500,
+				'condition' => [
+					'text_reveal_enable' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
+			'text_reveal_translate_y',
+			[
+				'label'     => esc_html__( 'Translate Y (px)', 'bdthemes-prime-slider-lite' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 10,
+				'min'       => 0,
+				'max'       => 60,
+				'condition' => [
+					'text_reveal_enable' => 'yes',
+				],
+			]
+		);
+
+		$this->add_control(
+			'text_reveal_blur',
+			[
+				'label'     => esc_html__( 'Blur (px)', 'bdthemes-prime-slider-lite' ),
+				'type'      => Controls_Manager::NUMBER,
+				'default'   => 6,
+				'min'       => 0,
+				'max'       => 24,
+				'condition' => [
+					'text_reveal_enable' => 'yes',
+				],
 			]
 		);
 
@@ -466,7 +671,7 @@ class Elysium extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_text',
 			[
-				'label'     => __( 'Text', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Text', 'bdthemes-prime-slider-lite' ),
 				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
 					'show_text' => 'yes',
@@ -477,7 +682,7 @@ class Elysium extends Widget_Base {
 		$this->add_control(
 			'text_color',
 			[
-				'label'     => __( 'Color', 'bdthemes-prime-slider' ),
+				'label'     => __( 'Color', 'bdthemes-prime-slider-lite' ),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-text' => 'color: {{VALUE}};',
@@ -498,7 +703,7 @@ class Elysium extends Widget_Base {
 			Group_Control_Text_Shadow::get_type(),
 			[
 				'name' => 'text_shadow',
-				'label' => __( 'Text Shadow', 'bdthemes-prime-slider'),
+				'label' => __( 'Text Shadow', 'bdthemes-prime-slider-lite'),
 				'selector' => '{{WRAPPER}} .bdt-prime-slider-elysium .bdt-text',
 			]
 		);
@@ -508,46 +713,34 @@ class Elysium extends Widget_Base {
 		$this->start_controls_section(
 			'section_style_navigation',
 			[
-				'label'     => __('Navigation', 'bdthemes-prime-slider'),
+				'label'     => __('Navigation', 'bdthemes-prime-slider-lite'),
 				'tab'       => Controls_Manager::TAB_STYLE,
+				'condition' => [
+					'show_navigation_arrows' => 'yes',
+				],
 			]
 		);
 
 		$this->add_responsive_control(
 			'pagi_nav_margin',
 			[
-				'label'      => __( 'Spacing', 'bdthemes-prime-slider' ),
+				'label'      => __( 'Spacing', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%', 'em' ],
 				'selectors' => [
-					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-navigation-pagi-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-navigation-pagi-wrap .bdt-navigation-wrap' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
 				],
-			]
-		);
-
-		$this->add_control(
-			'arrows_heading',
-			[
-				'label'     => __('Arrows', 'bdthemes-prime-slider'),
-				'type'      => Controls_Manager::HEADING,
-				'condition' => [
-					'show_navigation_arrows' => ['yes'],
-				],
-				'separator' => 'before'
 			]
 		);
 
 		$this->add_control(
 			'navigation_color',
 			[
-				'label'     => __('Color', 'bdthemes-prime-slider'),
+				'label'     => __('Color', 'bdthemes-prime-slider-lite'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-navigation-btn .bdt-link, 
 					 {{WRAPPER}} .bdt-prime-slider-elysium .bdt-navigation-btn .bdt-link--arrowed g' => 'color: {{VALUE}}',
-				],
-				'condition' => [
-					'show_navigation_arrows' => ['yes'],
 				],
 			]
 		);
@@ -555,14 +748,11 @@ class Elysium extends Widget_Base {
 		$this->add_control(
 			'navigation_hover_color',
 			[
-				'label'     => __('Hover Color', 'bdthemes-prime-slider'),
+				'label'     => __('Hover Color', 'bdthemes-prime-slider-lite'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-navigation-btn .bdt-link:hover, 
 					 {{WRAPPER}}  .bdt-prime-slider-elysium .bdt-navigation-btn .bdt-link--arrowed:hover g' => 'color: {{VALUE}}',
-				],
-				'condition' => [
-					'show_navigation_arrows' => ['yes'],
 				],
 			]
 		);
@@ -575,15 +765,28 @@ class Elysium extends Widget_Base {
 			]
 		);
 		
-		$this->add_control(
-			'pagination_heading',
+		$this->end_controls_section();
+
+		$this->start_controls_section(
+			'section_style_pagination',
 			[
-				'label'     => __('Dots', 'bdthemes-prime-slider'),
-				'type'      => Controls_Manager::HEADING,
+				'label'     => __('Pagination', 'bdthemes-prime-slider-lite'),
+				'tab'       => Controls_Manager::TAB_STYLE,
 				'condition' => [
-					'show_navigation_dots' => ['yes'],
+					'show_navigation_dots' => 'yes',
 				],
-				'separator' => 'before'
+			]
+		);
+
+		$this->add_responsive_control(
+			'pagination_margin',
+			[
+				'label'      => __( 'Spacing', 'bdthemes-prime-slider-lite' ),
+				'type'       => Controls_Manager::DIMENSIONS,
+				'size_units' => [ 'px', '%', 'em' ],
+				'selectors' => [
+					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-navigation-pagi-wrap .bdt-pagination' => 'margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}}',
+				],
 			]
 		);
 
@@ -594,20 +797,17 @@ class Elysium extends Widget_Base {
 		$this->start_controls_tab(
 			'pagination_normal_tab',
 			[
-				'label' => esc_html__( 'Normal', 'bdthemes-prime-slider' ),
+				'label' => esc_html__( 'Normal', 'bdthemes-prime-slider-lite' ),
 			]
 		);
 
 		$this->add_control(
 			'pagination_color',
 			[
-				'label'     => __('Color', 'bdthemes-prime-slider'),
+				'label'     => __('Color', 'bdthemes-prime-slider-lite'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-pagination .swiper-pagination-bullet' => 'background: {{VALUE}}',
-				],
-				'condition' => [
-					'show_navigation_dots' => ['yes'],
 				],
 			]
 		);
@@ -615,7 +815,7 @@ class Elysium extends Widget_Base {
 		$this->add_responsive_control(
 			'pagination_width',
 			[
-				'label' => esc_html__('Width', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
+				'label' => esc_html__('Width', 'bdthemes-prime-slider-lite'),
 				'type'  => Controls_Manager::SLIDER,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-pagination .swiper-pagination-bullet' => 'width: {{SIZE}}{{UNIT}};',
@@ -629,13 +829,10 @@ class Elysium extends Widget_Base {
 		$this->add_responsive_control(
 			'pagination_height',
 			[
-				'label' => esc_html__('Height', 'bdthemes-prime-slider') . BDTPS_CORE_PC,
+				'label' => esc_html__('Height', 'bdthemes-prime-slider-lite'),
 				'type'  => Controls_Manager::SLIDER,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-pagination .swiper-pagination-bullet' => 'height: {{SIZE}}{{UNIT}};',
-				],
-				'condition' => [
-					'show_navigation_dots' => ['yes'],
 				],
 			]
 		);
@@ -651,7 +848,7 @@ class Elysium extends Widget_Base {
 		$this->add_responsive_control(
 			'pagination_border_radius',
 			[
-				'label'      => __( 'Border Radius', 'bdthemes-prime-slider' ),
+				'label'      => __( 'Border Radius', 'bdthemes-prime-slider-lite' ),
 				'type'       => Controls_Manager::DIMENSIONS,
 				'size_units' => [ 'px', '%' ],
 				'selectors'  => [
@@ -665,7 +862,7 @@ class Elysium extends Widget_Base {
 		$this->start_controls_tab(
 			'pagination_active_tab',
 			[
-				'label' => esc_html__( 'Active', 'bdthemes-prime-slider' ),
+				'label' => esc_html__( 'Active', 'bdthemes-prime-slider-lite' ),
 			]
 		);
 
@@ -673,13 +870,10 @@ class Elysium extends Widget_Base {
 		$this->add_control(
 			'pagination_active_color',
 			[
-				'label'     => __('Color', 'bdthemes-prime-slider'),
+				'label'     => __('Color', 'bdthemes-prime-slider-lite'),
 				'type'      => Controls_Manager::COLOR,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active' => 'background: {{VALUE}}',
-				],
-				'condition' => [
-					'show_navigation_dots' => ['yes'],
 				],
 			]
 		);
@@ -687,13 +881,10 @@ class Elysium extends Widget_Base {
 		$this->add_responsive_control(
 			'pagination_width_active',
 			[
-				'label' => esc_html__('Width', 'bdthemes-prime-slider'),
+				'label' => esc_html__('Width', 'bdthemes-prime-slider-lite'),
 				'type'  => Controls_Manager::SLIDER,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active' => 'width: {{SIZE}}{{UNIT}};',
-				],
-				'condition' => [
-					'show_navigation_dots' => ['yes'],
 				],
 			]
 		);
@@ -701,13 +892,10 @@ class Elysium extends Widget_Base {
 		$this->add_responsive_control(
 			'pagination_height_active',
 			[
-				'label' => esc_html__('Height', 'bdthemes-prime-slider'),
+				'label' => esc_html__('Height', 'bdthemes-prime-slider-lite'),
 				'type'  => Controls_Manager::SLIDER,
 				'selectors' => [
 					'{{WRAPPER}} .bdt-prime-slider-elysium .bdt-pagination .swiper-pagination-bullet.swiper-pagination-bullet-active' => 'height: {{SIZE}}{{UNIT}};',
-				],
-				'condition' => [
-					'show_navigation_dots' => ['yes'],
 				],
 			]
 		);
@@ -738,10 +926,53 @@ class Elysium extends Widget_Base {
 		/**
 		 * Reveal Effects
 		 */
-		$this->reveal_effects_attr('prime-slider-elysium');
+		$this->add_addon_render_attributes('prime-slider-elysium');
 
 		$this->add_render_attribute( 'prime-slider-elysium', 'id', $id );
-		$this->add_render_attribute( 'prime-slider-elysium', 'class', [ 'bdt-prime-slider-elysium', 'elementor-swiper' ] );
+
+		$text_reveal_config = [
+			'enabled'    => ( ! empty( $settings['text_reveal_enable'] ) && 'yes' === $settings['text_reveal_enable'] ),
+			'staggerMs'  => isset( $settings['text_reveal_stagger'] ) ? (int) $settings['text_reveal_stagger'] : 30,
+			'textDelayMs'=> isset( $settings['text_reveal_text_delay'] ) ? (int) $settings['text_reveal_text_delay'] : 280,
+			'translateY' => isset( $settings['text_reveal_translate_y'] ) ? (int) $settings['text_reveal_translate_y'] : 10,
+			'blur'       => isset( $settings['text_reveal_blur'] ) ? (int) $settings['text_reveal_blur'] : 6,
+		];
+		$this->add_render_attribute( 'prime-slider-elysium', 'data-elysium-reveal', wp_json_encode( $text_reveal_config ) );
+
+		$wrapper_classes = [ 'bdt-prime-slider-elysium', 'elementor-swiper' ];
+		if ( empty( $settings['elysium_ambient_glow'] ) || 'yes' !== $settings['elysium_ambient_glow'] ) {
+			$wrapper_classes[] = 'bdt-elysium--flat-bg';
+		}
+		$this->add_render_attribute( 'prime-slider-elysium', 'class', $wrapper_classes );
+
+		// Unified responsive control (slides_per_view) + legacy fallback support.
+		$spv_tablet = 1.8;
+		if ( ! empty( $settings['slides_per_view_tablet']['size'] ) ) {
+			$spv_tablet = (float) $settings['slides_per_view_tablet']['size'];
+		} elseif ( ! empty( $settings['slides_per_view']['size'] ) ) {
+			// If user only set desktop value, keep tablet default unless explicitly set.
+			$spv_tablet = 1.8;
+		}
+
+		$spv_desktop = 1.8;
+		if ( ! empty( $settings['slides_per_view']['size'] ) ) {
+			$spv_desktop = (float) $settings['slides_per_view']['size'];
+		} elseif ( ! empty( $settings['slides_per_view_desktop']['size'] ) ) {
+			// Legacy (pre-unified control)
+			$spv_desktop = (float) $settings['slides_per_view_desktop']['size'];
+		}
+		// Unified responsive control (space_between) + legacy fallback support.
+		$sb_tablet = ! empty( $settings['space_between_tablet']['size'] )
+			? (int) $settings['space_between_tablet']['size']
+			: 100;
+
+		$sb_desktop = 200;
+		if ( ! empty( $settings['space_between']['size'] ) ) {
+			$sb_desktop = (int) $settings['space_between']['size'];
+		} elseif ( ! empty( $settings['space_between_desktop']['size'] ) ) {
+			// Legacy (pre-unified control)
+			$sb_desktop = (int) $settings['space_between_desktop']['size'];
+		}
 
 		$this->add_render_attribute(
 			[
@@ -754,7 +985,7 @@ class Elysium extends Widget_Base {
 							"pauseOnHover"   => ("yes" == $settings["pauseonhover"]) ? true : false,
 							"slidesPerView"  => isset($settings["columns_mobile"]) ? (int)$settings["columns_mobile"] : 1,
 							"spaceBetween"   => !empty($settings["item_gap_mobile"]["size"]) ? (int)$settings["item_gap_mobile"]["size"] : 0,
-							"centeredSlides" => ($settings["centered_slides"] === "yes") ? true : true,
+							"centeredSlides" => true,
 							"grabCursor"     => ($settings["grab_cursor"] === "yes") ? true : false,
 							"effect"         => 'slide',
                             "parallax"       => true,
@@ -763,12 +994,12 @@ class Elysium extends Widget_Base {
 							"initialSlide" => 2,
 							"breakpoints" => [
 								"768" => [
-									"slidesPerView" => 1.8,
-									"spaceBetween" => 100,
+									"slidesPerView" => $spv_tablet,
+									"spaceBetween" => $sb_tablet,
 								],
 								"1024" => [
-									"slidesPerView" => 1.8,
-									"spaceBetween" => 200,
+									"slidesPerView" => $spv_desktop,
+									"spaceBetween" => $sb_desktop,
 								],
 							],
 								
@@ -785,15 +1016,25 @@ class Elysium extends Widget_Base {
 					]
 				]
 			]
-		);
-		
+		);		
 
 		$this->add_render_attribute( 'prime-slider', 'class', 'bdt-prime-slider' );
+
+		$direction = is_rtl() ? 'rtl' : 'ltr';
+		$this->add_render_attribute([
+			'swiper' => [
+				'class' => 'bdt-slider-continer',
+				'role' => 'region',
+				'aria-roledescription' => 'carousel',
+				'aria-label' => $this->get_title() . ' ' . esc_html__( 'Slider', 'bdthemes-prime-slider-lite' ),
+				'dir' => $direction,
+			],
+		]);
 
 		?>
 		<div <?php $this->print_render_attribute_string( 'prime-slider' ); ?>>
 		<div <?php $this->print_render_attribute_string( 'prime-slider-elysium' ); ?>>
-			<div class="bdt-slider-continer">
+			<div <?php $this->print_render_attribute_string( 'swiper' ); ?>>
 				<div class="swiper-wrapper">
 		<?php
 	}
@@ -808,9 +1049,15 @@ class Elysium extends Widget_Base {
 				<div class="bdt-navigation-wrap">
 					<div class="bdt-button-next bdt-navigation-btn">
 						<div class="bdt-link bdt-link--arrowed">
-							<span><?php echo esc_html_x('next slide', 'Frontend', 'bdthemes-prime-slider'); ?></span>
+							<span>
+								<?php
+								echo ! empty( $settings['navigation_next_text'] )
+									? esc_html( $settings['navigation_next_text'] )
+									: esc_html__( 'Next', 'bdthemes-prime-slider-lite' );
+								?>
+							</span>
 							<svg class="bdt-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32">
-								<g fill="none" stroke="#ff215a" stroke-width="1.5" stroke-linejoin="round" stroke-miterlimit="10">
+								<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-miterlimit="10">
 								<circle class="bdt-arrow-icon--circle" cx="16" cy="16" r="15.12"></circle>
 								<path class="bdt-arrow-icon--arrow" d="M16.14 9.93L22.21 16l-6.07 6.07M8.23 16h13.98"></path>
 								</g>
@@ -819,9 +1066,15 @@ class Elysium extends Widget_Base {
 					</div>
 					<div class=" bdt-button-prev bdt-navigation-btn">
 						<div class="bdt-link bdt-link--arrowed">
-							<span><?php echo esc_html_x('prev slide', 'Frontend', 'bdthemes-prime-slider'); ?></span>
+							<span>
+								<?php
+								echo ! empty( $settings['navigation_previous_text'] )
+									? esc_html( $settings['navigation_previous_text'] )
+									: esc_html__( 'Prev', 'bdthemes-prime-slider-lite' );
+								?>
+							</span>
 							<svg class="bdt-arrow-icon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 32 32">
-								<g fill="none" stroke="#ff215a" stroke-width="1.5" stroke-linejoin="round" stroke-miterlimit="10">
+								<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-miterlimit="10">
 								<circle class="bdt-arrow-icon--circle" cx="16" cy="16" r="15.12"></circle>
 								<path class="bdt-arrow-icon--arrow" d="M16.14 9.93L22.21 16l-6.07 6.07M8.23 16h13.98"></path>
 								</g>
@@ -881,8 +1134,12 @@ class Elysium extends Widget_Base {
 	public function render_slides_loop() {
         $settings = $this->get_settings_for_display();
 
-        foreach ($settings['slides'] as $slide) : ?>
-
+        foreach ($settings['slides'] as $slide) : 
+        	if ($slide['title']) {
+        		$this->add_link_attributes('title_link', $slide['title_link'], true);
+        	}
+			
+			?>
             <div class="bdt-item swiper-slide">
 					<?php $this->rendar_item_image($slide); ?>
 
@@ -891,7 +1148,7 @@ class Elysium extends Widget_Base {
 							<div class="bdt-title-wrap"> 
 							<<?php echo esc_attr(Utils::get_valid_html_tag($settings['title_html_tag'])); ?> class="bdt-title" data-reveal="reveal-active">
 									<?php if ('' !== $slide['title_link']['url']) : ?>
-										<a href="<?php echo esc_url($slide['title_link']['url']); ?>">
+										<a <?php $this->print_render_attribute_string('title_link'); ?>>
 										<?php endif; ?>
 											<?php echo esc_html($slide['title']); ?>
 											<?php if ('' !== $slide['title_link']['url']) : ?>

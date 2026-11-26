@@ -15,7 +15,7 @@ class Skin_Locate extends Elementor_Skin_Base {
     }
 
     public function get_title() {
-        return esc_html__('Locate', 'bdthemes-prime-slider');
+        return esc_html__('Locate', 'bdthemes-prime-slider-lite');
     }
 
 
@@ -34,17 +34,38 @@ class Skin_Locate extends Elementor_Skin_Base {
 			<div <?php $this->parent->print_render_attribute_string('social-icon'); ?>>
 
 				<?php if ($label) : ?>
-					<h3><?php esc_html_e('Share Us', 'bdthemes-prime-slider'); ?></h3>
+					<h3><?php esc_html_e('Follow Us', 'bdthemes-prime-slider-lite'); ?></h3>
 				<?php endif; ?>
 
-				<?php
-						foreach ($settings['social_link_list'] as $link) :
-							$tooltip = ('yes' == $settings['social_icon_tooltip']) ? ' title="' . esc_attr($link['social_link_title']) . '" bdt-tooltip="pos: ' . $position . '"' : ''; ?>
+                <?php
+                foreach ( $settings['social_link_list'] as $index => $link ) :
+                    
+                    $link_key = 'link_' . $index;
+                    
+                    // Icon-only link: the link title is its accessible name.
+                    
+                    if ( ! empty( $link['social_link_title'] ) ) {
+                    
+                    	$this->parent->add_render_attribute( $link_key, 'aria-label', wp_strip_all_tags( (string) $link['social_link_title'] ), true );
+                    
+                    }
 
-					<a href="<?php echo esc_url($link['social_link']); ?>" target="_blank" <?php echo wp_kses_post($tooltip); ?>>
-						<?php Icons_Manager::render_icon($link['social_icon'], ['aria-hidden' => 'true', 'class' => 'fa-fw']); ?>
-					</a>
-				<?php endforeach; ?>
+                    $tooltip = '';
+                    if ( 'yes' === $settings['social_icon_tooltip'] ) {
+                        $social_link_title = isset( $link['social_link_title'] ) ? (string) $link['social_link_title'] : '';
+                        $tooltip_text      = wp_kses_post( wp_strip_all_tags( $social_link_title ) );
+					    $tooltip = 'title: ' . htmlspecialchars( $tooltip_text, ENT_QUOTES ) . '; pos: ' . esc_attr( $position );
+                    }
+
+                    if ( isset($link['social_icon_link']['url']) && ! empty($link['social_icon_link']['url']) ) {
+                        $this->parent->add_link_attributes($link_key, $link['social_icon_link']);
+                    }
+                    
+                    ?>
+                    <a <?php $this->parent->print_render_attribute_string($link_key); ?> data-bdt-tooltip="<?php echo esc_attr( $tooltip ); ?>">
+                        <?php Icons_Manager::render_icon( $link['social_icon'], [ 'aria-hidden' => 'true', 'class' => 'fa-fw' ] ); ?>
+                    </a>
+                <?php endforeach; ?>
 			</div>
 
 		<?php
@@ -63,10 +84,10 @@ class Skin_Locate extends Elementor_Skin_Base {
                         <div class="bdt-flex" <?php echo esc_attr($is_rtl); ?>>
                             <a class="bdt-prime-slider-previous" href="#" bdt-slideshow-item="previous">
                                 <i class="ps-wi-arrow-left-5"></i>
-                                <span class="bdt-slider-nav-text"><?php esc_html_e( 'Prev', 'bdthemes-prime-slider' ) ?></span>
+                                <span class="bdt-slider-nav-text"><?php esc_html_e( 'Prev', 'bdthemes-prime-slider-lite' ) ?></span>
                             </a>
                             <a class="bdt-prime-slider-next" href="#" bdt-slideshow-item="next">
-                                <span class="bdt-slider-nav-text"><?php esc_html_e( 'Next', 'bdthemes-prime-slider' ) ?></span>
+                                <span class="bdt-slider-nav-text"><?php esc_html_e( 'Next', 'bdthemes-prime-slider-lite' ) ?></span>
                                 <i class="ps-wi-arrow-right-5"></i>
                             </a>
                         </div>
@@ -110,6 +131,7 @@ class Skin_Locate extends Elementor_Skin_Base {
             <?php $this->render_social_link(); ?>
             <?php $this->parent->render_scroll_button(); ?>
         </div>
+        </div>
         <?php
     }
 
@@ -117,39 +139,43 @@ class Skin_Locate extends Elementor_Skin_Base {
         $settings = $this->parent->get_settings_for_display();
 
         $parallax_button = $parallax_sub_title = $parallax_title = $parallax_inner_excerpt = $parallax_excerpt = '';
-			if ( $settings['animation_parallax'] == 'yes' ) {
-				$parallax_sub_title     = 'data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
-				$parallax_title 	    = ' data-bdt-slideshow-parallax="y: 75,0,-75; opacity: 1,1,0"'; 
-				$parallax_excerpt 	    = 'data-bdt-slideshow-parallax="y: 100,0,-80; opacity: 1,1,0"';
-				$parallax_button 	    = 'data-bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0"';
-			}
+        if ( $settings['animation_parallax'] == 'yes' ) {
+            $parallax_sub_title     = 'data-bdt-slideshow-parallax="y: 50,0,-50; opacity: 1,1,0"';
+            $parallax_title 	    = ' data-bdt-slideshow-parallax="y: 75,0,-75; opacity: 1,1,0"'; 
+            $parallax_excerpt 	    = 'data-bdt-slideshow-parallax="y: 100,0,-80; opacity: 1,1,0"';
+            $parallax_button 	    = 'data-bdt-slideshow-parallax="y: 150,0,-100; opacity: 1,1,0"';
+        }
 
-			if ( true === _is_ps_pro_activated() ) {
-				if ($settings['animation_status'] == 'yes' && !empty($settings['animation_of'])) {
+        if ( ! empty( $settings['animation_status'] ) && 'yes' === $settings['animation_status'] && ! empty( $settings['animation_of'] ) ) {
+        	if (in_array(".bdt-ps-sub-title", $settings['animation_of'])) {
+        	    $parallax_sub_title = '';
+        	}
+        	if (in_array(".bdt-title-tag", $settings['animation_of'])) {
+        	    $parallax_title = '';
+        	}
+        	if (in_array(".bdt-slider-excerpt", $settings['animation_of'])) {
+        	    $parallax_excerpt = '';
+        	}
+        }
 
-					if (in_array(".bdt-ps-sub-title", $settings['animation_of'])) {
-						$parallax_sub_title = '';
-					}
-					if (in_array(".bdt-title-tag", $settings['animation_of'])) {
-						$parallax_title = '';
-					}
-					if (in_array(".bdt-slider-excerpt", $settings['animation_of'])) {
-						$parallax_excerpt = '';
-					}
-				}
-			}
+        $title_link_key = 'title-link-' . $slide_content['_id'];
+
+        if ($slide_content['title']) {
+            $this->parent->add_link_attributes($title_link_key, $slide_content['title_link'], true);
+        }
+
 
         ?>
             <div class="bdt-slideshow-content-wrapper">
                 <div class="bdt-prime-slider-wrapper">
                     <div class="bdt-prime-slider-content">
-                        <div class="bdt-prime-slider-desc">
+                        <div class="bdt-prime-slider-desc bdt-flex bdt-flex-column">
 
                             <?php if ($slide_content['sub_title'] && ('yes' == $settings['show_sub_title'])) : ?>
                                 <div class="bdt-sub-title bdt-ps-sub-title">
-                                    <h4 data-reveal="reveal-active" <?php echo wp_kses_post($parallax_sub_title); ?>>
+                                    <<?php echo esc_attr(Utils::get_valid_html_tag($settings['sub_title_html_tag'])); ?>  class="bdt-sub-title-tag" data-reveal="reveal-active" <?php echo wp_kses_post($parallax_sub_title); ?>>
                                         <?php echo wp_kses_post($slide_content['sub_title']); ?>
-                                    </h4>
+                                    </<?php echo esc_attr( Utils::get_valid_html_tag( $settings['sub_title_html_tag'] ) ); ?>>
                                 </div>
                             <?php endif; ?>
 
@@ -158,7 +184,7 @@ class Skin_Locate extends Elementor_Skin_Base {
                                     <<?php echo esc_attr(Utils::get_valid_html_tag($settings['title_html_tag'])); ?> 
                                     class="bdt-title-tag" data-reveal="reveal-active" <?php echo wp_kses_post($parallax_title); ?>>
                                         <?php if ('' !== $slide_content['title_link']['url']) : ?>
-                                            <a href="<?php echo esc_url($slide_content['title_link']['url']); ?>">
+                                            <a <?php $this->parent->print_render_attribute_string($title_link_key);?>>
                                             <?php endif; ?>
                                             <?php echo wp_kses_post(prime_slider_first_word($slide_content['title'])); ?>
                                             <?php if ('' !== $slide_content['title_link']['url']) : ?>
@@ -199,7 +225,7 @@ class Skin_Locate extends Elementor_Skin_Base {
 
                     <div class="bdt-position-relative bdt-slide-overlay" data-reveal="reveal-active">
                         <?php if ('yes' == $settings['kenburns_animation']) : ?>
-                            <div class="bdt-position-cover bdt-animation-kenburns<?php echo esc_attr($kenburns_reverse); ?> bdt-transform-origin-center-left">
+                            <div class="bdt-animation-kenburns<?php echo esc_attr($kenburns_reverse); ?> bdt-transform-origin-center-left">
                             <?php endif; ?>
         
                                 <?php $this->parent->rendar_item_image($slide); ?>
