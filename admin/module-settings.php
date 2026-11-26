@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 } // Exit if accessed directly
 
 if ( ! function_exists( 'is_plugin_active' ) ) {
-	include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
 
 class ModuleService {
@@ -23,7 +23,7 @@ class ModuleService {
 				
 				[ 
 					'name'         => 'astoria',
-					'label'        => esc_html__( 'Astoria', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Astoria', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -34,7 +34,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'avatar',
-					'label'        => esc_html__( 'Avatar', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Avatar', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -45,7 +45,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'blog',
-					'label'        => esc_html__( 'Blog', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Blog', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "on",
 					'widget_type'  => 'free',
@@ -55,8 +55,29 @@ class ModuleService {
 				],
 
 				[ 
+					'name'         => 'cards-stack',
+					'label'        => esc_html__( 'Cards Stack', 'bdthemes-prime-slider-lite' ),
+					'type'         => 'checkbox',
+					'default'      => "off",
+					'widget_type'  => 'pro',
+					'content_type' => 'static swiper new',
+					'demo_url'     => 'https://primeslider.pro/demo/cards-stack/',
+					'video_url'    => '',
+        ], 
+        [
+					'name'         => 'cloud',
+					'label'        => esc_html__( 'Cloud', 'bdthemes-prime-slider-lite' ),
+					'type'         => 'checkbox',
+					'default'      => "off",
+					'widget_type'  => 'pro',
+					'content_type' => 'static swiper new',
+					'demo_url'     => 'https://primeslider.pro/demo/cloud/',
+					'video_url'    => '',
+				],
+
+				[ 
 					'name'         => 'coddle',
-					'label'        => esc_html__( 'Coddle', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Coddle', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -67,7 +88,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'crossroad',
-					'label'        => esc_html__( 'Crossroad', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Crossroad', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -78,7 +99,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'custom',
-					'label'        => esc_html__( 'Custom Slider', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Custom Slider', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "on",
 					'widget_type'  => 'pro',
@@ -89,7 +110,7 @@ class ModuleService {
 
 				//     [
 				//         'name'         => 'diagonal',
-				//         'label'        => esc_html__( 'Diagonal', 'bdthemes-prime-slider' ),
+				//         'label'        => esc_html__( 'Diagonal', 'bdthemes-prime-slider-lite' ),
 				//         'type'         => 'checkbox',
 				//         'default'      => "off",
 				//         'widget_type'  => 'pro',
@@ -101,7 +122,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'dragon',
-					'label'        => esc_html__( 'Dragon', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Dragon', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "on",
 					'widget_type'  => 'free',
@@ -112,7 +133,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'elysium',
-					'label'        => esc_html__( 'Elysium', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Elysium', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -123,7 +144,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'escape',
-					'label'        => esc_html__( 'Escape', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Escape', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -132,9 +153,20 @@ class ModuleService {
 					'video_url'    => 'https://youtu.be/WTqtALRdhDc',
 				],
 
+				[
+					'name'         => 'expo',
+					'label'        => esc_html__( 'Expo', 'bdthemes-prime-slider-lite' ),
+					'type'         => 'checkbox',
+					'default'      => "off",
+					'widget_type'  => 'pro',
+					'content_type' => 'static swiper new',
+					'demo_url'     => 'https://primeslider.pro/demo/expo/',
+					'video_url'    => 'https://youtu.be/HxwdDoOsdMA',
+				],
+
 				[ 
 					'name'         => 'fiestar',
-					'label'        => esc_html__( 'Fiestar', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Fiestar', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -145,7 +177,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'flexure',
-					'label'        => esc_html__( 'Flexure', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Flexure', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -156,7 +188,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'flogia',
-					'label'        => esc_html__( 'Flogia', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Flogia', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "on",
 					'widget_type'  => 'free',
@@ -167,7 +199,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'fluent',
-					'label'        => esc_html__( 'Fluent', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Fluent', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "on",
 					'widget_type'  => 'pro',
@@ -178,7 +210,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'fortune',
-					'label'        => esc_html__( 'Fortune', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Fortune', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -189,7 +221,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'general',
-					'label'        => esc_html__( 'General', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'General', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "on",
 					'widget_type'  => 'free',
@@ -200,7 +232,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'isolate',
-					'label'        => esc_html__( 'Isolate', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Isolate', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "on",
 					'widget_type'  => 'free',
@@ -211,7 +243,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'knily',
-					'label'        => esc_html__( 'Knily', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Knily', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -222,7 +254,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'marble',
-					'label'        => esc_html__( 'Marble', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Marble', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -233,7 +265,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'material',
-					'label'        => esc_html__( 'Material', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Material', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -244,7 +276,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'mercury',
-					'label'        => esc_html__( 'Mercury', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Mercury', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -255,7 +287,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'monster',
-					'label'        => esc_html__( 'Monster', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Monster', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -266,7 +298,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'mount',
-					'label'        => esc_html__( 'Mount', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Mount', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -277,7 +309,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'multiscroll',
-					'label'        => esc_html__( 'Multiscroll', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Multiscroll', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "on",
 					'widget_type'  => 'free',
@@ -288,7 +320,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'omatic',
-					'label'        => esc_html__( 'Omatic', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Omatic', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -299,7 +331,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'pandora',
-					'label'        => esc_html__( 'Pandora', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Pandora', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -310,7 +342,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'pacific',
-					'label'        => esc_html__( 'Pacific', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Pacific', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -321,7 +353,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'pagepiling',
-					'label'        => esc_html__( 'Pagepiling', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Pagepiling', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -330,9 +362,20 @@ class ModuleService {
 					'video_url'    => 'https://youtu.be/L7eWKJaZj5I',
 				],
 
+				[
+					'name'         => 'panorama',
+					'label'        => esc_html__( 'Panorama', 'bdthemes-prime-slider-lite' ),
+					'type'         => 'checkbox',
+					'default'      => "off",
+					'widget_type'  => 'pro',
+					'content_type' => 'static swiper new',
+					'demo_url'     => 'https://primeslider.pro/demo/panorama/',
+					'video_url'    => '',
+				],
+
 				[ 
 					'name'         => 'paranoia',
-					'label'        => esc_html__( 'Paranoia', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Paranoia', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -343,7 +386,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'pieces',
-					'label'        => esc_html__( 'Pieces', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Pieces', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -354,7 +397,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'prism',
-					'label'        => esc_html__( 'Prism', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Prism', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -365,7 +408,7 @@ class ModuleService {
 
 				// [
 				//     'name'         => 'paramount',
-				//     'label'        => esc_html__( 'Paramount', 'bdthemes-prime-slider' ),
+				//     'label'        => esc_html__( 'Paramount', 'bdthemes-prime-slider-lite' ),
 				//     'type'         => 'checkbox',
 				//     'default'      => "off",
 				//     'widget_type'  => 'pro',
@@ -376,7 +419,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'remote-arrows',
-					'label'        => esc_html__( 'Remote Arrows', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Remote Arrows', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -387,7 +430,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'remote-fraction',
-					'label'        => esc_html__( 'Remote Fraction', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Remote Fraction', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -398,7 +441,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'remote-pagination',
-					'label'        => esc_html__( 'Remote Pagination', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Remote Pagination', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -409,7 +452,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'remote-thumbs',
-					'label'        => esc_html__( 'Remote Thumbs', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Remote Thumbs', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -420,7 +463,7 @@ class ModuleService {
 
 				//     [
 				//         'name'         => 'landscape',
-				//         'label'        => esc_html__( 'Landscape', 'bdthemes-prime-slider' ),
+				//         'label'        => esc_html__( 'Landscape', 'bdthemes-prime-slider-lite' ),
 				//         'type'         => 'checkbox',
 				//         'default'      => "off",
 				//         'widget_type'  => 'pro',
@@ -432,7 +475,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'reveal',
-					'label'        => esc_html__( 'Reveal', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Reveal', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -441,9 +484,20 @@ class ModuleService {
 					'video_url'    => 'https://youtu.be/pmBWj3tkuO8',
 				],
 
+				[
+					'name'         => 'ring',
+					'label'        => esc_html__( 'Ring', 'bdthemes-prime-slider-lite' ),
+					'type'         => 'checkbox',
+					'default'      => "off",
+					'widget_type'  => 'pro',
+					'content_type' => 'static swiper new',
+					'demo_url'     => 'https://primeslider.pro/demo/ring/',
+					'video_url'    => '',
+				],
+
 				[ 
 					'name'         => 'rubix',
-					'label'        => esc_html__( 'Rubix', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Rubix', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -454,7 +508,7 @@ class ModuleService {
 
 				// [
 				//     'name'         => 'radar',
-				//     'label'        => esc_html__( 'Radar', 'bdthemes-prime-slider' ),
+				//     'label'        => esc_html__( 'Radar', 'bdthemes-prime-slider-lite' ),
 				//     'type'         => 'checkbox',
 				//     'default'      => "off",
 				//     'widget_type'  => 'pro',
@@ -465,7 +519,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'sequester',
-					'label'        => esc_html__( 'Sequester', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Sequester', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -476,7 +530,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'sniper',
-					'label'        => esc_html__( 'Sniper', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Sniper', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -487,7 +541,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'storker',
-					'label'        => esc_html__( 'Storker', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Storker', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -497,8 +551,19 @@ class ModuleService {
 				],
 
 				[ 
+					'name'         => 'super-flow',
+					'label'        => esc_html__( 'Super Flow', 'bdthemes-prime-slider-lite' ),
+					'type'         => 'checkbox',
+					'default'      => "off",
+					'widget_type'  => 'pro',
+					'content_type' => 'static swiper new',
+					'demo_url'     => 'https://primeslider.pro/demo/super-flow/',
+					'video_url'    => '',
+				],
+
+				[ 
 					'name'         => 'tango',
-					'label'        => esc_html__( 'Tango', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Tango', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -509,7 +574,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'titanic',
-					'label'        => esc_html__( 'Titanic', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Titanic', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -518,9 +583,30 @@ class ModuleService {
 					'video_url'    => 'https://youtu.be/EITpA2vI9V4?si=wUIJKjMeB0hzseu8',
 				],
 
+				[ 
+					'name'         => 'turnar',
+					'label'        => esc_html__( 'Turnar', 'bdthemes-prime-slider-lite' ),
+					'type'         => 'checkbox',
+					'default'      => "off",
+					'widget_type'  => 'pro',
+					'content_type' => 'static new',
+					'demo_url'     => 'https://primeslider.pro/demo/turnar/',
+					'video_url'    => '',
+				],
+				[ 
+					'name'         => 'motion',
+					'label'        => esc_html__( 'Motion', 'bdthemes-prime-slider-lite' ),
+					'type'         => 'checkbox',
+					'default'      => "off",
+					'widget_type'  => 'pro',
+					'content_type' => 'static new',
+					'demo_url'     => 'https://primeslider.pro/demo/motion/',
+					'video_url'    => '',
+				],
+
 				// [
 				//     'name'         => 'twinkle',
-				//     'label'        => esc_html__( 'Twinkle', 'bdthemes-prime-slider' ),
+				//     'label'        => esc_html__( 'Twinkle', 'bdthemes-prime-slider-lite' ),
 				//     'type'         => 'checkbox',
 				//     'default'      => "off",
 				//     'widget_type'  => 'free',
@@ -531,7 +617,7 @@ class ModuleService {
 
 				[ 
 					'name'         => 'vertex',
-					'label'        => esc_html__( 'Vertex', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Vertex', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'free',
@@ -541,7 +627,7 @@ class ModuleService {
 				],
 				[ 
 					'name'         => 'woohotspot',
-					'label'        => esc_html__( 'Woo HotSpot', 'bdthemes-prime-slider' ),
+					'label'        => esc_html__( 'Woo HotSpot', 'bdthemes-prime-slider-lite' ),
 					'type'         => 'checkbox',
 					'default'      => "off",
 					'widget_type'  => 'pro',
@@ -553,12 +639,12 @@ class ModuleService {
 			'prime_slider_elementor_extend' => [
 				[
 					'name'        	=> 'adaptive-bg',
-					'label'       	=> esc_html__('Adaptive Background', 'bdthemes-prime-slider'),
+					'label'       	=> esc_html__('Adaptive Background', 'bdthemes-prime-slider-lite'),
 					'type'        	=> 'checkbox',
 					'default'     	=> 'off',
 					'widget_type' 	=> 'pro',
 					'content_type' 	=> 'new',
-					'demo_url'    	=> '',
+					'demo_url'    	=> 'https://primeslider.pro/adaptive-background-demo-1/',
 					'video_url'   	=> '',
 				],
 			]
@@ -566,7 +652,7 @@ class ModuleService {
 
 		$settings_fields['prime_slider_third_party_widget'][] = [ 
 			'name'         => 'event-calendar',
-			'label'        => esc_html__( 'Event Calendar', 'bdthemes-prime-slider' ),
+			'label'        => esc_html__( 'Event Calendar', 'bdthemes-prime-slider-lite' ),
 			'type'         => 'checkbox',
 			'default'      => "off",
 			'plugin_name'  => 'the-events-calendar',
@@ -579,7 +665,7 @@ class ModuleService {
 
 		$settings_fields['prime_slider_third_party_widget'][] = [ 
 			'name'         => 'woocommerce',
-			'label'        => esc_html__( 'WooCommerce', 'bdthemes-prime-slider' ),
+			'label'        => esc_html__( 'WooCommerce', 'bdthemes-prime-slider-lite' ),
 			'type'         => 'checkbox',
 			'default'      => "on",
 			'widget_type'  => 'free',
@@ -592,7 +678,7 @@ class ModuleService {
 
 		$settings_fields['prime_slider_third_party_widget'][] = [ 
 			'name'         => 'woocircle',
-			'label'        => esc_html__( 'WooCircle', 'bdthemes-prime-slider' ),
+			'label'        => esc_html__( 'WooCircle', 'bdthemes-prime-slider-lite' ),
 			'type'         => 'checkbox',
 			'default'      => "off",
 			'widget_type'  => 'free',
@@ -605,7 +691,7 @@ class ModuleService {
 
 		$settings_fields['prime_slider_third_party_widget'][] = [ 
 			'name'         => 'wooexpand',
-			'label'        => esc_html__( 'WooExpand', 'bdthemes-prime-slider' ),
+			'label'        => esc_html__( 'WooExpand', 'bdthemes-prime-slider-lite' ),
 			'type'         => 'checkbox',
 			'default'      => "on",
 			'widget_type'  => 'pro',
@@ -618,7 +704,7 @@ class ModuleService {
 
 		$settings_fields['prime_slider_third_party_widget'][] = [ 
 			'name'         => 'woolamp',
-			'label'        => esc_html__( 'WooLamp', 'bdthemes-prime-slider' ),
+			'label'        => esc_html__( 'WooLamp', 'bdthemes-prime-slider-lite' ),
 			'type'         => 'checkbox',
 			'default'      => "on",
 			'widget_type'  => 'free',
@@ -631,7 +717,7 @@ class ModuleService {
 
 		$settings_fields['prime_slider_third_party_widget'][] = [ 
 			'name'         => 'woostand',
-			'label'        => esc_html__( 'WooStand', 'bdthemes-prime-slider' ),
+			'label'        => esc_html__( 'WooStand', 'bdthemes-prime-slider-lite' ),
 			'type'         => 'checkbox',
 			'default'      => "on",
 			'widget_type'  => 'pro',
@@ -646,15 +732,15 @@ class ModuleService {
 
 			[ 
 				'name'         => 'live_copy_group_start',
-				'label'        => esc_html__( 'Live Copy or Paste', 'bdthemes-prime-slider' ),
-				'desc'         => __( 'Live copy is a copy feature that allow you to copy and paste content from one domain to another. For example you can copy demo content directly from our demo website.', 'bdthemes-prime-slider' ),
+				'label'        => esc_html__( 'Live Copy or Paste', 'bdthemes-prime-slider-lite' ),
+				'desc'         => __( 'Live copy is a copy feature that allow you to copy and paste content from one domain to another. For example you can copy demo content directly from our demo website.', 'bdthemes-prime-slider-lite' ),
 				'type'         => 'start_group',
 				'content_type' => 'new',
 			],
 
 			[ 
 				'name'        => 'live-copy',
-				'label'       => esc_html__( 'Live Copy/Paste', 'bdthemes-prime-slider' ),
+				'label'       => esc_html__( 'Live Copy/Paste', 'bdthemes-prime-slider-lite' ),
 				'type'        => 'checkbox',
 				'default'     => 'off',
 				'widget_type' => 'free',
@@ -670,15 +756,15 @@ class ModuleService {
 
 			[ 
 				'name'         => 'duplicator_group_start',
-				'label'        => esc_html__( 'Duplicator', 'bdthemes-prime-slider' ),
-				'desc'         => __( 'Just hit the button below to enable the duplicator. It can duplicate anything like posts,pages and elementor templates. A masterclass duplication with just one click.', 'bdthemes-prime-slider' ),
+				'label'        => esc_html__( 'Duplicator', 'bdthemes-prime-slider-lite' ),
+				'desc'         => __( 'Just hit the button below to enable the duplicator. It can duplicate anything like posts,pages and elementor templates. A masterclass duplication with just one click.', 'bdthemes-prime-slider-lite' ),
 				'type'         => 'start_group',
 				'content_type' => 'new',
 			],
 
 			[ 
 				'name'        => 'duplicator',
-				'label'       => esc_html__( 'Duplicator', 'bdthemes-prime-slider' ),
+				'label'       => esc_html__( 'Duplicator', 'bdthemes-prime-slider-lite' ),
 				'type'        => 'checkbox',
 				'default'     => 'off',
 				'widget_type' => 'free',
@@ -692,28 +778,38 @@ class ModuleService {
 			],
 
 			[ 
-				'name'         => 'reveal_effects_group_start',
-				'label'        => esc_html__( 'Reveal Effects', 'bdthemes-prime-slider' ),
-				'desc'         => __( 'Just hit the button below to enable the Reveal Effects on any slider inside Prime Slider', 'bdthemes-prime-slider' ),
+				'name'         => 'asset_optimization_group_start',
+				'label'        => esc_html__( 'Asset Optimization', 'bdthemes-prime-slider-lite' ),
+				'desc'         => __( 'Loads only the widgets a page uses, joined into one CSS file and one JS file per page. The files are written to the uploads folder the first time a page is viewed and shared by every page that uses the same widgets. UIkit and the site helper load only on pages that contain a Prime Slider widget, with or without this option.', 'bdthemes-prime-slider-lite' ),
 				'type'         => 'start_group',
 				'content_type' => 'new',
 			],
 
 			[ 
-				'name'        => 'reveal-effects',
-				'label'       => esc_html__( 'Reveal Effects', 'bdthemes-prime-slider' ),
+				'name'        => 'asset-manager',
+				'label'       => esc_html__( 'Asset Manager', 'bdthemes-prime-slider-lite' ),
+				'tooltip'     => __( 'Joins the CSS and JS of the widgets each page uses into combined files, so a page loads only what it renders, in fewer files.', 'bdthemes-prime-slider-lite' ),
 				'type'        => 'checkbox',
 				'default'     => 'off',
-				'widget_type' => 'pro',
-				'demo_url'    => 'https://www.elementpack.pro/knowledge-base/how-to-use-reveal-effects/',
+				'widget_type' => 'free',
+				'demo_url'    => '',
 				'video_url'   => '',
 			],
 
 			[ 
-				'name' => 'reveal_effects_group_end',
+				'name' => 'asset_optimization_group_end',
 				'type' => 'end_group',
 			]
 		];
+
+		/**
+		 * Extension point: add-on plugins can contribute their own entries to
+		 * the "Other Settings" tab. This plugin contributes none of its own.
+		 */
+		$settings_fields['prime_slider_other_settings'] = (array) apply_filters(
+			'prime_slider/settings/other_settings_fields',
+			$settings_fields['prime_slider_other_settings']
+		);
 
 		$settings                    = [];
 		$settings['settings_fields'] = $settings_fields;

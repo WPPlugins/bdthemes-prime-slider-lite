@@ -4,7 +4,6 @@ namespace PrimeSlider\Modules\General\Skins;
 
 
 use Elementor\Skin_Base as Elementor_Skin_Base;
-use Elementor\Group_Control_Image_Size;
 use PrimeSlider\Utils;
 
 if (!defined('ABSPATH')) exit; // Exit if accessed directly
@@ -18,7 +17,7 @@ class Skin_Meteor extends Elementor_Skin_Base {
     }
 
     public function get_title() {
-        return esc_html__('Meteor', 'bdthemes-prime-slider');
+        return esc_html__('Meteor', 'bdthemes-prime-slider-lite');
     }
 
     public function render_navigation_dots() {
@@ -39,7 +38,7 @@ class Skin_Meteor extends Elementor_Skin_Base {
         $image_src = wp_get_attachment_image_src($image['image']['id'], 'thumbnail');
 
         if ($image_src) : ?>
-        <img src="<?php echo esc_url($image_src[0]); ?>" alt="<?php echo esc_html($image['title']); ?>" bdt-cover>
+        <img src="<?php echo esc_url($image_src[0]); ?>" alt="<?php echo esc_attr( $image['title'] ?? '' ); ?>" bdt-cover>
         <?php endif;
 
         return 0;
@@ -85,7 +84,7 @@ class Skin_Meteor extends Elementor_Skin_Base {
                                     <li bdt-slideshow-item="<?php echo esc_attr($slide_index - 1); ?>" data-label="<?php echo esc_attr(str_pad($slide_index, 2, '0', STR_PAD_LEFT)); ?>">
 
                                         <?php if ($slide['excerpt'] && ('yes' == $settings['show_excerpt'])) : ?>
-                                            <div class="bdt-slider-excerpt bdt-column-1-2" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 300,0,-100; opacity: 1,1,0">
+                                            <div class="bdt-slider-excerpt" data-reveal="reveal-active" data-bdt-slideshow-parallax="y: 300,0,-100; opacity: 1,1,0">
                                                 <?php echo wp_kses_post($slide['excerpt']); ?>
                                             </div>
                                         <?php endif; ?>
@@ -119,19 +118,15 @@ class Skin_Meteor extends Elementor_Skin_Base {
         $parallax_sub_title = 'data-bdt-slideshow-parallax="x: 300,0,-100; opacity: 1,1,0"';   
         $parallax_title     = 'data-bdt-slideshow-parallax="x: 500,0,-100; opacity: 1,1,0"';
 
-        if ( true === _is_ps_pro_activated() ) {
-            if($settings['animation_status'] == 'yes' && !empty($settings['animation_of'])){
-
-                if( in_array( ".bdt-ps-sub-title" ,$settings['animation_of'] ) )
-                {
-                    $parallax_sub_title ='';
-                }
-                if( in_array( ".bdt-title-tag" ,$settings['animation_of'] ) )
-                {
-                    $parallax_title ='';
-                }
-
-            }
+        if ( ! empty( $settings['animation_status'] ) && 'yes' === $settings['animation_status'] && ! empty( $settings['animation_of'] ) ) {
+        	if( in_array( ".bdt-ps-sub-title" ,$settings['animation_of'] ) )
+        	{
+        	    $parallax_sub_title ='';
+        	}
+        	if( in_array( ".bdt-title-tag" ,$settings['animation_of'] ) )
+        	{
+        	    $parallax_title ='';
+        	}
         }
 
         ?>
