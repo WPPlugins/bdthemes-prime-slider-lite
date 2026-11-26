@@ -27,29 +27,61 @@ class Utils {
 		'span',
 	];
 
+	/**
+	 * Client IP address.
+	 *
+	 * REMOTE_ADDR is the only address the web server itself establishes. Every
+	 * HTTP_CLIENT_IP / HTTP_X_FORWARDED_* header is supplied by the caller and
+	 * can say anything, so checking that one parses as an IP does not make it
+	 * trustworthy. Sites behind a reverse proxy or CDN opt in to the forwarded
+	 * value through the 'prime_slider_trusted_proxies' filter.
+	 *
+	 * @return string
+	 */
 	public static function get_client_ip() {
-		$server_ip_keys = [
-			'HTTP_CLIENT_IP',
-			'HTTP_X_FORWARDED_FOR',
-			'HTTP_X_FORWARDED',
-			'HTTP_X_CLUSTER_CLIENT_IP',
-			'HTTP_FORWARDED_FOR',
-			'HTTP_FORWARDED',
-			'REMOTE_ADDR',
-		];
+		$remote_addr = isset( $_SERVER['REMOTE_ADDR'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) )
+			: '';
 
-		foreach ( $server_ip_keys as $key ) {
-			if ( isset( $_SERVER[ $key ] ) && filter_var( $_SERVER[ $key ], FILTER_VALIDATE_IP ) ) {
-				return $_SERVER[ $key ];
+		if ( ! filter_var( $remote_addr, FILTER_VALIDATE_IP ) ) {
+			// Fallback local ip.
+			return '127.0.0.1';
+		}
+
+		/**
+		 * Proxy addresses that are allowed to set X-Forwarded-For.
+		 *
+		 * Empty by default, which means the forwarded headers are ignored.
+		 *
+		 * @param string[] $trusted_proxies Proxy IP addresses.
+		 */
+		$trusted_proxies = (array) apply_filters( 'prime_slider_trusted_proxies', [] );
+
+		if ( ! in_array( $remote_addr, $trusted_proxies, true ) ) {
+			return $remote_addr;
+		}
+
+		// The request really did come from a trusted proxy, so the client is the
+		// rightmost entry in X-Forwarded-For -- the one that proxy appended.
+		// Anything further left was supplied by the caller and may be forged.
+		$forwarded = isset( $_SERVER['HTTP_X_FORWARDED_FOR'] )
+			? sanitize_text_field( wp_unslash( $_SERVER['HTTP_X_FORWARDED_FOR'] ) )
+			: '';
+
+		if ( '' !== $forwarded ) {
+			$hops = array_map( 'trim', explode( ',', $forwarded ) );
+			$last = end( $hops );
+
+			if ( filter_var( $last, FILTER_VALIDATE_IP ) ) {
+				return $last;
 			}
 		}
 
-		// Fallback local ip.
-		return '127.0.0.1';
+		return $remote_addr;
 	}
 
 	public static function get_site_domain() {
-		return str_ireplace( 'www.', '', parse_url( home_url(), PHP_URL_HOST ) );
+		return str_ireplace( 'www.', '', wp_parse_url( home_url(), PHP_URL_HOST ) );
 	}
 
 	/**
@@ -58,7 +90,8 @@ class Utils {
 	 * @return string
 	 */
 	public static function get_valid_html_tag( $tag ) {
-		return in_array( strtolower( $tag ), self::ALLOWED_HTML_WRAPPER_TAGS ) ? $tag : 'div';
+		// A control hidden by its condition arrives as null.
+		return in_array( strtolower( (string) $tag ), self::ALLOWED_HTML_WRAPPER_TAGS, true ) ? $tag : 'div';
 	}
 	
 	/**
@@ -115,14 +148,14 @@ class Utils {
 		// WP memory limit.
 		$wp_memory_limit = self::readable_num(WP_MEMORY_LIMIT);
 		if ( function_exists( 'memory_get_usage' ) ) {
-			$wp_memory_limit = max( $wp_memory_limit, self::readable_num( @ini_get( 'memory_limit' ) ) );
+			$wp_memory_limit = max( $wp_memory_limit, self::readable_num( ini_get( 'memory_limit' ) ) );
 		}
 
 
 		return array(
 			'home_url'                  => get_option( 'home' ),
 			'site_url'                  => get_option( 'siteurl' ),
-			'version'                   => BDTPS_VER,
+			'version'                   => BDTPS_CORE_VER,
 			'wp_version'                => get_bloginfo( 'version' ),
 			'wp_multisite'              => is_multisite(),
 			'wp_memory_limit'           => $wp_memory_limit,
@@ -130,7 +163,7 @@ class Utils {
 			'wp_cron'                   => ! ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ),
 			'language'                  => get_locale(),
 			'external_object_cache'     => wp_using_ext_object_cache(),
-			'server_info'               => isset( $_SERVER['SERVER_SOFTWARE'] ) ? wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) : '',
+			'server_info'               => isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '',
 			'php_version'               => phpversion(),
 			'php_post_max_size'         => self::readable_num( ini_get( 'post_max_size' ) ),
 			'php_max_execution_time'    => ini_get( 'max_execution_time' ),
